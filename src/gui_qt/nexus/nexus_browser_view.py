@@ -82,6 +82,21 @@ PAGE_SIZE_BROWSE = 30
 PAGE_SIZE_CHOICES = [20, 30, 40, 50]
 
 
+def separate_mod_names(entry, files) -> list[str]:
+    """Mod folder names for several files of one Nexus mod installed as their
+    own mods: each file's display name (made unique within the set)."""
+    base = [(f.name or f.file_name or f"{entry.name or 'Mod'} {f.file_id}").strip()
+            for f in files]
+    out: list[str] = []
+    for f, n in zip(files, base):
+        if base.count(n) > 1:
+            n = f"{n} {f.version}".strip() if f.version and \
+                sum(1 for g, m in zip(files, base) if m == n and g.version == f.version) == 1 \
+                else f"{n} ({f.file_id})"
+        out.append(n)
+    return out
+
+
 class NexusBrowserView(QWidget):
     """Required: *api* (authed NexusAPI), *domain* (game.nexus_game_domain),
     *game*. Optional: *install_fn(list[str])* (defaults to a no-op), *log_fn*."""
@@ -102,7 +117,7 @@ class NexusBrowserView(QWidget):
         self._api = api
         self._domain = domain or ""
         self._game = game
-        self._install_fn = install_fn or (lambda paths, metas=None: None)
+        self._install_fn = install_fn or (lambda paths, metas=None, **_kw: None)
         self._log = log_fn or (lambda m: None)
         # progress_fn(key, name, downloaded, total) reports one download's
         # bytes to the host (which combines concurrent downloads into a single
@@ -167,6 +182,11 @@ class NexusBrowserView(QWidget):
         # file, so a mod's files install together in chooser order (main
         # before its optionals) rather than in download-completion order.
         self._batch_groups: dict = {}
+        # dl_key -> mod folder name, for files that must install as their own
+        # mod: several files picked from one Nexus page (e.g. a page bundling
+        # unrelated tweaks as separate MAIN files). Without a name the second
+        # one looks like an update of the first and asks Replace/Keep separate.
+        self._separate_names: dict[str, str] = {}
         # Non-premium batch: files still to open, one browser page at a time.
         self._manual_batch: list = []   # pending (entry, file)
         self._manual_batch_total = 0
@@ -1270,6 +1290,7 @@ class NexusBrowserView(QWidget):
         for entry, files in plan:
             keys = [self._start_download(entry, f, sem=sem) for f in files]
             if len(keys) > 1:
+                self._separate_names.update(zip(keys, separate_mod_names(entry, files)))
                 # Safe to register after starting: completions reach
                 # _on_download_done through a queued signal, which can't run
                 # until this UI-thread method returns.
@@ -1283,6 +1304,10 @@ class NexusBrowserView(QWidget):
         one file's download page at a time and move on once the folder watcher
         has picked it up (or it was cancelled / timed out)."""
         self._manual_batch = [(e, f) for e, files in plan for f in files]
+        self._manual_batch_names = {
+            (e.mod_id, f.file_id): n
+            for e, files in plan if len(files) > 1
+            for f, n in zip(files, separate_mod_names(e, files))}
         self._manual_batch_total = len(self._manual_batch)
         self._log(f"Nexus: {self._manual_batch_total} file(s) to download in "
                   f"your browser, one at a time.")
@@ -1300,6 +1325,9 @@ class NexusBrowserView(QWidget):
         # Set the key only after _open_manual_file: it cancels any older watch
         # for the same mod first, and that must not count as this file ending.
         key = self._open_manual_file(entry, file)
+        name = getattr(self, "_manual_batch_names", {}).get((entry.mod_id, file.file_id))
+        if key and name:
+            self._separate_names[key] = name
         self._manual_batch_key = key or ""
         self._update_selection_bar()
 
@@ -1406,14 +1434,18 @@ class NexusBrowserView(QWidget):
             return
         if len(picks) > 1:
             def _picked(chosen):
-                if chosen is None:
+                if not chosen:
                     self._log("Nexus: install cancelled.")
                     self._installing = False
                     return
-                self._open_manual_file(entry, chosen)
+                if len(chosen) == 1:
+                    self._open_manual_file(entry, chosen[0])
+                    return
+                self._installing = False
+                self._start_manual_batch([(entry, chosen)])
 
             NexusFileChooser.show_over(
-                self, entry.name or f"Mod {entry.mod_id}", picks, _picked)
+                self, entry.name or f"Mod {entry.mod_id}", picks, _picked, multi=True)
         else:
             self._open_manual_file(entry, picks[0])
 
@@ -1518,14 +1550,18 @@ class NexusBrowserView(QWidget):
             return
         if len(picks) > 1:
             def _picked(chosen):
-                if chosen is None:
+                if not chosen:
                     self._log("Nexus: install cancelled.")
                     self._installing = False
                     return
-                self._begin_single_download(entry, chosen)
+                if len(chosen) == 1:
+                    self._begin_single_download(entry, chosen[0])
+                    return
+                self._installing = False
+                self._start_batch_downloads([(entry, chosen)])
 
             NexusFileChooser.show_over(
-                self, entry.name or f"Mod {entry.mod_id}", picks, _picked)
+                self, entry.name or f"Mod {entry.mod_id}", picks, _picked, multi=True)
         else:
             self._begin_single_download(entry, picks[0])
 
@@ -1611,19 +1647,24 @@ class NexusBrowserView(QWidget):
             group["results"][dl_key] = (archive, meta)
             if len(group["results"]) < len(group["keys"]):
                 return
-            paths, metas = [], {}
+            paths, metas, names = [], {}, {}
             for k in group["keys"]:
                 a, m = group["results"][k]
+                name = self._separate_names.pop(k, None)
                 if a:
                     paths.append(a)
                     if m is not None:
                         metas[a] = m
+                    if name:
+                        names[a] = name
             if paths:
                 self._log(f"Nexus: downloaded {len(paths)} file(s) for "
                           f"{group['name']}; installing…")
-                self._install_fn(paths, metas or None)
+                self._install_fn(paths, metas or None, preferred_names=names or None)
             return
+        name = self._separate_names.pop(dl_key, None)
         if not archive:
             return
         self._log(f"Nexus: downloaded → {archive}; installing…")
-        self._install_fn([archive], {archive: meta} if meta is not None else None)
+        self._install_fn([archive], {archive: meta} if meta is not None else None,
+                         preferred_names={archive: name} if name else None)

@@ -8,6 +8,12 @@ Usage:
     NexusFileChooser.show_over(host, mod_name, files, on_pick=callback)
 `on_pick(file_or_None)` is called when the user picks (Install / double-click) or
 cancels (Cancel / backdrop click).
+
+With ``multi=True`` every file row gets a checkbox: ticking several installs
+each one as its own mod (pages like "Various QOL Gameplay Tweaks" bundle
+unrelated mods as separate MAIN files). `on_pick` then receives a list -- the
+ticked files in list order, or just the highlighted one when nothing is ticked --
+or None on cancel.
 """
 
 from __future__ import annotations
@@ -91,10 +97,12 @@ class NexusFileChooser(QWidget):
     CARD_W = 560
     CARD_H = 560
 
-    def __init__(self, host: QWidget, mod_name: str, files: list, on_pick):
+    def __init__(self, host: QWidget, mod_name: str, files: list, on_pick,
+                 multi: bool = False):
         super().__init__(host)
         self._host = host
         self._on_pick = on_pick
+        self._multi = multi
         self._done = False
         p = active_palette()
 
@@ -121,7 +129,10 @@ class NexusFileChooser(QWidget):
             f"color:{_c(p,'TEXT_MAIN')}; font-weight:600; font-size:16px;")
         hdr.setWordWrap(True)
         v.addWidget(hdr)
-        sub = QLabel(self.tr("Select which file to install:"))
+        sub = QLabel(self.tr("Select which file to install, or tick several to "
+                             "install each as its own mod:") if multi
+                     else self.tr("Select which file to install:"))
+        sub.setWordWrap(True)
         sub.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; font-size:13px;")
         v.addWidget(sub)
 
@@ -152,8 +163,12 @@ class NexusFileChooser(QWidget):
             detail = "   —   ".join(bits)
             item = QListWidgetItem(f"{name}\n{detail}" if detail else name)
             item.setData(Qt.UserRole, f)
+            if multi:
+                item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
+                item.setCheckState(Qt.Unchecked)
             self._list.addItem(item)
         self._list.itemDoubleClicked.connect(lambda _i: self._pick())
+        self._list.itemChanged.connect(lambda _i: self._update_install_label())
         self._list.currentItemChanged.connect(self._on_row_changed)
         v.addWidget(self._list, 1)
 
@@ -177,6 +192,7 @@ class NexusFileChooser(QWidget):
         cancel.clicked.connect(lambda: self._finish(None))
         bar.addWidget(cancel)
         install = QPushButton(self.tr("Install"))
+        self._install_btn = install
         install.setObjectName("PrimaryButton")    # blue accent, matches other overlays
         install.setCursor(Qt.PointingHandCursor)
         install.clicked.connect(self._pick)
@@ -189,10 +205,23 @@ class NexusFileChooser(QWidget):
         self.raise_()
 
     @classmethod
-    def show_over(cls, host, mod_name, files, on_pick):
+    def show_over(cls, host, mod_name, files, on_pick, multi: bool = False):
         # Anchor to the top-level window so the backdrop covers the whole app.
         top = host.window() if host is not None else None
-        return cls(top or host, mod_name, files, on_pick)
+        return cls(top or host, mod_name, files, on_pick, multi=multi)
+
+    def _checked_files(self) -> list:
+        out = []
+        for i in range(self._list.count()):
+            item = self._list.item(i)
+            if not self._is_header(item) and item.checkState() == Qt.Checked:
+                out.append(item.data(Qt.UserRole))
+        return out
+
+    def _update_install_label(self):
+        n = len(self._checked_files()) if self._multi else 0
+        self._install_btn.setText(self.tr("Install {0} files").format(n) if n > 1
+                                  else self.tr("Install"))
 
     # -- internals ----------------------------------------------------------
     def _add_header(self, text: str, p):
@@ -236,10 +265,16 @@ class NexusFileChooser(QWidget):
                         (self.height() - self._card.height()) // 2)
 
     def _pick(self):
+        if self._multi:
+            checked = self._checked_files()
+            if checked:
+                self._finish(checked)
+                return
         item = self._list.currentItem()
         if self._is_header(item):
             return                                 # ignore section-header rows
-        self._finish(item.data(Qt.UserRole) if item is not None else None)
+        f = item.data(Qt.UserRole) if item is not None else None
+        self._finish(([f] if f is not None else None) if self._multi else f)
 
     def _finish(self, result):
         if self._done:

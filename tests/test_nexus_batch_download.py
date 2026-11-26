@@ -124,10 +124,14 @@ class FakeApi:
 @pytest.fixture
 def view(app):
     from gui_qt.nexus.nexus_browser_view import NexusBrowserView
-    installs = []
-    v = NexusBrowserView(FakeApi(), "skyrimspecialedition", None,
-                         install_fn=lambda paths, metas=None: installs.append((paths, metas)))
+    installs, names = [], []
+
+    def install(paths, metas=None, preferred_names=None):
+        installs.append((paths, metas))
+        names.append(preferred_names)
+    v = NexusBrowserView(FakeApi(), "skyrimspecialedition", None, install_fn=install)
     v._installs = installs
+    v._names = names
     yield v
     v.deleteLater()
 
@@ -238,3 +242,68 @@ def test_stopping_a_manual_batch_keeps_the_current_watch(view, monkeypatch):
     view._manual_watchers.pop(1)
     view._on_manual_watch_ended(1, "man-0")
     assert len(opened) == 1                                   # nothing else opened
+
+
+# -- several files of one mod, each its own mod ------------------------------
+
+def test_separate_mod_names_are_the_file_names_made_unique():
+    from gui_qt.nexus.nexus_browser_view import separate_mod_names
+    files = [f(1, "MAIN", name="Unlimited Storm (LE1)"), f(2, "MAIN", name="Improved Mako (LE1)")]
+    assert separate_mod_names(entry(497), files) == ["Unlimited Storm (LE1)", "Improved Mako (LE1)"]
+    same = [f(1, "MAIN", name="Patch"), f(2, "MAIN", name="Patch")]
+    assert separate_mod_names(entry(497), same) == ["Patch (1)", "Patch (2)"]
+
+
+def test_a_mods_files_install_as_separate_named_mods(view, monkeypatch):
+    keys = iter(["k1", "k2"])
+    monkeypatch.setattr(view, "_start_download", lambda e, file, sem=None: next(keys))
+    monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
+    view._start_batch_downloads([(entry(497), [f(10, "MAIN", name="Unlimited Storm"),
+                                               f(11, "MAIN", name="Improved Mako")])])
+    view._on_download_done("/dl/a.7z", None, "k1")
+    view._on_download_done("/dl/b.7z", None, "k2")
+    assert view._names == [{"/dl/a.7z": "Unlimited Storm", "/dl/b.7z": "Improved Mako"}]
+    assert view._separate_names == {}
+
+
+def test_a_single_file_keeps_its_normal_naming(view, monkeypatch):
+    monkeypatch.setattr(view, "_start_download", lambda e, file, sem=None: "k1")
+    monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
+    view._start_batch_downloads([(entry(1), [f(10, "MAIN")])])
+    view._on_download_done("/dl/a.7z", None, "k1")
+    assert view._names == [None]
+
+
+def test_manual_batch_files_of_one_mod_get_their_own_names(view, monkeypatch):
+    opened = []
+    monkeypatch.setattr(view, "_open_manual_file", _fake_open(view, opened))
+    monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
+    view._start_manual_batch([(entry(497), [f(10, "MAIN", name="Storm"), f(11, "MAIN", name="Mako")])])
+    view._on_download_done("/dl/a.7z", None, "man-0")
+    assert view._names == [{"/dl/a.7z": "Storm"}]
+
+
+def test_file_chooser_multi_select(app):
+    from gui_qt.nexus.nexus_file_chooser import NexusFileChooser
+    host = QWidget()
+    host.resize(1000, 800)
+    files = [f(1, "MAIN", name="A"), f(2, "MAIN", name="B"), f(3, "MAIN", name="C")]
+    got = []
+    ch = NexusFileChooser(host, "Mod", files, got.append, multi=True)
+    rows = [ch._list.item(i) for i in range(ch._list.count()) if not ch._is_header(ch._list.item(i))]
+    rows[0].setCheckState(Qt.Checked)
+    rows[2].setCheckState(Qt.Checked)
+    assert "2" in ch._install_btn.text()
+    ch._pick()
+    assert [x.file_id for x in got[0]] == [1, 3]
+
+    got.clear()                    # nothing ticked -> the highlighted file, as a list
+    ch = NexusFileChooser(host, "Mod", files, got.append, multi=True)
+    ch._pick()
+    assert [x.file_id for x in got[0]] == [1]
+
+    got.clear()                    # single mode is unchanged: one file, no list
+    ch = NexusFileChooser(host, "Mod", files, got.append)
+    ch._pick()
+    assert got[0].file_id == 1
+    host.deleteLater()
