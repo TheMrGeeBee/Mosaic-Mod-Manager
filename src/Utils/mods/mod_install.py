@@ -592,6 +592,47 @@ def _is_small_fs(path: str, limit_gib: int = 8) -> bool:
         return False
 
 
+_RAM_FS_TYPES = frozenset({"tmpfs", "ramfs"})
+# Archives bigger than this never unpack into a RAM-backed /tmp, however much
+# room it reports: a 16 GB tmpfs on a 32 GB machine "fits" a 6 GB mod while the
+# RAM it lives in is already taken.
+_RAM_EXTRACT_MAX = 2 * 1024 ** 3
+# RAM that must stay available after a /tmp extraction.
+_RAM_SPARE = 2 * 1024 ** 3
+
+
+def _is_ram_backed(path: str) -> bool:
+    """True if *path* lives on a tmpfs/ramfs mount (read from /proc/mounts)."""
+    try:
+        real = os.path.realpath(path)
+        best, fstype = "", ""
+        with open("/proc/mounts", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) < 3:
+                    continue
+                mnt = parts[1].replace("\\040", " ")
+                if (real == mnt or real.startswith(mnt.rstrip("/") + "/")) \
+                        and len(mnt) >= len(best):
+                    best, fstype = mnt, parts[2]
+        return fstype in _RAM_FS_TYPES
+    except OSError:
+        return _is_small_fs(path)
+
+
+def _tmp_fits(need: int, headroom: int, reserved: int, tmp: str) -> "tuple[bool, str]":
+    """Whether an extraction of *need* bytes may go into *tmp*, and why not."""
+    if need + headroom + reserved >= _free_bytes(tmp):
+        return False, "/tmp too small"
+    if _is_ram_backed(tmp):
+        if need > _RAM_EXTRACT_MAX:
+            return False, "/tmp is in RAM and the mod is large"
+        from Utils.extract_budget import _get_available_memory_bytes
+        if need + reserved + _RAM_SPARE > _get_available_memory_bytes():
+            return False, "/tmp is in RAM and not enough RAM is free"
+    return True, ""
+
+
 def _free_bytes(path: str) -> int:
     try:
         st = os.statvfs(path)
@@ -621,16 +662,18 @@ def _choose_extract_parent(archive_path: str, staging_root: Path,
     headroom = 512 * 1024 * 1024
     tmp = tempfile.gettempdir()
     with _tmp_space_lock:
-        if need + headroom + _tmp_space_reserved < _free_bytes(tmp):
+        fits, why = _tmp_fits(need, headroom, _tmp_space_reserved, tmp)
+        if fits:
             _tmp_space_reserved += need
             return None, need   # /tmp has room — claimed
-    # /tmp too small (a RAM-backed tmpfs) → use the staging filesystem (real disk).
+    # /tmp too small, or RAM-backed and the mod too big for it → use the
+    # staging filesystem (real disk).
     disk_parent = staging_root.parent if staging_root else None
     if disk_parent is not None:
         try:
             disk_parent.mkdir(parents=True, exist_ok=True)
             if need + headroom < _free_bytes(str(disk_parent)):
-                log_fn(f"Extracting to disk ({disk_parent}) — /tmp too small for "
+                log_fn(f"Extracting to disk ({disk_parent}) — {why} for "
                        f"~{need // (1024 * 1024)} MB.")
                 return disk_parent, 0
             log_fn(f"Warning: extract target {disk_parent} may also be low on "
@@ -646,7 +689,7 @@ def _log_extract_location(extract_dir: Path, log_fn: LogFn) -> None:
     disk-full failures are diagnosable from the log (Tk parity)."""
     try:
         free_gb = _free_bytes(str(extract_dir)) / (1024 ** 3)
-        loc = "ramdisk" if _is_small_fs(str(extract_dir)) else "disk"
+        loc = "ramdisk" if _is_ram_backed(str(extract_dir)) else "disk"
         log_fn(f"Extracting to {extract_dir} ({loc}, {free_gb:.1f} GB free)")
     except OSError:
         log_fn(f"Extracting to {extract_dir}")
