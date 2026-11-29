@@ -1487,6 +1487,52 @@ def _find_existing_mod_folder(staging_root: Path, mod_name: str) -> Path | None:
     return None
 
 
+def _make_swap_dir(staging_root: Path) -> Path:
+    """Hidden scratch folder for a Replace install: the new files are staged in
+    ``<swap>/new`` while the old mod folder stays in place.
+
+    Created next to (not inside) the staging root: the filemap scan and the
+    modlist sync treat every folder inside it as a mod. Same parent → same
+    filesystem, so the final swap is a rename. Falls back to the staging root
+    itself if its parent isn't writable."""
+    last_exc: "OSError | None" = None
+    for parent in (staging_root.parent, staging_root):
+        try:
+            return Path(tempfile.mkdtemp(prefix=".mosaic-replace-", dir=parent))
+        except OSError as exc:
+            last_exc = exc
+    assert last_exc is not None
+    raise last_exc
+
+
+def _swap_in_staged(old_root: Path, new_root: Path, final_root: Path,
+                    swap_dir: Path) -> None:
+    """Replace *old_root* with the fully staged *new_root*, landing it at
+    *final_root* (same folder, possibly different casing). On failure the old
+    folder is put back. *swap_dir* is removed either way."""
+    parked: "Path | None" = swap_dir / "old"
+    try:
+        try:
+            os.rename(old_root, parked)
+        except OSError:
+            # swap_dir is on another filesystem (the staging root is its own
+            # mount). The new files are fully staged and the install was
+            # confirmed, so dropping the old folder here is safe.
+            parked = None
+            shutil.rmtree(old_root)
+        try:
+            shutil.move(str(new_root), str(final_root))
+        except BaseException:
+            # A cross-filesystem move can leave a partial copy behind.
+            if final_root.exists():
+                shutil.rmtree(final_root, ignore_errors=True)
+            if parked is not None:
+                os.rename(parked, old_root)
+            raise
+    finally:
+        shutil.rmtree(swap_dir, ignore_errors=True)
+
+
 def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                    log_fn: LogFn, progress_fn: Optional[ProgressFn] = None,
                    on_exists=None, bain_selections=None) -> str | None:
@@ -1525,6 +1571,13 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
     # captured only on replace, a rename installs as a NEW mod (Tk parity).
     old_bundle_spec = None
 
+    # The existing folder a Replace will swap out. It stays untouched until the
+    # new files are fully staged (into a scratch folder, see _make_swap_dir):
+    # staging can still be cancelled — the Set-Prefix dialog for an archive
+    # with no recognised top-level folders fires mid-staging — and a cancel or
+    # failure must leave the old install exactly as it was.
+    replacing: "Path | None" = None
+
     # Existing same-named folder: ask the caller what to do (replace / rename /
     # cancel), or — with no callback — silently replace (collection installs).
     if dest_root.exists():
@@ -1545,7 +1598,7 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             if p.is_bundle():
                 old_bundle_spec = _read_old_bundle_spec(dest_root)
             log_fn(f"Replacing existing mod folder: {p.mod_name}")
-            shutil.rmtree(dest_root, ignore_errors=True)
+            replacing = dest_root
             # Recreate under the new (canonical) casing, not whatever casing
             # the old on-disk folder happened to have — dest_root may have
             # resolved to a case-insensitive match above.
@@ -1574,7 +1627,7 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                     if p.is_bundle():
                         old_bundle_spec = _read_old_bundle_spec(dest_root)
                     log_fn(f"Replacing existing mod folder: {p.mod_name}")
-                    shutil.rmtree(dest_root, ignore_errors=True)
+                    replacing = dest_root
                     # Recreate under the new (canonical) casing — see the
                     # matching comment in the silent-replace branch above.
                     dest_root = staging_root / p.mod_name
@@ -1595,6 +1648,14 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                 # Unknown action → treat as cancel (safe default).
                 p.cleanup()
                 return None
+
+    # On a Replace, build the new install in a scratch folder; dest_root goes
+    # back to final_root once it's swapped in.
+    final_root = dest_root
+    swap_dir: "Path | None" = None
+    if replacing is not None:
+        swap_dir = _make_swap_dir(staging_root)
+        dest_root = swap_dir / "new"
 
     cancelled = False
     bain_selected: "list[str] | None" = None
@@ -1694,20 +1755,40 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             else:
                 dest_root.mkdir(parents=True, exist_ok=True)
                 _copy_file_list(file_list, stage_root, dest_root, log_fn)
+    except BaseException:
+        if swap_dir is not None:
+            shutil.rmtree(swap_dir, ignore_errors=True)
+        raise
     finally:
         p.cleanup()
 
     if cancelled:
-        shutil.rmtree(dest_root, ignore_errors=True)
+        shutil.rmtree(swap_dir or dest_root, ignore_errors=True)
+        if replacing is not None:
+            log_fn(f"The existing '{replacing.name}' folder was left as it was.")
         return None
 
     if not dest_root.is_dir() or not any(dest_root.iterdir()):
         log_fn(f"Install failed: nothing was staged for '{p.mod_name}'.")
-        try:
-            dest_root.rmdir()
-        except OSError:
-            pass
+        if swap_dir is not None:
+            shutil.rmtree(swap_dir, ignore_errors=True)
+            log_fn(f"The existing '{replacing.name}' folder was left as it was.")
+        else:
+            try:
+                dest_root.rmdir()
+            except OSError:
+                pass
         return None
+
+    if replacing is not None:
+        try:
+            _swap_in_staged(replacing, dest_root, final_root, swap_dir)
+        except OSError as exc:
+            log_fn(f"Install failed: couldn't swap in the new files for "
+                   f"'{p.mod_name}' ({exc}). The existing folder was left as "
+                   f"it was.")
+            return None
+        dest_root = final_root
 
     # For FOMOD installs, record the fileDependency plugins on options the user
     # did NOT select — the modlist flags a rerun if any of them appears in the
