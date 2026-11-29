@@ -6989,27 +6989,27 @@ msgstr "読み込み中…"
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Log in to LoversLab"
-msgstr ""
+msgstr "LoversLab にログイン"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Some modlists download files from LoversLab, which needs you to be logged in. Your password is only used to log in and isn't saved; Mosaic keeps the login session in your system keyring."
-msgstr ""
+msgstr "一部の Modlist は LoversLab からファイルをダウンロードするため、ログインが必要です。パスワードはログインにのみ使用され、保存されません。Mosaic はログインセッションをシステムのキーリングに保存します。"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Username or email"
-msgstr ""
+msgstr "ユーザー名またはメールアドレス"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Password"
-msgstr ""
+msgstr "パスワード"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Authenticator code"
-msgstr ""
+msgstr "認証コード"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
@@ -7019,42 +7019,42 @@ msgstr "キャンセル"
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Log in"
-msgstr ""
+msgstr "ログイン"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Verify code"
-msgstr ""
+msgstr "コードを確認"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Verifying…"
-msgstr ""
+msgstr "確認中…"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Logging in…"
-msgstr ""
+msgstr "ログイン中…"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Enter the code from your authenticator app."
-msgstr ""
+msgstr "認証アプリのコードを入力してください。"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Enter both your username and password."
-msgstr ""
+msgstr "ユーザー名とパスワードの両方を入力してください。"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Your password was accepted. This account uses two-factor authentication: enter the current code from your authenticator app."
-msgstr ""
+msgstr "パスワードは受け付けられました。このアカウントは二段階認証を使用しています。認証アプリに表示されている現在のコードを入力してください。"
 
 #: gui_qt/wabbajack/loverslab_login_overlay.py
 msgctxt "LoversLabLoginOverlay"
 msgid "Log in again with your username and password."
-msgstr ""
+msgstr "ユーザー名とパスワードでもう一度ログインしてください。"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -9988,7 +9988,7 @@ msgstr ""
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "A Quick Update is already running."
-msgstr "「クイックアップデート」はすでに実行中です。"
+msgstr "クイック更新はすでに実行中です。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10013,17 +10013,17 @@ msgstr "{0}のMODをダウンロード中…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update"
-msgstr "最新情報"
+msgstr "クイック更新"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update: updated {0} mod(s)"
-msgstr "最新情報：{0}のMODを更新しました"
+msgstr "クイック更新: {0} 個の MOD を更新しました"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update: nothing to update."
-msgstr "【速報】特に報告すべきことはありません。"
+msgstr "クイック更新: 更新するものはありません。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10063,47 +10063,47 @@ msgstr ""
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Download needed"
-msgstr ""
+msgstr "ダウンロードが必要です"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Mosaic couldn't download this file automatically ({0})."
-msgstr ""
+msgstr "Mosaic はこのファイルを自動でダウンロードできませんでした（{0}）。"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "This file has to be downloaded by hand."
-msgstr ""
+msgstr "このファイルは手動でダウンロードする必要があります。"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Download it in your browser: Mosaic notices it in your downloads and carries on. Or choose the file yourself. Either way it's checked against what the modlist expects."
-msgstr ""
+msgstr "ブラウザでダウンロードしてください。Mosaic がダウンロードフォルダで検出すると処理を続行します。ファイルを自分で選択することもできます。どちらの場合も、Modlist が想定するファイルと一致するか確認されます。"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Watching {0} for it…"
-msgstr ""
+msgstr "{0} を監視中…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "No download folder to watch (see Settings ▸ Downloads): choose the file when it's downloaded."
-msgstr ""
+msgstr "監視するダウンロードフォルダがありません（設定 ▸ ダウンロード を参照）。ダウンロード後にファイルを選択してください。"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Open download page"
-msgstr ""
+msgstr "ダウンロードページを開く"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Cancel install"
-msgstr ""
+msgstr "インストールを中止"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Stop installing this modlist. Files downloaded so far stay in the download cache."
-msgstr ""
+msgstr "この Modlist のインストールを中止します。ダウンロード済みのファイルはダウンロードキャッシュに残ります。"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10118,22 +10118,22 @@ msgstr "ファイルを選択してください.."
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose the downloaded file"
-msgstr ""
+msgstr "ダウンロードしたファイルを選択"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Open the next one automatically"
-msgstr ""
+msgstr "次を自動で開く"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "tabs open at once:"
-msgstr ""
+msgstr "同時に開くタブ数:"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "How many download pages may be open in your browser at the same time. A slot frees up when a file arrives or you skip it."
-msgstr ""
+msgstr "ブラウザで同時に開けるダウンロードページの数です。ファイルが届くかスキップすると枠が空きます。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
@@ -10143,87 +10143,87 @@ msgstr "ページを開く"
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Change folder"
-msgstr ""
+msgstr "フォルダを変更"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Skip for now"
-msgstr ""
+msgstr "今はスキップ"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Leave this one for the install to ask about again."
-msgstr ""
+msgstr "このファイルは後回しにし、インストール時に再度確認します。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "I downloaded it elsewhere"
-msgstr ""
+msgstr "別の場所にダウンロードした"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "All {0} downloads are here"
-msgstr ""
+msgstr "{0} 件のダウンロードがすべて揃いました"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "{0} of {1} downloaded, {2} skipped"
-msgstr ""
+msgstr "{1} 件中 {0} 件ダウンロード済み、{2} 件スキップ"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Skipped files are asked for again during the install."
-msgstr ""
+msgstr "スキップしたファイルはインストール中に再度求められます。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Manual download {0} of {1}"
-msgstr ""
+msgstr "手動ダウンロード {0}/{1}"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "The list's author marked this file as one to download in a browser."
-msgstr ""
+msgstr "リストの作者は、このファイルをブラウザでダウンロードするよう指定しています。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Start the download in your browser; the file is picked up here automatically."
-msgstr ""
+msgstr "ブラウザでダウンロードを開始してください。ファイルはここで自動的に取り込まれます。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Watching {0} for it…"
-msgstr ""
+msgstr "{0} を監視中…"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "No download folder to watch — use Change folder, or pick the file once it's downloaded."
-msgstr ""
+msgstr "監視するダウンロードフォルダがありません。「フォルダを変更」を使うか、ダウンロード後にファイルを選択してください。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Hide the list ⌃"
-msgstr ""
+msgstr "リストを隠す ⌃"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Show all {0} ⌄"
-msgstr ""
+msgstr "{0} 件すべて表示 ⌄"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Choose the folder your browser downloads to"
-msgstr ""
+msgstr "ブラウザのダウンロード先フォルダを選択"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Choose the downloaded file"
-msgstr ""
+msgstr "ダウンロードしたファイルを選択"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "That file doesn't match what the modlist expects — check you picked the right one."
-msgstr ""
+msgstr "そのファイルは Modlist が想定するものと一致しません。正しいファイルを選んだか確認してください。"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
@@ -10472,7 +10472,7 @@ msgstr "「棄権」が選択されています（{0}）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Add custom URL…"
-msgstr ""
+msgstr "カスタム URL を追加…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10517,7 +10517,7 @@ msgstr "バージョンを変更"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Change Version (mod.io)"
-msgstr ""
+msgstr "バージョンを変更 (mod.io)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10532,7 +10532,7 @@ msgstr "更新情報の確認（{0}）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Collapse"
-msgstr ""
+msgstr "折りたたむ"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10542,12 +10542,12 @@ msgstr "すべて折りたたむ"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Collapse selected ({0})"
-msgstr ""
+msgstr "選択項目を折りたたむ ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Expand"
-msgstr ""
+msgstr "展開"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10557,7 +10557,7 @@ msgstr "すべて展開"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Expand selected ({0})"
-msgstr ""
+msgstr "選択項目を展開 ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10586,7 +10586,7 @@ msgstr "作成"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Custom URL (leave blank to remove):"
-msgstr ""
+msgstr "カスタム URL（空欄にすると削除）:"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10621,7 +10621,7 @@ msgstr "選択した項目を無効にする（{0}）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Edit custom URL…"
-msgstr ""
+msgstr "カスタム URL を編集…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10656,12 +10656,12 @@ msgstr "選択したものを推奨（{0}）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Like Mod (mod.io)"
-msgstr ""
+msgstr "MOD に「いいね」 (mod.io)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Like selected ({0})"
-msgstr ""
+msgstr "選択項目に「いいね」 ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10676,22 +10676,22 @@ msgstr "ロックセパレーター"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock mod"
-msgstr ""
+msgstr "MOD をロック"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlock mod"
-msgstr ""
+msgstr "MOD のロックを解除"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock mods"
-msgstr ""
+msgstr "MOD をまとめてロック"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlock mods"
-msgstr ""
+msgstr "MOD のロックをまとめて解除"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10721,27 +10721,27 @@ msgstr "Mod の名前:"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "mod.io Actions"
-msgstr ""
+msgstr "mod.io の操作"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Modhold Actions"
-msgstr ""
+msgstr "Modhold の操作"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Change Version (Modhold)"
-msgstr ""
+msgstr "バージョンを変更 (Modhold)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open on Modhold"
-msgstr ""
+msgstr "Modhold で開く"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open on Modhold ({0})"
-msgstr ""
+msgstr "Modhold で開く ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10776,7 +10776,7 @@ msgstr "新しい名前:"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open custom URL"
-msgstr ""
+msgstr "カスタム URL を開く"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10801,32 +10801,32 @@ msgstr "mod.ioで開く"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Quick Update"
-msgstr "最新情報"
+msgstr "クイック更新"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Quick Update ({0})"
-msgstr "最新情報（{0}）"
+msgstr "クイック更新 ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Quick Update (mod.io)"
-msgstr ""
+msgstr "クイック更新 (mod.io)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Quick Update (mod.io) ({0})"
-msgstr ""
+msgstr "クイック更新 (mod.io) ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Quick Update (Modhold)"
-msgstr ""
+msgstr "クイック更新 (Modhold)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Quick Update (Modhold) ({0})"
-msgstr ""
+msgstr "クイック更新 (Modhold) ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10936,12 +10936,12 @@ msgstr "Mod を追跡して下さい({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlike Mod (mod.io)"
-msgstr ""
+msgstr "MOD の「いいね」を取り消す (mod.io)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlike selected ({0})"
-msgstr ""
+msgstr "選択項目の「いいね」を取り消す ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -18896,12 +18896,12 @@ msgstr "フィルター"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Search modlists…"
-msgstr ""
+msgstr "Modlist を検索…"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Recently updated"
-msgstr ""
+msgstr "最近更新"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -18911,32 +18911,32 @@ msgstr "ソート:"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Show official only"
-msgstr ""
+msgstr "公式のみ表示"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Show NSFW"
-msgstr ""
+msgstr "NSFW を表示"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Hide unavailable"
-msgstr ""
+msgstr "利用不可を隠す"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Tags:"
-msgstr ""
+msgstr "タグ:"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Clear filters"
-msgstr ""
+msgstr "フィルターをクリア"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Open gallery website"
-msgstr ""
+msgstr "ギャラリーのサイトを開く"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -18946,17 +18946,17 @@ msgstr "更新"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Wabbajack modlists · {0}"
-msgstr ""
+msgstr "Wabbajack Modlist · {0}"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Wabbajack modlists"
-msgstr ""
+msgstr "Wabbajack Modlist"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Game: {0}"
-msgstr ""
+msgstr "ゲーム: {0}"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -18966,52 +18966,52 @@ msgstr "読み込み中…"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Couldn't load the Wabbajack gallery: {0}"
-msgstr ""
+msgstr "Wabbajack ギャラリーを読み込めませんでした: {0}"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "The Wabbajack gallery has no modlists for {0} that Mosaic can install."
-msgstr ""
+msgstr "Wabbajack ギャラリーには、Mosaic がインストールできる {0} の Modlist がありません。"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "this game"
-msgstr ""
+msgstr "このゲーム"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "No modlists match these filters."
-msgstr ""
+msgstr "これらのフィルターに一致する Modlist はありません。"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "0 modlists"
-msgstr ""
+msgstr "0 件の Modlist"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "{0} modlist(s)"
-msgstr ""
+msgstr "{0} 件の Modlist"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Details…"
-msgstr ""
+msgstr "詳細…"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Read me"
-msgstr ""
+msgstr "Readme"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Website"
-msgstr ""
+msgstr "ウェブサイト"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Discord"
-msgstr ""
+msgstr "Discord"
 
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
@@ -19031,12 +19031,12 @@ msgstr "設定済みのゲームが選択されていません。"
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "A Wabbajack install is already running."
-msgstr ""
+msgstr "Wabbajack のインストールはすでに実行中です。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Import Wabbajack modlist"
-msgstr ""
+msgstr "Wabbajack Modlist をインポート"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -19046,22 +19046,22 @@ msgstr "Wabbajack"
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Logged in to LoversLab."
-msgstr ""
+msgstr "LoversLab にログインしました。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "LoversLab login cleared."
-msgstr ""
+msgstr "LoversLab のログイン情報を消去しました。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Reading {0}…"
-msgstr ""
+msgstr "{0} を読み込み中…"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Wabbajack: {0}"
-msgstr ""
+msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -19076,37 +19076,37 @@ msgstr "インストール中 {0}"
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Profile '{0}' wasn't installed from a Wabbajack modlist."
-msgstr ""
+msgstr "プロフィール「{0}」は Wabbajack Modlist からインストールされたものではありません。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "The modlist file this profile was installed from is gone: {0}. Import it again to check the profile."
-msgstr ""
+msgstr "このプロフィールのインストール元の Modlist ファイルが見つかりません: {0}。プロフィールを確認するには、もう一度インポートしてください。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Checking the files of {0}"
-msgstr ""
+msgstr "{0} のファイルを確認中"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "The check stopped with an error: {0}. See the log for details."
-msgstr ""
+msgstr "確認がエラーで停止しました: {0}。詳細はログを参照してください。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Every file is listed in the log."
-msgstr ""
+msgstr "すべてのファイルがログに記載されています。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Reuse existing files?"
-msgstr ""
+msgstr "既存のファイルを再利用しますか？"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "{0} of {1} mod folders from this modlist are already in the staging folder."
-msgstr ""
+msgstr "この Modlist の MOD フォルダ {1} 個のうち {0} 個は、すでにステージングフォルダにあります。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -19115,36 +19115,39 @@ msgid ""
 "\n"
 "Files that don't match the modlist are rebuilt either way."
 msgstr ""
+"それらを再利用して不足分だけを構築しますか？それともすべて最初から構築し直しますか？\n"
+"\n"
+"Modlist と一致しないファイルは、どちらの場合も構築し直されます。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Reuse"
-msgstr ""
+msgstr "再利用"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Rebuild all"
-msgstr ""
+msgstr "すべて再構築"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "The install stopped with an error: {0}. See the log for details."
-msgstr ""
+msgstr "インストールがエラーで停止しました: {0}。詳細はログを参照してください。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "As installed — {0}"
-msgstr ""
+msgstr "インストール時の状態 — {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Wabbajack modlist"
-msgstr ""
+msgstr "Wabbajack Modlist"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "version {0}"
-msgstr ""
+msgstr "バージョン {0}"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
@@ -19154,42 +19157,42 @@ msgstr "{0} 著"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Maintained by {0}"
-msgstr ""
+msgstr "管理者: {0}"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "{0} archives"
-msgstr ""
+msgstr "{0} 個のアーカイブ"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Description:"
-msgstr ""
+msgstr "説明:"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "No description."
-msgstr ""
+msgstr "説明はありません。"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Discord"
-msgstr ""
+msgstr "Discord"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Readme"
-msgstr ""
+msgstr "Readme"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Website"
-msgstr ""
+msgstr "ウェブサイト"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Links:"
-msgstr ""
+msgstr "リンク:"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
@@ -19199,17 +19202,17 @@ msgstr "閉じる"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Install Modlist"
-msgstr ""
+msgstr "Modlist をインストール"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "The authors have marked this modlist unavailable."
-msgstr ""
+msgstr "作者はこの Modlist を利用不可に設定しています。"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Mosaic doesn't support this game yet."
-msgstr ""
+msgstr "Mosaic はまだこのゲームに対応していません。"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
@@ -19224,7 +19227,7 @@ msgstr "キャンセル"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Downloading the modlist file ({0})…"
-msgstr ""
+msgstr "Modlist ファイルをダウンロード中（{0}）…"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
@@ -19234,17 +19237,17 @@ msgstr "ダウンロードはキャンセルされます."
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Couldn't download the modlist file: {0}"
-msgstr ""
+msgstr "Modlist ファイルをダウンロードできませんでした: {0}"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Untitled modlist"
-msgstr ""
+msgstr "無題の Modlist"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "unknown game"
-msgstr ""
+msgstr "不明なゲーム"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
@@ -19254,7 +19257,7 @@ msgstr "{0} 著"
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "version {0}"
-msgstr ""
+msgstr "バージョン {0}"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
@@ -19269,7 +19272,7 @@ msgstr "プロフィール"
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "This modlist comes in several versions with different mods and load orders. Tick the ones you want: each becomes its own profile in Mosaic, and they share one copy of the mods."
-msgstr ""
+msgstr "この Modlist には、MOD やロード順が異なる複数のバージョンがあります。必要なものにチェックを入れてください。それぞれが Mosaic の個別のプロフィールになり、MOD は 1 つのコピーを共有します。"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
@@ -19279,62 +19282,62 @@ msgstr "すべて選択"
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Select none"
-msgstr ""
+msgstr "すべて選択解除"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Before installing"
-msgstr ""
+msgstr "インストールの前に"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Log in to LoversLab…"
-msgstr ""
+msgstr "LoversLab にログイン…"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Repair '{0}'"
-msgstr ""
+msgstr "「{0}」を修復"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Repair {0} profiles"
-msgstr ""
+msgstr "{0} 個のプロフィールを修復"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Keep the files already built in this profile and build only what is missing."
-msgstr ""
+msgstr "このプロフィールで構築済みのファイルを残し、不足分だけを構築します。"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Check files"
-msgstr ""
+msgstr "ファイルを確認"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
-msgstr ""
+msgstr "インストール済みプロフィールのすべての MOD ファイルを Modlist と照合し（サイズと内容）、一致しないものを一覧表示します。"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Install as new profile"
-msgstr ""
+msgstr "新しいプロフィールとしてインストール"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Install as {0} new profiles"
-msgstr ""
+msgstr "{0} 個の新しいプロフィールとしてインストール"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Resolve the problems above first."
-msgstr ""
+msgstr "先に上記の問題を解決してください。"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Tick at least one profile first."
-msgstr ""
+msgstr "先に少なくとも 1 つのプロフィールにチェックを入れてください。"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
