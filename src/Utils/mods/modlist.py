@@ -249,6 +249,27 @@ def ensure_mod_preserving_position(
         write_modlist(modlist_path, entries)
 
 
+def insert_mod_after(modlist_path: Path, mod_name: str, anchor: str) -> None:
+    """Add *mod_name* on the line right after *anchor* (the next-lower
+    priority), with the anchor's enabled state; at the top, enabled, when the
+    anchor isn't listed. An existing *mod_name* entry is left where it is.
+    Used for a mod's "- Root" companion, which sits below it like the ones the
+    Wabbajack installer creates. Names match case-insensitively."""
+    with _lock_for(modlist_path):
+        entries = read_modlist(modlist_path)
+        if any(e.name.casefold() == mod_name.casefold() for e in entries):
+            return
+        idx = next((i for i, e in enumerate(entries)
+                    if e.name.casefold() == anchor.casefold()), None)
+        if idx is None:
+            entries.insert(0, ModEntry(name=mod_name, enabled=True, locked=False))
+        else:
+            entries.insert(idx + 1, ModEntry(name=mod_name,
+                                             enabled=entries[idx].enabled,
+                                             locked=False))
+        write_modlist(modlist_path, entries)
+
+
 # Profile-root infrastructure folder names. If one of these turns up *inside*
 # the mods/ staging folder it's almost always stray/test pollution (a mirror of
 # the profile-root layout), never a real mod — so the sync must never adopt it

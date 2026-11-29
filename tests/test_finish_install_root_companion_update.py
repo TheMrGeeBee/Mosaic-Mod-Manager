@@ -197,17 +197,86 @@ def test_mixed_update_splits_between_mod_and_root_companion(tmp_path, indexed):
     assert not any(d.name.startswith(".mosaic-replace-") for d in tmp_path.iterdir())
 
 
-def test_mixed_install_without_a_companion_stays_in_one_mod(tmp_path, indexed):
+def _modlist_writes(monkeypatch, profile: Path, enabled: bool = True):
+    """_add_to_modlist without the UI config: a new mod goes on top, a
+    replaced one keeps its place."""
+    from Utils.mods.modlist import ensure_mod_preserving_position, prepend_mod
+    profile.mkdir(parents=True, exist_ok=True)
+
+    def add(prof, name, log, preserve_position=False):
+        add_fn = ensure_mod_preserving_position if preserve_position else prepend_mod
+        add_fn(prof / "modlist.txt", name, enabled=enabled, preserve_existing_state=True)
+
+    monkeypatch.setattr(mi, "_add_to_modlist", add)
+    return profile / "modlist.txt"
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_fresh_mixed_install_creates_the_root_companion(tmp_path, indexed,
+                                                        monkeypatch, enabled):
     staging = tmp_path / "mods"
-    (staging / NAME).mkdir(parents=True)
-    (staging / NAME / "meta.ini").write_text("[General]\nmodid=448\n")
+    staging.mkdir()
+    modlist = _modlist_writes(monkeypatch, tmp_path / "profile", enabled)
+    modlist.write_text("+Other Mod\n")
+    p = _prepared(tmp_path, _game(staging), MIXED)
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / NAME / "materials" / "new.vmt").is_file()
+    assert (staging / NAME / "shaders" / "new.fxc").is_file()
+    assert not (staging / NAME / "bin").exists()
+    assert read_meta(staging / NAME / "meta.ini").root_folder is False
+
+    loader = staging / ROOT / "bin" / "loader"
+    assert (loader / "caineworld.vtm").read_text() == "1.7.3"
+    assert (loader / "CaineWorld-README.md").is_file()
+    root_meta = read_meta(staging / ROOT / "meta.ini")
+    assert root_meta.root_folder is True
+    assert not root_meta.mod_id  # the Nexus id stays on "<mod>" only
+
+    sign = "+" if enabled else "-"
+    assert modlist.read_text().splitlines() == [
+        f"{sign}{NAME}", f"{sign}{ROOT}", "+Other Mod"]
+    assert indexed == [NAME, ROOT]
+    assert not any(d.name.startswith(".mosaic-replace-") for d in tmp_path.iterdir())
+
+
+def test_replacing_a_single_mixed_mod_splits_it(tmp_path, indexed, monkeypatch):
+    """A mod installed whole before this fix gets its "- Root" folder on its
+    next update; the bin/ files moving there don't count as lost."""
+    staging = tmp_path / "mods"
+    loader = staging / NAME / "bin" / "loader"
+    loader.mkdir(parents=True)
+    (staging / NAME / "meta.ini").write_text(
+        "[General]\nmodid=448\n\n[Wabbajack]\nmodlist = Fashionista - Steam\n")
+    (loader / "caineworld.vtm").write_text("1.2.1")
+    (staging / NAME / "materials").mkdir()
+    (staging / NAME / "materials" / "new.vmt").write_text("old")
+    modlist = _modlist_writes(monkeypatch, tmp_path / "profile")
+    modlist.write_text(f"+Other Mod\n+{NAME}\n")
+    p = _prepared(tmp_path, _game(staging), MIXED)
+    asked = []
+    p.on_files_dropped = lambda n, f: asked.append(f) or "cancel"
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") == NAME
+
+    assert asked == []
+    assert not (staging / NAME / "bin").exists()
+    assert (staging / ROOT / "bin" / "loader" / "caineworld.vtm").read_text() == "1.7.3"
+    assert modlist.read_text().splitlines() == ["+Other Mod", f"+{NAME}", f"+{ROOT}"]
+
+
+def test_a_same_named_folder_that_isnt_a_root_mod_blocks_the_split(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    (staging / ROOT).mkdir(parents=True)
+    (staging / ROOT / "meta.ini").write_text("[General]\nmodid=1\n")
     p = _prepared(tmp_path, _game(staging), MIXED)
 
     assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
 
     assert (staging / NAME / "bin" / "loader" / "caineworld.vtm").is_file()
-    assert (staging / NAME / "materials" / "new.vmt").is_file()
-    assert not (staging / ROOT).exists()
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["meta.ini"]
     assert indexed == [NAME]
 
 
@@ -217,3 +286,15 @@ def test_split_root_files_matches_the_top_folder_case_insensitively():
     data, root = mi._split_root_files(files, {"bin"})
     assert [e[0] for e in root] == ["a", "d"]
     assert [e[0] for e in data] == ["b", "c"]
+
+
+def test_insert_mod_after_places_it_below_the_anchor(tmp_path):
+    from Utils.mods.modlist import insert_mod_after
+    ml = tmp_path / "modlist.txt"
+    ml.write_text("+A\n-B\n+C\n")
+    insert_mod_after(ml, "B - Root", "b")
+    assert ml.read_text().splitlines() == ["+A", "-B", "-B - Root", "+C"]
+    insert_mod_after(ml, "b - root", "A")  # already listed: left alone
+    assert ml.read_text().splitlines() == ["+A", "-B", "-B - Root", "+C"]
+    insert_mod_after(ml, "D - Root", "D")  # anchor missing: on top
+    assert ml.read_text().splitlines()[0] == "+D - Root"

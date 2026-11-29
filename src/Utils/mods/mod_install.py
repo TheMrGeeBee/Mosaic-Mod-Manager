@@ -1535,15 +1535,20 @@ def _is_wabbajack_mod(folder: Path) -> bool:
     return bool(_WABBAJACK_SECTION_RE.search(text))
 
 
-def _files_missing_from(old_root: Path, new_root: Path) -> "list[str]":
+def _files_missing_from(old_root: Path, new_root: Path, *,
+                        also: "Path | None" = None) -> "list[str]":
     """Files under *old_root* (relative, ``/``-separated, sorted) with no
-    counterpart under *new_root*, compared case-insensitively. meta.ini is
-    skipped: the install writes it."""
+    counterpart under *new_root* (or under *also*), compared
+    case-insensitively. meta.ini is skipped: the install writes it."""
     have = set()
-    for dirpath, _dirs, files in os.walk(new_root):
-        rel_dir = os.path.relpath(dirpath, new_root)
-        for f in files:
-            have.add(os.path.normpath(os.path.join(rel_dir, f)).replace(os.sep, "/").lower())
+    for root in (new_root, also):
+        if root is None:
+            continue
+        for dirpath, _dirs, files in os.walk(root):
+            rel_dir = os.path.relpath(dirpath, root)
+            for f in files:
+                have.add(os.path.normpath(os.path.join(rel_dir, f))
+                         .replace(os.sep, "/").lower())
     missing = []
     for dirpath, _dirs, files in os.walk(old_root):
         rel_dir = os.path.relpath(dirpath, old_root)
@@ -1778,14 +1783,24 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         p._preserved_root_folder = True
 
     # A mixed archive (root signal dirs next to data folders, e.g. CaineLight's
-    # bin/loader + materials/ + shaders/) updating such a split mod: its files
-    # under the signal dirs replace the "- Root" folder's files, the rest
-    # replaces "<mod>" as usual. Decided after staging (split_companion is only
-    # the candidate); root_swap holds the staged root files.
+    # bin/loader + materials/ + shaders/): its files under the signal dirs go
+    # to the "<mod> - Root" folder (a Root Folder mod), the rest to "<mod>".
+    # An existing "- Root" folder gets its files replaced; otherwise one is
+    # created (companion_is_new). Decided after staging (split_companion is
+    # only the candidate); root_swap holds the staged root files.
     split_companion: "Path | None" = None
+    companion_is_new = False
     root_swap: "Path | None" = None
-    if replacing is not None and is_plain and not is_root and signal_dirs:
+    if (is_plain and not is_root and signal_dirs
+            and not p.mod_name.endswith(_ROOT_COMPANION_SUFFIX)):
         split_companion = _root_companion_folder(staging_root, p.mod_name)
+        companion_name = p.mod_name + _ROOT_COMPANION_SUFFIX
+        if split_companion is None and \
+                _find_existing_mod_folder(staging_root, companion_name) is None:
+            split_companion = staging_root / companion_name
+            companion_is_new = True
+        # else: a same-named folder that isn't a Root Folder mod; leave the
+        # archive whole rather than mix files into it.
 
     # On a Replace, build the new install in a scratch folder; dest_root goes
     # back to final_root once it's swapped in.
@@ -1918,11 +1933,15 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
     # mod has now. Ask before they're deleted. (The .wabbajack can't tell:
     # its compiler credits byte-identical files to whichever archive matched.)
     if replacing is not None:
-        pairs = [(replacing, dest_root)]
-        if root_swap is not None and split_companion is not None:
-            pairs.append((split_companion, root_swap / "new"))
-        pairs = [(old, new) for old, new in pairs if _is_wabbajack_mod(old)]
-        missing = {old: _files_missing_from(old, new) for old, new in pairs}
+        # (old folder, its staged replacement, staged files elsewhere that
+        # still count as kept: the root files moving to a new "- Root" folder)
+        moved = root_swap / "new" if root_swap is not None and companion_is_new else None
+        pairs = [(replacing, dest_root, moved)]
+        if root_swap is not None and split_companion is not None and not companion_is_new:
+            pairs.append((split_companion, root_swap / "new", None))
+        pairs = [pr for pr in pairs if _is_wabbajack_mod(pr[0])]
+        missing = {old: _files_missing_from(old, new, also=also)
+                   for old, new, also in pairs}
         listed = [f"{old.name}/{rel}" for old, rels in missing.items() for rel in rels]
         if listed:
             cb = getattr(p, "on_files_dropped", None)
@@ -1936,7 +1955,7 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                        f"file(s) the new archive doesn't contain; left as it was.")
                 return None
             if choice == "keep":
-                for old, new in pairs:
+                for old, new, _also in pairs:
                     _carry_files_over(old, new, missing[old])
                 log_fn(f"Kept {len(listed)} file(s) the new archive doesn't "
                        f"contain (Wabbajack-built mod).")
@@ -1963,7 +1982,22 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
 
     # Mixed archive: now the "- Root" folder (see split_companion above).
     root_updated: "Path | None" = None
-    if root_swap is not None and split_companion is not None:
+    if root_swap is not None and split_companion is not None and companion_is_new:
+        root_new = root_swap / "new"
+        (root_new / "meta.ini").write_text("[General]\nrootFolder=true\n",
+                                           encoding="utf-8")
+        try:
+            shutil.move(str(root_new), str(split_companion))
+            root_updated = split_companion
+            log_fn(f"Game-root files installed as '{split_companion.name}' "
+                   f"(a Root Folder mod).")
+        except OSError as exc:
+            shutil.rmtree(split_companion, ignore_errors=True)
+            log_fn(f"Couldn't create '{split_companion.name}' ({exc}); the "
+                   f"archive's game-root files were not installed.")
+        finally:
+            shutil.rmtree(root_swap, ignore_errors=True)
+    elif root_swap is not None and split_companion is not None:
         root_new = root_swap / "new"
         if (split_companion / "meta.ini").is_file():
             shutil.copy2(split_companion / "meta.ini", root_new / "meta.ini")
@@ -2024,6 +2058,13 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                             root_updated, log_fn)
         _add_to_modlist(p.profile_dir, p.mod_name, log_fn,
                         preserve_position=getattr(p, "_preserve_position", False))
+        if companion_is_new and root_updated is not None:
+            try:
+                from Utils.mods.modlist import insert_mod_after
+                insert_mod_after(p.profile_dir / "modlist.txt",
+                                 root_updated.name, p.mod_name)
+            except Exception as exc:
+                log_fn(f"modlist update failed for '{root_updated.name}' ({exc}).")
         _add_plugins(p.game, p.profile_dir, dest_root, log_fn)
     # Stamp missing-requirements + endorsed flags now (one GraphQL call, no
     # rate-limit cost) so the modlist flags appear immediately without pressing
