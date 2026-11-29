@@ -230,6 +230,9 @@ class MainWindow:
         if api is None:
             self._notify(self.tr("Log in first: Nexus ▸ Login to Nexus."), "warning")
             return
+        if getattr(detail_view, "is_wabbajack", False):
+            self._install_wabbajack_collection(collection, detail_view, api)
+            return
         dl_path = getattr(detail_view, "download_link_path", "") or ""
         revision_number = getattr(detail_view, "_revision_number", None)
         if revision_number is None and hasattr(detail_view, "_resolved_viewing_revision"):
@@ -316,6 +319,36 @@ class MainWindow:
 
         threading.Thread(target=_premium_worker, daemon=True,
                          name="col-premium").start()
+
+    def _install_wabbajack_collection(self, collection, detail_view, api):
+        """A Wabbajack list Nexus hosts among its collections: download the
+        revision's .wabbajack file and open it in the Wabbajack installer,
+        the same as a list picked from the Wabbajack gallery. The collection
+        pipeline would install the list's mods one by one instead, without
+        the list's per-file choices (every BAIN package would ask)."""
+        dl_path = getattr(detail_view, "download_link_path", "") or ""
+        if not dl_path:
+            self._notify(self.tr("No download link for this Wabbajack list."), "warning")
+            return
+        slug = getattr(collection, "slug", "") or "collection"
+        rev = getattr(detail_view, "_revision_number", None)
+        if rev is None and hasattr(detail_view, "_resolved_viewing_revision"):
+            rev = detail_view._resolved_viewing_revision()
+        from Utils.config_paths import get_config_dir
+        dest = (get_config_dir() / "wabbajack" / "modlists"
+                / f"nexus_{slug}_rev{rev or 'latest'}.wabbajack")
+        name = getattr(collection, "name", "") or slug
+        if dest.is_file() and rev is not None:
+            # A published revision never changes: reuse the earlier download.
+            self._wabbajack_controller().open_file(dest)
+            return
+        self._notify(self.tr("Downloading the Wabbajack list {0}…").format(name), "info")
+
+        def _worker():
+            path = api.download_collection_file(dl_path, dest)
+            self._col_finished.emit("_wabbajack_file", {"path": path, "name": name})
+
+        threading.Thread(target=_worker, daemon=True, name="col-wabbajack").start()
 
     # ---- Collection preflight (before New/Append/Continue) ---------------
     def _collection_preflight(self, info, proceed):
@@ -1238,6 +1271,14 @@ class MainWindow:
     # ---- completion ------------------------------------------------------
     def _on_col_finished(self, kind, payload):
         """UI thread: handle the premium gate result AND the terminal states."""
+        if kind == "_wabbajack_file":
+            if payload.get("path") is None:
+                self._notify(self.tr("Couldn't download the Wabbajack list {0} — "
+                                     "see the log.").format(payload.get("name", "")),
+                             "error")
+            else:
+                self._wabbajack_controller().open_file(payload["path"])
+            return
         if kind == "_premium":
             if payload.get("manual"):
                 # Non-premium (or [dev] force_manual_install): same pipeline,

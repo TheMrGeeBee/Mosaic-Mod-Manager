@@ -255,6 +255,14 @@ class NexusModUpdateInfo:
     files: list["NexusModFile"] = field(default_factory=list)  # from batch; avoids REST get_mod_files
 
 
+def is_wabbajack_schema(schema_version: "str | None") -> bool:
+    """True for a collection revision whose ``collectionSchema.version`` is
+    "wabbajack": a Wabbajack list Nexus hosts among its collections (schema id
+    2). Its download is the ``.wabbajack`` file, not a collection archive with
+    a ``collection.json``, so it installs with the Wabbajack installer."""
+    return (schema_version or "").strip().lower() == "wabbajack"
+
+
 @dataclass
 class NexusCollection:
     """A Nexus Mods collection, returned by the GraphQL collections query."""
@@ -2708,6 +2716,7 @@ class NexusAPI:
                 revisionNumber
                 modCount totalSize assetsSizeBytes
                 downloadLink
+                collectionSchema { version }
                 modFiles {
                     optional
                     fileId
@@ -2727,6 +2736,7 @@ class NexusAPI:
             revisionNumber
             modCount totalSize assetsSizeBytes
             downloadLink
+            collectionSchema { version }
             modFiles {
                 optional
                 fileId
@@ -2818,6 +2828,10 @@ class NexusAPI:
             total_size = int(rev.get("totalSize") or 0) + int(rev.get("assetsSizeBytes") or 0)
             mod_count = int(rev.get("modCount") or 0)
             download_link_path = rev.get("downloadLink") or ""
+            # "wabbajack" for a Wabbajack list Nexus hosts among its
+            # collections: downloadLink then serves the .wabbajack file, not a
+            # collection archive. See is_wabbajack_schema.
+            card["schema"] = (rev.get("collectionSchema") or {}).get("version") or ""
             if not download_link_path:
                 app_log(
                     f"get_collection_detail: no downloadLink for slug={slug!r} "
@@ -2852,6 +2866,54 @@ class NexusAPI:
         except Exception as exc:
             app_log(f"GraphQL get_collection_detail error: {exc}")
             return ("", 0, 0, [], "", [], {})
+
+    def download_collection_file(
+        self, download_link_path: str, dest: "str | Path",
+    ) -> "Path | None":
+        """Resolve a collection revision's ``downloadLink`` and save the file
+        it serves to *dest* as is (no extraction): for a Wabbajack list
+        hosted among the collections that is the ``.wabbajack`` file. Writes
+        to ``<dest>.part`` and renames on success. Returns *dest*, or None."""
+        import requests as _requests
+
+        dest = Path(dest)
+        part = dest.with_name(dest.name + ".part")
+        _verify = self._session.verify
+        try:
+            link_resp = _requests.get(
+                f"https://api.nexusmods.com{download_link_path}",
+                headers=dict(self._session.headers), timeout=30, verify=_verify)
+            link_resp.raise_for_status()
+            cdn_urls = [e.get("URI", "") for e in
+                        (link_resp.json().get("download_links") or []) if e.get("URI")]
+            if not cdn_urls:
+                app_log("download_collection_file: no CDN URI returned")
+                return None
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            from Utils.downloads import bandwidth_limit as _bw
+            for cdn_url in cdn_urls:
+                try:
+                    with _requests.get(cdn_url, stream=True, timeout=300,
+                                       verify=_verify) as r:
+                        r.raise_for_status()
+                        with open(part, "wb") as fh:
+                            for chunk in r.iter_content(chunk_size=65536):
+                                if chunk:
+                                    fh.write(chunk)
+                                    _bw.throttle(len(chunk))
+                    _os.replace(part, dest)
+                    return dest
+                except Exception as _mirror_exc:
+                    app_log(f"download_collection_file: mirror failed: {_mirror_exc}")
+            return None
+        except Exception as exc:
+            app_log(f"download_collection_file error: {exc}")
+            return None
+        finally:
+            try:
+                part.unlink()
+            except OSError:
+                pass
 
     def get_collection_archive_json(
         self, download_link_path: str,

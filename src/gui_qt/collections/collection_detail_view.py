@@ -182,6 +182,7 @@ class CollectionDetailView(QWidget):
         # orchestrator re-downloads the manifest at install time; if that second
         # CDN fetch fails it silently loses every FOMOD/BAIN auto-selection.
         self._fetched_manifest: "dict | None" = None
+        self._schema = ""   # the loaded revision's collectionSchema.version
         self._fetched_manifest_rev: "int | None" = None
         # Imports normally force a NEW profile (a .mosaic bundle carries profile
         # state — plugins/saves — that can't be safely merged). A code import has
@@ -506,6 +507,7 @@ class CollectionDetailView(QWidget):
             return
         name, total_size, mod_count, mods, dl_path, revisions, card = result
         self._dl_path = dl_path or ""   # collection-archive download link (manifest)
+        self._schema = (card.get("schema") if isinstance(card, dict) else "") or ""
         # The bare NexusCollection built for NXM / "Open Current" only knows the
         # slug, so the header + tab initially show the id-like slug. Now that the
         # real name has arrived, update both.
@@ -554,6 +556,13 @@ class CollectionDetailView(QWidget):
             self.tr("Total size: {0}  |  {1} mods").format(fmt_size(total_size), mod_count))
         self._fill_table()
         self._fill_optional()
+        if self.is_wabbajack:
+            # A Wabbajack list: its download is the .wabbajack file, with no
+            # collection.json to fetch. Install hands it to the Wabbajack
+            # installer (see MainWindow._install_wabbajack_collection).
+            self._log(f"Collection {getattr(self._collection, 'slug', '')!r} is a "
+                      f"Wabbajack list — it installs with the Wabbajack installer.")
+            return
         # Now lazily fetch the manifest (for off-site) — cache-first.
         rev = (self._revision_number if self._revision_number is not None
                else self._latest_published_rev(self._revisions_list))
@@ -1042,6 +1051,12 @@ class CollectionDetailView(QWidget):
     @property
     def download_link_path(self):
         return self._dl_path
+
+    @property
+    def is_wabbajack(self) -> bool:
+        """The loaded revision is a Wabbajack list (see is_wabbajack_schema)."""
+        from Nexus.nexus_api import is_wabbajack_schema
+        return is_wabbajack_schema(getattr(self, "_schema", ""))
 
     def _on_install_clicked(self):
         chosen, skipped = self.optional_selection()
