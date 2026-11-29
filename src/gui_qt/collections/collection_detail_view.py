@@ -583,6 +583,8 @@ class CollectionDetailView(QWidget):
         slug = getattr(self._collection, "slug", "") or ""
         if not slug or self._game is None:
             return None
+        if getattr(self, "is_wabbajack", False):
+            return self._installed_wabbajack_revision(slug)
         try:
             from pathlib import Path
 
@@ -596,6 +598,24 @@ class CollectionDetailView(QWidget):
             if active is None or Path(active).resolve() != pdir.resolve():
                 return None
             return read_collection_revision(pdir)
+        except Exception:
+            return None
+
+    def _installed_wabbajack_revision(self, slug):
+        """For a Wabbajack list: the revision the ACTIVE profile was installed
+        from (Utils.wabbajack.nexus_origin), when it came from this list."""
+        try:
+            from pathlib import Path
+
+            from Utils.profile.profile_state import read_wabbajack_modlist_info
+            from Utils.wabbajack.nexus_origin import nexus_origin
+            active = getattr(self._game, "_active_profile_dir", None)
+            if active is None:
+                return None
+            origin = nexus_origin(read_wabbajack_modlist_info(Path(active)))
+            if origin is None or origin["slug"] != slug:
+                return None
+            return origin["revision"]
         except Exception:
             return None
 
@@ -670,7 +690,9 @@ class CollectionDetailView(QWidget):
             btn.setText(self.tr("Resume Install"))
         elif self._update_available():
             self._install_intent = "update"
-            btn.setText(self.tr("Update Collection"))
+            btn.setText(self.tr("Install Revision {0}").format(
+                self._resolved_viewing_revision()) if self.is_wabbajack
+                else self.tr("Update Collection"))
         else:
             self._install_intent = "install"
             btn.setText(self.tr("Install collection"))

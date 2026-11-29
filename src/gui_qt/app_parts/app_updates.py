@@ -65,6 +65,38 @@ def _check_modio_updates(game, staging, log_fn, only_names=None, access_token=No
         log_fn(f"mod.io: update check failed — {e}")
         return []
 
+def _check_wabbajack_list_update(api, game, domain, log_fn):
+    """When the active profile was installed from a Wabbajack list on Nexus
+    collections, ask Nexus for the list's newest revision. Returns
+    ``{"name", "slug", "installed", "latest"}`` when a newer one is out,
+    else None (also when the profile isn't such a list)."""
+    try:
+        from Utils.profile.profile_state import read_wabbajack_modlist_info
+        from Utils.wabbajack.nexus_origin import newer_revision, nexus_origin
+        profile_dir = getattr(game, "_active_profile_dir", None)
+        if profile_dir is None:
+            return None
+        info = read_wabbajack_modlist_info(Path(profile_dir))
+        origin = nexus_origin(info)
+        if origin is None:
+            return None
+        latest = api.get_collection_latest_revision(
+            origin["slug"], origin["domain"] or domain)
+        name = (info or {}).get("name") or origin["slug"]
+        if not newer_revision(origin, latest):
+            log_fn(f"Wabbajack list {name}: revision {origin['revision']} is the "
+                   f"newest on Nexus" if latest else
+                   f"Wabbajack list {name}: couldn't read its newest revision")
+            return None
+        log_fn(f"Wabbajack list {name}: revision {latest} is on Nexus "
+               f"(installed: {origin['revision']})")
+        return {"name": name, "slug": origin["slug"],
+                "installed": origin["revision"], "latest": latest}
+    except Exception as exc:
+        log_fn(f"Wabbajack list update check failed: {exc}")
+        return None
+
+
 def _modhold_present(game, staging) -> bool:
     """True when this game has a Modhold slug and a mod in *staging* came from
     Modhold. Reading a mod needs no key, so no login is required to check."""
@@ -204,6 +236,10 @@ class MainWindow:
                         target=_modhold_work, daemon=True, name="check-modhold")
                     modhold_thread.start()
 
+                if have_nexus and subset is None:
+                    out["wabbajack_list"] = _check_wabbajack_list_update(
+                        api, game, domain, lambda m: self._op_log.emit(f"[nexus] {m}"))
+
                 if have_nexus:
                     try:
                         out["nexus"] = check_for_updates(
@@ -279,6 +315,11 @@ class MainWindow:
         if modhold_unknown:
             parts.append(f"{len(modhold_unknown)} Modhold version"
                          f"{'s' if len(modhold_unknown) != 1 else ''} unknown")
+        wj = result.get("wabbajack_list")
+        if wj:
+            parts.append(self.tr("Wabbajack list {0}: revision {1} is on Nexus "
+                                 "(you have {2})").format(
+                wj["name"], wj["latest"], wj["installed"]))
         if result.get("nexus_skipped"):
             # Nexus has a page for this game but wasn't actually queried (no
             # valid login) — say so explicitly rather than letting an empty

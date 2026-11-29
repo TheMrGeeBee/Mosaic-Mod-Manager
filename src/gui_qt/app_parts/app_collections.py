@@ -338,15 +338,23 @@ class MainWindow:
         dest = (get_config_dir() / "wabbajack" / "modlists"
                 / f"nexus_{slug}_rev{rev or 'latest'}.wabbajack")
         name = getattr(collection, "name", "") or slug
+        game = self._gs.game
+        domain = (getattr(game, "nexus_game_domain", "")
+                  or getattr(collection, "game_domain", "") or "")
+        # Recorded on the installed profile(s) so Check Updates can ask Nexus
+        # for a newer revision (Utils.wabbajack.nexus_origin).
+        nexus = ({"slug": slug, "revision": int(rev), "domain": domain}
+                 if rev is not None else None)
         if dest.is_file() and rev is not None:
             # A published revision never changes: reuse the earlier download.
-            self._wabbajack_controller().open_file(dest)
+            self._wabbajack_controller().open_file(dest, nexus=nexus)
             return
         self._notify(self.tr("Downloading the Wabbajack list {0}…").format(name), "info")
 
         def _worker():
             path = api.download_collection_file(dl_path, dest)
-            self._col_finished.emit("_wabbajack_file", {"path": path, "name": name})
+            self._col_finished.emit("_wabbajack_file",
+                                    {"path": path, "name": name, "nexus": nexus})
 
         threading.Thread(target=_worker, daemon=True, name="col-wabbajack").start()
 
@@ -1277,7 +1285,8 @@ class MainWindow:
                                      "see the log.").format(payload.get("name", "")),
                              "error")
             else:
-                self._wabbajack_controller().open_file(payload["path"])
+                self._wabbajack_controller().open_file(
+                    payload["path"], nexus=payload.get("nexus"))
             return
         if kind == "_premium":
             if payload.get("manual"):

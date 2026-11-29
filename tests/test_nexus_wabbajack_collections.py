@@ -108,7 +108,7 @@ def test_download_collection_file_failure_leaves_nothing(monkeypatch, tmp_path):
 
 def _window(tmp_path, monkeypatch, api):
     monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
-    opened, notes = [], []
+    opened, notes, origins = [], [], []
     w = SimpleNamespace(
         _col_install_running=False, _staged_finish_running=False,
         _staged_finish_queue=[],
@@ -117,12 +117,14 @@ def _window(tmp_path, monkeypatch, api):
         _ensure_nexus_api=lambda: api,
         _notify=lambda msg, level="info": notes.append((level, msg)),
         tr=lambda s: s,
-        _wabbajack_controller=lambda: SimpleNamespace(open_file=opened.append),
+        _wabbajack_controller=lambda: SimpleNamespace(
+            open_file=lambda path, nexus=None: (opened.append(path), origins.append(nexus))),
         _col_finished=SimpleNamespace(emit=lambda kind, payload:
                                       MainWindow._on_col_finished(w, kind, payload)),
     )
     w._install_wabbajack_collection = \
         lambda *a: MainWindow._install_wabbajack_collection(w, *a)
+    w.origins = origins
     return w, opened, notes
 
 
@@ -159,6 +161,8 @@ def test_install_hands_a_wabbajack_list_to_the_wabbajack_installer(tmp_path, mon
     dest = tmp_path / "wabbajack" / "modlists" / "nexus_d8yvch_rev25.wabbajack"
     assert got["dl"].endswith("/download_link")
     assert opened == [dest]
+    # The origin rides along so the installed profiles can record it.
+    assert w.origins == [{"slug": "d8yvch", "revision": 25, "domain": "vampirebloodlines"}]
     assert w._col_install_running is False
 
 

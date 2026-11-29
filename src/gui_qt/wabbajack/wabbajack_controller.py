@@ -153,6 +153,10 @@ class WabbajackController(QObject):
         # all): files it never builds don't ask for their downloads.
         self._used_archives: "set[str] | None" = None
         self._parsed_used = None   # (modlist, used) from the parse worker
+        # Nexus origin of the open list (see open_file): (path, origin) until
+        # parsed, then the origin of the list on the import tab, or None.
+        self._pending_nexus = None
+        self._nexus_origin: "dict | None" = None
         self._picked.connect(self._on_picked)
         self._parsed.connect(self._on_parsed)
         self._status.connect(lambda t: self._overlay and self._overlay.set_status(t))
@@ -224,11 +228,15 @@ class WabbajackController(QObject):
             return
         view.set_game(game)
 
-    def open_file(self, path) -> None:
-        """Read a ``.wabbajack`` file and open its import tab."""
+    def open_file(self, path, nexus=None) -> None:
+        """Read a ``.wabbajack`` file and open its import tab. *nexus* is
+        ``{"slug", "revision", "domain"}`` when the file is a Wabbajack list
+        downloaded from Nexus collections: the profiles it installs record it
+        (``Utils.wabbajack.nexus_origin``) for the update check."""
         if self._running:
             self._win._notify(self.tr("A Wabbajack install is already running."), "warning")
             return
+        self._pending_nexus = (Path(path), nexus) if nexus else None
         self._on_picked(path)
 
     # -- LoversLab ----------------------------------------------------------------
@@ -307,6 +315,7 @@ class WabbajackController(QObject):
         if self._win._tabs.has_key(key):
             self._win._tabs.close_tab(key)
         self._path, self._modlist = path, modlist
+        self._nexus_origin = self._take_nexus_origin(path)
         self._manual_found.clear()
         pre = getattr(self, "_parsed_used", None)
         self._parsed_used = None
@@ -766,11 +775,35 @@ class WabbajackController(QObject):
         for to, why in report.failed_directives:
             self._win._append_log(f"[wabbajack] couldn't build {to}: {why}")
         self._snapshot_as_installed(report)
+        self._record_nexus_origin()
         text, ok = install_summary(report, self._profile_names or [self._profile_name])
         if self._overlay is not None:
             self._overlay.finish(text, ok)
         if self._profile_name:
             self._win._select_installed_collection_profile(self._profile_name)
+
+    def _take_nexus_origin(self, path) -> "dict | None":
+        """The Nexus origin open_file was given, if *path* is the file it came
+        with; a list opened another way (gallery, file picker) has none."""
+        pending, self._pending_nexus = self._pending_nexus, None
+        if pending is not None and Path(pending[0]) == Path(path):
+            return pending[1]
+        return None
+
+    def _record_nexus_origin(self) -> None:
+        """Record on each installed profile the Nexus collection the list was
+        downloaded from, for the update check (Utils.wabbajack.nexus_origin)."""
+        origin = self._nexus_origin
+        if not origin:
+            return
+        from Utils.wabbajack.nexus_origin import record_nexus_origin
+        for d in self._profile_dirs:
+            try:
+                record_nexus_origin(d, origin["slug"], origin["revision"],
+                                    origin.get("domain", ""))
+            except Exception as exc:
+                self._win._append_log(f"[wabbajack] couldn't record the Nexus "
+                                      f"revision on {Path(d).name}: {exc}")
 
     def _snapshot_as_installed(self, report) -> None:
         """Keep each new profile's as-installed state as a backup it can be
