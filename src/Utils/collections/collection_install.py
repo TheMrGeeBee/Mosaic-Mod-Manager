@@ -416,6 +416,50 @@ def _build_schema_index(collection_schema: dict) -> CollectionSchemaIndex:
 # run_collection_install() — each takes the index explicitly instead of
 # closing over ~15 separate map locals.
 # ---------------------------------------------------------------------------
+def _with_root_companions(install_order: "list[tuple[float, str]]",
+                          staging: Path) -> "list[tuple[float, str]]":
+    """``install_order`` with each mod's ``"<mod> - Root"`` folder (a Root
+    Folder mod, made by a mixed archive's install) right after it: half a
+    step down, so it sorts below its mod and above the next one."""
+    from Utils.mods.mod_install import _ROOT_COMPANION_SUFFIX, _root_companion_folder
+    listed = {folder.lower() for _, folder in install_order}
+    out = []
+    for key, folder in install_order:
+        out.append((key, folder))
+        if folder.endswith(_ROOT_COMPANION_SUFFIX):
+            continue
+        companion = _root_companion_folder(staging, folder)
+        if companion is not None and companion.name.lower() not in listed:
+            out.append((key + 0.5, companion.name))
+            listed.add(companion.name.lower())
+    return out
+
+
+def _sync_root_companions(modlist_path: Path, install_order, log) -> None:
+    """Put every ``"<mod> - Root"`` in ``install_order`` right below its mod
+    in modlist.txt, with the mod's enabled state: the two halves of one
+    archive are one mod (the collection's disabled states only name the mod)."""
+    from Utils.mods.mod_install import _ROOT_COMPANION_SUFFIX
+    names = {f.lower() for _, f in install_order}
+    entries = read_modlist(modlist_path)
+    by_name = {e.name.lower(): e for e in entries}
+    moved = 0
+    for _, folder in install_order:
+        if not folder.endswith(_ROOT_COMPANION_SUFFIX):
+            continue
+        parent_name = folder[:-len(_ROOT_COMPANION_SUFFIX)].lower()
+        comp, parent = by_name.get(folder.lower()), by_name.get(parent_name)
+        if comp is None or parent is None or parent_name not in names:
+            continue
+        entries.remove(comp)
+        comp.enabled = parent.enabled
+        entries.insert(entries.index(parent) + 1, comp)
+        moved += 1
+    if moved:
+        write_modlist(modlist_path, entries)
+        log(f"Collection install: placed {moved} Root folder(s) below their mods")
+
+
 def _schema_sort_key(idx: CollectionSchemaIndex, m) -> int:
     """Collection-defined install order; unlisted mods sort last."""
     return idx.file_id_to_pos.get(m.file_id, len(idx.mods))
@@ -2231,6 +2275,8 @@ def run_collection_install(
                   or idx.pos_to_name.get(sort_key) or mod.mod_name)
         if mod.file_id in state.install_results:
             install_order.append((sort_key, folder))
+    # A mixed archive's "<mod> - Root" folder sits right below its mod.
+    install_order[:] = _with_root_companions(install_order, Path(staging_path))
 
     # Step 2c: bundled assets from the collection archive
     if with_bundled:
@@ -2343,6 +2389,10 @@ def run_collection_install(
                 profile_dir, modlist_path, collection_schema, log)
         except Exception as exc:
             log(f"Collection install: apply separators failed: {exc}")
+        try:
+            _sync_root_companions(modlist_path, install_order, log)
+        except Exception as exc:
+            log(f"Collection install: placing Root folders failed: {exc}")
 
     # Restore the original profile dir
     try:

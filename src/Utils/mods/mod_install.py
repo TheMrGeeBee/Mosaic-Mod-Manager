@@ -1582,6 +1582,51 @@ def _split_root_files(file_list: "list[tuple[str, str, bool]]",
     return data, root
 
 
+def _stage_root_companion(game, staging_root: Path, mod_name: str,
+                          staged: "list[tuple[str, str, bool]]", src_root: str,
+                          log_fn: LogFn) -> "tuple[Path | None, list[tuple[str, str, bool]]]":
+    """Collection install of a plain archive: copy its files under the game's
+    root signal dirs into ``"<mod_name> - Root"`` (a Root Folder mod) and
+    return ``(that folder, the rest of staged)``; ``(None, staged)`` when
+    there is nothing to split or a same-named folder that isn't a Root Folder
+    mod is in the way (the archive then installs whole, as before).
+
+    A collection reinstalls silently, so an existing ``- Root`` folder gets
+    its files replaced; its meta.ini is kept."""
+    signal_dirs = {s.lower() for s in
+                   getattr(game, "mod_root_folder_signal_dirs", None) or ()}
+    if not signal_dirs or mod_name.endswith(_ROOT_COMPANION_SUFFIX):
+        return None, staged
+    data, root = _split_root_files(staged, signal_dirs)
+    if not root or not data:
+        return None, staged
+    companion = _root_companion_folder(staging_root, mod_name)
+    old_meta = None
+    if companion is None:
+        if _find_existing_mod_folder(staging_root,
+                                     mod_name + _ROOT_COMPANION_SUFFIX) is not None:
+            log_fn(f"'{mod_name}': a folder named '{mod_name}{_ROOT_COMPANION_SUFFIX}' "
+                   f"that isn't a Root Folder mod is in the way; installing the "
+                   f"archive whole.")
+            return None, staged
+        companion = staging_root / (mod_name + _ROOT_COMPANION_SUFFIX)
+    else:
+        try:
+            old_meta = (companion / "meta.ini").read_bytes()
+        except OSError:
+            old_meta = None
+        shutil.rmtree(companion, ignore_errors=True)
+    companion.mkdir(parents=True, exist_ok=True)
+    _copy_file_list(root, src_root, companion, log_fn)
+    if old_meta is not None:
+        (companion / "meta.ini").write_bytes(old_meta)
+    else:
+        (companion / "meta.ini").write_text("[General]\nrootFolder=true\n", encoding="utf-8")
+    log_fn(f"'{mod_name}': {len(root)} game-root file(s) installed as "
+           f"'{companion.name}' (a Root Folder mod).")
+    return companion, data
+
+
 def _make_swap_dir(staging_root: Path) -> Path:
     """Hidden scratch folder for a Replace install: the new files are staged in
     ``<swap>/new`` while the old mod folder stays in place.
@@ -2606,6 +2651,7 @@ def install_collection_archive(
 
         # ---- stage --------------------------------------------------------
         dest_root = staging_root / prepared.mod_name
+        root_companion: "Path | None" = None
         _preserved_endorsed = False
         _preserved_root_folder = False
         old_bundle_spec = None
@@ -2698,6 +2744,14 @@ def install_collection_archive(
                     pass
                 cancelled = True
             else:
+                # A mixed archive (VTMB: bin/loader next to materials/): its
+                # files under the game's root signal dirs go to "<mod> - Root",
+                # a Root Folder mod, like finish_install's fresh installs. Not
+                # for a mod installed whole as a Root Folder mod before.
+                if not _preserved_root_folder:
+                    root_companion, staged = _stage_root_companion(
+                        game, staging_root, prepared.mod_name, staged,
+                        stage_src_root, log_fn)
                 dest_root.mkdir(parents=True, exist_ok=True)
                 if not staged:
                     log_fn(f"Collection install: '{prepared.mod_name}' — "
@@ -2711,6 +2765,8 @@ def install_collection_archive(
         shutil.rmtree(dest_root, ignore_errors=True)
         return None
     if not dest_root.is_dir() or not any(dest_root.iterdir()):
+        if root_companion is not None:
+            shutil.rmtree(root_companion, ignore_errors=True)
         log_fn(f"Collection install: nothing staged for '{prepared.mod_name}' "
                f"(file_list={'explicit' if file_list is not None else 'auto'}).")
         try:
@@ -2730,6 +2786,13 @@ def install_collection_archive(
             _pp(0, 0, "Indexing")
             _update_indexes(game, profile_dir, prepared.mod_name, dest_root, log_fn)
         _add_to_modlist(profile_dir, prepared.mod_name, log_fn, preserve_position=False)
+        if root_companion is not None:
+            try:
+                from Utils.mods.modlist import insert_mod_after
+                insert_mod_after(profile_dir / "modlist.txt",
+                                 root_companion.name, prepared.mod_name)
+            except Exception as exc:
+                log_fn(f"modlist update failed for '{root_companion.name}' ({exc}).")
         _add_plugins(game, profile_dir, dest_root, log_fn)
     log_fn(f"Installed '{prepared.mod_name}'.")
     _fire_on_installed(on_installed, is_fomod_install, fomod_outcome)
