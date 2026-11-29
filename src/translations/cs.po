@@ -7169,12 +7169,12 @@ msgstr "Název souboru pluginu"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Mosaic Mod Manager - {0}"
-msgstr ""
+msgstr "Mosaic Mod Manager - {0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Mosaic Mod Manager"
-msgstr ""
+msgstr "Mosaic Mod Manager"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7189,7 +7189,7 @@ msgstr "{0} a {1} více"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "A game handler failed to load ({0}). Affected games are hidden, but your mods are safe — see the log."
-msgstr ""
+msgstr "Nepodařilo se načíst obsluhu hry ({0}). Dotčené hry jsou skryté, ale vaše mody jsou v bezpečí — viz protokol."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7199,7 +7199,7 @@ msgstr "Instalace 32bitové podpory (potřebné pro spuštění Windows nástroj
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "32-bit support installed — restart the app before running Windows tools."
-msgstr ""
+msgstr "Podpora 32 bitů je nainstalována — před spuštěním nástrojů pro Windows aplikaci restartujte."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7213,6 +7213,9 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"Mosaic nemohl automaticky nainstalovat podporu 32 bitů. Nástroje pro Windows (a některé hry) se do její instalace nemusí spustit. Spusťte v terminálu tento příkaz a pak aplikaci restartujte:\n"
+"\n"
+"{0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7237,12 +7240,12 @@ msgstr "Uloženo"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler update failed — check your connection."
-msgstr ""
+msgstr "Aktualizace obsluhy selhala — zkontrolujte připojení."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler not found on the Resources branch."
-msgstr ""
+msgstr "Obsluha nebyla ve větvi Resources nalezena."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7282,17 +7285,17 @@ msgstr "... a {0} více"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Nothing was rolled back. Press Install on the collection again and choose Continue to retry them."
-msgstr ""
+msgstr "Nic nebylo vráceno zpět. U kolekce znovu stiskněte Nainstalovat a zvolte Pokračovat, aby se zkusily znovu."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Nothing was rolled back. Pressing Install again will NOT fix these — they fail the same way every time, so this needs a fix in Mosaic (or installing the mod by hand)."
-msgstr ""
+msgstr "Nic nebylo vráceno zpět. Opětovné stisknutí Nainstalovat to NEVYŘEŠÍ — tyto mody selžou pokaždé stejně, takže je potřeba oprava v Mosaicu (nebo ruční instalace modu)."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Nothing was rolled back. Install again → Continue can retry the download failures; the others fail the same way every time and need a fix in Mosaic (or a manual install)."
-msgstr ""
+msgstr "Nic nebylo vráceno zpět. Nainstalovat znovu → Pokračovat může zopakovat neúspěšná stažení; ostatní selžou pokaždé stejně a vyžadují opravu v Mosaicu (nebo ruční instalaci)."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7303,21 +7306,26 @@ msgid ""
 "\n"
 "{1}"
 msgstr ""
+"Tyto mody nejsou v profilu:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "The full report is in install_report.json inside the profile folder."
-msgstr ""
+msgstr "Úplná zpráva je v souboru install_report.json ve složce profilu."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "{0} mod(s) did not install"
-msgstr ""
+msgstr "Nenainstalované mody: {0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "The install finished with a warning"
-msgstr ""
+msgstr "Instalace skončila s varováním"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7333,6 +7341,11 @@ msgid ""
 "\n"
 "Download and install them manually — the links are in the collection page's \"Off-site mods\" panel."
 msgstr ""
+"Tato kolekce obsahuje mody mimo Nexus ({0}), které instalátor nemohl stáhnout:\n"
+"\n"
+"{1}\n"
+"\n"
+"Stáhněte a nainstalujte je ručně — odkazy najdete na stránce kolekce v panelu „Modifikace mimo web“."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7342,27 +7355,27 @@ msgstr "Obnovení pořadí načítání se nezdařilo: {0}"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "NIF Viewer and Character"
-msgstr ""
+msgstr "Prohlížeč NIF a postava"
 
 #: gui_qt/app.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "NIF Viewer"
-msgstr ""
+msgstr "Prohlížeč NIF"
 
 #: gui_qt/app.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Character"
-msgstr ""
+msgstr "Postava"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "This will close the current {0} view."
-msgstr ""
+msgstr "Tím se zavře aktuální zobrazení {0}."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Switch"
-msgstr ""
+msgstr "Přepnout"
 
 #: gui_qt/app.py gui_qt/app_parts/app_install.py gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -7372,17 +7385,17 @@ msgstr "Zrušit"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "This game has no Steam build wizard."
-msgstr ""
+msgstr "Tato hra nemá průvodce sestavením Steam."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Switching game"
-msgstr ""
+msgstr "Přepínání hry"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Switching profile"
-msgstr ""
+msgstr "Přepínání profilu"
 
 #: gui_qt/app.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -7392,52 +7405,52 @@ msgstr "Instalace již probíhá."
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "An archive operation is already running."
-msgstr ""
+msgstr "Operace s archivy už probíhá."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Mod folder not found."
-msgstr ""
+msgstr "Složka modu nebyla nalezena."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Profile is deployed — run Restore first, then pack the {0}."
-msgstr ""
+msgstr "Profil je nasazen — nejprve spusťte Obnovit, pak zabalte {0}."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Packing {0}…"
-msgstr ""
+msgstr "Balení {0}…"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Profile is deployed — run Restore first, then unpack."
-msgstr ""
+msgstr "Profil je nasazen — nejprve spusťte Obnovit, pak rozbalte."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Unpacking {0} archive(s)…"
-msgstr ""
+msgstr "Rozbalování archivů: {0}…"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Cancelled."
-msgstr ""
+msgstr "Zrušeno."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "{0} failed: {1}"
-msgstr ""
+msgstr "{0} selhalo: {1}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Packed {0}{1}{2}"
-msgstr ""
+msgstr "Zabaleno {0}{1}{2}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Unpacked {0} file(s) from {1} archive(s)"
-msgstr ""
+msgstr "Rozbaleno souborů: {0} z archivů: {1}"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7447,12 +7460,12 @@ msgstr "Kolekce"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A deploy or removal is already running — try again when it finishes."
-msgstr ""
+msgstr "Nasazení nebo odebrání už probíhá — zkuste to znovu, až skončí."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A collection install is running — try again when it finishes."
-msgstr ""
+msgstr "Probíhá instalace kolekce — zkuste to znovu, až skončí."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7461,6 +7474,9 @@ msgid ""
 "\n"
 "Their files are deleted from the staging folder — this cannot be undone."
 msgstr ""
+"Odebrat z tohoto profilu „{0}“ a jeho mody ({1})?\n"
+"\n"
+"Jejich soubory se smažou ze složky staging — nelze to vrátit zpět."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7469,6 +7485,9 @@ msgid ""
 "\n"
 "Remove the appended-collection entry?"
 msgstr ""
+"V tomto profilu nebyly nalezeny žádné nainstalované mody z „{0}“.\n"
+"\n"
+"Odebrat záznam připojené kolekce?"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7488,7 +7507,7 @@ msgstr "Byla odstraněna připojená kolekce „{0}“."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not remove '{0}' — see the log."
-msgstr ""
+msgstr "„{0}“ se nepodařilo odebrat — viz protokol."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7498,7 +7517,7 @@ msgstr "Aktivní profil není profilem sbírky."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't read the collection from this profile."
-msgstr ""
+msgstr "Kolekci z tohoto profilu se nepodařilo načíst."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7508,7 +7527,7 @@ msgstr "Instalace kolekce již probíhá."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "An install is finishing — try the collection again in a moment."
-msgstr ""
+msgstr "Instalace se dokončuje — zkuste kolekci znovu za chvíli."
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -7538,17 +7557,17 @@ msgstr "Stahování seznamu Wabbajack {0}…"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Checking the game again…"
-msgstr ""
+msgstr "Znovu kontroluji hru…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "The game still isn't ready — see above."
-msgstr ""
+msgstr "Hra stále není připravená — viz výše."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't verify the game version: {0}"
-msgstr ""
+msgstr "Verzi hry se nepodařilo ověřit: {0}"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7558,42 +7577,42 @@ msgstr "Instalace kolekce byla zrušena."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Preparing the Skyrim runtime patch…"
-msgstr ""
+msgstr "Připravuji patch runtime Skyrimu…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Getting the runtime patch…"
-msgstr ""
+msgstr "Získávám patch runtime…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "Neočekávaná chyba: {0}"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This profile runs on its own game copy ({0}). Mosaic can't switch a game copy's version yet; make the copy from a game of the version this collection needs."
-msgstr ""
+msgstr "Tento profil běží na vlastní kopii hry ({0}). Mosaic zatím neumí změnit verzi kopie hry; vytvořte kopii ze hry ve verzi, kterou tato kolekce potřebuje."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Switching the game version…"
-msgstr ""
+msgstr "Přepínám verzi hry…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Restoring the game to vanilla first…"
-msgstr ""
+msgstr "Nejprve obnovuji hru do původního stavu…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Restore failed — see the log. Fix that and press Fix again."
-msgstr ""
+msgstr "Obnovení selhalo — viz protokol. Napravte to a znovu stiskněte Opravit."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "Obnovení teď nelze spustit (může probíhat nasazení nebo obnovení). Zkuste to za chvíli znovu."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7623,7 +7642,7 @@ msgstr "Aktualizace sbírky byla zrušena."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Update failed during removal: {0}"
-msgstr ""
+msgstr "Aktualizace selhala při odebírání: {0}"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7678,47 +7697,47 @@ msgstr "Seznam Wabbajack {0} se nepodařilo stáhnout — podrobnosti v protokol
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Nexus Premium not detected — manual download mode."
-msgstr ""
+msgstr "Nexus Premium nebyl zjištěn — režim ručního stahování."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Stopped by an error — your progress was kept."
-msgstr ""
+msgstr "Zastaveno chybou — váš postup zůstal zachován."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
-msgstr ""
+msgstr "Instalace kolekce se zastavila: {0}. Nic nebylo smazáno — znovu stiskněte Nainstalovat a zvolte Pokračovat."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "unexpected error"
-msgstr ""
+msgstr "neočekávaná chyba"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Paused — {0} installed."
-msgstr ""
+msgstr "Pozastaveno — nainstalováno: {0}."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Install paused — {0} mod(s) installed."
-msgstr ""
+msgstr "Instalace pozastavena — nainstalováno modů: {0}."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Done — {0}/{1} installed."
-msgstr ""
+msgstr "Hotovo — nainstalováno {0}/{1}."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Loadout installed — {0}/{1} mod(s)"
-msgstr ""
+msgstr "Loadout nainstalován — {0}/{1} modů"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Collection installed — {0}/{1} mod(s)"
-msgstr ""
+msgstr "Kolekce nainstalována — {0}/{1} modů"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7753,12 +7772,12 @@ msgstr "„{0}“ nepodporuje nasazení."
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "A deploy is in progress — try again shortly."
-msgstr ""
+msgstr "Probíhá nasazení — zkuste to za chvíli znovu."
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Restore queued — it will run after the current install finishes."
-msgstr ""
+msgstr "Obnovení zařazeno do fronty — spustí se po dokončení aktuální instalace."
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7783,12 +7802,12 @@ msgstr "{0} Obnovený"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Nasazení selhalo — viz protokol."
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Restore failed — see log."
-msgstr ""
+msgstr "Obnovení selhalo — viz protokol."
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -7823,37 +7842,37 @@ msgstr "Vyhledávání mods... (zkuste! update,! fomod,! .dds)"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Pack BSA"
-msgstr ""
+msgstr "Zabalit BSA"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Unpack BSA"
-msgstr ""
+msgstr "Rozbalit BSA"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "⊞ Expand all"
-msgstr ""
+msgstr "⊞ Rozbalit vše"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search files… (try !.dds)"
-msgstr ""
+msgstr "Hledat soubory… (zkuste !.dds)"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "⊟ Collapse all"
-msgstr ""
+msgstr "⊟ Sbalit vše"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install Selected"
-msgstr ""
+msgstr "Nainstalovat vybrané"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Move Selected"
-msgstr ""
+msgstr "Přesunout vybrané"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7868,7 +7887,7 @@ msgstr "Místa"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search downloads…"
-msgstr ""
+msgstr "Hledat ve stažených…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7888,7 +7907,7 @@ msgstr "Odstranit archivy"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Permanently delete {0} archive(s) from disk?\n\n"
-msgstr ""
+msgstr "Trvale smazat archivy z disku ({0})?\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7923,12 +7942,12 @@ msgstr "Přepsat"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Find in files:"
-msgstr ""
+msgstr "Hledat v souborech:"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Text to search for…"
-msgstr ""
+msgstr "Hledaný text…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7938,17 +7957,17 @@ msgstr "Hledat"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search Content"
-msgstr ""
+msgstr "Hledat v obsahu"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Content: \"{0}\""
-msgstr ""
+msgstr "Obsah: „{0}“"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Clear Content"
-msgstr ""
+msgstr "Vymazat hledání v obsahu"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8048,17 +8067,17 @@ msgstr "Přihlásit se do Nexusu"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Login via SSO"
-msgstr ""
+msgstr "Přihlásit se přes SSO"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Paste login code…"
-msgstr ""
+msgstr "Vložit přihlašovací kód…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Clear credentials"
-msgstr ""
+msgstr "Vymazat přihlašovací údaje"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8078,22 +8097,22 @@ msgstr "Obnovit pořadí načítání"
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold"
-msgstr ""
+msgstr "Modhold"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse Modhold…"
-msgstr ""
+msgstr "Procházet Modhold…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse loadouts…"
-msgstr ""
+msgstr "Procházet loadouty…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Account…"
-msgstr ""
+msgstr "Účet…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8103,32 +8122,32 @@ msgstr "Wabbajack"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse modlists…"
-msgstr ""
+msgstr "Procházet modlisty…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Import .wabbajack file…"
-msgstr ""
+msgstr "Importovat soubor .wabbajack…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Check this profile's files…"
-msgstr ""
+msgstr "Zkontrolovat soubory tohoto profilu…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "LoversLab"
-msgstr ""
+msgstr "LoversLab"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Log in…"
-msgstr ""
+msgstr "Přihlásit se…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open Wabbajack gallery website"
-msgstr ""
+msgstr "Otevřít web galerie Wabbajack"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_play.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -8213,7 +8232,7 @@ msgstr "nasadit"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr ""
+msgstr "Instalace zařazena do fronty — {0} se nainstaluje po dokončení {1}."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8272,7 +8291,7 @@ msgstr "Nainstalováno{0}"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Fetch name from Nexus"
-msgstr ""
+msgstr "Načíst název z Nexusu"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8302,12 +8321,12 @@ msgstr "Nainstalované mody pro hru „{0}“"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} of {1} mods — see log for failures."
-msgstr ""
+msgstr "Nainstalováno {0} z {1} modů — chyby viz protokol."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Install failed — see log."
-msgstr ""
+msgstr "Instalace selhala — viz protokol."
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8352,22 +8371,22 @@ msgstr "GitHub"
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold does not list '{0}' yet."
-msgstr ""
+msgstr "Modhold zatím „{0}“ neuvádí."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "The Modhold account screen is not available."
-msgstr ""
+msgstr "Obrazovka účtu Modhold není k dispozici."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "A Modhold update is already running."
-msgstr ""
+msgstr "Aktualizace z Modholdu už probíhá."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Connect your Modhold account first (Modhold ▸ Account…)."
-msgstr ""
+msgstr "Nejprve připojte svůj účet Modhold (Modhold ▸ Účet…)."
 
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -8377,42 +8396,42 @@ msgstr "Pro tento profil neexistuje žádná dočasná složka pro modifikace."
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Updating {0} Modhold mod(s)…"
-msgstr ""
+msgstr "Aktualizuji mody z Modholdu: {0}…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold: {0} — {1}"
-msgstr ""
+msgstr "Modhold: {0} — {1}"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "'{0}' isn't a Modhold mod."
-msgstr ""
+msgstr "„{0}“ není mod z Modholdu."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Fetching the files of {0}…"
-msgstr ""
+msgstr "Načítám soubory {0}…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Could not load the mod: {0}"
-msgstr ""
+msgstr "Mod se nepodařilo načíst: {0}"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "{0} has no downloadable files."
-msgstr ""
+msgstr "{0} nemá žádné soubory ke stažení."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "That file is already installed. Use Reinstall Mod to put it back."
-msgstr ""
+msgstr "Tento soubor je už nainstalován. Pro jeho obnovení použijte Přeinstalovat mod."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "This account cannot download {0} (Pass, purchase or beta access)."
-msgstr ""
+msgstr "Tento účet nemůže stáhnout {0} (Pass, nákup nebo přístup k betě)."
 
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8422,57 +8441,57 @@ msgstr "Stahování souboru „{0}“…"
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold loadouts"
-msgstr ""
+msgstr "Loadouty Modhold"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Another install is already running."
-msgstr ""
+msgstr "Už probíhá jiná instalace."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Fetching the loadout…"
-msgstr ""
+msgstr "Načítám loadout…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Could not load the loadout: {0}"
-msgstr ""
+msgstr "Loadout se nepodařilo načíst: {0}"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "This loadout is for another game ({0})."
-msgstr ""
+msgstr "Tento loadout je pro jinou hru ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr ""
+msgstr "Pro automatické stažení položek z Nexusu se přihlaste do Nexusu (Nexus ▸ Přihlášení) účtem Premium."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Checking the Nexus files for {0} item(s)…"
-msgstr ""
+msgstr "Kontroluji soubory na Nexusu pro položky: {0}…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Nexus Premium is needed to download the Nexus items automatically, so they are listed for you instead."
-msgstr ""
+msgstr "K automatickému stažení položek z Nexusu je potřeba Nexus Premium, proto jsou místo toho vypsány."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Could not check the Nexus files ({0}); they are listed for you instead."
-msgstr ""
+msgstr "Soubory na Nexusu se nepodařilo zkontrolovat ({0}); místo toho jsou vypsány."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Nothing in this loadout can be downloaded automatically."
-msgstr ""
+msgstr "Nic z tohoto loadoutu nelze stáhnout automaticky."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Installing loadout: {0}"
-msgstr ""
+msgstr "Instaluji loadout: {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8482,7 +8501,7 @@ msgstr "Balení{0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Unpack {0}"
-msgstr ""
+msgstr "Rozbalit {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8612,12 +8631,12 @@ msgstr "{0} povoleno pro mody typu „{1}“"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot assign group."
-msgstr ""
+msgstr "Žádný aktivní profil — skupinu nelze přiřadit."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Overlap check failed — see log."
-msgstr ""
+msgstr "Kontrola překryvů selhala — viz protokol."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8627,7 +8646,7 @@ msgstr "{0}: žádný záznam překrývání s jinými pluginy."
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} overlaps {1} plugin(s) — highlighted in list"
-msgstr ""
+msgstr "{0} se překrývá s pluginy ({1}) — zvýrazněno v seznamu"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8657,52 +8676,52 @@ msgstr "Žádné mody nebyly aktualizovány (buď již byly v tomto stavu, nebo 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Could not read this mod's Nexus metadata."
-msgstr ""
+msgstr "Metadata Nexusu tohoto modu se nepodařilo načíst."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Nexus returned no name for this mod."
-msgstr ""
+msgstr "Nexus pro tento mod nevrátil žádný název."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Fetch failed: {0}"
-msgstr ""
+msgstr "Načtení selhalo: {0}"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Log in to mod.io first: Wizard ▸ mod.io API Key ▸ Log in with email."
-msgstr ""
+msgstr "Nejprve se přihlaste k mod.io: Průvodce ▸ Klíč API mod.io ▸ Přihlásit e-mailem."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "mod.io API key not configured."
-msgstr ""
+msgstr "Klíč API mod.io není nastaven."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Liking {0} mod(s)…"
-msgstr ""
+msgstr "Označuji To se mi líbí u modů: {0}…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Unliking {0} mod(s)…"
-msgstr ""
+msgstr "Ruším To se mi líbí u modů: {0}…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Liked {0} mod(s) on mod.io."
-msgstr ""
+msgstr "Na mod.io označeno To se mi líbí u modů: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Unliked {0} mod(s) on mod.io."
-msgstr ""
+msgstr "Na mod.io zrušeno To se mi líbí u modů: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "mod.io didn't update any mods — see the log for its exact reason (already in that state, no mod.io id, or a rejected request)."
-msgstr ""
+msgstr "mod.io neaktualizoval žádný mod — přesný důvod najdete v protokolu (už v tomto stavu, chybí ID mod.io nebo odmítnutý požadavek)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8737,12 +8756,12 @@ msgstr "Stahování…"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading {0} files ({1} remaining)…"
-msgstr ""
+msgstr "Stahuji soubory: {0} (zbývá {1})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Nexus Download"
-msgstr ""
+msgstr "Stahování z Nexusu"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8762,32 +8781,32 @@ msgstr "Pro tento mod nejsou k dispozici žádné soubory ke stažení."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Your Nexus session expired — please log in again (Nexus ▸ Login to Nexus)."
-msgstr ""
+msgstr "Vaše relace Nexusu vypršela — přihlaste se prosím znovu (Nexus ▸ Přihlásit se do Nexusu)."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus: couldn't update endorsement — {0}"
-msgstr ""
+msgstr "Nexus: doporučení se nepodařilo aktualizovat — {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Endorsed Mosaic Mod Manager on Nexus — thank you!"
-msgstr ""
+msgstr "Mosaic Mod Manager jste na Nexusu doporučili — děkujeme!"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Endorsement removed."
-msgstr ""
+msgstr "Doporučení odebráno."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "✅ Endorsed"
-msgstr ""
+msgstr "✅ Doporučeno"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "♥ Endorse"
-msgstr ""
+msgstr "♥ Doporučit"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8802,12 +8821,12 @@ msgstr "Stahování modu z Nexusu…"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus download failed — {0}"
-msgstr ""
+msgstr "Stahování z Nexusu selhalo — {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Downloaded — no game selected; see Downloads tab."
-msgstr ""
+msgstr "Staženo — není vybrána žádná hra; viz karta Soubory ke stažení."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8822,7 +8841,7 @@ msgstr "U „{0}“ nejsou podporovány kolekce."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus login is unavailable in this build."
-msgstr ""
+msgstr "Přihlášení k Nexusu není v tomto sestavení k dispozici."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8837,7 +8856,7 @@ msgstr "Nejprve spusťte možnost „Přihlášení přes SSO“ a poté vložte
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "The login session has ended — start 'Login via SSO' again."
-msgstr ""
+msgstr "Přihlašovací relace skončila — spusťte znovu „Přihlásit se přes SSO“."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8862,7 +8881,7 @@ msgstr "Zpracovatel NXM byl zaregistrován."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Failed to register — xdg-mime not found?"
-msgstr ""
+msgstr "Registrace selhala — chybí xdg-mime?"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8897,7 +8916,7 @@ msgstr "Není vybrána žádná hra."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Couldn't add {0}: no active profile to save it to."
-msgstr ""
+msgstr "{0} nelze přidat: není aktivní profil, do kterého by se uložil."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -8922,12 +8941,12 @@ msgstr "Přidat spustitelný ze složky hry"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Check the executables to add to the Run menu. These run from their location in the game folder — including files deployed there by mods."
-msgstr ""
+msgstr "Zaškrtněte spustitelné soubory, které chcete přidat do nabídky Spustit. Spouštějí se ze svého umístění ve složce hry — včetně souborů, které tam nasadily mody."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Play failed — see log."
-msgstr ""
+msgstr "Spuštění hry selhalo — viz protokol."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -8947,7 +8966,7 @@ msgstr "+ Přidat vlastní soubor EXE…"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add shared tool (all games)…"
-msgstr ""
+msgstr "+ Přidat sdílený nástroj (všechny hry)…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -8972,7 +8991,7 @@ msgstr "Seřadit pluginy"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Refresh Plugins"
-msgstr ""
+msgstr "Obnovit pluginy"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -8982,17 +9001,17 @@ msgstr "Skupiny"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Plugin Rules"
-msgstr ""
+msgstr "Pravidla pluginů"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Search plugins…"
-msgstr ""
+msgstr "Hledat pluginy…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} enabled plugin(s) are missing"
-msgstr ""
+msgstr "Chybí povolené pluginy: {0}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9003,16 +9022,21 @@ msgid ""
 "\n"
 "The deployment is out of date (mods were renamed, moved or removed since the last Deploy). Press Deploy, then Play again."
 msgstr ""
+"Hra by se spustila bez těchto souborů, což obvykle končí pádem na načítací obrazovce:\n"
+"\n"
+"{0}\n"
+"\n"
+"Nasazení je zastaralé (mody byly od posledního nasazení přejmenovány, přesunuty nebo odebrány). Stiskněte Nasazení a pak znovu Hrát."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Launch anyway"
-msgstr ""
+msgstr "Přesto spustit"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Couldn't switch BSA Memory Map off — see log."
-msgstr ""
+msgstr "BSA Memory Map se nepodařilo vypnout — viz protokol."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9021,36 +9045,39 @@ msgid ""
 "\n"
 "Switching it off (bEnabled=0 in BSAMemoryMap.ini) fixes this. The only cost is slightly slower BSA reads."
 msgstr ""
+"BSA Memory Map (BSAMemoryMap.dll, v LoreRim „Faster File Copy“) je zapnutý. Pod Protonem zaplní paměť vedle hry, kterou ostatní pluginy SKSE potřebují pro své háčky, takže při načítání hry selžou s chybami jako „Failed to hook …“ nebo „no trampoline available“. Windows se to netýká.\n"
+"\n"
+"Vypnutí (bEnabled=0 v BSAMemoryMap.ini) to vyřeší. Jedinou cenou je o něco pomalejší čtení BSA."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Switch off and launch"
-msgstr ""
+msgstr "Vypnout a spustit"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Mosaic couldn't find a bEnabled line to change. Add bEnabled=0 to the plugin's BSAMemoryMap.ini yourself."
-msgstr ""
+msgstr "Mosaic nenašel řádek bEnabled ke změně. Přidejte bEnabled=0 do souboru BSAMemoryMap.ini pluginu sami."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "BSA Memory Map will break SKSE hooks"
-msgstr ""
+msgstr "BSA Memory Map rozbije háčky SKSE"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "P:{0} / Non-ESL:{1}"
-msgstr ""
+msgstr "P:{0} / Ne-ESL:{1}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} plugins ({1} ESL, {2} non-ESL)"
-msgstr ""
+msgstr "Pluginy: {0} ({1} ESL, {2} ne-ESL)"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot configure groups."
-msgstr ""
+msgstr "Žádný aktivní profil — skupiny nelze nastavit."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9060,7 +9087,7 @@ msgstr "Skupiny LOOT"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot configure plugin rules."
-msgstr ""
+msgstr "Žádný aktivní profil — pravidla pluginů nelze nastavit."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9080,7 +9107,7 @@ msgstr "Cyklus pluginů"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "userlist.yaml not found — cannot flip rule."
-msgstr ""
+msgstr "userlist.yaml nenalezen — pravidlo nelze přepnout."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9095,17 +9122,17 @@ msgstr "Změna názvu: „{0}“ se nyní jmenuje „{1}“ {2}"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} plugin(s) marked as groundcover — Deploy to apply."
-msgstr ""
+msgstr "Pluginy označené jako groundcover: {0} — pro použití nasaďte."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} plugin(s) no longer groundcover — Deploy to apply."
-msgstr ""
+msgstr "Pluginy, které už nejsou groundcover: {0} — pro použití nasaďte."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot edit userlist."
-msgstr ""
+msgstr "Žádný aktivní profil — seznam userlist nelze upravit."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9115,7 +9142,7 @@ msgstr "Odstraněno ze seznamu uživatelů: plugin(y) {0}"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT library not available — cannot sort."
-msgstr ""
+msgstr "Knihovna LOOT není k dispozici — nelze řadit."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9145,12 +9172,12 @@ msgstr "Spuštění programu LOOT na pluginech {0}…"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT refresh failed — see log."
-msgstr ""
+msgstr "Obnovení LOOT selhalo — viz protokol."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT sort failed — see log."
-msgstr ""
+msgstr "Řazení LOOT selhalo — viz protokol."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9170,17 +9197,17 @@ msgstr "Pořadí načítání je již seřazeno."
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Sorted — 1 plugin moved."
-msgstr ""
+msgstr "Seřazeno — přesunut 1 plugin."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Sorted — {0} plugins moved."
-msgstr ""
+msgstr "Seřazeno — přesunuto pluginů: {0}."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT library not available — cannot check overlap."
-msgstr ""
+msgstr "Knihovna LOOT není k dispozici — překryvy nelze zkontrolovat."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9220,17 +9247,17 @@ msgstr "Soubory ke stažení"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Nexus Collection"
-msgstr ""
+msgstr "Kolekce Nexus"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Tracking: {0} — Rev {1}"
-msgstr ""
+msgstr "Sleduje se: {0} — rev. {1}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Tracking: {0}"
-msgstr ""
+msgstr "Sleduje se: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9240,12 +9267,12 @@ msgstr "Obnovení sdružených modů + profilových souborů.."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Imported — {0}/{1} installed."
-msgstr ""
+msgstr "Importováno — nainstalováno {0}/{1}."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile imported — {0}/{1} mod(s)"
-msgstr ""
+msgstr "Profil importován — {0}/{1} modů"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9255,32 +9282,32 @@ msgstr "Není vybrán žádný profil."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup failed: {0}"
-msgstr ""
+msgstr "Záloha selhala: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup created."
-msgstr ""
+msgstr "Záloha vytvořena."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup now"
-msgstr ""
+msgstr "Zálohovat nyní"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Optional note for this backup (leave blank to use the date)."
-msgstr ""
+msgstr "Volitelná poznámka k této záloze (ponechte prázdné pro použití data)."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Create backup"
-msgstr ""
+msgstr "Vytvořit zálohu"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backups"
-msgstr ""
+msgstr "Zálohy"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9340,7 +9367,7 @@ msgstr "Přeskočit"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "A copy/move is already in progress."
-msgstr ""
+msgstr "Kopírování/přesun už probíhá."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9365,22 +9392,22 @@ msgstr "Kopíruji mody z adresáře „{0}“ do adresáře „{1}“…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moved {0} separator(s) to '{1}'."
-msgstr ""
+msgstr "Přesunuto oddělovačů do „{1}“: {0}."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copied {0} separator(s) to '{1}'."
-msgstr ""
+msgstr "Zkopírováno oddělovačů do „{1}“: {0}."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "({0} already existed there and were skipped.)"
-msgstr ""
+msgstr "({0} už tam existovalo a bylo přeskočeno.)"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "All selected separator(s) already exist in '{0}'."
-msgstr ""
+msgstr "Všechny vybrané oddělovače už v „{0}“ existují."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9395,7 +9422,7 @@ msgstr "Nepodařilo se načíst manifest: {0}"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "That file doesn't look like a Mosaic manifest."
-msgstr ""
+msgstr "Tento soubor nevypadá jako manifest Mosaicu."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9410,7 +9437,7 @@ msgstr "Žádný aktivní profil pro export."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "No mods with a Nexus mod + file ID to share."
-msgstr ""
+msgstr "Žádné mody s ID modu a souboru z Nexusu ke sdílení."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9425,42 +9452,42 @@ msgstr "Nastavení profilu"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copy of {0}"
-msgstr ""
+msgstr "Kopie {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicate profile"
-msgstr ""
+msgstr "Duplikovat profil"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Name for the copy of '{0}':"
-msgstr ""
+msgstr "Název kopie „{0}“:"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplikovat"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "That name can't be used for a profile."
-msgstr ""
+msgstr "Tento název nelze pro profil použít."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "A profile named '{0}' already exists."
-msgstr ""
+msgstr "Profil s názvem „{0}“ už existuje."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not duplicate the profile: {0}"
-msgstr ""
+msgstr "Profil se nepodařilo duplikovat: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicated '{0}' as '{1}'."
-msgstr ""
+msgstr "„{0}“ duplikován jako „{1}“."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9490,7 +9517,7 @@ msgstr "Přidat nový profil…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicate current profile…"
-msgstr ""
+msgstr "Duplikovat aktuální profil…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9510,12 +9537,12 @@ msgstr "Nastavení profilu…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup now…"
-msgstr ""
+msgstr "Zálohovat nyní…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backups…"
-msgstr ""
+msgstr "Zálohy…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9540,7 +9567,7 @@ msgstr "Dovozní kód.."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Create/Publish Collection…"
-msgstr ""
+msgstr "Vytvořit/zveřejnit kolekci…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9610,12 +9637,12 @@ msgstr "{0}…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} — done."
-msgstr ""
+msgstr "{0} — hotovo."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} — failed (see log)."
-msgstr ""
+msgstr "{0} — selhalo (viz protokol)."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9635,22 +9662,22 @@ msgstr "★ Oblíbené"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "NIF Viewer…"
-msgstr ""
+msgstr "Prohlížeč NIF…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Browse every mesh and texture the game would load — base game and each mod — and view them in 3D."
-msgstr ""
+msgstr "Procházejte všechny modely a textury, které by hra načetla — ze základní hry i z každého modu — a prohlížejte je ve 3D."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Character Viewer…"
-msgstr ""
+msgstr "Prohlížeč postavy…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Dress a whole character on the game's skeleton: armour, clothing and hair on the base body, with the skeleton overlay."
-msgstr ""
+msgstr "Oblékněte celou postavu na kostru hry: brnění, oblečení a vlasy na základním těle, s překrytím kostry."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9680,7 +9707,7 @@ msgstr "Správa předpon"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Not available for a game copy"
-msgstr ""
+msgstr "Pro kopii hry není k dispozici"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9690,6 +9717,10 @@ msgid ""
 "\n"
 "{1} changes the Steam install's game files, so it can't be used here. The game copy keeps the version it was made with."
 msgstr ""
+"Tento profil běží na vlastní kopii hry:\n"
+"{0}\n"
+"\n"
+"{1} mění herní soubory instalace ze Steamu, takže ho zde nelze použít. Kopie hry si ponechá verzi, ze které byla vytvořena."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9729,22 +9760,22 @@ msgstr "Změnit verzi"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "'{0}' isn't a mod.io mod."
-msgstr ""
+msgstr "„{0}“ není mod z mod.io."
 
 #: gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod.io API key configured — Wizard ▸ mod.io API Key."
-msgstr ""
+msgstr "Není nastaven klíč API mod.io — Průvodce ▸ Klíč API mod.io."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Could not initialise mod.io API: {0}"
-msgstr ""
+msgstr "API mod.io se nepodařilo inicializovat: {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Change Version (mod.io)"
-msgstr ""
+msgstr "Změnit verzi (mod.io)"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9774,7 +9805,7 @@ msgstr "Konflikty: {0}"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "{0} game — {1}"
-msgstr ""
+msgstr "Hra {0} — {1}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9804,32 +9835,32 @@ msgstr "Aktualizace.."
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Checking for updates…"
-msgstr ""
+msgstr "Kontroluji aktualizace…"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Could not check for updates — GitHub may be unreachable."
-msgstr ""
+msgstr "Aktualizace nelze zkontrolovat — GitHub možná není dostupný."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "{0} is out on GitHub, but not published to your update channel yet."
-msgstr ""
+msgstr "{0} je na GitHubu, ale do vašeho kanálu aktualizací ještě nebyla zveřejněna."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Update available: {0}"
-msgstr ""
+msgstr "K dispozici je aktualizace: {0}"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Mosaic is up to date ({0})."
-msgstr ""
+msgstr "Mosaic je aktuální ({0})."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Could not check for updates — the AUR may be unreachable."
-msgstr ""
+msgstr "Aktualizace nelze zkontrolovat — AUR možná není dostupný."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9844,7 +9875,7 @@ msgstr "stabilní"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The {0} channel isn't published on the update remote yet — try again after the next {0} release."
-msgstr ""
+msgstr "Kanál {0} zatím není na serveru aktualizací zveřejněn — zkuste to znovu po příštím vydání {0}."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9869,12 +9900,12 @@ msgstr "Později"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change theme?"
-msgstr ""
+msgstr "Restartovat kvůli změně motivu?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The theme change takes effect after a restart. Restart now?"
-msgstr ""
+msgstr "Změna motivu se projeví po restartu. Restartovat nyní?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9908,7 +9939,7 @@ msgstr "Právě probíhá kontrola aktualizací."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr ""
+msgstr "Pro kontrolu aktualizací se přihlaste do Nexusu (Nexus ▸ Přihlášení) nebo nastavte klíč API mod.io (Průvodce ▸ Klíč API mod.io)."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9923,7 +9954,7 @@ msgstr "Vyhledávání aktualizací ({0})…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Update check failed — see the log."
-msgstr ""
+msgstr "Kontrola aktualizací selhala — viz protokol."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9938,7 +9969,7 @@ msgstr "Seznam Wabbajack {0}: v galerii je verze {1} (máte {2})"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Nexus: not logged in"
-msgstr ""
+msgstr "Nexus: nepřihlášeno"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9958,7 +9989,7 @@ msgstr "Přeinstalování modů „{0}“; „{1}“ bylo přeskočeno (nebyl na
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstall — redownloading {0} mod(s)…"
-msgstr ""
+msgstr "Přeinstalace — znovu stahuji mody: {0}…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9968,7 +9999,7 @@ msgstr "Stáhnout {0} mod (y).."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Premium required to redownload. Opened {0} download page(s) — they'll reinstall automatically once downloaded."
-msgstr ""
+msgstr "K opětovnému stažení je potřeba Premium. Otevřeno stránek ke stažení: {0} — po stažení se mody přeinstalují automaticky."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9978,12 +10009,12 @@ msgstr "Přeinstalovat"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstall: {0} mod(s) couldn't be redownloaded — see the log."
-msgstr ""
+msgstr "Přeinstalace: mody se nepodařilo znovu stáhnout ({0}) — viz protokol."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Redownloaded {0} mod(s); {1} failed — see the log."
-msgstr ""
+msgstr "Znovu staženo modů: {0}; selhalo: {1} — viz protokol."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9998,12 +10029,12 @@ msgstr "Žádné mody, u nichž je čekající aktualizace v rámci funkce „qu
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update — checking {0} mod(s)…"
-msgstr ""
+msgstr "Rychlá aktualizace — kontroluji mody: {0}…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update — downloading {0} mod(s)…"
-msgstr ""
+msgstr "Rychlá aktualizace — stahuji mody: {0}…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10028,37 +10059,37 @@ msgstr "Rychlá aktualizace: není co aktualizovat."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "A mod.io Quick Update is already running."
-msgstr ""
+msgstr "Rychlá aktualizace z mod.io už probíhá."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mods with a pending mod.io update to quick-update."
-msgstr ""
+msgstr "Žádné mody s čekající aktualizací z mod.io k rychlé aktualizaci."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io) — checking {0} mod(s)…"
-msgstr ""
+msgstr "Rychlá aktualizace (mod.io) — kontroluji mody: {0}…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io) — downloading {0} mod(s)…"
-msgstr ""
+msgstr "Rychlá aktualizace (mod.io) — stahuji mody: {0}…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io)"
-msgstr ""
+msgstr "Rychlá aktualizace (mod.io)"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io): updated {0} mod(s)"
-msgstr ""
+msgstr "Rychlá aktualizace (mod.io): aktualizováno modů: {0}"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io): nothing to update."
-msgstr ""
+msgstr "Rychlá aktualizace (mod.io): není co aktualizovat."
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"

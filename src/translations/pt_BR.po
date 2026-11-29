@@ -7163,12 +7163,12 @@ msgstr "Nome do arquivo de plugins"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Mosaic Mod Manager - {0}"
-msgstr ""
+msgstr "Mosaic Mod Manager - {0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Mosaic Mod Manager"
-msgstr ""
+msgstr "Mosaic Mod Manager"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7183,7 +7183,7 @@ msgstr "{0} e {1} mais"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "A game handler failed to load ({0}). Affected games are hidden, but your mods are safe — see the log."
-msgstr ""
+msgstr "Não foi possível carregar um manipulador de jogo ({0}). Os jogos afetados estão ocultos, mas seus mods estão seguros — veja o log."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7193,7 +7193,7 @@ msgstr "Instalando suporte de 32 bits (necessário para executar ferramentas do 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "32-bit support installed — restart the app before running Windows tools."
-msgstr ""
+msgstr "Suporte a 32 bits instalado — reinicie o aplicativo antes de executar ferramentas do Windows."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7207,6 +7207,9 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"O Mosaic não conseguiu instalar o suporte a 32 bits automaticamente. Ferramentas do Windows (e alguns jogos) podem não funcionar até ele ser instalado. Execute isto em um terminal e reinicie o aplicativo:\n"
+"\n"
+"{0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7231,12 +7234,12 @@ msgstr "Salvo"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler update failed — check your connection."
-msgstr ""
+msgstr "Falha ao atualizar o manipulador — verifique sua conexão."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler not found on the Resources branch."
-msgstr ""
+msgstr "Manipulador não encontrado no branch Resources."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7276,17 +7279,17 @@ msgstr "…e mais {0}"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Nothing was rolled back. Press Install on the collection again and choose Continue to retry them."
-msgstr ""
+msgstr "Nada foi revertido. Clique em Instalar na coleção de novo e escolha Continuar para tentar novamente."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Nothing was rolled back. Pressing Install again will NOT fix these — they fail the same way every time, so this needs a fix in Mosaic (or installing the mod by hand)."
-msgstr ""
+msgstr "Nada foi revertido. Clicar em Instalar de novo NÃO resolve — eles falham sempre do mesmo jeito, então é preciso uma correção no Mosaic (ou instalar o mod manualmente)."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Nothing was rolled back. Install again → Continue can retry the download failures; the others fail the same way every time and need a fix in Mosaic (or a manual install)."
-msgstr ""
+msgstr "Nada foi revertido. Instalar de novo → Continuar pode repetir os downloads que falharam; os outros falham sempre do mesmo jeito e precisam de uma correção no Mosaic (ou de uma instalação manual)."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7297,21 +7300,26 @@ msgid ""
 "\n"
 "{1}"
 msgstr ""
+"Estes mods não estão no perfil:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "The full report is in install_report.json inside the profile folder."
-msgstr ""
+msgstr "O relatório completo está em install_report.json, dentro da pasta do perfil."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "{0} mod(s) did not install"
-msgstr ""
+msgstr "{0} mod(s) não foram instalados"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "The install finished with a warning"
-msgstr ""
+msgstr "A instalação terminou com um aviso"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7327,6 +7335,11 @@ msgid ""
 "\n"
 "Download and install them manually — the links are in the collection page's \"Off-site mods\" panel."
 msgstr ""
+"Esta coleção inclui {0} mod(s) externo(s) que o instalador não conseguiu baixar:\n"
+"\n"
+"{1}\n"
+"\n"
+"Baixe e instale-os manualmente — os links estão no painel “Mods externos” da página da coleção."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7336,27 +7349,27 @@ msgstr "Falha na redefinição da ordem de carregamento: {0}"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "NIF Viewer and Character"
-msgstr ""
+msgstr "Visualizador NIF e personagem"
 
 #: gui_qt/app.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "NIF Viewer"
-msgstr ""
+msgstr "Visualizador NIF"
 
 #: gui_qt/app.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Character"
-msgstr ""
+msgstr "Personagem"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "This will close the current {0} view."
-msgstr ""
+msgstr "Isso fechará a visualização {0} atual."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Switch"
-msgstr ""
+msgstr "Trocar"
 
 #: gui_qt/app.py gui_qt/app_parts/app_install.py gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -7366,17 +7379,17 @@ msgstr "Cancelar"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "This game has no Steam build wizard."
-msgstr ""
+msgstr "Este jogo não tem assistente de versões da Steam."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Switching game"
-msgstr ""
+msgstr "Trocando de jogo"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Switching profile"
-msgstr ""
+msgstr "Trocando de perfil"
 
 #: gui_qt/app.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -7386,52 +7399,52 @@ msgstr "A instalação já está em andamento."
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "An archive operation is already running."
-msgstr ""
+msgstr "Uma operação de arquivo já está em andamento."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Mod folder not found."
-msgstr ""
+msgstr "Pasta do mod não encontrada."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Profile is deployed — run Restore first, then pack the {0}."
-msgstr ""
+msgstr "O perfil está implantado — execute Restaurar primeiro e depois empacote {0}."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Packing {0}…"
-msgstr ""
+msgstr "Empacotando {0}…"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Profile is deployed — run Restore first, then unpack."
-msgstr ""
+msgstr "O perfil está implantado — execute Restaurar primeiro e depois desempacote."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Unpacking {0} archive(s)…"
-msgstr ""
+msgstr "Desempacotando {0} arquivo(s)…"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Cancelled."
-msgstr ""
+msgstr "Cancelado."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "{0} failed: {1}"
-msgstr ""
+msgstr "{0} falhou: {1}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Packed {0}{1}{2}"
-msgstr ""
+msgstr "Empacotado {0}{1}{2}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
 msgid "Unpacked {0} file(s) from {1} archive(s)"
-msgstr ""
+msgstr "Desempacotados {0} arquivo(s) de {1} pacote(s)"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7441,12 +7454,12 @@ msgstr "Coleções"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A deploy or removal is already running — try again when it finishes."
-msgstr ""
+msgstr "Uma implantação ou remoção já está em andamento — tente de novo quando terminar."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A collection install is running — try again when it finishes."
-msgstr ""
+msgstr "Uma instalação de coleção está em andamento — tente de novo quando terminar."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7455,6 +7468,9 @@ msgid ""
 "\n"
 "Their files are deleted from the staging folder — this cannot be undone."
 msgstr ""
+"Remover “{0}” e seus {1} mod(s) deste perfil?\n"
+"\n"
+"Os arquivos serão excluídos da pasta de staging — isso não pode ser desfeito."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7463,6 +7479,9 @@ msgid ""
 "\n"
 "Remove the appended-collection entry?"
 msgstr ""
+"Nenhum mod instalado de “{0}” foi encontrado neste perfil.\n"
+"\n"
+"Remover a entrada da coleção anexada?"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7482,7 +7501,7 @@ msgstr "Coleção anexada '{0}' removida."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not remove '{0}' — see the log."
-msgstr ""
+msgstr "Não foi possível remover “{0}” — veja o log."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7492,7 +7511,7 @@ msgstr "O perfil ativo não é um perfil de coleção."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't read the collection from this profile."
-msgstr ""
+msgstr "Não foi possível ler a coleção deste perfil."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7502,7 +7521,7 @@ msgstr "Uma instalação de coleção já está em andamento."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "An install is finishing — try the collection again in a moment."
-msgstr ""
+msgstr "Uma instalação está terminando — tente a coleção de novo em instantes."
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -7532,17 +7551,17 @@ msgstr "Baixando a lista do Wabbajack {0}…"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Checking the game again…"
-msgstr ""
+msgstr "Verificando o jogo de novo…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "The game still isn't ready — see above."
-msgstr ""
+msgstr "O jogo ainda não está pronto — veja acima."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't verify the game version: {0}"
-msgstr ""
+msgstr "Não foi possível verificar a versão do jogo: {0}"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7552,42 +7571,42 @@ msgstr "A instalação da coleção foi cancelada."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Preparing the Skyrim runtime patch…"
-msgstr ""
+msgstr "Preparando o patch de runtime do Skyrim…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Getting the runtime patch…"
-msgstr ""
+msgstr "Obtendo o patch de runtime…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "Erro inesperado: {0}"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This profile runs on its own game copy ({0}). Mosaic can't switch a game copy's version yet; make the copy from a game of the version this collection needs."
-msgstr ""
+msgstr "Este perfil roda em sua própria cópia do jogo ({0}). O Mosaic ainda não consegue trocar a versão de uma cópia; crie a cópia a partir de um jogo na versão que esta coleção precisa."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Switching the game version…"
-msgstr ""
+msgstr "Trocando a versão do jogo…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Restoring the game to vanilla first…"
-msgstr ""
+msgstr "Restaurando o jogo ao estado original primeiro…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Restore failed — see the log. Fix that and press Fix again."
-msgstr ""
+msgstr "A restauração falhou — veja o log. Corrija isso e clique em Corrigir de novo."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "Não foi possível iniciar a restauração agora (uma implantação ou restauração pode estar em andamento). Tente de novo em instantes."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7617,7 +7636,7 @@ msgstr "Atualização da coleção cancelada."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Update failed during removal: {0}"
-msgstr ""
+msgstr "A atualização falhou durante a remoção: {0}"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7672,47 +7691,47 @@ msgstr "Não foi possível baixar a lista do Wabbajack {0} — veja o log."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Nexus Premium not detected — manual download mode."
-msgstr ""
+msgstr "Nexus Premium não detectado — modo de download manual."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Stopped by an error — your progress was kept."
-msgstr ""
+msgstr "Interrompido por um erro — seu progresso foi mantido."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
-msgstr ""
+msgstr "A instalação da coleção parou: {0}. Nada foi excluído — clique em Instalar de novo e escolha Continuar para retomar."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "unexpected error"
-msgstr ""
+msgstr "erro inesperado"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Paused — {0} installed."
-msgstr ""
+msgstr "Pausado — {0} instalado(s)."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Install paused — {0} mod(s) installed."
-msgstr ""
+msgstr "Instalação pausada — {0} mod(s) instalado(s)."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Done — {0}/{1} installed."
-msgstr ""
+msgstr "Concluído — {0}/{1} instalados."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Loadout installed — {0}/{1} mod(s)"
-msgstr ""
+msgstr "Loadout instalado — {0}/{1} mod(s)"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Collection installed — {0}/{1} mod(s)"
-msgstr ""
+msgstr "Coleção instalada — {0}/{1} mod(s)"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7747,12 +7766,12 @@ msgstr "'{0}' não oferece suporte a deploy."
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "A deploy is in progress — try again shortly."
-msgstr ""
+msgstr "Uma implantação está em andamento — tente de novo em instantes."
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Restore queued — it will run after the current install finishes."
-msgstr ""
+msgstr "Restauração na fila — será executada quando a instalação atual terminar."
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7777,12 +7796,12 @@ msgstr "{0} restaurado"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "A implantação falhou — veja o log."
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Restore failed — see log."
-msgstr ""
+msgstr "A restauração falhou — veja o log."
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -7817,37 +7836,37 @@ msgstr "Pesquisar mods… (tente !update, !fomod, !.dds)"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Pack BSA"
-msgstr ""
+msgstr "Empacotar BSA"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Unpack BSA"
-msgstr ""
+msgstr "Desempacotar BSA"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "⊞ Expand all"
-msgstr ""
+msgstr "⊞ Expandir tudo"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search files… (try !.dds)"
-msgstr ""
+msgstr "Pesquisar arquivos… (tente !.dds)"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "⊟ Collapse all"
-msgstr ""
+msgstr "⊟ Recolher tudo"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install Selected"
-msgstr ""
+msgstr "Instalar selecionados"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Move Selected"
-msgstr ""
+msgstr "Mover selecionados"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7862,7 +7881,7 @@ msgstr "Alocações"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search downloads…"
-msgstr ""
+msgstr "Pesquisar downloads…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7882,7 +7901,7 @@ msgstr "Remover arquivos"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Permanently delete {0} archive(s) from disk?\n\n"
-msgstr ""
+msgstr "Excluir permanentemente {0} arquivo(s) do disco?\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7917,12 +7936,12 @@ msgstr "Sobrescrever"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Find in files:"
-msgstr ""
+msgstr "Procurar nos arquivos:"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Text to search for…"
-msgstr ""
+msgstr "Texto a procurar…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7932,17 +7951,17 @@ msgstr "Pesquisar"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search Content"
-msgstr ""
+msgstr "Pesquisar conteúdo"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Content: \"{0}\""
-msgstr ""
+msgstr "Conteúdo: “{0}”"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Clear Content"
-msgstr ""
+msgstr "Limpar pesquisa de conteúdo"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8042,17 +8061,17 @@ msgstr "Faça login no Nexus"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Login via SSO"
-msgstr ""
+msgstr "Entrar via SSO"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Paste login code…"
-msgstr ""
+msgstr "Colar código de login…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Clear credentials"
-msgstr ""
+msgstr "Limpar credenciais"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8072,22 +8091,22 @@ msgstr "Redefinir a ordem de carregamento"
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold"
-msgstr ""
+msgstr "Modhold"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse Modhold…"
-msgstr ""
+msgstr "Navegar no Modhold…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse loadouts…"
-msgstr ""
+msgstr "Navegar pelos loadouts…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Account…"
-msgstr ""
+msgstr "Conta…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8097,32 +8116,32 @@ msgstr "Bajack"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse modlists…"
-msgstr ""
+msgstr "Navegar pelas listas de mods…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Import .wabbajack file…"
-msgstr ""
+msgstr "Importar arquivo .wabbajack…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Check this profile's files…"
-msgstr ""
+msgstr "Verificar os arquivos deste perfil…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "LoversLab"
-msgstr ""
+msgstr "LoversLab"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Log in…"
-msgstr ""
+msgstr "Entrar…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open Wabbajack gallery website"
-msgstr ""
+msgstr "Abrir o site da galeria do Wabbajack"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_play.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -8207,7 +8226,7 @@ msgstr "fazer deploy"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr ""
+msgstr "Instalação na fila — {0} será instalado quando {1} terminar."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8266,7 +8285,7 @@ msgstr "{0} instalado"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Fetch name from Nexus"
-msgstr ""
+msgstr "Buscar nome no Nexus"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8296,12 +8315,12 @@ msgstr "{0} mods instalados"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} of {1} mods — see log for failures."
-msgstr ""
+msgstr "{0} de {1} mods instalados — veja o log para as falhas."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Install failed — see log."
-msgstr ""
+msgstr "A instalação falhou — veja o log."
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8346,22 +8365,22 @@ msgstr "GitHub"
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold does not list '{0}' yet."
-msgstr ""
+msgstr "O Modhold ainda não lista “{0}”."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "The Modhold account screen is not available."
-msgstr ""
+msgstr "A tela da conta Modhold não está disponível."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "A Modhold update is already running."
-msgstr ""
+msgstr "Uma atualização do Modhold já está em andamento."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Connect your Modhold account first (Modhold ▸ Account…)."
-msgstr ""
+msgstr "Conecte sua conta Modhold primeiro (Modhold ▸ Conta…)."
 
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -8371,42 +8390,42 @@ msgstr "Não há pasta de staging de mods para este perfil."
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Updating {0} Modhold mod(s)…"
-msgstr ""
+msgstr "Atualizando {0} mod(s) do Modhold…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold: {0} — {1}"
-msgstr ""
+msgstr "Modhold: {0} — {1}"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "'{0}' isn't a Modhold mod."
-msgstr ""
+msgstr "“{0}” não é um mod do Modhold."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Fetching the files of {0}…"
-msgstr ""
+msgstr "Buscando os arquivos de {0}…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Could not load the mod: {0}"
-msgstr ""
+msgstr "Não foi possível carregar o mod: {0}"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "{0} has no downloadable files."
-msgstr ""
+msgstr "{0} não tem arquivos para baixar."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "That file is already installed. Use Reinstall Mod to put it back."
-msgstr ""
+msgstr "Esse arquivo já está instalado. Use Reinstalar mod para restaurá-lo."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "This account cannot download {0} (Pass, purchase or beta access)."
-msgstr ""
+msgstr "Esta conta não pode baixar {0} (Pass, compra ou acesso beta)."
 
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8416,57 +8435,57 @@ msgstr "Baixando {0}…"
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Modhold loadouts"
-msgstr ""
+msgstr "Loadouts do Modhold"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Another install is already running."
-msgstr ""
+msgstr "Outra instalação já está em andamento."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Fetching the loadout…"
-msgstr ""
+msgstr "Buscando o loadout…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Could not load the loadout: {0}"
-msgstr ""
+msgstr "Não foi possível carregar o loadout: {0}"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "This loadout is for another game ({0})."
-msgstr ""
+msgstr "Este loadout é para outro jogo ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr ""
+msgstr "Entre no Nexus (Nexus ▸ Login) com uma conta Premium para baixar os itens do Nexus automaticamente."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Checking the Nexus files for {0} item(s)…"
-msgstr ""
+msgstr "Verificando os arquivos do Nexus de {0} item(ns)…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Nexus Premium is needed to download the Nexus items automatically, so they are listed for you instead."
-msgstr ""
+msgstr "É preciso Nexus Premium para baixar os itens do Nexus automaticamente, então eles são listados para você."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Could not check the Nexus files ({0}); they are listed for you instead."
-msgstr ""
+msgstr "Não foi possível verificar os arquivos do Nexus ({0}); eles são listados para você."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Nothing in this loadout can be downloaded automatically."
-msgstr ""
+msgstr "Nada neste loadout pode ser baixado automaticamente."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Installing loadout: {0}"
-msgstr ""
+msgstr "Instalando loadout: {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8476,7 +8495,7 @@ msgstr "Compactar {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Unpack {0}"
-msgstr ""
+msgstr "Desempacotar {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8606,12 +8625,12 @@ msgstr "{0} de {1} mods ativados"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot assign group."
-msgstr ""
+msgstr "Nenhum perfil ativo — não é possível atribuir o grupo."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Overlap check failed — see log."
-msgstr ""
+msgstr "A verificação de sobreposição falhou — veja o log."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8621,7 +8640,7 @@ msgstr "{0}: nenhuma sobreposição de registros com outros plugins."
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} overlaps {1} plugin(s) — highlighted in list"
-msgstr ""
+msgstr "{0} se sobrepõe a {1} plugin(s) — destacados na lista"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8651,52 +8670,52 @@ msgstr "Nenhum mod foi atualizado (já estavam nessa condição ou não possuía
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Could not read this mod's Nexus metadata."
-msgstr ""
+msgstr "Não foi possível ler os metadados do Nexus deste mod."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Nexus returned no name for this mod."
-msgstr ""
+msgstr "O Nexus não retornou nenhum nome para este mod."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Fetch failed: {0}"
-msgstr ""
+msgstr "Falha ao buscar: {0}"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Log in to mod.io first: Wizard ▸ mod.io API Key ▸ Log in with email."
-msgstr ""
+msgstr "Entre no mod.io primeiro: Assistente ▸ Chave de API do mod.io ▸ Entrar com e-mail."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "mod.io API key not configured."
-msgstr ""
+msgstr "Chave de API do mod.io não configurada."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Liking {0} mod(s)…"
-msgstr ""
+msgstr "Curtindo {0} mod(s)…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Unliking {0} mod(s)…"
-msgstr ""
+msgstr "Descurtindo {0} mod(s)…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Liked {0} mod(s) on mod.io."
-msgstr ""
+msgstr "{0} mod(s) curtido(s) no mod.io."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Unliked {0} mod(s) on mod.io."
-msgstr ""
+msgstr "{0} mod(s) descurtido(s) no mod.io."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "mod.io didn't update any mods — see the log for its exact reason (already in that state, no mod.io id, or a rejected request)."
-msgstr ""
+msgstr "O mod.io não atualizou nenhum mod — veja o log para o motivo exato (já nesse estado, sem ID do mod.io ou solicitação recusada)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8731,12 +8750,12 @@ msgstr "Baixando…"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading {0} files ({1} remaining)…"
-msgstr ""
+msgstr "Baixando {0} arquivos ({1} restantes)…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Nexus Download"
-msgstr ""
+msgstr "Download do Nexus"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8756,32 +8775,32 @@ msgstr "Não há arquivos baixáveis para esse mod."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Your Nexus session expired — please log in again (Nexus ▸ Login to Nexus)."
-msgstr ""
+msgstr "Sua sessão do Nexus expirou — faça login de novo (Nexus ▸ Faça login no Nexus)."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus: couldn't update endorsement — {0}"
-msgstr ""
+msgstr "Nexus: não foi possível atualizar o apoio — {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Endorsed Mosaic Mod Manager on Nexus — thank you!"
-msgstr ""
+msgstr "Você apoiou o Mosaic Mod Manager no Nexus — obrigado!"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Endorsement removed."
-msgstr ""
+msgstr "Apoio removido."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "✅ Endorsed"
-msgstr ""
+msgstr "✅ Apoiado"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "♥ Endorse"
-msgstr ""
+msgstr "♥ Apoiar"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8796,12 +8815,12 @@ msgstr "Baixando o mod do Nexus…"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus download failed — {0}"
-msgstr ""
+msgstr "O download do Nexus falhou — {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Downloaded — no game selected; see Downloads tab."
-msgstr ""
+msgstr "Baixado — nenhum jogo selecionado; veja a aba Downloads."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8816,7 +8835,7 @@ msgstr "Coleções não são suportadas para '{0}'."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus login is unavailable in this build."
-msgstr ""
+msgstr "O login no Nexus não está disponível nesta versão."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8831,7 +8850,7 @@ msgstr "Primeiro, inicie 'Fazer login via SSO' e, em seguida, cole o código."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "The login session has ended — start 'Login via SSO' again."
-msgstr ""
+msgstr "A sessão de login terminou — inicie “Entrar via SSO” de novo."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8856,7 +8875,7 @@ msgstr "Manipulador NXM registrado."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Failed to register — xdg-mime not found?"
-msgstr ""
+msgstr "Falha ao registrar — xdg-mime não encontrado?"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8891,7 +8910,7 @@ msgstr "Nenhum jogo selecionado."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Couldn't add {0}: no active profile to save it to."
-msgstr ""
+msgstr "Não foi possível adicionar {0}: nenhum perfil ativo para salvá-lo."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -8916,12 +8935,12 @@ msgstr "Adicionar executável da pasta do jogo"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Check the executables to add to the Run menu. These run from their location in the game folder — including files deployed there by mods."
-msgstr ""
+msgstr "Marque os executáveis a adicionar ao menu Executar. Eles rodam a partir do local na pasta do jogo — incluindo arquivos implantados lá por mods."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Play failed — see log."
-msgstr ""
+msgstr "Falha ao jogar — veja o log."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -8941,7 +8960,7 @@ msgstr "+ Adicionar EXE personalizado…"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add shared tool (all games)…"
-msgstr ""
+msgstr "+ Adicionar ferramenta compartilhada (todos os jogos)…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -8966,7 +8985,7 @@ msgstr "Ordenar plugins"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Refresh Plugins"
-msgstr ""
+msgstr "Atualizar plugins"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -8976,17 +8995,17 @@ msgstr "Grupos"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Plugin Rules"
-msgstr ""
+msgstr "Regras de plugins"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Search plugins…"
-msgstr ""
+msgstr "Pesquisar plugins…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} enabled plugin(s) are missing"
-msgstr ""
+msgstr "Faltam {0} plugin(s) ativado(s)"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -8997,16 +9016,21 @@ msgid ""
 "\n"
 "The deployment is out of date (mods were renamed, moved or removed since the last Deploy). Press Deploy, then Play again."
 msgstr ""
+"O jogo iniciaria sem estes arquivos, o que normalmente termina em um crash na tela de carregamento:\n"
+"\n"
+"{0}\n"
+"\n"
+"A implantação está desatualizada (mods foram renomeados, movidos ou removidos desde a última). Clique em Implantar e depois em Jogar de novo."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Launch anyway"
-msgstr ""
+msgstr "Iniciar mesmo assim"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Couldn't switch BSA Memory Map off — see log."
-msgstr ""
+msgstr "Não foi possível desativar o BSA Memory Map — veja o log."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9015,36 +9039,39 @@ msgid ""
 "\n"
 "Switching it off (bEnabled=0 in BSAMemoryMap.ini) fixes this. The only cost is slightly slower BSA reads."
 msgstr ""
+"O BSA Memory Map (BSAMemoryMap.dll, “Faster File Copy” no LoreRim) está ativado. No Proton ele ocupa a memória ao lado do jogo que outros plugins SKSE precisam para seus hooks, então eles falham durante o carregamento com erros como “Failed to hook …” ou “no trampoline available”. O Windows não é afetado.\n"
+"\n"
+"Desativá-lo (bEnabled=0 em BSAMemoryMap.ini) resolve isso. O único custo é uma leitura de BSA um pouco mais lenta."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Switch off and launch"
-msgstr ""
+msgstr "Desativar e iniciar"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Mosaic couldn't find a bEnabled line to change. Add bEnabled=0 to the plugin's BSAMemoryMap.ini yourself."
-msgstr ""
+msgstr "O Mosaic não encontrou uma linha bEnabled para alterar. Adicione bEnabled=0 ao BSAMemoryMap.ini do plugin você mesmo."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "BSA Memory Map will break SKSE hooks"
-msgstr ""
+msgstr "O BSA Memory Map vai quebrar os hooks do SKSE"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "P:{0} / Non-ESL:{1}"
-msgstr ""
+msgstr "P:{0} / Não ESL:{1}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} plugins ({1} ESL, {2} non-ESL)"
-msgstr ""
+msgstr "{0} plugins ({1} ESL, {2} não ESL)"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot configure groups."
-msgstr ""
+msgstr "Nenhum perfil ativo — não é possível configurar os grupos."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9054,7 +9081,7 @@ msgstr "Grupos LOOT"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot configure plugin rules."
-msgstr ""
+msgstr "Nenhum perfil ativo — não é possível configurar as regras de plugins."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9074,7 +9101,7 @@ msgstr "Ciclo de Plugins"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "userlist.yaml not found — cannot flip rule."
-msgstr ""
+msgstr "userlist.yaml não encontrado — não é possível inverter a regra."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9089,17 +9116,17 @@ msgstr "Alternado: {0} agora '{1}' {2}"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} plugin(s) marked as groundcover — Deploy to apply."
-msgstr ""
+msgstr "{0} plugin(s) marcado(s) como groundcover — implante para aplicar."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} plugin(s) no longer groundcover — Deploy to apply."
-msgstr ""
+msgstr "{0} plugin(s) não são mais groundcover — implante para aplicar."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No active profile — cannot edit userlist."
-msgstr ""
+msgstr "Nenhum perfil ativo — não é possível editar a userlist."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9109,7 +9136,7 @@ msgstr "{0} plugin(s) removido(s) da userlist"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT library not available — cannot sort."
-msgstr ""
+msgstr "Biblioteca LOOT indisponível — não é possível ordenar."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9139,12 +9166,12 @@ msgstr "Executando o LOOT em {0} plugins…"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT refresh failed — see log."
-msgstr ""
+msgstr "A atualização do LOOT falhou — veja o log."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT sort failed — see log."
-msgstr ""
+msgstr "A ordenação do LOOT falhou — veja o log."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9164,17 +9191,17 @@ msgstr "A ordem de carregamento já está ordenada."
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Sorted — 1 plugin moved."
-msgstr ""
+msgstr "Ordenado — 1 plugin movido."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Sorted — {0} plugins moved."
-msgstr ""
+msgstr "Ordenado — {0} plugins movidos."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT library not available — cannot check overlap."
-msgstr ""
+msgstr "Biblioteca LOOT indisponível — não é possível verificar sobreposições."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9214,17 +9241,17 @@ msgstr "Downloads"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Nexus Collection"
-msgstr ""
+msgstr "Coleção do Nexus"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Tracking: {0} — Rev {1}"
-msgstr ""
+msgstr "Acompanhando: {0} — Rev. {1}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Tracking: {0}"
-msgstr ""
+msgstr "Acompanhando: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9234,12 +9261,12 @@ msgstr "Restaurando mods do pacote + arquivos de perfil…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Imported — {0}/{1} installed."
-msgstr ""
+msgstr "Importado — {0}/{1} instalados."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile imported — {0}/{1} mod(s)"
-msgstr ""
+msgstr "Perfil importado — {0}/{1} mod(s)"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9249,32 +9276,32 @@ msgstr "Nenhum perfil selecionado."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup failed: {0}"
-msgstr ""
+msgstr "O backup falhou: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup created."
-msgstr ""
+msgstr "Backup criado."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup now"
-msgstr ""
+msgstr "Fazer backup agora"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Optional note for this backup (leave blank to use the date)."
-msgstr ""
+msgstr "Observação opcional para este backup (deixe em branco para usar a data)."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Create backup"
-msgstr ""
+msgstr "Criar backup"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backups"
-msgstr ""
+msgstr "Backups"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9334,7 +9361,7 @@ msgstr "Pular"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "A copy/move is already in progress."
-msgstr ""
+msgstr "Uma cópia/movimentação já está em andamento."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9359,22 +9386,22 @@ msgstr "Copiando {0} mod(s) para '{1}'…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moved {0} separator(s) to '{1}'."
-msgstr ""
+msgstr "{0} separador(es) movido(s) para “{1}”."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copied {0} separator(s) to '{1}'."
-msgstr ""
+msgstr "{0} separador(es) copiado(s) para “{1}”."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "({0} already existed there and were skipped.)"
-msgstr ""
+msgstr "({0} já existiam lá e foram ignorados.)"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "All selected separator(s) already exist in '{0}'."
-msgstr ""
+msgstr "Todos os separadores selecionados já existem em “{0}”."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9389,7 +9416,7 @@ msgstr "Não foi possível ler o manifesto: {0}"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "That file doesn't look like a Mosaic manifest."
-msgstr ""
+msgstr "Esse arquivo não parece um manifesto do Mosaic."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9404,7 +9431,7 @@ msgstr "Não há nenhum perfil ativo para exportar."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "No mods with a Nexus mod + file ID to share."
-msgstr ""
+msgstr "Nenhum mod com ID de mod e de arquivo do Nexus para compartilhar."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9419,42 +9446,42 @@ msgstr "Configurações do perfil"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copy of {0}"
-msgstr ""
+msgstr "Cópia de {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicate profile"
-msgstr ""
+msgstr "Duplicar perfil"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Name for the copy of '{0}':"
-msgstr ""
+msgstr "Nome da cópia de “{0}”:"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicar"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "That name can't be used for a profile."
-msgstr ""
+msgstr "Esse nome não pode ser usado para um perfil."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "A profile named '{0}' already exists."
-msgstr ""
+msgstr "Já existe um perfil chamado “{0}”."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not duplicate the profile: {0}"
-msgstr ""
+msgstr "Não foi possível duplicar o perfil: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicated '{0}' as '{1}'."
-msgstr ""
+msgstr "“{0}” duplicado como “{1}”."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9484,7 +9511,7 @@ msgstr "Adicionar novo perfil…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Duplicate current profile…"
-msgstr ""
+msgstr "Duplicar o perfil atual…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9504,12 +9531,12 @@ msgstr "Configurações do perfil…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backup now…"
-msgstr ""
+msgstr "Fazer backup agora…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Backups…"
-msgstr ""
+msgstr "Backups…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9534,7 +9561,7 @@ msgstr "Importar código…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Create/Publish Collection…"
-msgstr ""
+msgstr "Criar/publicar coleção…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9604,12 +9631,12 @@ msgstr "{0}…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} — done."
-msgstr ""
+msgstr "{0} — concluído."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} — failed (see log)."
-msgstr ""
+msgstr "{0} — falhou (veja o log)."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9629,22 +9656,22 @@ msgstr "★ Favoritos"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "NIF Viewer…"
-msgstr ""
+msgstr "Visualizador NIF…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Browse every mesh and texture the game would load — base game and each mod — and view them in 3D."
-msgstr ""
+msgstr "Navegue por cada malha e textura que o jogo carregaria — jogo base e cada mod — e veja-as em 3D."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Character Viewer…"
-msgstr ""
+msgstr "Visualizador de personagem…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Dress a whole character on the game's skeleton: armour, clothing and hair on the base body, with the skeleton overlay."
-msgstr ""
+msgstr "Vista um personagem inteiro no esqueleto do jogo: armadura, roupas e cabelo sobre o corpo base, com o esqueleto sobreposto."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9674,7 +9701,7 @@ msgstr "Gerenciar prefixos"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Not available for a game copy"
-msgstr ""
+msgstr "Indisponível para uma cópia do jogo"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9684,6 +9711,10 @@ msgid ""
 "\n"
 "{1} changes the Steam install's game files, so it can't be used here. The game copy keeps the version it was made with."
 msgstr ""
+"Este perfil roda em sua própria cópia do jogo:\n"
+"{0}\n"
+"\n"
+"{1} altera os arquivos do jogo da instalação da Steam, então não pode ser usado aqui. A cópia mantém a versão com que foi criada."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9723,22 +9754,22 @@ msgstr "Alterar versão"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "'{0}' isn't a mod.io mod."
-msgstr ""
+msgstr "“{0}” não é um mod do mod.io."
 
 #: gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod.io API key configured — Wizard ▸ mod.io API Key."
-msgstr ""
+msgstr "Nenhuma chave de API do mod.io configurada — Assistente ▸ Chave de API do mod.io."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Could not initialise mod.io API: {0}"
-msgstr ""
+msgstr "Não foi possível inicializar a API do mod.io: {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Change Version (mod.io)"
-msgstr ""
+msgstr "Alterar versão (mod.io)"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9768,7 +9799,7 @@ msgstr "Conflitos: {0}"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "{0} game — {1}"
-msgstr ""
+msgstr "Jogo {0} — {1}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9798,32 +9829,32 @@ msgstr "Atualizando manipulador…"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Checking for updates…"
-msgstr ""
+msgstr "Procurando atualizações…"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Could not check for updates — GitHub may be unreachable."
-msgstr ""
+msgstr "Não foi possível verificar atualizações — o GitHub pode estar inacessível."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "{0} is out on GitHub, but not published to your update channel yet."
-msgstr ""
+msgstr "{0} já saiu no GitHub, mas ainda não foi publicado no seu canal de atualização."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Update available: {0}"
-msgstr ""
+msgstr "Atualização disponível: {0}"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Mosaic is up to date ({0})."
-msgstr ""
+msgstr "O Mosaic está atualizado ({0})."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Could not check for updates — the AUR may be unreachable."
-msgstr ""
+msgstr "Não foi possível verificar atualizações — o AUR pode estar inacessível."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9838,7 +9869,7 @@ msgstr "estável"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The {0} channel isn't published on the update remote yet — try again after the next {0} release."
-msgstr ""
+msgstr "O canal {0} ainda não foi publicado no servidor de atualização — tente de novo após a próxima versão {0}."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9863,12 +9894,12 @@ msgstr "Mais tarde"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change theme?"
-msgstr ""
+msgstr "Reiniciar para mudar o tema?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The theme change takes effect after a restart. Restart now?"
-msgstr ""
+msgstr "A mudança de tema entra em vigor após reiniciar. Reiniciar agora?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9902,7 +9933,7 @@ msgstr "Uma verificação de atualizações já está em andamento."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr ""
+msgstr "Entre no Nexus (Nexus ▸ Login) ou defina uma chave de API do mod.io (Assistente ▸ Chave de API do mod.io) para verificar atualizações."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9917,7 +9948,7 @@ msgstr "Verificando se há atualizações ({0})…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Update check failed — see the log."
-msgstr ""
+msgstr "A verificação de atualizações falhou — veja o log."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9932,7 +9963,7 @@ msgstr "Lista do Wabbajack {0}: a versão {1} está na galeria (você tem a {2})
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Nexus: not logged in"
-msgstr ""
+msgstr "Nexus: não conectado"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9952,7 +9983,7 @@ msgstr "Reinstalando {0} mod(s); {1} ignorado(s) (nenhum arquivo encontrado)."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstall — redownloading {0} mod(s)…"
-msgstr ""
+msgstr "Reinstalar — baixando de novo {0} mod(s)…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9962,7 +9993,7 @@ msgstr "Baixando {0} mod(s) novamente…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Premium required to redownload. Opened {0} download page(s) — they'll reinstall automatically once downloaded."
-msgstr ""
+msgstr "É preciso Premium para baixar de novo. {0} página(s) de download aberta(s) — serão reinstalados automaticamente após o download."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9972,12 +10003,12 @@ msgstr "Reinstalar"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstall: {0} mod(s) couldn't be redownloaded — see the log."
-msgstr ""
+msgstr "Reinstalar: não foi possível baixar de novo {0} mod(s) — veja o log."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Redownloaded {0} mod(s); {1} failed — see the log."
-msgstr ""
+msgstr "{0} mod(s) baixado(s) de novo; {1} falharam — veja o log."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -9992,12 +10023,12 @@ msgstr "Nenhum mod com atualização pendente para atualização rápida."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update — checking {0} mod(s)…"
-msgstr ""
+msgstr "Atualização rápida — verificando {0} mod(s)…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update — downloading {0} mod(s)…"
-msgstr ""
+msgstr "Atualização rápida — baixando {0} mod(s)…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10022,37 +10053,37 @@ msgstr "Atualização rápida: nada para atualizar."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "A mod.io Quick Update is already running."
-msgstr ""
+msgstr "Uma atualização rápida do mod.io já está em andamento."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mods with a pending mod.io update to quick-update."
-msgstr ""
+msgstr "Nenhum mod com atualização do mod.io pendente para atualizar rapidamente."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io) — checking {0} mod(s)…"
-msgstr ""
+msgstr "Atualização rápida (mod.io) — verificando {0} mod(s)…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io) — downloading {0} mod(s)…"
-msgstr ""
+msgstr "Atualização rápida (mod.io) — baixando {0} mod(s)…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io)"
-msgstr ""
+msgstr "Atualização rápida (mod.io)"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io): updated {0} mod(s)"
-msgstr ""
+msgstr "Atualização rápida (mod.io): {0} mod(s) atualizado(s)"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io): nothing to update."
-msgstr ""
+msgstr "Atualização rápida (mod.io): nada para atualizar."
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
