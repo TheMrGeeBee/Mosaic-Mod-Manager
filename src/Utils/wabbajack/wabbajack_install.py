@@ -82,6 +82,7 @@ from .wabbajack_manifest import (
     FromArchiveDirective,
     GameFileSourceState,
     InlineFileDirective,
+    ManualState,
     ModList,
     NexusState,
     PatchedFromArchiveDirective,
@@ -790,6 +791,72 @@ def download_status(modlist: ModList, used: "set[str] | None",
     return status
 
 
+def tidy_download_folders(modlist: ModList, download_dir: Path,
+                          folders: "list[Path]", log, *,
+                          cancel: "threading.Event | None" = None) -> int:
+    """Move the list's manual archives out of the user's download folders
+    into the download cache; returns how many files it handled.
+
+    Downloads is a temporary place Mosaic watches; a finished download
+    belongs in the cache. The install already moves the archives it reads as
+    it finds them (:func:`_adopt_into_cache`). This catches the rest: a
+    second copy of an archive the cache already holds (downloaded again when
+    the preflight missed the cached one), and archives the install doesn't
+    read (the preflight used to ask for the overhaul installers Fashionista
+    keeps beside its mods). Only a file whose size and hash match one of the
+    list's manual archives is touched: a byte-identical copy of the cached
+    file is deleted, anything else is moved in."""
+    wanted: "dict[int, list[Archive]]" = {}
+    for a in modlist.archives:
+        if isinstance(a.state, ManualState) and a.hash and a.size:
+            wanted.setdefault(int(a.size), []).append(a)
+    if not wanted:
+        return 0
+    try:
+        cache_key = Path(download_dir).resolve()
+    except OSError:
+        return 0
+    handled = 0
+    for folder in folders:
+        try:
+            if Path(folder).resolve() == cache_key:
+                continue
+            entries = sorted(Path(folder).iterdir())
+        except OSError:
+            continue
+        for path in entries:
+            if cancel is not None and cancel.is_set():
+                return handled
+            if path.name.startswith(".") or path.name.endswith(".part"):
+                continue
+            try:
+                if not path.is_file():
+                    continue
+                candidates = wanted.get(path.stat().st_size)
+                if not candidates:
+                    continue
+                digest = cached_hash_file(path)
+            except OSError:
+                continue
+            archive = next((a for a in candidates if hashes_match(a.hash, digest)), None)
+            if archive is None:
+                continue
+            dest = Path(download_dir) / _download_name(archive)
+            if dest.is_file() and _verified(dest, archive):
+                try:
+                    path.unlink()
+                except OSError as exc:
+                    log(f"Wabbajack: couldn't remove {path} ({exc}); the download "
+                        "cache already has the same file")
+                    continue
+                log(f"Wabbajack: removed {path}: the download cache already has "
+                    "the same file")
+            else:
+                _adopt_into_cache(path, archive, Path(download_dir), log)
+            handled += 1
+    return handled
+
+
 def _download_automatic(archive: Archive, download_dir: Path, *, nexus_downloader,
                         game_root, originals=None, cb: WabbajackInstallCallbacks,
                         cancel: threading.Event) -> "tuple[Path | None, str]":
@@ -1359,6 +1426,12 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
                          originals=runtime_swap_originals(getattr(game, "name", "")),
                          max_workers=max_downloads, cb=cb, cancel=cancel, report=report,
                          manual_folders=manual_folders, pre_resolved=manual_resolved)
+    if not cancel.is_set():
+        from .manual_downloads import download_folders
+        tidy_download_folders(
+            modlist, download_dir,
+            download_folders() if manual_folders is None else manual_folders,
+            cb.on_log, cancel=cancel)
     flush_hash_cache()
     if cancel.is_set():
         report.cancelled = True
