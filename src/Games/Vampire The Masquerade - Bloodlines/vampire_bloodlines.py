@@ -159,6 +159,14 @@ class VampireBloodlines(BaseGame):
 
     mod_auto_strip_until_required = True
 
+    @property
+    def mod_root_folder_signal_dirs(self) -> set[str]:
+        # Bin/ only exists in the install root (the Loader reads its plugins
+        # from Bin/loader); the vanilla "Vampire" data tree has none. An archive
+        # whose top level is bin/ (CaineWorld, CainePad, other Loader plugins)
+        # is a root-folder payload.
+        return {"bin"}
+
     def _routing_rules(self, profile: str | None = None) -> list[CustomRule]:
         return [
             # Loader plug-ins are read from <game root>/Bin/loader, not from the

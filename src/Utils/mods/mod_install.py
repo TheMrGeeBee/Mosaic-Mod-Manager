@@ -480,6 +480,11 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
     auto_strip = getattr(game, "mod_auto_strip_until_required", False)
     install_as_is = getattr(game, "mod_install_as_is_if_no_match", False)
     did_auto_strip = False
+    if is_root_install:
+        # A root-folder mod deploys into the game folder, not the mods folder:
+        # the data-folder layout checks below (and their Set-Prefix prompt)
+        # don't apply. E.g. a VTMB loader plugin ships bin/loader/x.vtm.
+        required = required_file_types = set()
 
     if required and not check_mod_top_level(file_list, required):
         if auto_strip:
@@ -1487,6 +1492,29 @@ def _find_existing_mod_folder(staging_root: Path, mod_name: str) -> Path | None:
     return None
 
 
+# Suffix of the sibling mod a Wabbajack/MO2 Root Builder install splits a mod's
+# game-root files into. Same value as wabbajack_install.ROOT_MOD_SUFFIX; not
+# imported from there, which would load the whole Wabbajack installer (and its
+# downloaders) into every mod install.
+_ROOT_COMPANION_SUFFIX = " - Root"
+
+
+def _root_companion_folder(staging_root: Path, mod_name: str) -> "Path | None":
+    """The ``"<mod_name> - Root"`` folder next to *mod_name*, when one exists and
+    its meta.ini flags it as a Root Folder mod; else None."""
+    folder = _find_existing_mod_folder(staging_root,
+                                       mod_name + _ROOT_COMPANION_SUFFIX)
+    if folder is None:
+        return None
+    try:
+        from Nexus.nexus_meta import read_meta
+        if read_meta(folder / "meta.ini").root_folder:
+            return folder
+    except Exception:
+        pass
+    return None
+
+
 def _make_swap_dir(staging_root: Path) -> Path:
     """Hidden scratch folder for a Replace install: the new files are staged in
     ``<swap>/new`` while the old mod folder stays in place.
@@ -1649,6 +1677,43 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                 p.cleanup()
                 return None
 
+    # Plain (non-FOMOD/BAIN/bundle) archive: is this a root-folder install?
+    # is_root_install mirrors Tk: it's THIS mod's root_folder meta flag
+    # (default False), NOT a game flag — or an archive whose whole top level is
+    # one of the game's root signal dirs. Stage from the RAW extract dir (like
+    # Tk's direct-install path), NOT the single-folder-unwrapped src_root: e.g.
+    # CET ships everything under bin/x64/, and staging from an unwrapped root
+    # would have stripped the required bin/ folder.
+    is_plain = not (p.is_fomod() or p.is_bain() or p.is_bundle())
+    is_root = False
+    stage_root = str(p.extract_dir)
+    if is_plain:
+        is_root = bool(getattr(p.prebuilt_meta, "root_folder", False)
+                       if p.prebuilt_meta is not None else False)
+        if not is_root:
+            _signal_dirs = getattr(p.game, "mod_root_folder_signal_dirs", set())
+            if _signal_dirs and detect_root_folder_signal(
+                    resolve_direct_files(stage_root), _signal_dirs):
+                is_root = True
+                log_fn("Detected a root-folder-only archive structure — "
+                       "installing as a Root Folder mod.")
+
+    # Updating a mod that a Wabbajack/MO2 Root Builder install split in two
+    # ("<mod>" with the Nexus meta + "<mod> - Root" with the game-root files):
+    # a root-layout archive replaces the "- Root" folder's files, and the new
+    # version is recorded in "<mod>"'s meta.ini. "<mod>" keeps its files.
+    meta_root: "Path | None" = None
+    if replacing is not None and is_plain and is_root:
+        companion = _root_companion_folder(staging_root, p.mod_name)
+        if companion is not None:
+            log_fn(f"Root-layout update — replacing the files in "
+                   f"'{companion.name}'; '{replacing.name}' keeps its files "
+                   f"and gets the new version.")
+            meta_root = replacing
+            replacing = dest_root = companion
+    if is_root and meta_root is None:
+        p._preserved_root_folder = True
+
     # On a Replace, build the new install in a scratch folder; dest_root goes
     # back to final_root once it's swapped in.
     final_root = dest_root
@@ -1730,23 +1795,8 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             # Non-FOMOD: build + normalise the file list to the game's expected
             # structure (strip/required-top-level/auto-strip/prefix), EXACTLY like
             # the Tk installer, then copy. This is what makes e.g. CET land under
-            # bin/x64 instead of installing verbatim. is_root_install mirrors Tk:
-            # it's THIS mod's root_folder meta flag (default False), NOT a game flag.
-            is_root = bool(getattr(p.prebuilt_meta, "root_folder", False)
-                           if p.prebuilt_meta is not None else False)
-            # Stage from the RAW extract dir (like Tk's direct-install path uses
-            # `extract_dir`), NOT the single-folder-unwrapped src_root: e.g. CET
-            # ships everything under bin/x64/, and staging from an unwrapped root
-            # would have stripped the required bin/ folder.
-            stage_root = str(p.extract_dir)
-            if not is_root:
-                _signal_dirs = getattr(p.game, "mod_root_folder_signal_dirs", set())
-                if _signal_dirs and detect_root_folder_signal(
-                        resolve_direct_files(stage_root), _signal_dirs):
-                    is_root = True
-                    log_fn("Detected a root-folder-only archive structure — "
-                           "installing as a Root Folder mod.")
-            p._preserved_root_folder = p._preserved_root_folder or is_root
+            # bin/x64 instead of installing verbatim. is_root / stage_root were
+            # worked out before the Replace setup above.
             file_list = stage_file_list(
                 p.game, stage_root, is_root_install=is_root,
                 mod_name=p.mod_name, on_need_prefix=p.on_need_prefix, log_fn=log_fn)
@@ -1781,6 +1831,11 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         return None
 
     if replacing is not None:
+        # The "- Root" folder's meta.ini (rootFolder=true) isn't in the archive.
+        old_meta = replacing / "meta.ini"
+        if meta_root is not None and old_meta.is_file() \
+                and not (dest_root / "meta.ini").exists():
+            shutil.copy2(old_meta, dest_root / "meta.ini")
         try:
             _swap_in_staged(replacing, dest_root, final_root, swap_dir)
         except OSError as exc:
@@ -1810,7 +1865,12 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         except Exception as exc:
             log_fn(f"FOMOD dep scan skipped ({exc}).")
 
-    _write_install_meta(dest_root, p.archive, p.game, log_fn,
+    if meta_root is not None:
+        others = [c.name for c in meta_root.iterdir() if c.name != "meta.ini"]
+        if others:
+            log_fn(f"'{meta_root.name}' still holds {len(others)} other "
+                   f"item(s) from the previous install; left in place.")
+    _write_install_meta(meta_root or dest_root, p.archive, p.game, log_fn,
                         prebuilt_meta=getattr(p, "prebuilt_meta", None),
                         endorsed=getattr(p, "_preserved_endorsed", False),
                         ignored_reqs=getattr(p, "_preserved_ignored_reqs", ""),
@@ -1826,7 +1886,9 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                                 profile_dir=p.profile_dir)
     _pp(0, 0, "Indexing")
     with _commit_lock:
-        _update_indexes(p.game, p.profile_dir, p.mod_name, dest_root, log_fn)
+        # dest_root is the "- Root" companion on a root-layout update (its own
+        # modlist entry; only its files changed).
+        _update_indexes(p.game, p.profile_dir, dest_root.name, dest_root, log_fn)
         _add_to_modlist(p.profile_dir, p.mod_name, log_fn,
                         preserve_position=getattr(p, "_preserve_position", False))
         _add_plugins(p.game, p.profile_dir, dest_root, log_fn)
