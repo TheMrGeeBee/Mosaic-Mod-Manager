@@ -64,7 +64,8 @@ def test_leaves_everything_else_alone(tmp_path):
     (downloads / "Mod.zip.part").write_bytes(b"the archive")        # unfinished download
     assert wi.tidy_download_folders(ModList(archives=[a, nexus]), cache, [downloads],
                                     lambda m: None) == 0
-    assert sorted(p.name for p in downloads.iterdir() if not p.name.startswith(".")) == \
+    # Nothing added either: no .mosaic_hashes.json in Downloads.
+    assert sorted(p.name for p in downloads.iterdir()) == \
         ["Mod.zip.part", "Nexus.7z", "invoice.pdf"]
     assert list(cache.iterdir()) == []
 

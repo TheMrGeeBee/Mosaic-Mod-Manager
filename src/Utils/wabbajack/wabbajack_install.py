@@ -74,7 +74,13 @@ from .downloaders import resolve_downloader
 from .downloaders.game_file_source import fetch_game_file, runtime_swap_originals
 from .downloaders.nexus_source import download_nexus
 from .wabbajack_directives import apply_directive
-from .wabbajack_hash import cached_hash_file, flush_hash_cache, hashes_match
+from .wabbajack_hash import (
+    HASH_CACHE_NAME,
+    cached_hash_file,
+    carry_hash,
+    flush_hash_cache,
+    hashes_match,
+)
 from .wabbajack_manifest import (
     Archive,
     CreateBSADirective,
@@ -638,11 +644,21 @@ def drop_built_directives(plan: InstallPlan, staging: Path) -> "list[Directive]"
 # ---------------------------------------------------------------------------
 
 
-def _verified(path: "Path | None", archive: Archive) -> bool:
+def _verified(path: "Path | None", archive: Archive, *, persist: bool = True) -> bool:
     # cached_hash_file: a download already checked on an earlier run isn't
-    # read again unless it changed (size or modification time).
+    # read again unless it changed (size or modification time). persist=False
+    # for a file outside the download cache (see cached_hash_file).
     return (path is not None and path.is_file()
-            and hashes_match(archive.hash, cached_hash_file(path)))
+            and hashes_match(archive.hash, cached_hash_file(path, persist=persist)))
+
+
+def _in_folder(path: Path, folder: Path) -> bool:
+    """Whether *path* sits directly in *folder*: the hash cache is only
+    written there (the download cache), never in the user's Downloads."""
+    try:
+        return path.parent.resolve() == Path(folder).resolve()
+    except OSError:
+        return False
 
 
 def _download_name(archive: Archive) -> str:
@@ -736,6 +752,7 @@ def _adopt_into_cache(path: Path, archive: Archive, download_dir: Path, log) -> 
             "using it where it is")
         return path if path.is_file() else dest
     log(f"Wabbajack: moved {dest.name} into the download cache")
+    carry_hash(path, dest)     # its hash was just checked: don't read it again
     return dest
 
 
@@ -835,7 +852,7 @@ def tidy_download_folders(modlist: ModList, download_dir: Path,
                 candidates = wanted.get(path.stat().st_size)
                 if not candidates:
                     continue
-                digest = cached_hash_file(path)
+                digest = cached_hash_file(path, persist=False)
             except OSError:
                 continue
             archive = next((a for a in candidates if hashes_match(a.hash, digest)), None)
@@ -854,6 +871,15 @@ def tidy_download_folders(modlist: ModList, download_dir: Path,
             else:
                 _adopt_into_cache(path, archive, Path(download_dir), log)
             handled += 1
+        # Earlier versions kept a hash cache in the download folders too; its
+        # hashes were used above, and Mosaic no longer writes one there.
+        stale = Path(folder) / HASH_CACHE_NAME
+        if stale.is_file():
+            try:
+                stale.unlink()
+                log(f"Wabbajack: removed Mosaic's old {stale}")
+            except OSError:
+                pass
     return handled
 
 
@@ -959,7 +985,8 @@ def _download_all(archives: "list[Archive]", download_dir: Path, *, nexus_downlo
             found = known.get(archive.hash)
             if found is not None:
                 found = Path(found)
-                found = found if _verified(found, archive) else None
+                found = found if _verified(
+                    found, archive, persist=_in_folder(found, download_dir)) else None
             if found is None:
                 found = find_downloaded(archive, folders)
             if found is not None:
@@ -983,7 +1010,8 @@ def _download_all(archives: "list[Archive]", download_dir: Path, *, nexus_downlo
         if cb.request_manual_download is not None:
             cb.on_log(f"Wabbajack: {archive.name} needs a manual download ({why})")
             path = cb.request_manual_download(archive, why)
-        if path is not None and _verified(Path(path), archive):
+        if path is not None and _verified(
+                Path(path), archive, persist=_in_folder(Path(path), download_dir)):
             have[archive.hash] = _adopt_into_cache(
                 Path(path), archive, download_dir, cb.on_log)
             # As above: re-report so a hand-downloaded archive's bytes count.

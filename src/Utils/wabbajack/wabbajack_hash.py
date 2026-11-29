@@ -91,9 +91,14 @@ def _load_cache(folder: Path) -> dict:
     return cache
 
 
-def cached_hash_file(path: "str | Path") -> str:
+def cached_hash_file(path: "str | Path", *, persist: bool = True) -> str:
     """:func:`hash_file`, remembered in the file's folder by name, size and
-    modification time (see ``HASH_CACHE_NAME``)."""
+    modification time (see ``HASH_CACHE_NAME``).
+
+    ``persist=False`` remembers it for this run only and never writes the
+    folder's ``HASH_CACHE_NAME``: for files in the user's Downloads, a
+    temporary folder Mosaic only watches, where a Mosaic file doesn't belong.
+    A hash file already there is still read."""
     path = Path(path)
     st = path.stat()
     stamp = [st.st_size, st.st_mtime_ns]
@@ -105,10 +110,32 @@ def cached_hash_file(path: "str | Path") -> str:
     digest = hash_file(path)
     with _hash_cache_lock:
         _load_cache(folder)[path.name] = stamp + [digest]
-        _dirty.add(str(folder))
-        if time.monotonic() - _last_save.get(str(folder), 0.0) > 5:
-            _save(folder)
+        if persist:
+            _dirty.add(str(folder))
+            if time.monotonic() - _last_save.get(str(folder), 0.0) > 5:
+                _save(folder)
     return digest
+
+
+def carry_hash(old: "str | Path", new: "str | Path") -> None:
+    """After moving a file from *old* to *new*, remember its hash for *new*
+    (persisted in *new*'s folder) if one was known for *old*, so the moved
+    file isn't read again. Does nothing when *old*'s hash isn't known or the
+    sizes differ."""
+    old, new = Path(old), Path(new)
+    with _hash_cache_lock:
+        entry = _hash_caches.get(str(old.parent), {}).get(old.name)
+    if not (isinstance(entry, list) and len(entry) == 3):
+        return
+    try:
+        st = new.stat()
+    except OSError:
+        return
+    if st.st_size != entry[0]:
+        return
+    with _hash_cache_lock:
+        _load_cache(new.parent)[new.name] = [st.st_size, st.st_mtime_ns, entry[2]]
+        _dirty.add(str(new.parent))
 
 
 _dirty: "set[str]" = set()
