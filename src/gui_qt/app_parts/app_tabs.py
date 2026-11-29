@@ -185,7 +185,6 @@ class MainWindow:
             on_done=self._finish_onboarding,
             already_logged_in=self._ensure_nexus_api() is not None,
             on_language_change=self._apply_language,
-            on_sync_languages=self._sync_languages_now,
         )
         self._onboarding_view = view
         # ANY dismissal (Skip, Add-Game, tab X, detach-close) tears the view

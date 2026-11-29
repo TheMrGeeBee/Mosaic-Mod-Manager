@@ -9888,16 +9888,6 @@ msgstr "Zmiana języka zacznie obowiązywać po ponownym uruchomieniu. Czy chces
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "Syncing language files…"
-msgstr "Synchronizacja plików językowych…"
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
-msgid "Language files updated — restart to apply."
-msgstr ""
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
 msgid ""
 "Could not read the changelog:\n"
 "{0}"
@@ -12777,11 +12767,6 @@ msgstr "Język:"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
-msgid "Sync language files"
-msgstr "Synchronizacja plików językowych"
-
-#: gui_qt/views/onboarding_view.py
-msgctxt "OnboardingView"
 msgid "Connect to Nexus Mods"
 msgstr "Połącz się z serwisem Nexus Mods"
 
@@ -15397,11 +15382,6 @@ msgstr "Interfejs użytkownika"
 msgctxt "SettingsView"
 msgid "Language"
 msgstr "Język"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
-msgid "Sync language files"
-msgstr "Synchronizacja plików językowych"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"

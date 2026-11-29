@@ -345,8 +345,6 @@ class MainWindow(
     _handlers_synced = Signal()
     # Manual force-update of one repo handler → UI thread: (game name, status).
     _handler_force_updated = Signal(str, str)
-    # Language (.qm) background sync worker → UI thread (translations updated).
-    _languages_synced = Signal()
     # Flatpak 32-bit extension repair worker → UI thread (install succeeded?).
     _i386_repair_done = Signal(bool)
     # NXM link received from a second instance via the IPC socket (fires on a
@@ -661,7 +659,6 @@ class MainWindow(
         # immediately because the gh_cache is wiped when the app version changes.
         self._handlers_synced.connect(self._on_handlers_synced)
         self._handler_force_updated.connect(self._on_handler_force_updated)
-        self._languages_synced.connect(self._on_languages_synced)
         try:
             from Utils.gh_cache import clear_if_version_changed
             clear_if_version_changed(_mm_version)

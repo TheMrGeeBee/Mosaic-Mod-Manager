@@ -274,19 +274,14 @@ class SettingsView(QWidget):
         # grouped together with a single shared restart note beneath them; the
         # Hide BSA conflicts toggle (which applies live) sits below that.
         g = self._section(self.tr("User Interface"))
-        # Language row: combo + a "Sync language files" button that pulls the
-        # latest translations from the Resources branch on demand.
+        # Language row: the translations ship with the app (src/translations).
         row = self._next_row(g)
         g.addWidget(QLabel(self.tr("Language")), row, 0)
         self._lang_combo = QComboBox()
         no_wheel(self._lang_combo)
-        self._lang_sync_btn = QPushButton(self.tr("Sync language files"))
-        self._lang_sync_btn.setCursor(Qt.PointingHandCursor)
-        self._lang_sync_btn.clicked.connect(self._on_sync_languages)
         lang_wrap = QHBoxLayout()
         lang_wrap.setContentsMargins(0, 0, 0, 0)
         lang_wrap.addWidget(self._lang_combo)
-        lang_wrap.addWidget(self._lang_sync_btn)
         lang_wrap.addStretch(1)
         lang_holder = QWidget(); lang_holder.setLayout(lang_wrap)
         g.addWidget(lang_holder, row, 1)
@@ -504,20 +499,6 @@ class SettingsView(QWidget):
         scale / theme) so the new translator applies on a fresh launch."""
         self._safe_save(uc.save_language, code)
         self._prompt_restart("language")
-
-    def refresh_language_options(self):
-        """Called when a background sync adds new .qm files — refresh the picker
-        so newly-downloaded languages appear without reopening Settings."""
-        self._populate_language_combo()
-
-    def _on_sync_languages(self):
-        """Manually pull the latest translations from the Resources branch. The
-        worker fires the window's _languages_synced signal (→ refresh + toast)
-        just like the automatic startup sync."""
-        try:
-            self._window._sync_languages_now()
-        except Exception:
-            pass
 
     def _build_clear_fomod_selections(self, g):
         """Row for forgetting every saved FOMOD selection for this game.

@@ -47,20 +47,14 @@ class MainWindow:
     def _start_gh_sync(self):
         """Kick off background sync of custom handlers + Qt plugins from GitHub."""
         from gui_qt.safe_emit import safe_emit
-        from Utils.gh_sync import (
-            sync_custom_handlers,
-            sync_languages,
-            sync_plugins,
-        )
+        from Utils.gh_sync import sync_custom_handlers, sync_plugins
         # Handler downloads land on a worker thread; marshal the "refresh games"
         # signal to the UI thread. Plugin sync only touches the plugin cache
         # (discover_plugins) and picks up on the next tools-menu open — no UI
-        # refresh needed here.
+        # refresh needed here. (UI translations ship with the app: see
+        # src/translations/README.md.)
         sync_custom_handlers(on_changed=lambda: safe_emit(self._handlers_synced))
         sync_plugins()
-        # UI translations (.qm) → config languages/ folder. New/updated ones
-        # apply on next launch (Qt can't hot-swap installed translators safely).
-        sync_languages(on_changed=lambda: safe_emit(self._languages_synced))
 
     def _check_for_app_update(self, force_downgrade_prompt: bool = False,
                               force_fresh: bool = False, manual: bool = False):
@@ -333,18 +327,6 @@ class MainWindow:
             # If the overlay can't show for any reason, fall back to restarting.
             self._request_restart()
 
-    def _sync_languages_now(self):
-        """Manual language sync (from onboarding / Settings): force a fetch from
-        the Resources branch, then refresh pickers via _languages_synced."""
-        from gui_qt.safe_emit import safe_emit
-        from Utils.gh_sync import sync_languages
-        try:
-            self._notify(self.tr("Syncing language files…"), "info")
-        except Exception:
-            pass
-        sync_languages(
-            on_changed=lambda: safe_emit(self._languages_synced), force=True)
-
     def _on_handlers_synced(self):
         """A background handler sync wrote new .json files — reload the registry
         so an open Add-Game picker (and the game selector) sees them, and pull
@@ -364,27 +346,6 @@ class MainWindow:
                 pass
         # Now that the definitions are on disk, download their banner images.
         self._download_custom_game_images(view)
-
-    def _on_languages_synced(self):
-        """A background/manual language sync wrote new/updated .qm files into the
-        config languages/ folder. Refresh any open language picker (Settings tab
-        or the onboarding page) so newly-available languages show up; the active
-        language only fully changes on restart."""
-        for view in (
-            (self._tabs._keys.get("settings")
-             if hasattr(self._tabs, "_keys") else None),
-            getattr(self, "_onboarding_view", None),
-        ):
-            try:
-                if view is not None and hasattr(view, "refresh_language_options"):
-                    view.refresh_language_options()
-            except Exception:
-                pass
-        try:
-            self._notify(
-                self.tr("Language files updated — restart to apply."), "info")
-        except Exception:
-            pass
 
     def _find_changelog_file(self):
         """Locate the bundled Changelog.txt across the from-source and

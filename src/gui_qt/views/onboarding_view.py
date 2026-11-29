@@ -76,17 +76,14 @@ class OnboardingView(QWidget):
         on_done: Optional[Callable] = None,
         already_logged_in: bool = False,
         on_language_change: Optional[Callable] = None,
-        on_sync_languages: Optional[Callable] = None,
         parent=None,
     ):
         super().__init__(parent)
         self._on_login = on_login or (lambda: None)
         self._on_add_game = on_add_game or (lambda: None)
         self._on_done = on_done or (lambda: None)
-        # on_language_change(code) — app re-installs translators + retranslates;
-        # on_sync_languages() — app pulls latest .qm from Resources.
+        # on_language_change(code) — app re-installs translators + retranslates.
         self._on_language_change = on_language_change or (lambda _c: None)
-        self._on_sync_languages = on_sync_languages or (lambda: None)
         self._already_logged_in = already_logged_in
         self._logged_in = already_logged_in
         self._lang_combo: QComboBox | None = None
@@ -223,7 +220,7 @@ class OnboardingView(QWidget):
         v.addWidget(body)
         v.addSpacing(20)
 
-        # Language picker + sync — so users can switch language before going on.
+        # Language picker — so users can switch language before going on.
         lang_row = QHBoxLayout()
         lang_row.setContentsMargins(0, 0, 0, 0)
         lang_row.addStretch(1)
@@ -235,11 +232,6 @@ class OnboardingView(QWidget):
         self._populate_language_combo()
         self._lang_combo.currentIndexChanged.connect(self._on_lang_selected)
         lang_row.addWidget(self._lang_combo)
-        self._lang_sync_btn = QPushButton(self.tr("Sync language files"))
-        self._lang_sync_btn.setCursor(Qt.PointingHandCursor)
-        self._lang_sync_btn.setStyleSheet(self._neutral_btn_qss())
-        self._lang_sync_btn.clicked.connect(lambda: self._on_sync_languages())
-        lang_row.addWidget(self._lang_sync_btn)
         lang_row.addStretch(1)
         lang_holder = QWidget(); lang_holder.setLayout(lang_row)
         v.addWidget(lang_holder)
@@ -272,10 +264,6 @@ class OnboardingView(QWidget):
         code = self._lang_combo.itemData(idx) or ""
         uc.save_language(code)
         self._on_language_change(code)
-
-    def refresh_language_options(self):
-        """A background/manual sync added .qm files — refresh the picker."""
-        self._populate_language_combo()
 
     # -------------------------------------------------------------- page 1 nexus
     def _build_page_nexus(self) -> QWidget:

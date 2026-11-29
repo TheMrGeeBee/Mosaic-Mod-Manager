@@ -10,9 +10,9 @@ Translation files are looked for in TWO locations:
 
 1. ``~/.config/MosaicModManager/languages/`` — the user config folder, where
    a user can drop their own ``mosaic_<code>.qm`` to add or override a
-   language WITHOUT an app update. Amethyst's translations synced from its
-   Resources branch (``Utils.gh_sync.sync_languages``) also land here, named
-   ``amethyst_<code>.qm``.
+   language WITHOUT an app update. Older Mosaic versions downloaded
+   Amethyst's translations here as ``amethyst_<code>.qm``; they're no longer
+   downloaded, and Mosaic's own files win over any still there.
 2. The built-in ``translations/`` folder — Mosaic's own languages (English is
    the source language and needs no file).
 
@@ -61,9 +61,10 @@ def _qm_search_dirs() -> list[Path]:
     return dirs
 
 # Compiled-translation filenames look like "mosaic_<code>.qm". The pre-rename
-# "amethyst_<code>.qm" prefix is still recognized everywhere below — that's
-# what Utils.gh_sync.sync_languages downloads from the (unrenamed) Resources
-# branch, and any translation a user already dropped in by hand.
+# "amethyst_<code>.qm" prefix is still recognized everywhere below — older
+# Mosaic versions downloaded those from Amethyst's Resources branch, and a
+# user may have dropped one in by hand; it's only used for a language Mosaic
+# doesn't ship itself.
 _QM_PREFIX = "mosaic_"
 _LEGACY_QM_PREFIX = "amethyst_"
 _QM_SUFFIX = ".qm"

@@ -9888,16 +9888,6 @@ msgstr "De taalwijziging wordt pas van kracht na een herstart. Nu herstarten?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "Syncing language files…"
-msgstr "Taalbestanden worden gesynchroniseerd…"
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
-msgid "Language files updated — restart to apply."
-msgstr ""
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
 msgid ""
 "Could not read the changelog:\n"
 "{0}"
@@ -12780,11 +12770,6 @@ msgstr "Taal:"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
-msgid "Sync language files"
-msgstr "Taalbestanden synchroniseren"
-
-#: gui_qt/views/onboarding_view.py
-msgctxt "OnboardingView"
 msgid "Connect to Nexus Mods"
 msgstr "Maak verbinding met Nexus Mods"
 
@@ -15400,11 +15385,6 @@ msgstr "Gebruikersinterface"
 msgctxt "SettingsView"
 msgid "Language"
 msgstr "Taal"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
-msgid "Sync language files"
-msgstr "Taalbestanden synchroniseren"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
