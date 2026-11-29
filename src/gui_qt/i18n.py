@@ -1,34 +1,24 @@
 """UI translation loading (Qt native i18n).
 
-The app uses Qt's own translation system rather than gettext: user-facing
-strings are wrapped in ``self.tr("...")`` (or ``QCoreApplication.translate``),
-extracted with ``pyside6-lupdate`` into ``translations/mosaic_<code>.ts``,
-translated (Qt Linguist or any XML editor), then compiled to ``.qm`` with
-``pyside6-lrelease``.
+The app uses Qt's own translation system: user-facing strings are wrapped in
+``self.tr("...")`` (or ``QCoreApplication.translate``) and looked up in a
+compiled ``.qm`` file. Mosaic's translations are gettext ``.po`` files in the
+built-in ``translations/`` folder, one per language, compiled to
+``mosaic_<code>.qm`` by ``tools/i18n.py`` (see ``translations/README.md``).
 
-Mosaic's own strings: the languages synced from Resources are Amethyst's and
-can't contain the strings Mosaic added since. Those ship as an *overlay* per
-language, ``translations/mosaic-overlay_<code>.qm``, holding only what the
-Amethyst file lacks; it's installed after the main file, so Qt looks in it
-first. ``tools/i18n_overlay.py`` extracts the strings, finds the ones the
-Amethyst files miss and rebuilds the overlays (see its docstring). The
-``mosaic-`` prefix (not ``mosaic_``) keeps an overlay out of the language
-picker.
+Translation files are looked for in TWO locations:
 
-Translation files are loaded from TWO locations, config-folder-wins:
+1. ``~/.config/MosaicModManager/languages/`` — the user config folder, where
+   a user can drop their own ``mosaic_<code>.qm`` to add or override a
+   language WITHOUT an app update. Amethyst's translations synced from its
+   Resources branch (``Utils.gh_sync.sync_languages``) also land here, named
+   ``amethyst_<code>.qm``.
+2. The built-in ``translations/`` folder — Mosaic's own languages (English is
+   the source language and needs no file).
 
-1. ``~/.config/MosaicModManager/languages/`` — the user config folder. This
-   is where translations synced from the (still ChrisDKN-hosted, pre-rename)
-   Resources branch (see ``Utils.gh_sync.sync_languages``) land, and where a
-   user can drop their own ``mosaic_<code>.qm`` to add or override a language
-   WITHOUT an app update. Files synced from Resources still arrive named
-   ``amethyst_<code>.qm`` (that content hasn't moved/renamed) — both prefixes
-   are recognized everywhere in this module, mosaic_ taking priority.
-2. The built-in ``translations/`` source folder — ships English (the source
-   language needs no file) and any languages bundled with the app.
-
-When a language exists in both, the config-folder copy wins, so fixes shipped
-via Resources take effect without a full app release.
+A ``mosaic_<code>.qm`` in either folder wins over any ``amethyst_<code>.qm``
+(config folder first); an Amethyst file is only used for a language Mosaic
+doesn't ship.
 
 At startup :func:`install_translators` picks the language from ``mosaic.ini``
 (``[ui] language``; empty = follow the system locale), loads our ``.qm`` plus
@@ -77,8 +67,6 @@ def _qm_search_dirs() -> list[Path]:
 _QM_PREFIX = "mosaic_"
 _LEGACY_QM_PREFIX = "amethyst_"
 _QM_SUFFIX = ".qm"
-# Mosaic's own strings on top of a language's main file (see the module doc).
-OVERLAY_PREFIX = "mosaic-overlay_"
 
 # Display names for codes QLocale can't name nicely (or where we want an
 # override). QLocale.nativeLanguageName() handles the common cases; this is a
@@ -182,26 +170,18 @@ def install_translators(app, code: str) -> list[QTranslator]:
 
     # English (or a resolved "en") is our source language — nothing to load.
     if lang and lang != "en":
-        # Try each search dir in priority order (config folder first), mosaic_
-        # prefix before the legacy amethyst_ one, and use the first hit.
+        # Mosaic's own mosaic_<code>.qm wherever it is (config folder first),
+        # before any of Amethyst's amethyst_<code>.qm; the first hit is used.
         app_tr = QTranslator(app)
         loaded = False
-        for d in _qm_search_dirs():
-            for prefix in (_QM_PREFIX, _LEGACY_QM_PREFIX):
+        for prefix in (_QM_PREFIX, _LEGACY_QM_PREFIX):
+            for d in _qm_search_dirs():
                 if app_tr.load(f"{prefix}{lang}", str(d)):
                     app.installTranslator(app_tr)
                     installed.append(app_tr)
                     loaded = True
                     break
             if loaded:
-                break
-
-        # Mosaic's own strings, installed last so Qt looks here first.
-        overlay = QTranslator(app)
-        for d in _qm_search_dirs():
-            if overlay.load(f"{OVERLAY_PREFIX}{lang}", str(d)):
-                app.installTranslator(overlay)
-                installed.append(overlay)
                 break
 
         # Qt's own strings (dialog buttons, etc.). Shipped with PySide6.

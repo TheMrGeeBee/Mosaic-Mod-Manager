@@ -20,7 +20,9 @@ release/
 decky/
 .mcp.json
 **/__pycache__/
-/tools
+/tools/*
+# The translation tool is part of the project (see src/translations/README.md).
+!/tools/i18n.py
 MosaicModManager-AppImage/
 *.AppImage.zsync
 src/appimage/dist/

@@ -18,6 +18,16 @@ under the same terms as the original.
 
 Thank you to ChrisDKN and everyone who contributed to the original Amethyst Mod Manager for the foundation this project was built on.
 
+## Translations
+
+The UI translations in `src/translations/*.po` (Czech, German, Spanish,
+French, Italian, Japanese, Dutch, Polish, Portuguese, Brazilian Portuguese,
+Russian and Chinese) started as an import of Amethyst Mod Manager's
+translations from its `Resources` branch (`Localisation/amethyst_<code>.qm`,
+GPL-3.0), taken on 2026-11-29 for every string Mosaic still shares with it.
+Thank you to their translators. Strings Mosaic added since, and fixes to a
+few imported entries with broken placeholders, are Mosaic's own.
+
 ## Third-party data
 
 - **Fallout 4 1.10.163 Steam depot manifests**

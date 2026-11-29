@@ -89,7 +89,9 @@ def arm_nexus_auto_fetch(*, api, url: str, file_id: int, keywords: list[str],
     game_domain, mod_id = parsed
     from Utils.downloads.mpi_auto_fetch import start_auto_fetch
     from Utils.wizard_support.wizard_archives import find_archive, get_downloads_dir
-    tr = QCoreApplication.translate
+    # QCoreApplication.translate is spelled out at each call below: lupdate
+    # reads an aliased tr(a, b) as tr(source, disambiguation) and files the
+    # context name as the text to translate.
     last_pct = [-1]
     armed_at = time.time()
 
@@ -115,18 +117,18 @@ def arm_nexus_auto_fetch(*, api, url: str, file_id: int, keywords: list[str],
         if pct == last_pct[0]:
             return
         last_pct[0] = pct
-        status_cb(tr("WizardViewBase",
+        status_cb(QCoreApplication.translate("WizardViewBase",
                      "Downloading {0} from Nexus… {1}%").format(label, pct), "")
 
     def _started():
         gate_cb(False)
-        status_cb(tr("WizardViewBase",
+        status_cb(QCoreApplication.translate("WizardViewBase",
                      "Premium account — downloading {0} from Nexus…")
                   .format(label), "")
 
     def _waiting():
         gate_cb(True)
-        status_cb(tr("WizardViewBase",
+        status_cb(QCoreApplication.translate("WizardViewBase",
                      "The archive is picked up automatically once the "
                      "download finishes."), "")
 
