@@ -149,6 +149,10 @@ class WabbajackController(QObject):
         # are handed to the install so it doesn't re-hash every candidate in
         # the download folders to find what the queue already located.
         self._manual_found: "dict[str, Path]" = {}
+        # Hashes of the archives the install of the open list reads (None =
+        # all): files it never builds don't ask for their downloads.
+        self._used_archives: "set[str] | None" = None
+        self._parsed_used = None   # (modlist, used) from the parse worker
         self._picked.connect(self._on_picked)
         self._parsed.connect(self._on_parsed)
         self._status.connect(lambda t: self._overlay and self._overlay.set_status(t))
@@ -247,11 +251,15 @@ class WabbajackController(QObject):
             return
         path = Path(picked)
         self._win._notify(self.tr("Reading {0}…").format(path.name), "info")
+        game = self._win._gs.game
 
         def _worker():
             from Utils.wabbajack.wabbajack_file import WabbajackFileError, read_modlist
             try:
-                safe_emit(self._parsed, path, read_modlist(path), None)
+                modlist = read_modlist(path)
+                # Worked out here, off the UI thread; _on_parsed picks it up.
+                self._parsed_used = (modlist, self._archives_used(modlist, game))
+                safe_emit(self._parsed, path, modlist, None)
             except WabbajackFileError as exc:
                 safe_emit(self._parsed, path, None, str(exc))
             except Exception as exc:
@@ -284,6 +292,7 @@ class WabbajackController(QObject):
             originals=runtime_swap_originals(game.name),
             loverslab_logged_in=bool(loverslab_auth.load_session()),
             manual_resolved=len(self._manual_found),
+            used=self._used_archives,
             manual_skipped=(self._view.manual_skipped()
                             if self._view is not None else 0))
 
@@ -299,6 +308,10 @@ class WabbajackController(QObject):
             self._win._tabs.close_tab(key)
         self._path, self._modlist = path, modlist
         self._manual_found.clear()
+        pre = getattr(self, "_parsed_used", None)
+        self._parsed_used = None
+        self._used_archives = (pre[1] if pre is not None and pre[0] is modlist
+                               else self._archives_used(modlist, self._win._gs.game))
         from Utils.wabbajack.wabbajack_install import profile_choices
         repairable = self._repair_targets()
         self._view = WabbajackImportView(
@@ -309,9 +322,50 @@ class WabbajackController(QObject):
             on_verify=self._start_verify,
             on_install=self._start_install, on_login=self._login_from_view,
             on_manual=self._manual_from_view,
-            on_manual_changed=self._manual_changed_from_view)
+            on_manual_changed=self._manual_changed_from_view,
+            download_cache=self._download_cache_dir(),
+            used_archives=self._used_archives)
         self._win._tabs.open_tab(
             self._view, self.tr("Wabbajack: {0}").format(modlist.name or path.stem), key=key)
+
+    def _archives_used(self, modlist, game) -> "set[str] | None":
+        """The archives an install of *modlist* reads (see
+        wabbajack_install.archives_used), or None to count them all. Runs
+        on the parse worker (about 2 s on a 1000-archive list), so it logs
+        through the _log signal and decides the game copy without
+        _stock_game_dest, which writes to the log widget directly."""
+        if game is None:
+            return None
+        try:
+            from Utils.wabbajack.wabbajack_install import archives_used
+            from Utils.wabbajack.wabbajack_stock_game import (
+                game_stock_dir,
+                stock_game_destination,
+            )
+            build = False
+            if (getattr(game, "supports_game_copy", False)
+                    and game_stock_dir(modlist, game) is not None):
+                try:
+                    build = stock_game_destination(game, modlist) is not None
+                except Exception:
+                    build = False
+            return archives_used(modlist, game, build_stock=build)
+        except Exception as exc:
+            safe_emit(self._log, f"Wabbajack: couldn't work out which archives the "
+                                 f"install uses ({exc}); counting all of them")
+            return None
+
+    def _download_cache_dir(self) -> "Path | None":
+        """The active game's download cache, where the install keeps its
+        archives (the same folder _install_worker passes as download_dir)."""
+        game = self._win._gs.game
+        if game is None:
+            return None
+        try:
+            from Utils.config_paths import get_download_cache_dir_for_game
+            return get_download_cache_dir_for_game(game.name)
+        except Exception:
+            return None
 
     def _manual_from_view(self, archive_hash, path) -> None:
         """A manual archive turned up in the user's downloads (or was picked by

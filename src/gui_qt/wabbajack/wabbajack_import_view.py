@@ -55,7 +55,8 @@ def source_breakdown(modlist: ModList) -> str:
 class WabbajackImportView(QWidget):
     def __init__(self, modlist: ModList, checks, *, on_install, on_login,
                  profiles=(), repair_profiles=(), preselect=(), on_repair=None,
-                 on_verify=None, on_manual=None, on_manual_changed=None, parent=None):
+                 on_verify=None, on_manual=None, on_manual_changed=None,
+                 download_cache=None, used_archives=None, parent=None):
         """``on_install(profiles)`` gets the ticked profile names, or ``[]``
         when the modlist has at most one profile (``profiles``).
         ``repair_profiles`` names existing Mosaic profiles installed from this
@@ -68,6 +69,11 @@ class WabbajackImportView(QWidget):
         self._modlist = modlist
         self._on_manual = on_manual
         self._on_manual_changed = on_manual_changed
+        # The game's download cache, where an earlier install keeps the manual
+        # archives it found (see ManualDownloadQueue).
+        self._download_cache = download_cache
+        # Hashes of the archives the install reads (None = all of them).
+        self._used_archives = used_archives
         # Built on first use and kept alive across set_checks() rebuilds: it
         # owns a running folder watch and a hash cache worth keeping.
         self._manual_pane = None
@@ -232,7 +238,9 @@ class WabbajackImportView(QWidget):
         """
         if self._manual_pane is not None:
             return self._manual_pane
-        archives = [a for a in self._modlist.archives if type(a.state) is ManualState]
+        used = self._used_archives
+        archives = [a for a in self._modlist.archives if type(a.state) is ManualState
+                    and (used is None or a.hash in used)]
         if not archives:
             return None
         from gui_qt.wabbajack.manual_download_queue import ManualDownloadQueue
@@ -240,7 +248,8 @@ class WabbajackImportView(QWidget):
             archives,
             on_resolved=(lambda h, p: self._on_manual(h, p)) if self._on_manual else None,
             on_changed=(lambda: self._on_manual_changed()) if self._on_manual_changed
-            else None)
+            else None,
+            cache_dir=self._download_cache)
         return self._manual_pane
 
     def manual_skipped(self) -> int:

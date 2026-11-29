@@ -86,7 +86,10 @@ class ManualDownloadQueue(QWidget):
     _found = Signal(object)      # {hash: Path} from a worker scan
     _verified = Signal(object)   # (archive, Path | None) from a hand-picked file
 
-    def __init__(self, archives, *, on_resolved=None, on_changed=None, parent=None):
+    def __init__(self, archives, *, on_resolved=None, on_changed=None,
+                 cache_dir=None, parent=None):
+        """*cache_dir* is the game's download cache: archives an earlier
+        install already moved there count as downloaded."""
         super().__init__(parent)
         from Utils.ui_config import WJ_TABS_AT_ONCE_MAX, load_wabbajack_manual_settings
         from Utils.wabbajack.manual_downloads import (
@@ -108,7 +111,9 @@ class ManualDownloadQueue(QWidget):
         self._rows: "dict[str, QLabel]" = {}
 
         self._folders = [Path(f) for f in download_folders()]
-        self._finder = MultiDownloadFinder(self._archives, self._folders)
+        self._cache_dir = Path(cache_dir) if cache_dir else None
+        self._finder = MultiDownloadFinder(self._archives, self._folders,
+                                           cache_dir=self._cache_dir)
 
         settings = load_wabbajack_manual_settings()
         self._tabs_max = WJ_TABS_AT_ONCE_MAX
@@ -231,7 +236,7 @@ class ManualDownloadQueue(QWidget):
         self._timer = QTimer(self)
         self._timer.setInterval(SCAN_MS)
         self._timer.timeout.connect(self._scan)
-        if self._folders and self._archives:
+        if (self._folders or self._cache_dir) and self._archives:
             self._timer.start()
             # Catch files already downloaded before the pane opened, without
             # waiting out the first interval.

@@ -218,6 +218,26 @@ class InstallPlan:
                 and d.archive_hash_path}
 
 
+def archives_used(modlist: ModList, game, *, build_stock: bool = False) -> "set[str]":
+    """Hashes of the archives an install of any of the modlist's profiles
+    reads: those behind the directives it builds (``plan.archive_hashes``).
+
+    Files outside mods/, the profiles and the game folder are never built
+    (``plan.unplaced``), so their archives are never fetched. "Fashionista -
+    Steam" keeps the overhauls' own installers in an MO2 ``Overhauls/``
+    folder: 12 manual downloads, several GB, that the install doesn't use.
+    *build_stock* says whether the list's own game folder is built as a game
+    copy, as the install is told. Covers every profile (the user picks later),
+    so it can name a few archives the chosen one skips, never too few."""
+    from .wabbajack_stock_game import game_stock_dir, partial_stock_dirs
+    choices = profile_choices(modlist)
+    plan = classify_directives(
+        modlist, choices or None,
+        stock_dir=game_stock_dir(modlist, game) if build_stock else None,
+        root_dirs=partial_stock_dirs(modlist, game))
+    return plan.archive_hashes()
+
+
 class ProfileChoiceRequired(ValueError):
     """The modlist ships several MO2 profiles and none was chosen."""
 

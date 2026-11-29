@@ -141,7 +141,8 @@ def _is_loverslab_url(url: str) -> bool:
 def check_sources(modlist: ModList, *, nexus_premium: bool,
                   loverslab_logged_in: bool,
                   manual_resolved: int = 0,
-                  manual_skipped: int = 0) -> "list[Check]":
+                  manual_skipped: int = 0,
+                  used: "set[str] | None" = None) -> "list[Check]":
     """``manual_resolved`` is how many manual archives are already sitting in
     the user's download folders -- counted by the queue pane, which hashes
     incrementally, not here: hashing 77 archives inline would stall the
@@ -149,11 +150,16 @@ def check_sources(modlist: ModList, *, nexus_premium: bool,
 
     ``manual_skipped`` is how many the user explicitly gave up on. Outstanding
     manual archives block the install, so a skip has to count as an answer or
-    one dead download page would block it for good."""
-    by_kind: Counter = Counter(type(a.state) for a in modlist.archives)
+    one dead download page would block it for good.
+
+    ``used`` (``wabbajack_install.archives_used``) limits the counts to the
+    archives the install reads; None counts every archive in the list."""
+    archives = [a for a in modlist.archives if used is None or a.hash in used]
+    by_kind: Counter = Counter(type(a.state) for a in archives)
     checks: "list[Check]" = []
     if by_kind[UnknownState]:
-        names = sorted({a.state.type_name.split(",")[0] for a in modlist.unsupported_archives})
+        names = sorted({a.state.type_name.split(",")[0] for a in archives
+                        if isinstance(a.state, UnknownState)})
         checks.append(Check(
             "sources", False, "Some downloads come from sources Mosaic doesn't recognise",
             f"{_plural(by_kind[UnknownState], 'archive')} ({', '.join(names)})."))
@@ -194,7 +200,7 @@ def check_sources(modlist: ModList, *, nexus_premium: bool,
             "Nexus Premium each one needs a click on the Nexus website.",
             blocking=False))
     ll = by_kind[LoversLabState] + sum(
-        1 for a in modlist.archives
+        1 for a in archives
         if isinstance(a.state, ManualState) and _is_loverslab_url(a.state.url))
     if ll and not loverslab_logged_in:
         checks.append(Check(
@@ -357,6 +363,7 @@ def run_preflight(modlist: ModList, *, active_game_name: str,
                   staging_root: "str | Path | None", cache_dir: "str | Path | None",
                   nexus_premium: bool, loverslab_logged_in: bool,
                   manual_resolved: int = 0, manual_skipped: int = 0,
+                  used: "set[str] | None" = None,
                   game_root: "str | Path | None" = None,
                   originals: "list[Path] | None" = None,
                   free_fn: "Callable[[Path], int] | None" = None,
@@ -376,7 +383,7 @@ def run_preflight(modlist: ModList, *, active_game_name: str,
         *check_sources(modlist, nexus_premium=nexus_premium,
                        loverslab_logged_in=loverslab_logged_in,
                        manual_resolved=manual_resolved,
-                       manual_skipped=manual_skipped),
+                       manual_skipped=manual_skipped, used=used),
         *check_disk_space(staging_root, cache_dir, modlist.total_install_size,
                           modlist.total_archive_size, free_fn=free_fn, noun="modlist"),
     ]

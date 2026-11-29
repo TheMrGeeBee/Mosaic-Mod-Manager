@@ -111,7 +111,11 @@ class MultiDownloadFinder:
     costs about the same as watching one.
     """
 
-    def __init__(self, archives, folders: "list[Path]"):
+    def __init__(self, archives, folders: "list[Path]", *,
+                 cache_dir: "Path | None" = None):
+        """*cache_dir* is the game's download cache. An earlier install moved
+        the manual archives it found there (``_adopt_into_cache``), so the
+        first scan looks there too, the way the install itself does."""
         # hash -> archive, for everything still wanted
         self._pending = {a.hash: a for a in archives if a.hash and (a.size or 0) > 0}
         self._by_size: "dict[int, list]" = {}
@@ -119,6 +123,30 @@ class MultiDownloadFinder:
             self._by_size.setdefault(int(a.size), []).append(a)
         self.folders = list(folders)
         self._checked: "dict[Path, tuple[int, float]]" = {}
+        self._cache_dir = Path(cache_dir) if cache_dir else None
+
+    def _find_in_cache(self) -> "dict[str, Path]":
+        """Pending archives already in the download cache, by the name the
+        install stores them under (checked with the install's own test, so
+        the two agree). Runs once: the cache only grows during an install."""
+        cache, self._cache_dir = self._cache_dir, None
+        if cache is None or not cache.is_dir():
+            return {}
+        from .wabbajack_install import _cached  # lazy: that module imports this one
+        hits: "dict[str, Path]" = {}
+        for archive in list(self._pending.values()):
+            try:
+                path = _cached(archive, cache)
+            except OSError:
+                path = None
+            if path is not None:
+                hits[archive.hash] = path
+                self.resolve(archive)
+        # Keep what was hashed (in the folder's .mosaic_hashes.json), so the
+        # install and the next run don't read those archives again.
+        from .wabbajack_hash import flush_hash_cache
+        flush_hash_cache()
+        return hits
 
     def pending(self) -> list:
         """Archives not yet found, in no particular order."""
@@ -141,7 +169,7 @@ class MultiDownloadFinder:
         Found archives are removed from the watch set, so a later call only
         looks for what is still outstanding.
         """
-        hits: "dict[str, Path]" = {}
+        hits: "dict[str, Path]" = self._find_in_cache()
         if not self._pending:
             return hits
         for folder in self.folders:
