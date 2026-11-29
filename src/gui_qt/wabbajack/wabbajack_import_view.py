@@ -41,15 +41,35 @@ _SOURCE_LABELS = {
     "NexusState": "Nexus Mods", "HttpState": "Direct link", "WabbajackCDNState": "Wabbajack CDN",
     "GoogleDriveState": "Google Drive", "MediaFireState": "MediaFire", "MegaState": "Mega",
     "LoversLabState": "LoversLab", "ManualState": "Manual download",
+    "GameFileSourceState": "Game files",
 }
 
 
-def source_breakdown(modlist: ModList) -> str:
+def source_breakdown(modlist: ModList, used: "set[str] | None" = None) -> str:
+    """Archives per source, for the archives the install reads (*used*; None =
+    every archive in the list)."""
     counts = Counter(
         (a.state.type_name.split(",")[0] or "Unknown") if isinstance(a.state, UnknownState)
         else _SOURCE_LABELS.get(type(a.state).__name__, type(a.state).__name__)
-        for a in modlist.archives)
+        for a in modlist.archives if used is None or a.hash in used)
     return " · ".join(f"{label}: {n}" for label, n in counts.most_common())
+
+
+def download_summary(modlist: ModList, used: "set[str] | None", cache_dir) -> str:
+    """The header line: what the install reads and what's left to download."""
+    from Utils.wabbajack.wabbajack_install import download_status
+    st = download_status(modlist, used, cache_dir)
+    parts = [f"{st.archives} archives"]
+    if st.to_fetch:
+        parts.append(f"{st.to_fetch} to download ({fmt_size(st.to_fetch_bytes)})")
+    else:
+        parts.append("nothing to download")
+    if st.cached:
+        parts.append(f"{st.cached} already downloaded ({fmt_size(st.cached_bytes)})")
+    if st.game_files:
+        parts.append(f"{st.game_files} from the game's own files")
+    parts.append(f"about {fmt_size(modlist.total_install_size)} installed")
+    return " · ".join(parts)
 
 
 class WabbajackImportView(QWidget):
@@ -112,13 +132,14 @@ class WabbajackImportView(QWidget):
         sub.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; font-size:13px;")
         v.addWidget(sub)
 
-        sizes = QLabel(self.tr(
-            "{0} archives, {1} to download · about {2} installed").format(
-                len(modlist.archives), fmt_size(modlist.total_archive_size),
-                fmt_size(modlist.total_install_size)))
+        sizes = QLabel(download_summary(modlist, used_archives, download_cache))
+        sizes.setToolTip(self.tr(
+            "Counts the archives the install reads. A file counts as downloaded "
+            "when the download cache has it under its name at the right size; "
+            "the install checks each one before using it."))
         sizes.setStyleSheet(f"color:{_c(p,'TEXT_MAIN')}; font-size:13px;")
         v.addWidget(sizes)
-        sources = QLabel(source_breakdown(modlist))
+        sources = QLabel(source_breakdown(modlist, used_archives))
         sources.setWordWrap(True)
         sources.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; font-size:12px;")
         v.addWidget(sources)

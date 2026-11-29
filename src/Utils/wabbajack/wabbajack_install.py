@@ -40,6 +40,7 @@ Steps:
 from __future__ import annotations
 
 import configparser
+import os
 import re
 import shutil
 import tempfile
@@ -707,6 +708,52 @@ def _adopt_into_cache(path: Path, archive: Archive, download_dir: Path, log) -> 
         return path if path.is_file() else dest
     log(f"Wabbajack: moved {dest.name} into the download cache")
     return dest
+
+
+@dataclass
+class DownloadStatus:
+    """What an install of a modlist still has to download (see
+    :func:`download_status`)."""
+    archives: int = 0        # archives the install reads
+    game_files: int = 0      # of those, copied from the game's own files
+    cached: int = 0          # already in the download cache
+    cached_bytes: int = 0
+    to_fetch: int = 0        # still to download
+    to_fetch_bytes: int = 0
+
+
+def download_status(modlist: ModList, used: "set[str] | None",
+                    cache_dir: "str | Path | None") -> DownloadStatus:
+    """Count the archives an install reads (*used*, see :func:`archives_used`;
+    None = every archive in the list): those copied from the game's own files,
+    those already in *cache_dir* and those still to download. An archive
+    counts as downloaded when the cache holds a file under the name the
+    install stores it as (:func:`_download_name`) with the right size; the
+    install still checks its hash. One directory listing, no hashing, so it
+    is cheap enough for a screen that opens."""
+    sizes: "dict[str, int]" = {}
+    if cache_dir:
+        try:
+            with os.scandir(cache_dir) as it:
+                for entry in it:
+                    if entry.is_file():
+                        sizes[entry.name] = entry.stat().st_size
+        except OSError:
+            pass
+    status = DownloadStatus()
+    for a in modlist.archives:
+        if used is not None and a.hash not in used:
+            continue
+        status.archives += 1
+        if isinstance(a.state, GameFileSourceState):
+            status.game_files += 1
+        elif a.size and sizes.get(_download_name(a)) == a.size:
+            status.cached += 1
+            status.cached_bytes += a.size
+        else:
+            status.to_fetch += 1
+            status.to_fetch_bytes += a.size or 0
+    return status
 
 
 def _download_automatic(archive: Archive, download_dir: Path, *, nexus_downloader,
