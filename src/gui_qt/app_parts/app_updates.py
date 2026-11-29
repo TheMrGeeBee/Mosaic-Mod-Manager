@@ -97,6 +97,54 @@ def _check_wabbajack_list_update(api, game, domain, log_fn):
         return None
 
 
+def _wabbajack_gallery_info(game):
+    """The active profile's Wabbajack list info when the list may be in the
+    gallery (a Wabbajack profile not from Nexus collections), else None."""
+    try:
+        from Utils.profile.profile_state import read_wabbajack_modlist_info
+        from Utils.wabbajack.nexus_origin import nexus_origin
+        profile_dir = getattr(game, "_active_profile_dir", None)
+        if profile_dir is None:
+            return None
+        info = read_wabbajack_modlist_info(Path(profile_dir))
+        if not info or not info.get("source_file") or nexus_origin(info):
+            return None
+        return info
+    except Exception:
+        return None
+
+
+def _check_wabbajack_gallery_update(game, info, log_fn, load_gallery=None):
+    """Compare the profile's Wabbajack list with the gallery. Returns
+    ``{"name", "title", "installed", "latest"}`` when the gallery has a newer
+    version, else None. Never raises."""
+    try:
+        from Utils.wabbajack.gallery_updates import gallery_entry_for, gallery_update
+        if load_gallery is None:
+            from Utils.config_paths import get_config_dir
+            from Utils.wabbajack.wabbajack_gallery import load_gallery as _load
+
+            def load_gallery():
+                return _load(get_config_dir() / "wabbajack" / "gallery.json", log=log_fn)
+        entries = load_gallery()
+        game_name = getattr(game, "name", None)
+        name = info.get("name") or Path(str(info.get("source_file"))).stem
+        if gallery_entry_for(info, entries, game_name) is None:
+            log_fn(f"Wabbajack list {name}: not found in the gallery")
+            return None
+        found = gallery_update(info, entries, game_name)
+        if found is None:
+            log_fn(f"Wabbajack list {name}: version {info.get('version') or '?'} "
+                   f"is the newest in the gallery")
+            return None
+        log_fn(f"Wabbajack list {name}: version {found['latest']} is in the gallery "
+               f"(installed: {found['installed']})")
+        return found
+    except Exception as exc:
+        log_fn(f"Wabbajack gallery update check failed: {exc}")
+        return None
+
+
 def _modhold_present(game, staging) -> bool:
     """True when this game has a Modhold slug and a mod in *staging* came from
     Modhold. Reading a mod needs no key, so no login is required to check."""
@@ -157,10 +205,13 @@ class MainWindow:
         # (and no Nexus login) can still check for updates.
         _staging_pre = self._gs.staging_dir()
         have_modhold = _staging_pre is not None and _modhold_present(game, _staging_pre)
+        # A Wabbajack list from the gallery is checked against the gallery, which
+        # needs no login either (only on a full check: it's the profile, not a mod).
+        wj_gallery_info = _wabbajack_gallery_info(game) if not names else None
 
         # mod.io (BG3) can run without a Nexus login. Only bail for "needs Nexus
         # login" when there's also no mod.io key to fall back on.
-        if not have_nexus and not have_modio and not have_modhold:
+        if not have_nexus and not have_modio and not have_modhold and not wj_gallery_info:
             if getattr(game, "game_id", "") == "baldurs_gate_3":
                 self._notify(
                     self.tr("Log in to Nexus (Nexus ▸ Login) or set a mod.io API key "
@@ -239,6 +290,10 @@ class MainWindow:
                 if have_nexus and subset is None:
                     out["wabbajack_list"] = _check_wabbajack_list_update(
                         api, game, domain, lambda m: self._op_log.emit(f"[nexus] {m}"))
+                if wj_gallery_info and subset is None:
+                    out["wabbajack_gallery"] = _check_wabbajack_gallery_update(
+                        game, wj_gallery_info,
+                        lambda m: self._op_log.emit(f"[wabbajack] {m}"))
 
                 if have_nexus:
                     try:
@@ -320,6 +375,11 @@ class MainWindow:
             parts.append(self.tr("Wabbajack list {0}: revision {1} is on Nexus "
                                  "(you have {2})").format(
                 wj["name"], wj["latest"], wj["installed"]))
+        wjg = result.get("wabbajack_gallery")
+        if wjg:
+            parts.append(self.tr("Wabbajack list {0}: version {1} is in the gallery "
+                                 "(you have {2})").format(
+                wjg["name"], wjg["latest"], wjg["installed"]))
         if result.get("nexus_skipped"):
             # Nexus has a page for this game but wasn't actually queried (no
             # valid login) — say so explicitly rather than letting an empty
