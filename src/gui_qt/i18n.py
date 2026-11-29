@@ -4,7 +4,16 @@ The app uses Qt's own translation system rather than gettext: user-facing
 strings are wrapped in ``self.tr("...")`` (or ``QCoreApplication.translate``),
 extracted with ``pyside6-lupdate`` into ``translations/mosaic_<code>.ts``,
 translated (Qt Linguist or any XML editor), then compiled to ``.qm`` with
-``pyside6-lrelease``. See ``tools/i18n_update.sh`` for the extract/compile step.
+``pyside6-lrelease``.
+
+Mosaic's own strings: the languages synced from Resources are Amethyst's and
+can't contain the strings Mosaic added since. Those ship as an *overlay* per
+language, ``translations/mosaic-overlay_<code>.qm``, holding only what the
+Amethyst file lacks; it's installed after the main file, so Qt looks in it
+first. ``tools/i18n_overlay.py`` extracts the strings, finds the ones the
+Amethyst files miss and rebuilds the overlays (see its docstring). The
+``mosaic-`` prefix (not ``mosaic_``) keeps an overlay out of the language
+picker.
 
 Translation files are loaded from TWO locations, config-folder-wins:
 
@@ -68,6 +77,8 @@ def _qm_search_dirs() -> list[Path]:
 _QM_PREFIX = "mosaic_"
 _LEGACY_QM_PREFIX = "amethyst_"
 _QM_SUFFIX = ".qm"
+# Mosaic's own strings on top of a language's main file (see the module doc).
+OVERLAY_PREFIX = "mosaic-overlay_"
 
 # Display names for codes QLocale can't name nicely (or where we want an
 # override). QLocale.nativeLanguageName() handles the common cases; this is a
@@ -183,6 +194,14 @@ def install_translators(app, code: str) -> list[QTranslator]:
                     loaded = True
                     break
             if loaded:
+                break
+
+        # Mosaic's own strings, installed last so Qt looks here first.
+        overlay = QTranslator(app)
+        for d in _qm_search_dirs():
+            if overlay.load(f"{OVERLAY_PREFIX}{lang}", str(d)):
+                app.installTranslator(overlay)
+                installed.append(overlay)
                 break
 
         # Qt's own strings (dialog buttons, etc.). Shipped with PySide6.
