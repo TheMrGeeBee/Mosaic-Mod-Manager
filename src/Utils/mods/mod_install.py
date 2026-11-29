@@ -1086,7 +1086,7 @@ class PreparedInstall:
     def __init__(self, archive: Path, game, profile_dir: Path, mod_name: str,
                  extract_dir: Path, src_root: Path,
                  fomod_base: Path | None, fomod_config, prebuilt_meta=None,
-                 on_need_prefix=None):
+                 on_need_prefix=None, on_files_dropped=None):
         self.archive = archive
         self.game = game
         self.profile_dir = profile_dir
@@ -1104,6 +1104,11 @@ class PreparedInstall:
         # auto-strip fails — the toolkit shows the Set-Prefix dialog. None = the
         # neutral default (install as-is).
         self.on_need_prefix = on_need_prefix
+        # Optional callback on_files_dropped(mod_name, files) -> "keep" |
+        # "replace" | "cancel", asked when replacing a Wabbajack-built mod
+        # would delete files the new archive doesn't contain (a list author
+        # may have built the mod from several archives). None = replace.
+        self.on_files_dropped = on_files_dropped
         # BAIN complex-package detection (mutually exclusive with FOMOD — a
         # non-FOMOD archive is probed for a BAIN sub-package layout at prepare
         # time so the caller can show the picker before finish_install stages it).
@@ -1170,7 +1175,8 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
                     log_fn: LogFn, progress_fn: Optional[ProgressFn] = None,
                     preferred_name: str = "", prebuilt_meta=None,
                     on_need_prefix=None, on_variant_choice=None, cancel=None,
-                    concurrent_workers: int = 1) -> PreparedInstall | None:
+                    concurrent_workers: int = 1,
+                    on_files_dropped=None) -> PreparedInstall | None:
     """Extract *archive_path* to a kept temp dir and detect FOMOD. The caller
     either runs the wizard (is_fomod) then `finish_install(prepared, selections)`,
     or just calls `finish_install(prepared, None)` for a plain/default install.
@@ -1396,7 +1402,8 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
     prepared = PreparedInstall(archive, game, profile_dir, mod_name,
                                extract_dir, src_root, fomod_base, config,
                                prebuilt_meta=prebuilt_meta,
-                               on_need_prefix=on_need_prefix)
+                               on_need_prefix=on_need_prefix,
+                               on_files_dropped=on_files_dropped)
     prepared._tmp_reserved = tmp_reserved
     # A FOMOD was found but its ModuleConfig.xml would not parse: it installs
     # verbatim and must NOT be probed as a BAIN package instead (the collection
@@ -1513,6 +1520,48 @@ def _root_companion_folder(staging_root: Path, mod_name: str) -> "Path | None":
     except Exception:
         pass
     return None
+
+
+_WABBAJACK_SECTION_RE = re.compile(r"^\s*\[wabbajack\]\s*$", re.IGNORECASE | re.MULTILINE)
+
+
+def _is_wabbajack_mod(folder: Path) -> bool:
+    """True when *folder*'s meta.ini has the ``[Wabbajack]`` section the
+    Wabbajack installer stamps on every mod it builds."""
+    try:
+        text = (folder / "meta.ini").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return bool(_WABBAJACK_SECTION_RE.search(text))
+
+
+def _files_missing_from(old_root: Path, new_root: Path) -> "list[str]":
+    """Files under *old_root* (relative, ``/``-separated, sorted) with no
+    counterpart under *new_root*, compared case-insensitively. meta.ini is
+    skipped: the install writes it."""
+    have = set()
+    for dirpath, _dirs, files in os.walk(new_root):
+        rel_dir = os.path.relpath(dirpath, new_root)
+        for f in files:
+            have.add(os.path.normpath(os.path.join(rel_dir, f)).replace(os.sep, "/").lower())
+    missing = []
+    for dirpath, _dirs, files in os.walk(old_root):
+        rel_dir = os.path.relpath(dirpath, old_root)
+        for f in files:
+            rel = os.path.normpath(os.path.join(rel_dir, f)).replace(os.sep, "/")
+            if rel.lower() != "meta.ini" and rel.lower() not in have:
+                missing.append(rel)
+    return sorted(missing, key=str.lower)
+
+
+def _carry_files_over(old_root: Path, new_root: Path, rels: "list[str]") -> None:
+    """Hardlink (or copy) *rels* from *old_root* into *new_root*, joining any
+    folder the new files already use under another casing."""
+    for rel in rels:
+        # No listing cache: folders created for earlier files must be seen.
+        dst = _resolve_dst_case(new_root, rel)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        _link_or_copy(old_root / rel, dst)
 
 
 def _split_root_files(file_list: "list[tuple[str, str, bool]]",
@@ -1863,6 +1912,37 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             except OSError:
                 pass
         return None
+
+    # Replacing a Wabbajack-built mod: the list author may have built it from
+    # several archives (or patched it), so the new archive can lack files the
+    # mod has now. Ask before they're deleted. (The .wabbajack can't tell:
+    # its compiler credits byte-identical files to whichever archive matched.)
+    if replacing is not None:
+        pairs = [(replacing, dest_root)]
+        if root_swap is not None and split_companion is not None:
+            pairs.append((split_companion, root_swap / "new"))
+        pairs = [(old, new) for old, new in pairs if _is_wabbajack_mod(old)]
+        missing = {old: _files_missing_from(old, new) for old, new in pairs}
+        listed = [f"{old.name}/{rel}" for old, rels in missing.items() for rel in rels]
+        if listed:
+            cb = getattr(p, "on_files_dropped", None)
+            choice = (cb(p.mod_name, listed) if cb is not None else "replace") \
+                or "cancel"
+            if choice == "cancel":
+                for d in (swap_dir, root_swap):
+                    if d is not None:
+                        shutil.rmtree(d, ignore_errors=True)
+                log_fn(f"Install cancelled — '{p.mod_name}' has {len(listed)} "
+                       f"file(s) the new archive doesn't contain; left as it was.")
+                return None
+            if choice == "keep":
+                for old, new in pairs:
+                    _carry_files_over(old, new, missing[old])
+                log_fn(f"Kept {len(listed)} file(s) the new archive doesn't "
+                       f"contain (Wabbajack-built mod).")
+            else:
+                log_fn(f"Removing {len(listed)} file(s) the new archive doesn't "
+                       f"contain (Wabbajack-built mod).")
 
     if replacing is not None:
         # The "- Root" folder's meta.ini (rootFolder=true) isn't in the archive.

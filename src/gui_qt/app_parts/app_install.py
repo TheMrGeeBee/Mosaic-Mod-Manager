@@ -177,6 +177,37 @@ class MainWindow:
         ModExistsOverlay.show_over(
             self, payload["mod_name"], payload["conflict"], _done)
 
+    def _make_files_dropped_cb(self):
+        """Return an on_files_dropped(mod_name, files) callback for
+        prepare_archive. Runs on the WORKER thread → shows the Files-Not-in-
+        the-New-Archive overlay on the UI thread and BLOCKS until the user
+        picks (keep / replace / cancel), mirroring _make_exists_cb."""
+
+        def _cb(mod_name, files):
+            holder = {"result": "cancel"}
+            ev = threading.Event()
+            self._files_dropped.emit({
+                "mod_name": mod_name, "files": list(files),
+                "holder": holder, "event": ev})
+            ev.wait()
+            return holder["result"]
+
+        return _cb
+
+    def _on_files_dropped_ui(self, payload):
+        """UI thread: show the Files-Not-in-the-New-Archive overlay; unblock
+        the worker."""
+        if self._progress_popup is not None:
+            self._progress_popup.clear()
+        from gui_qt.overlays.files_dropped_overlay import FilesDroppedOverlay
+
+        def _done(result):
+            payload["holder"]["result"] = result or "cancel"
+            payload["event"].set()
+
+        FilesDroppedOverlay.show_over(
+            self, payload["mod_name"], payload["files"], _done)
+
     def _make_variant_choice_cb(self):
         """Return an on_variant_choice(existing_name, new_name) callback for
         prepare_archive. Runs on the WORKER thread → shows the Same-Mod-Page-
@@ -291,7 +322,8 @@ class MainWindow:
                     prebuilt_meta=meta,
                     preferred_name=forced_name,
                     on_need_prefix=self._make_need_prefix_cb(),
-                    on_variant_choice=self._make_variant_choice_cb())
+                    on_variant_choice=self._make_variant_choice_cb(),
+                    on_files_dropped=self._make_files_dropped_cb())
             except Exception as exc:
                 self._op_log.emit(f"Prepare error ({Path(path).name}): {exc}")
                 prepared = None
@@ -316,6 +348,7 @@ class MainWindow:
         raw_prefix_cb = self._make_need_prefix_cb()
         raw_exists_cb = self._make_exists_cb()
         raw_variant_cb = self._make_variant_choice_cb()
+        raw_dropped_cb = self._make_files_dropped_cb()
 
         def _serialized(cb):
             def inner(*a, **k):
@@ -326,6 +359,7 @@ class MainWindow:
         prefix_cb = _serialized(raw_prefix_cb)
         exists_cb = _serialized(raw_exists_cb)
         variant_cb = _serialized(raw_variant_cb)
+        dropped_cb = _serialized(raw_dropped_cb)
 
         def driver():
             from Utils.extract_budget import (
@@ -376,7 +410,8 @@ class MainWindow:
                         log_fn=lambda m: self._op_log.emit(str(m)),
                         prebuilt_meta=meta, preferred_name=forced,
                         on_need_prefix=prefix_cb,
-                        on_variant_choice=None if forced else variant_cb)
+                        on_variant_choice=None if forced else variant_cb,
+                        on_files_dropped=dropped_cb)
                     if prepared is None:
                         return
                     if (prepared.is_fomod() and prepared.fomod_has_steps()) \

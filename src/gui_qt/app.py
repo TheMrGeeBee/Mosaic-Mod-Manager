@@ -230,6 +230,9 @@ class MainWindow(
     # Worker asks the UI to show the Same-Mod-Page-Different-File overlay
     # (same blocking holder+Event handshake as _mod_exists).
     _mod_variant_choice = Signal(object)       # (dict with new_name/existing_name/holder/event)
+    # Worker asks the UI whether to keep a Wabbajack-built mod's files the new
+    # archive lacks (same blocking holder+Event handshake as _mod_exists).
+    _files_dropped = Signal(object)            # (dict with mod_name/files/holder/event)
     # Deploy worker asks the UI to show the Cyberpunk CET symlink warning
     # (same blocking holder+Event handshake as _need_prefix).
     _confirm_cet = Signal(object)              # (dict with holder/event)
@@ -422,6 +425,7 @@ class MainWindow(
         self._need_prefix.connect(self._on_need_prefix_ui)
         self._mod_exists.connect(self._on_mod_exists_ui)
         self._mod_variant_choice.connect(self._on_mod_variant_choice_ui)
+        self._files_dropped.connect(self._on_files_dropped_ui)
         self._confirm_cet.connect(self._on_confirm_cet_ui)
         self._proton_busy = False
         self._proton_done.connect(self._on_proton_done)
