@@ -153,3 +153,67 @@ def test_root_install_skips_the_data_layout_prompt(tmp_path):
     files = mi.stage_file_list(game, str(tmp_path), is_root_install=True,
                                on_need_prefix=_no_prompt)
     assert [d for _s, d, _f in files] == ["bin/loader/x.vtm"]
+
+
+# ---- mixed archives: root signal dirs next to data folders -----------------
+# Real-world trigger: CaineLight 2.4.1 ships bin/loader/cainelight.vtm next to
+# materials/ and shaders/. The whole archive went into "<mod>", so the old
+# .vtm in "<mod> - Root" stayed the deployed one.
+
+MIXED = {
+    "bin/loader/caineworld.vtm": "1.7.3",
+    "bin/loader/CaineWorld-README.md": "readme",
+    "materials/new.vmt": "vmt",
+    "shaders/new.fxc": "fxc",
+}
+
+
+def test_mixed_update_splits_between_mod_and_root_companion(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    _wabbajack_install(staging)
+    (staging / NAME / "materials").mkdir()
+    (staging / NAME / "materials" / "old_only.vmt").write_text("stale")
+    p = _prepared(tmp_path, _game(staging), MIXED)
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") == NAME
+
+    plain = staging / NAME
+    assert (plain / "materials" / "new.vmt").is_file()
+    assert (plain / "shaders" / "new.fxc").is_file()
+    assert not (plain / "materials" / "old_only.vmt").exists()
+    assert not (plain / "bin").exists()
+    meta = read_meta(plain / "meta.ini")
+    assert meta.version == "1.7.3.0"
+    assert meta.root_folder is False
+
+    loader = staging / ROOT / "bin" / "loader"
+    assert (loader / "caineworld.vtm").read_text() == "1.7.3"
+    assert (loader / "CaineWorld-README.md").is_file()
+    assert not (loader / "caineworld_1_2_only.txt").exists()
+    assert read_meta(staging / ROOT / "meta.ini").root_folder is True
+
+    assert indexed == [NAME, ROOT]
+    assert not any(d.name.startswith(".mosaic-replace-") for d in tmp_path.iterdir())
+
+
+def test_mixed_install_without_a_companion_stays_in_one_mod(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    (staging / NAME).mkdir(parents=True)
+    (staging / NAME / "meta.ini").write_text("[General]\nmodid=448\n")
+    p = _prepared(tmp_path, _game(staging), MIXED)
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / NAME / "bin" / "loader" / "caineworld.vtm").is_file()
+    assert (staging / NAME / "materials" / "new.vmt").is_file()
+    assert not (staging / ROOT).exists()
+    assert indexed == [NAME]
+
+
+def test_split_root_files_matches_the_top_folder_case_insensitively():
+    files = [("a", "Bin\\loader\\x.vtm", False), ("b", "binder/y.txt", False),
+             ("c", "materials/bin/z.vmt", False), ("d", "BIN", True)]
+    data, root = mi._split_root_files(files, {"bin"})
+    assert [e[0] for e in root] == ["a", "d"]
+    assert [e[0] for e in data] == ["b", "c"]

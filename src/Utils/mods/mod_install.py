@@ -1515,6 +1515,19 @@ def _root_companion_folder(staging_root: Path, mod_name: str) -> "Path | None":
     return None
 
 
+def _split_root_files(file_list: "list[tuple[str, str, bool]]",
+                      signal_dirs: "set[str]"
+                      ) -> "tuple[list[tuple[str, str, bool]], list[tuple[str, str, bool]]]":
+    """Split a staged (src, dst, is_folder) list into (data, root): entries
+    whose destination's top folder is one of *signal_dirs* (lowercase) go to
+    root, unchanged."""
+    data, root = [], []
+    for entry in file_list:
+        top = entry[1].replace("\\", "/").split("/", 1)[0].lower()
+        (root if top in signal_dirs else data).append(entry)
+    return data, root
+
+
 def _make_swap_dir(staging_root: Path) -> Path:
     """Hidden scratch folder for a Replace install: the new files are staged in
     ``<swap>/new`` while the old mod folder stays in place.
@@ -1687,13 +1700,14 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
     is_plain = not (p.is_fomod() or p.is_bain() or p.is_bundle())
     is_root = False
     stage_root = str(p.extract_dir)
+    signal_dirs = {s.lower() for s in
+                   getattr(p.game, "mod_root_folder_signal_dirs", None) or ()}
     if is_plain:
         is_root = bool(getattr(p.prebuilt_meta, "root_folder", False)
                        if p.prebuilt_meta is not None else False)
         if not is_root:
-            _signal_dirs = getattr(p.game, "mod_root_folder_signal_dirs", set())
-            if _signal_dirs and detect_root_folder_signal(
-                    resolve_direct_files(stage_root), _signal_dirs):
+            if signal_dirs and detect_root_folder_signal(
+                    resolve_direct_files(stage_root), signal_dirs):
                 is_root = True
                 log_fn("Detected a root-folder-only archive structure — "
                        "installing as a Root Folder mod.")
@@ -1713,6 +1727,16 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             replacing = dest_root = companion
     if is_root and meta_root is None:
         p._preserved_root_folder = True
+
+    # A mixed archive (root signal dirs next to data folders, e.g. CaineLight's
+    # bin/loader + materials/ + shaders/) updating such a split mod: its files
+    # under the signal dirs replace the "- Root" folder's files, the rest
+    # replaces "<mod>" as usual. Decided after staging (split_companion is only
+    # the candidate); root_swap holds the staged root files.
+    split_companion: "Path | None" = None
+    root_swap: "Path | None" = None
+    if replacing is not None and is_plain and not is_root and signal_dirs:
+        split_companion = _root_companion_folder(staging_root, p.mod_name)
 
     # On a Replace, build the new install in a scratch folder; dest_root goes
     # back to final_root once it's swapped in.
@@ -1803,11 +1827,19 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             if file_list is None:
                 cancelled = True
             else:
+                root_list: "list[tuple[str, str, bool]]" = []
+                if split_companion is not None:
+                    file_list, root_list = _split_root_files(file_list, signal_dirs)
                 dest_root.mkdir(parents=True, exist_ok=True)
                 _copy_file_list(file_list, stage_root, dest_root, log_fn)
+                if root_list:
+                    root_swap = _make_swap_dir(staging_root)
+                    (root_swap / "new").mkdir()
+                    _copy_file_list(root_list, stage_root, root_swap / "new", log_fn)
     except BaseException:
-        if swap_dir is not None:
-            shutil.rmtree(swap_dir, ignore_errors=True)
+        for d in (swap_dir, root_swap):
+            if d is not None:
+                shutil.rmtree(d, ignore_errors=True)
         raise
     finally:
         p.cleanup()
@@ -1820,6 +1852,8 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
 
     if not dest_root.is_dir() or not any(dest_root.iterdir()):
         log_fn(f"Install failed: nothing was staged for '{p.mod_name}'.")
+        if root_swap is not None:
+            shutil.rmtree(root_swap, ignore_errors=True)
         if swap_dir is not None:
             shutil.rmtree(swap_dir, ignore_errors=True)
             log_fn(f"The existing '{replacing.name}' folder was left as it was.")
@@ -1839,11 +1873,27 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         try:
             _swap_in_staged(replacing, dest_root, final_root, swap_dir)
         except OSError as exc:
+            if root_swap is not None:
+                shutil.rmtree(root_swap, ignore_errors=True)
             log_fn(f"Install failed: couldn't swap in the new files for "
                    f"'{p.mod_name}' ({exc}). The existing folder was left as "
                    f"it was.")
             return None
         dest_root = final_root
+
+    # Mixed archive: now the "- Root" folder (see split_companion above).
+    root_updated: "Path | None" = None
+    if root_swap is not None and split_companion is not None:
+        root_new = root_swap / "new"
+        if (split_companion / "meta.ini").is_file():
+            shutil.copy2(split_companion / "meta.ini", root_new / "meta.ini")
+        try:
+            _swap_in_staged(split_companion, root_new, split_companion, root_swap)
+            root_updated = split_companion
+            log_fn(f"Game-root files replaced in '{split_companion.name}'.")
+        except OSError as exc:
+            log_fn(f"Couldn't replace the files in '{split_companion.name}' "
+                   f"({exc}); it still holds the previous version's files.")
 
     # For FOMOD installs, record the fileDependency plugins on options the user
     # did NOT select — the modlist flags a rerun if any of them appears in the
@@ -1889,6 +1939,9 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         # dest_root is the "- Root" companion on a root-layout update (its own
         # modlist entry; only its files changed).
         _update_indexes(p.game, p.profile_dir, dest_root.name, dest_root, log_fn)
+        if root_updated is not None:
+            _update_indexes(p.game, p.profile_dir, root_updated.name,
+                            root_updated, log_fn)
         _add_to_modlist(p.profile_dir, p.mod_name, log_fn,
                         preserve_position=getattr(p, "_preserve_position", False))
         _add_plugins(p.game, p.profile_dir, dest_root, log_fn)
