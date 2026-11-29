@@ -183,3 +183,11 @@ def test_every_shipped_language_loads(code):
     tr = QTranslator()
     assert tr.load(f"mosaic_{code}", str(t.TRANSLATIONS))
     assert tr.translate("MainWindow", "Check Updates")
+
+
+def test_a_placeholder_keeps_its_format_spec():
+    """'Copy {0:.1f} GB' formats a float; a translation with a bare {0}
+    would print 3.14159… instead of 3.1."""
+    ok = t.Entry("C", "Copy {0:.1f} GB", msgstr=["{0:.1f} GB kopieren"])
+    bare = t.Entry("C", "Copy {0:.1f} GB", msgstr=["{0} GB kopieren"])
+    assert t.placeholders_ok(ok) and not t.placeholders_ok(bare)

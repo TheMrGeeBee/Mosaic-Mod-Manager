@@ -64,7 +64,8 @@ PLURAL_FORMS = {
           "(n%100<10 || n%100>=20) ? 1 : 2);",
 }
 DEFAULT_PLURAL = "nplurals=2; plural=(n != 1);"
-PLACEHOLDER = re.compile(r"\{\d+\}")
+# {0}, {1}…, with any format spec ({0:.1f}): the spec matters to .format() too.
+PLACEHOLDER = re.compile(r"\{\d+(?::[^}]*)?\}")
 
 
 @dataclass

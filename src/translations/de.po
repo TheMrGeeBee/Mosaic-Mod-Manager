@@ -2356,7 +2356,7 @@ msgstr "Ok"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "{0} Game — {1}"
-msgstr ""
+msgstr "Spiel {0} — {1}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2396,7 +2396,7 @@ msgstr "Abbrechen"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game Installation Folder"
-msgstr ""
+msgstr "Installationsordner des Spiels"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2406,7 +2406,7 @@ msgstr "Steam-Bibliotheken werden durchsucht…"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Select the game's installation folder — for OpenMW, your Morrowind folder (the one that contains 'Data Files'), not the folder OpenMW itself is installed in."
-msgstr ""
+msgstr "Wähle den Installationsordner des Spiels — bei OpenMW deinen Morrowind-Ordner (den mit „Data Files“), nicht den Ordner, in dem OpenMW selbst installiert ist."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2426,27 +2426,27 @@ msgstr "Scannen"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game Copy (Stock Game)"
-msgstr ""
+msgstr "Spielkopie (Stock Game)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Make a game copy…"
-msgstr ""
+msgstr "Spielkopie erstellen…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use the Steam install"
-msgstr ""
+msgstr "Steam-Installation verwenden"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Delete this copy…"
-msgstr ""
+msgstr "Diese Kopie löschen…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Proton Prefix (compatdata/pfx)"
-msgstr ""
+msgstr "Proton-Präfix (compatdata/pfx)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2456,12 +2456,12 @@ msgstr "Nach Präfix suchen…"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "No launcher ID — prefix not applicable."
-msgstr ""
+msgstr "Keine Launcher-ID — Präfix nicht anwendbar."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Mod Staging Folder"
-msgstr ""
+msgstr "Mod-Staging-Ordner"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2531,12 +2531,12 @@ msgstr "Verwenden Sie profilspezifische Saves"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "⚠ {0}"
-msgstr ""
+msgstr "⚠ {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Fast file lookups under Wine (indexes the game folder, like MO2's virtual file system; much faster loading with large modlists)"
-msgstr ""
+msgstr "Schnelle Dateisuche unter Wine (indexiert den Spielordner wie das virtuelle Dateisystem von MO2; deutlich schnelleres Laden bei großen Modlists)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2546,7 +2546,7 @@ msgstr "Prepend Load-Order-Nummern zu mod Ordner"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "{0} is managed externally (not installed as a mod)"
-msgstr ""
+msgstr "{0} wird extern verwaltet (nicht als Mod installiert)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2622,17 +2622,17 @@ msgstr "Gefunden über Lutris."
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via the game's own configuration file."
-msgstr ""
+msgstr "Über die eigene Konfigurationsdatei des Spiels gefunden."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Executable ({0}) not found in this folder — double-check the path."
-msgstr ""
+msgstr "Ausführbare Datei ({0}) in diesem Ordner nicht gefunden — prüfe den Pfad."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Detected version: {0}"
-msgstr ""
+msgstr "Erkannte Version: {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2687,7 +2687,7 @@ msgstr "Legen Sie zunächst den Installationsordner für das Spiel fest."
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This path is not visible inside the Flatpak sandbox. Grant access in Flatseal or run: {0}"
-msgstr ""
+msgstr "Dieser Pfad ist in der Flatpak-Sandbox nicht sichtbar. Gewähre Zugriff in Flatseal oder führe aus: {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2702,52 +2702,52 @@ msgstr "Hardlinks können nicht verwendet werden: Der Staging-Ordner und „{0}�
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game copies are per profile: switch to the profile that should run on one. The default profile always uses the Steam install."
-msgstr ""
+msgstr "Spielkopien gelten pro Profil: Wechsle zu dem Profil, das auf einer laufen soll. Das Standardprofil nutzt immer die Steam-Installation."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile runs on its own game copy: {0}, made {1} from the Steam install."
-msgstr ""
+msgstr "Dieses Profil läuft auf einer eigenen Spielkopie: {0}, erstellt am {1} aus der Steam-Installation."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile runs on its own game folder, not one Mosaic made."
-msgstr ""
+msgstr "Dieses Profil läuft auf einem eigenen Spielordner, den nicht Mosaic erstellt hat."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile uses the Steam install. Make a game copy to give it its own, at the version it needs."
-msgstr ""
+msgstr "Dieses Profil nutzt die Steam-Installation. Erstelle eine Spielkopie, damit es eine eigene in der benötigten Version hat."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Couldn't list the game versions: {0}"
-msgstr ""
+msgstr "Die Spielversionen konnten nicht aufgelistet werden: {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Mosaic already made a {0} copy there, not {1}. Press Save to use it, or delete it and make a new one."
-msgstr ""
+msgstr "Mosaic hat dort bereits eine {0}-Kopie erstellt, nicht {1}. Drücke Speichern, um sie zu verwenden, oder lösche sie und erstelle eine neue."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Mosaic already made this copy ({0}). Press Save to make this profile use it."
-msgstr ""
+msgstr "Mosaic hat diese Kopie bereits erstellt ({0}). Drücke Speichern, damit dieses Profil sie verwendet."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Making the game copy…"
-msgstr ""
+msgstr "Spielkopie wird erstellt…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Making the game copy… {0}%"
-msgstr ""
+msgstr "Spielkopie wird erstellt… {0} %"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Make a full copy?"
-msgstr ""
+msgstr "Vollständige Kopie erstellen?"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2756,41 +2756,44 @@ msgid ""
 "\n"
 "Make a full copy anyway? A folder on the same drive as the Steam library avoids this."
 msgstr ""
+"{0}\n"
+"\n"
+"Trotzdem eine vollständige Kopie erstellen? Ein Ordner auf demselben Laufwerk wie die Steam-Bibliothek vermeidet das."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Copy {0:.1f} GB"
-msgstr ""
+msgstr "{0:.1f} GB kopieren"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game copy ready ({0}). Press Save to make this profile use it."
-msgstr ""
+msgstr "Spielkopie fertig ({0}). Drücke Speichern, damit dieses Profil sie verwendet."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Press Save to make this profile use the Steam install again. The game copy stays where it is."
-msgstr ""
+msgstr "Drücke Speichern, damit dieses Profil wieder die Steam-Installation nutzt. Die Spielkopie bleibt, wo sie ist."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Still used by: {0}. Use the Steam install (or another folder) for those profiles first."
-msgstr ""
+msgstr "Wird noch verwendet von: {0}. Stelle diese Profile zuerst auf die Steam-Installation (oder einen anderen Ordner) um."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Mods are deployed in this copy. Restore first."
-msgstr ""
+msgstr "In dieser Kopie sind Mods bereitgestellt. Zuerst wiederherstellen."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Deleting the game copy…"
-msgstr ""
+msgstr "Spielkopie wird gelöscht…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Delete the game copy?"
-msgstr ""
+msgstr "Spielkopie löschen?"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2799,6 +2802,9 @@ msgid ""
 "\n"
 "This profile goes back to the Steam install. The Steam install is not affected."
 msgstr ""
+"{0} löschen?\n"
+"\n"
+"Dieses Profil kehrt zur Steam-Installation zurück. Die Steam-Installation bleibt unberührt."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2807,6 +2813,9 @@ msgid ""
 "\n"
 "No profile uses it. The Steam install is not affected."
 msgstr ""
+"{0} löschen?\n"
+"\n"
+"Kein Profil verwendet sie. Die Steam-Installation bleibt unberührt."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2816,7 +2825,7 @@ msgstr "Löschen"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Deleted {0}."
-msgstr ""
+msgstr "{0} gelöscht."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2868,7 +2877,7 @@ msgstr ""
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Remove Instance — {0}"
-msgstr ""
+msgstr "Instanz entfernen — {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2882,11 +2891,14 @@ msgid ""
 "\n"
 "Vanilla game files are kept. This cannot be undone."
 msgstr ""
+"{0} durchsuchen und übrig gebliebene bereitgestellte Mod-Dateien (Hardlinks/Symlinks/Kopien) entfernen, die nicht wiederhergestellt wurden?\n"
+"\n"
+"Originale Spieldateien bleiben erhalten. Das lässt sich nicht rückgängig machen."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Clean Game Folder — {0}"
-msgstr ""
+msgstr "Spielordner bereinigen — {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2901,7 +2913,7 @@ msgstr "Bereinigung fehlgeschlagen: {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Clean complete — {0} deployed file(s) removed."
-msgstr ""
+msgstr "Bereinigung abgeschlossen — {0} bereitgestellte Datei(en) entfernt."
 
 #: gui_qt/overlays/confirm_overlay.py
 msgctxt "ConfirmOverlay"
@@ -15395,7 +15407,7 @@ msgstr "Einstellungen"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Changes take effect after restart."
-msgstr ""
+msgstr "Änderungen werden nach einem Neustart wirksam."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15455,7 +15467,7 @@ msgstr "UI-Skalierung"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Auto (match display)"
-msgstr ""
+msgstr "Automatisch (wie Bildschirm)"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15465,37 +15477,37 @@ msgstr "Vergrößern oder verkleinern Sie die gesamte Benutzeroberfläche. Die �
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Saved FOMOD selections"
-msgstr ""
+msgstr "Gespeicherte FOMOD-Auswahlen"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Clear saved selections"
-msgstr ""
+msgstr "Gespeicherte Auswahlen löschen"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Forget the FOMOD options remembered from previous installs, for this game and for every profile. Installed mods are not touched; the next FOMOD wizard starts from the mod's own defaults."
-msgstr ""
+msgstr "Die aus früheren Installationen gemerkten FOMOD-Optionen für dieses Spiel und alle Profile vergessen. Installierte Mods bleiben unberührt; der nächste FOMOD-Assistent startet mit den Standardwerten der Mod."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "none saved"
-msgstr ""
+msgstr "nichts gespeichert"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "{0} saved"
-msgstr ""
+msgstr "{0} gespeichert"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Forgot {0} saved FOMOD selection(s)."
-msgstr ""
+msgstr "{0} gespeicherte FOMOD-Auswahl(en) vergessen."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Downloads & Collections"
-msgstr ""
+msgstr "Downloads & Sammlungen"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15505,7 +15517,7 @@ msgstr "Archiv nach der Installation löschen"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Delete a mod's downloaded archive after it is extracted. Only applies to archives Mosaic downloaded itself — installs from the Install Mod button or the Downloads tab keep their archive."
-msgstr ""
+msgstr "Das heruntergeladene Archiv einer Mod nach dem Entpacken löschen. Gilt nur für Archive, die Mosaic selbst heruntergeladen hat — Installationen über die Schaltfläche „Mod installieren“ oder den Tab „Downloads“ behalten ihr Archiv."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15560,7 +15572,7 @@ msgstr "{0} MB/s"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Cap the combined download speed of all downloads (collections, single mods, nxm links) so they don't use the whole connection. Applies immediately, including to a running collection install."
-msgstr ""
+msgstr "Die gesamte Download-Geschwindigkeit aller Downloads (Sammlungen, einzelne Mods, nxm-Links) begrenzen, damit sie nicht die ganze Verbindung belegen. Gilt sofort, auch für eine laufende Sammlungsinstallation."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15585,32 +15597,32 @@ msgstr "Extraktion mit niedriger Priorität"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Run extractions at low CPU and disk priority so they yield to other applications instead of slowing them down. Extraction speed is unaffected while the system is otherwise idle."
-msgstr ""
+msgstr "Entpacken mit niedriger CPU- und Festplattenpriorität ausführen, damit es anderen Anwendungen den Vortritt lässt, statt sie auszubremsen. Ist das System sonst untätig, bleibt die Entpack-Geschwindigkeit gleich."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Install workers"
-msgstr ""
+msgstr "Installations-Worker"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Auto (finds the fastest while installing)"
-msgstr ""
+msgstr "Automatisch (findet beim Installieren das Schnellste)"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Light (up to a quarter of the CPU, low priority)"
-msgstr ""
+msgstr "Leicht (bis zu einem Viertel der CPU, niedrige Priorität)"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "How many archives a Wabbajack modlist install builds at once. Auto measures how fast files finish and adds workers while that helps, so it suits a hard drive as well as a fast SSD; it also backs off when memory or disk space runs low. Light keeps the computer usable while it installs."
-msgstr ""
+msgstr "Wie viele Archive eine Wabbajack-Modlist-Installation gleichzeitig erstellt. Automatisch misst, wie schnell Dateien fertig werden, und fügt Worker hinzu, solange das hilft — das passt zu einer Festplatte ebenso wie zu einer schnellen SSD; bei wenig Arbeitsspeicher oder Speicherplatz fährt es zurück. Leicht hält den Computer während der Installation benutzbar."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Caches"
-msgstr ""
+msgstr "Caches"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15650,7 +15662,7 @@ msgstr "Benutzerdefinierte Regeln für den Installationsnamen bearbeiten…"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Add your own regex search/replace rules to clean up mod names on install — useful when a download site changes its filename format."
-msgstr ""
+msgstr "Eigene Regex-Suchen/Ersetzen-Regeln hinzufügen, um Mod-Namen bei der Installation zu bereinigen — nützlich, wenn eine Download-Seite ihr Dateinamenformat ändert."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15680,27 +15692,27 @@ msgstr "Benachrichtigung über neue Versionen beim Start"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a notification when a new version of Mosaic is available. Turning this off only mutes the notification — you can still update via your package manager or by toggling the pre-release setting."
-msgstr ""
+msgstr "Eine Benachrichtigung anzeigen, wenn eine neue Mosaic-Version verfügbar ist. Das Ausschalten stellt nur die Benachrichtigung stumm — du kannst weiterhin über deinen Paketmanager oder durch Umschalten der Vorabversions-Einstellung aktualisieren."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Check for Updates"
-msgstr ""
+msgstr "Nach Updates suchen"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Check right now instead of waiting for the next automatic check — bypasses the throttle that normally limits how often Mosaic asks GitHub, so this always gets a fresh answer."
-msgstr ""
+msgstr "Jetzt sofort prüfen, statt auf die nächste automatische Prüfung zu warten — umgeht die Drosselung, die sonst begrenzt, wie oft Mosaic GitHub fragt, sodass du immer eine aktuelle Antwort bekommst."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Fix NXM Handler…"
-msgstr ""
+msgstr "NXM-Handler reparieren…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Re-registers Mosaic as the handler for nxm:// links (the 'Download with Manager' button on Nexus Mods). Use this if clicking a Nexus download link opens the wrong app, or does nothing."
-msgstr ""
+msgstr "Registriert Mosaic erneut als Handler für nxm://-Links (die Schaltfläche „Download with Manager“ auf Nexus Mods). Nutze das, wenn ein Klick auf einen Nexus-Download-Link die falsche App öffnet oder nichts tut."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15710,7 +15722,7 @@ msgstr "Automatische Updates ermöglichen.."
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Switch this Flatpak to the Mosaic update remote so future updates arrive automatically through your package manager (GNOME Software / Discover) with smaller downloads. This reinstalls the app once from the remote and relaunches it."
-msgstr ""
+msgstr "Dieses Flatpak auf die Mosaic-Update-Quelle umstellen, damit künftige Updates automatisch über deinen Paketmanager (GNOME Software / Discover) mit kleineren Downloads kommen. Dabei wird die App einmal aus der Quelle neu installiert und neu gestartet."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15744,6 +15756,9 @@ msgid ""
 "\n"
 "flatpak remote-add --user mosaic https://themrgeebee.github.io/Mosaic-Mod-Manager/mosaic.flatpakrepo"
 msgstr ""
+"Der Flatpak-Dienst des Hosts war nicht erreichbar. Du kannst die Quelle manuell hinzufügen:\n"
+"\n"
+"flatpak remote-add --user mosaic https://themrgeebee.github.io/Mosaic-Mod-Manager/mosaic.flatpakrepo"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15753,7 +15768,7 @@ msgstr "Automatische Updates ermöglichen?"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Mosaic will add its update remote and reinstall itself from it once, then relaunch. Future updates then arrive automatically through your package manager."
-msgstr ""
+msgstr "Mosaic fügt seine Update-Quelle hinzu, installiert sich einmal daraus neu und startet dann neu. Künftige Updates kommen danach automatisch über deinen Paketmanager."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15768,17 +15783,17 @@ msgstr "Abbrechen"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Profile Backups"
-msgstr ""
+msgstr "Profilsicherungen"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Automated backup limit"
-msgstr ""
+msgstr "Grenze für automatische Sicherungen"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "How many automated backups (created before every deploy) to keep per profile before the oldest are pruned. 0 = keep them all. Manual backups and ones marked “Keep” are never pruned. Lowering this doesn't remove anything immediately — use “Purge” in a profile's Backups view to apply the new limit right away."
-msgstr ""
+msgstr "Wie viele automatische Sicherungen (vor jeder Bereitstellung erstellt) pro Profil behalten werden, bevor die ältesten entfernt werden. 0 = alle behalten. Manuelle Sicherungen und solche mit „Behalten“ werden nie entfernt. Ein niedrigerer Wert entfernt nicht sofort etwas — nutze „Bereinigen“ in der Sicherungsansicht eines Profils, um die neue Grenze gleich anzuwenden."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15838,7 +15853,7 @@ msgstr "Lutris AppImage"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Path to the Lutris AppImage, so Play can launch it directly. Only needed for AppImage installs — leave blank for Flatpak or native Lutris."
-msgstr ""
+msgstr "Pfad zum Lutris-AppImage, damit Spielen es direkt starten kann. Nur für AppImage-Installationen nötig — bei Flatpak oder nativem Lutris leer lassen."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15853,12 +15868,12 @@ msgstr "Pfad zu „libraryfolders.vdf“ (oder dem entsprechenden Ordner). Leer 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "NXM handler fixed — re-registered the .desktop file and MIME associations."
-msgstr ""
+msgstr "NXM-Handler repariert — .desktop-Datei und MIME-Zuordnungen neu registriert."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Failed to register — xdg-mime not found?"
-msgstr ""
+msgstr "Registrierung fehlgeschlagen — xdg-mime nicht gefunden?"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
