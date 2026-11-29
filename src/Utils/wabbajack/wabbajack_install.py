@@ -651,7 +651,24 @@ def _download_name(archive: Archive) -> str:
     return name if name not in ("", ".", "..") else archive.hash.replace("/", "_")
 
 
-def _cached(archive: Archive, download_dir: Path) -> "Path | None":
+def _cache_by_size(download_dir: Path) -> "dict[int, list[Path]]":
+    """The download cache's files by size, for :func:`_cached`'s fallback.
+    Hidden files (the hash cache) and partial downloads are left out."""
+    by_size: "dict[int, list[Path]]" = {}
+    try:
+        with os.scandir(download_dir) as it:
+            for entry in it:
+                if entry.name.startswith(".") or entry.name.endswith(".part"):
+                    continue
+                if entry.is_file():
+                    by_size.setdefault(entry.stat().st_size, []).append(Path(entry.path))
+    except OSError:
+        pass
+    return by_size
+
+
+def _cached(archive: Archive, download_dir: Path,
+            by_size: "dict[int, list[Path]] | None" = None) -> "Path | None":
     # Deliberately not gated on ``archive.name``: a nameless archive is
     # downloaded under its hash by _download_name, so requiring a name here
     # meant those few never counted as cached and were re-fetched every run.
@@ -662,6 +679,17 @@ def _cached(archive: Archive, download_dir: Path) -> "Path | None":
             and (not archive.size or candidate.stat().st_size == archive.size)
             and _verified(candidate, archive)):
         return candidate
+    # The same archive under another name: Mosaic's own Nexus downloads are
+    # named "<name> <mod id> <version> <date> <key>" (Fashionista: the 2 GB
+    # "NPCs Improved 165 27 2026-06-18T03-22Z kxJn5Xgp.rar" the list calls
+    # NPCs_Improved_27_kxJn5Xgp.rar). *by_size* (:func:`_cache_by_size`)
+    # gives the files of the right size; the hash decides. Game files are
+    # read from the game folder, never the cache.
+    if by_size is None or not archive.size or isinstance(archive.state, GameFileSourceState):
+        return None
+    for other in by_size.get(int(archive.size), ()):
+        if other.name != candidate.name and _verified(other, archive):
+            return other
     return None
 
 
@@ -727,9 +755,10 @@ def download_status(modlist: ModList, used: "set[str] | None",
     """Count the archives an install reads (*used*, see :func:`archives_used`;
     None = every archive in the list): those copied from the game's own files,
     those already in *cache_dir* and those still to download. An archive
-    counts as downloaded when the cache holds a file under the name the
-    install stores it as (:func:`_download_name`) with the right size; the
-    install still checks its hash. One directory listing, no hashing, so it
+    counts as downloaded when the cache holds a file of the right size under
+    the name the install stores it as (:func:`_download_name`) or, like
+    :func:`_cached`'s fallback, under another name; the install still checks
+    its hash. One directory listing, no hashing, so it
     is cheap enough for a screen that opens."""
     sizes: "dict[str, int]" = {}
     if cache_dir:
@@ -740,6 +769,8 @@ def download_status(modlist: ModList, used: "set[str] | None",
                         sizes[entry.name] = entry.stat().st_size
         except OSError:
             pass
+    other_sizes = {n for name, n in sizes.items()
+                   if not name.startswith(".") and not name.endswith(".part")}
     status = DownloadStatus()
     for a in modlist.archives:
         if used is not None and a.hash not in used:
@@ -747,7 +778,10 @@ def download_status(modlist: ModList, used: "set[str] | None",
         status.archives += 1
         if isinstance(a.state, GameFileSourceState):
             status.game_files += 1
-        elif a.size and sizes.get(_download_name(a)) == a.size:
+        elif a.size and (sizes.get(_download_name(a)) == a.size
+                         or a.size in other_sizes):
+            # The second test mirrors _cached's fallback: the same archive
+            # under another name (the install checks the hash).
             status.cached += 1
             status.cached_bytes += a.size
         else:
@@ -805,13 +839,14 @@ def _download_all(archives: "list[Archive]", download_dir: Path, *, nexus_downlo
     have: "dict[str, Path]" = {}
     need_manual: "list[tuple[Archive, str]]" = []
     lock = threading.Lock()
+    by_size = _cache_by_size(download_dir)   # for archives cached under another name
 
     def work(archive: Archive) -> None:
         if cancel.is_set():
             return
         # Reported for cache hits too, so progress counts every archive.
         cb.on_download_start(archive.hash, archive.name, archive.size)
-        path = _cached(archive, download_dir)
+        path = _cached(archive, download_dir, by_size)
         why = ""
         if path is None:
             path, why = _download_automatic(
