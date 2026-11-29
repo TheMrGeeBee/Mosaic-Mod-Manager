@@ -157,6 +157,8 @@ class WabbajackController(QObject):
         # parsed, then the origin of the list on the import tab, or None.
         self._pending_nexus = None
         self._nexus_origin: "dict | None" = None
+        # An update in progress: {"old": installed version, "prep": UpdatePrep}.
+        self._update: "dict | None" = None
         self._picked.connect(self._on_picked)
         self._parsed.connect(self._on_parsed)
         self._status.connect(lambda t: self._overlay and self._overlay.set_status(t))
@@ -323,11 +325,14 @@ class WabbajackController(QObject):
                                else self._archives_used(modlist, self._win._gs.game))
         from Utils.wabbajack.wabbajack_install import profile_choices
         repairable = self._repair_targets()
+        updatable, from_version = self._update_targets()
         self._view = WabbajackImportView(
             modlist, self._preflight(modlist), profiles=profile_choices(modlist),
             repair_profiles=sorted(repairable.values()),
-            preselect=sorted(p for p in repairable if p),
+            update_profiles=sorted(updatable.values()), update_from=from_version,
+            preselect=sorted(p for p in (repairable or updatable) if p),
             on_repair=lambda _p=None: self._start_install(repair=self._repair_targets()),
+            on_update=lambda: self._start_update(),
             on_verify=self._start_verify,
             on_install=self._start_install, on_login=self._login_from_view,
             on_manual=self._manual_from_view,
@@ -418,6 +423,60 @@ class WabbajackController(QObject):
                     and info.get("version") == modlist.version):
                 found.setdefault(info.get("mo2_profile") or "", name)
         return found
+
+    def _update_targets(self) -> "tuple[dict[str, str], str]":
+        """``({MO2 profile: Mosaic profile}, installed version)`` for the
+        existing profiles installed from an older version of this modlist
+        (same name). With several older versions installed, the newest of
+        them is the one offered."""
+        from Utils.exe_launch.game_helpers import _profiles_for_game
+        from Utils.profile.profile_state import read_wabbajack_modlist_info
+        from Utils.wabbajack.gallery_updates import newer_version
+        game, modlist = self._win._gs.game, self._modlist
+        if game is None or modlist is None:
+            return {}, ""
+        by_version: "dict[str, dict[str, str]]" = {}
+        for name in _profiles_for_game(game.name):
+            info = read_wabbajack_modlist_info(Path(game.get_profile_root()) / "profiles" / name)
+            if (info and info.get("name") == modlist.name
+                    and newer_version(str(info.get("version") or ""), modlist.version)):
+                by_version.setdefault(str(info.get("version")), {}).setdefault(
+                    info.get("mo2_profile") or "", name)
+        if not by_version:
+            return {}, ""
+        newest = ""
+        for v in by_version:
+            if not newest or newer_version(newest, v):
+                newest = v
+        return by_version[newest], newest
+
+    def _start_update(self) -> None:
+        """Update the profiles installed from an older version of this list
+        in place (see ``Utils.wabbajack.wabbajack_update``)."""
+        if self._running:
+            return
+        targets, old = self._update_targets()
+        if not targets:
+            return
+        from Utils.profile.profile_backup import (
+            create_backup,
+            set_backup_kept,
+            set_backup_label,
+        )
+        game = self._win._gs.game
+        label = self.tr("Before update to {0} {1}").format(
+            self._modlist.name, self._modlist.version)
+        for nm in targets.values():
+            d = Path(game.get_profile_root()) / "profiles" / nm
+            try:
+                b = create_backup(d, manual=True)
+                set_backup_kept(b, True)
+                set_backup_label(b, label)
+            except OSError as exc:
+                self._win._append_log(
+                    f"[wabbajack] couldn't back up {nm} before the update: {exc}")
+        self._update = {"old": old, "prep": None}
+        self._start_install(repair=targets)
 
     def _start_install(self, profiles=None, repair=None) -> None:
         """Install one or more of the modlist's MO2 profiles.
@@ -662,6 +721,19 @@ class WabbajackController(QObject):
             game.set_active_profile_dir(profile_dir)
             game.load_paths()
 
+            kept = keep_mods = None
+            update = self._update
+            if update is not None:
+                prep = self._prepare_update(game, targets, update["old"], callbacks, control)
+                update["prep"] = prep
+                if prep.cancelled:
+                    from Utils.wabbajack.wabbajack_install import WabbajackInstallReport
+                    report = WabbajackInstallReport()
+                    report.cancelled = True
+                    safe_emit(self._finished, report, None)
+                    return
+                kept, keep_mods = prep.kept, prep.keep_mods
+
             # Deleting a profile does not delete shared staging, so a re-import
             # can usually reuse most of what the last run built. Offer that
             # rather than silently rebuilding -- or silently reusing files the
@@ -689,12 +761,28 @@ class WabbajackController(QObject):
                                   if api is not None else None),
                 substitutions=substitutions, callbacks=callbacks, control=control,
                 manual_resolved=dict(self._manual_found), resume=resume,
-                stock_game_dest=stock_dest)
+                stock_game_dest=stock_dest, kept_entries=kept, keep_mods=keep_mods)
             safe_emit(self._finished, report, None)
         except Exception as exc:
             import traceback
             safe_emit(self._log, f"[wabbajack] install error: {exc}\n{traceback.format_exc()}")
             safe_emit(self._finished, None, str(exc))
+
+    def _prepare_update(self, game, targets, old_version, callbacks, control):
+        """Worker thread: check the installed files against the new version
+        and move aside what it changed or dropped."""
+        from Utils.wabbajack.wabbajack_update import prepare_update
+        callbacks.on_status("Checking the installed files against the new version…")
+
+        def progress(done, total, _b, _tb):
+            callbacks.on_build_progress(done, total)
+        return prepare_update(
+            self._modlist, self._path, game,
+            [(d, mo2 or None) for mo2, d in targets.items()],
+            Path(game.get_effective_mod_staging_path()),
+            list_name=self._modlist.name, old_version=old_version,
+            log=lambda m: callbacks.on_log(f"[wabbajack] {m}"),
+            progress=progress, cancel=control.cancel)
 
     @staticmethod
     def _blocking(signal, arg_names):
@@ -763,6 +851,7 @@ class WabbajackController(QObject):
 
     def _on_finished(self, report, error) -> None:
         self._running = False
+        update, self._update = self._update, None
         if self._view is not None:
             self._view.set_installing(False)
         if error is not None:
@@ -777,6 +866,11 @@ class WabbajackController(QObject):
         self._snapshot_as_installed(report)
         self._record_nexus_origin()
         text, ok = install_summary(report, self._profile_names or [self._profile_name])
+        if update is not None and not report.cancelled:
+            from Utils.wabbajack.wabbajack_update import update_summary
+            extra = update_summary(update["prep"], update["old"], self._modlist.version)
+            if extra:
+                text = f"{extra} {text}"
         if self._overlay is not None:
             self._overlay.finish(text, ok)
         if self._profile_name:
@@ -820,8 +914,9 @@ class WabbajackController(QObject):
             set_backup_kept,
             set_backup_label,
         )
-        label = self.tr("As installed — {0}").format(
-            getattr(self._modlist, "name", "") or self.tr("Wabbajack modlist"))
+        label = self.tr("As installed — {0} {1}").format(
+            getattr(self._modlist, "name", "") or self.tr("Wabbajack modlist"),
+            getattr(self._modlist, "version", "") or "").strip()
         for d in self._profile_dirs:
             try:
                 b = create_backup(d, manual=True)

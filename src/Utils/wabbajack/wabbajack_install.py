@@ -626,7 +626,18 @@ def drop_built_directives(plan: InstallPlan, staging: Path) -> "list[Directive]"
     """Remove from ``plan`` the mod files (and rebuilt archives) that already
     exist in ``staging`` and return them. The loose files that only fed a
     rebuilt archive are dropped with it: they are never needed again."""
-    built = [d for d in plan.mod_directives if _already_built(d, staging)]
+    return _drop_from_plan(plan, [d for d in plan.mod_directives if _already_built(d, staging)])
+
+
+def drop_kept_mods(plan: InstallPlan, mods: "set[str]") -> "list[Directive]":
+    """Remove from ``plan`` every file of ``mods`` (an update keeps them as
+    the user has them, see ``wabbajack_update``) and return them."""
+    keep = {m.lower() for m in mods}
+    return _drop_from_plan(plan, [d for d in plan.mod_directives
+                                  if d.to.split("/", 1)[0].lower() in keep])
+
+
+def _drop_from_plan(plan: InstallPlan, built: "list[Directive]") -> "list[Directive]":
     if not built:
         return []
     gone = {id(d) for d in built}
@@ -1092,7 +1103,8 @@ def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
                    staging: "Path | None" = None,
                    ini_targets: "list[str] | None" = None,
                    ini_subdir: "str | None" = None,
-                   enabled_extra: "set[str] | None" = None) -> None:
+                   enabled_extra: "set[str] | None" = None,
+                   kept: "list | None" = None) -> None:
     curated = scratch / "modlist.txt"
     entries: "list[ModEntry]" = []
     if curated.is_file():
@@ -1122,6 +1134,10 @@ def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
     entries += [ModEntry(name=n, enabled=(not curated.is_file()
                                           or n in (enabled_extra or ())), locked=False)
                 for n in sorted(built_mods - listed)]
+    if kept:
+        # An update: the profile's own mods go back where they were.
+        from .wabbajack_update import merge_kept_entries
+        entries = merge_kept_entries(entries, kept)
     write_modlist(profile_dir / "modlist.txt", entries)
 
     # MO2 keeps a separator's colour in mods/<Name>_separator/meta.ini, which
@@ -1326,6 +1342,8 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
                           manual_resolved: "dict[str, Path] | None" = None,
                           resume: bool = False,
                           stock_game_dest: "Path | None" = None,
+                          kept_entries: "dict[Path, list] | None" = None,
+                          keep_mods: "set[str] | None" = None,
                           ) -> WabbajackInstallReport:
     """Install ``modlist`` into one or more Mosaic profiles (see the module doc).
 
@@ -1346,6 +1364,12 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     ``resume`` installs into a profile that already holds an earlier run:
     files that are already built are kept, and only what's missing is
     downloaded and built.
+
+    ``kept_entries`` (an update, see ``wabbajack_update``): ``{profile dir:
+    [(entry, the entry it followed)]}``, the profile's own mods, put back into
+    its new ``modlist.txt``. ``keep_mods``: mods the update leaves exactly as
+    they are (the user updated them past the list's version); they stay in
+    the profile like any mod the list built.
 
     ``stock_game_dest``: build the list's own game folder (its ``Stock Game``)
     there as a game copy and make every installed profile use it (see
@@ -1442,6 +1466,9 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
                 f"{len(plan.stock_directives)} file(s)) as a game copy at {stock_game_dest}; "
                 "your Steam install is not changed")
 
+    kept_mods = drop_kept_mods(plan, keep_mods) if keep_mods else []
+    if kept_mods:
+        log(f"Wabbajack: leaving {len(keep_mods)} mod(s) you updated as they are")
     prebuilt = drop_built_directives(plan, staging) if resume else []
     if prebuilt:
         log(f"Wabbajack: {len(prebuilt)} file(s) are already built; keeping them")
@@ -1509,8 +1536,8 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     controller = WorkerController(_install_workers_setting(), disk_paths=(staging, work_root))
     index.low_priority = controller.low_priority
     stock_failed = 0
-    built_mods: "set[str]" = {n for n in (d.to.split("/", 1)[0] for d in prebuilt)
-                              if not _is_separator_folder(n)}
+    built_mods: "set[str]" = {n for n in (d.to.split("/", 1)[0] for d in prebuilt + kept_mods)
+                              if not _is_separator_folder(n) and (staging / n).is_dir()}
     state_lock = threading.Lock()
     finished = [0]
     cb.on_status("Building files…")
@@ -1595,7 +1622,8 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
             _write_profile(dest, profile_scratch / mo2_profile, built_mods, report, log,
                            root_parents=root_parents, staging=staging,
                            ini_targets=ini_targets, ini_subdir=ini_subdir,
-                           enabled_extra=set(plan.extra_root_mods))
+                           enabled_extra=set(plan.extra_root_mods),
+                           kept=(kept_entries or {}).get(Path(dest)))
     finally:
         index.close()
         wabbajack_file.close_open_containers()
@@ -1604,6 +1632,13 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
             shutil.rmtree(stock_work, ignore_errors=True)   # gone if it was installed
 
     report.installed_mods = sorted(built_mods)
+    try:
+        # What each BSA/BA2 was built from, so an update can tell whether
+        # the new version changed it (a rebuilt archive never matches the hash).
+        from .wabbajack_update import record_built_archives
+        record_built_archives(staging, archives + prebuilt)
+    except OSError as exc:
+        log(f"Wabbajack: couldn't record the built archives: {exc}")
     for name in report.installed_mods:
         try:
             _stamp_mod_meta(staging / name, modlist,

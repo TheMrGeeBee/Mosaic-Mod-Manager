@@ -385,3 +385,100 @@ def test_manual_archive_bytes_reach_the_progress_total(qapp):
     overlay.dl_finish("manual", True)
     assert overlay._done_bytes == 300
     host.close()
+
+
+def test_update_is_offered_for_profiles_of_an_older_version(qapp, tmp_path, monkeypatch):
+    """Profiles installed from an older version of the same list are the
+    update's targets; the newest of the older versions is the one offered."""
+    from Utils.exe_launch import game_helpers
+    from Utils.profile.profile_state import write_wabbajack_modlist_info
+    from Utils.wabbajack.wabbajack_manifest import parse_modlist
+    from gui_qt.wabbajack import wabbajack_controller as wc
+
+    installed = {"Old": ("Fashionista - Steam", "2.4.0", "Fashionista"),
+                 "Fashionista": ("Fashionista - Steam", "2.5.0", "Fashionista"),
+                 "LA by Night": ("Fashionista - Steam", "2.5.0", "LA by Night"),
+                 "Current": ("Fashionista - Steam", "2.6.0", "Fashionista"),
+                 "Other": ("Something Else", "1.0", "")}
+    for name, (lst, version, mo2) in installed.items():
+        d = tmp_path / "profiles" / name
+        d.mkdir(parents=True)
+        write_wabbajack_modlist_info(d, {"name": lst, "version": version, "mo2_profile": mo2})
+    monkeypatch.setattr(game_helpers, "_profiles_for_game", lambda name: list(installed))
+    game = FakeGame(tmp_path / "mods")
+    game.get_profile_root = lambda: tmp_path
+    controller = wc.WabbajackController(FakeWindow(game))
+    controller._modlist = parse_modlist({"Name": "Fashionista - Steam", "Version": "2.6.0"})
+    assert controller._update_targets() == (
+        {"Fashionista": "Fashionista", "LA by Night": "LA by Night"}, "2.5.0")
+
+    controller._modlist = parse_modlist({"Name": "Fashionista - Steam", "Version": "2.5.0"})
+    assert controller._update_targets() == ({"Fashionista": "Old"}, "2.4.0")
+
+
+def test_import_view_offers_the_update_first(qapp):
+    from gui_qt.wabbajack.wabbajack_import_view import WabbajackImportView
+    from Utils.wabbajack.wabbajack_manifest import parse_modlist
+    clicked = []
+    view = WabbajackImportView(parse_modlist({"Name": "Fashionista - Steam"}), [],
+                               update_profiles=["Fashionista"], update_from="2.5.0",
+                               on_update=lambda: clicked.append(1),
+                               on_install=lambda *_: None, on_login=lambda: None)
+    view.show()
+    qapp.processEvents()
+    update = _button(view, "Update 'Fashionista' from 2.5.0")
+    assert update.objectName() == "PrimaryButton"
+    assert _button(view, "Install as new profile").objectName() == "FormButton"
+    QTest.mouseClick(update, Qt.LeftButton)
+    assert clicked == [1]
+
+
+def test_update_backs_up_prepares_and_keeps_own_mods(qapp, tmp_path, monkeypatch):
+    from Utils.exe_launch import game_helpers
+    from Utils.profile import profile_backup
+    from Utils.profile.profile_state import write_wabbajack_modlist_info
+    from Utils.wabbajack import wabbajack_install, wabbajack_update
+    from Utils.wabbajack.wabbajack_manifest import parse_modlist
+    from gui_qt.wabbajack import wabbajack_controller as wc
+    from gui_qt.wabbajack.wabbajack_install_overlay import WabbajackInstallOverlay
+
+    profile = tmp_path / "profiles" / "Fashionista"
+    profile.mkdir(parents=True)
+    write_wabbajack_modlist_info(profile, {"name": "Fashionista - Steam", "version": "2.5.0",
+                                           "mo2_profile": "Fashionista"})
+    monkeypatch.setattr(game_helpers, "_profiles_for_game", lambda name: ["Fashionista"])
+    monkeypatch.setattr("Utils.config_paths.get_download_cache_dir_for_game",
+                        lambda name: tmp_path / "downloads")
+    labels = []
+    monkeypatch.setattr(profile_backup, "create_backup",
+                        lambda d, manual=False: tmp_path / f"backup-{len(labels)}")
+    monkeypatch.setattr(profile_backup, "set_backup_kept", lambda b, k: None)
+    monkeypatch.setattr(profile_backup, "set_backup_label", lambda b, label: labels.append(label))
+    kept = {profile: [("MyMod-entry", "ModB")]}
+    monkeypatch.setattr(wabbajack_update, "prepare_update",
+                        lambda *a, **kw: wabbajack_update.UpdatePrep(replaced=2, kept=kept,
+                                                                     backup=tmp_path / "bk"))
+    seen = {}
+
+    def fake_install(**kw):
+        seen.update(kw)
+        return wabbajack_install.WabbajackInstallReport(installed_mods=["A"])
+
+    monkeypatch.setattr(wabbajack_install, "run_wabbajack_install", fake_install)
+    finished = []
+    monkeypatch.setattr(WabbajackInstallOverlay, "finish",
+                        lambda self, text, ok: finished.append(text))
+    game = FakeGame(tmp_path / "mods")
+    game.get_profile_root = lambda: tmp_path
+    win = FakeWindow(game)
+    win.show()
+    controller = wc.WabbajackController(win)
+    controller._path = tmp_path / "Fashionista.wabbajack"
+    controller._modlist = parse_modlist({"Name": "Fashionista - Steam", "Version": "2.6.0"})
+    controller._start_update()
+    _wait_until(qapp, lambda: finished)
+    assert labels[0] == "Before update to Fashionista - Steam 2.6.0"
+    assert seen["resume"] is True and seen["kept_entries"] == kept
+    assert dict(seen["profile_dirs"]) == {"Fashionista": profile}
+    assert finished[0].startswith("Updated from 2.5.0 to 2.6.0.")
+    assert controller._update is None
