@@ -107,8 +107,9 @@ class PickMeshDialog(QDialog):
         v.addWidget(self._search)
         self._only_gender = QCheckBox()
         if gender:
-            self._only_gender.setText(self.tr("Only meshes for a {0} body (or not specified)").format(
-                self.tr("female") if gender == "female" else self.tr("male")))
+            self._only_gender.setText(
+                self.tr("Only meshes for a female body (or not specified)") if gender == "female"
+                else self.tr("Only meshes for a male body (or not specified)"))
             self._only_gender.setChecked(True)
             v.addWidget(self._only_gender)
         self._list = QListWidget()
@@ -691,8 +692,9 @@ class CharacterView(QWidget):
         other = [self._pieces[g].path.rsplit("/", 1)[-1] for g, pg in self._piece_gender.items()
                  if pg and pg != current and g in self._pieces]
         if other:
-            parts.append(self.tr("⚠ made for the {0} body: {1}").format(
-                self.tr("female") if current == "male" else self.tr("male"), ", ".join(other)))
+            made_for = (self.tr("⚠ made for the female body: {0}") if current == "male"
+                        else self.tr("⚠ made for the male body: {0}"))
+            parts.append(made_for.format(", ".join(other)))
         if res["problems"]:
             parts.append(self.tr("could not load: {0}").format("; ".join(res["problems"])))
         self._info.setText(" · ".join(parts))

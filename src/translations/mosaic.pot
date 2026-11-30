@@ -1876,17 +1876,12 @@ msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
-msgid "⚠ made for the {0} body: {1}"
+msgid "⚠ made for the female body: {0}"
 msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
-msgid "female"
-msgstr ""
-
-#: gui_qt/nif_viewer/character_view.py
-msgctxt "CharacterView"
-msgid "male"
+msgid "⚠ made for the male body: {0}"
 msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
@@ -12502,17 +12497,12 @@ msgstr ""
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
-msgid "worn on the {0} body"
+msgid "worn on the female body"
 msgstr ""
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
-msgid "female"
-msgstr ""
-
-#: gui_qt/nif_viewer/nif_viewer_view.py
-msgctxt "NifViewerView"
-msgid "male"
+msgid "worn on the male body"
 msgstr ""
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
@@ -13096,17 +13086,12 @@ msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
-msgid "Only meshes for a {0} body (or not specified)"
+msgid "Only meshes for a female body (or not specified)"
 msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
-msgid "female"
-msgstr ""
-
-#: gui_qt/nif_viewer/character_view.py
-msgctxt "PickMeshDialog"
-msgid "male"
+msgid "Only meshes for a male body (or not specified)"
 msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py

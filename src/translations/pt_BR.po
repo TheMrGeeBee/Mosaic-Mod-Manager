@@ -1906,17 +1906,12 @@ msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
-msgid "⚠ made for the {0} body: {1}"
+msgid "⚠ made for the female body: {0}"
 msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
-msgid "female"
-msgstr ""
-
-#: gui_qt/nif_viewer/character_view.py
-msgctxt "CharacterView"
-msgid "male"
+msgid "⚠ made for the male body: {0}"
 msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
@@ -12499,72 +12494,72 @@ msgstr "Instalar"
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Indexing meshes and textures…"
-msgstr ""
+msgstr "Indexando malhas e texturas…"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Search meshes and mods"
-msgstr ""
+msgstr "Pesquisar malhas e mods"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Hide incompatible"
-msgstr ""
+msgstr "Ocultar incompatíveis"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Hide meshes in another game's NIF format (for example Skyrim LE meshes in Skyrim SE — they can be viewed, but the game may not load them). Untick to see them, marked in amber."
-msgstr ""
+msgstr "Ocultar malhas no formato NIF de outro jogo (por exemplo, malhas do Skyrim LE no Skyrim SE — dá para vê-las, mas o jogo pode não carregá-las). Desmarque para vê-las, marcadas em âmbar."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Only overridden"
-msgstr "Apenas sobrescritas"
+msgstr "Apenas sobrescritos"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Show only files that another mod (or the base game) also provides — the files where an override happens"
-msgstr ""
+msgstr "Mostrar só os arquivos que outro mod (ou o jogo base) também fornece — os arquivos onde há uma sobrescrita"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "What a selected mesh shows"
-msgstr ""
+msgstr "O que uma malha selecionada mostra"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Mesh (.nif)"
-msgstr ""
+msgstr "Malha (.nif)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Textures (.dds)"
-msgstr ""
+msgstr "Texturas (.dds)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Mesh + textures (in game)"
-msgstr ""
+msgstr "Malha + texturas (no jogo)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Wireframe"
-msgstr ""
+msgstr "Wireframe"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Draw the mesh as wireframe"
-msgstr ""
+msgstr "Desenhar a malha em wireframe"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Body:"
-msgstr ""
+msgstr "Corpo:"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Wear the selected armour or clothes on the game's own body (parts the armour covers are hidden, as in game). Auto picks a body for wearable gear from its path."
-msgstr ""
+msgstr "Vestir a armadura ou roupa selecionada no corpo do próprio jogo (as partes cobertas ficam ocultas, como no jogo). Automático escolhe um corpo para o equipamento pelo caminho."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
@@ -12574,12 +12569,12 @@ msgstr "Automático"
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Female"
-msgstr ""
+msgstr "Feminino"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Male"
-msgstr ""
+msgstr "Masculino"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
@@ -12589,22 +12584,22 @@ msgstr "Nenhum"
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Skeleton"
-msgstr ""
+msgstr "Esqueleto"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Draw the game's skeleton (its bones) over the mesh. Selecting a skeleton .nif shows its bones on their own."
-msgstr ""
+msgstr "Desenhar o esqueleto do jogo (os ossos) sobre a malha. Selecionar um .nif de esqueleto mostra só os ossos."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Add to character"
-msgstr ""
+msgstr "Adicionar ao personagem"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Put the selected mesh on the Character tab, in the slot it belongs to (armour, clothing, hair…)"
-msgstr ""
+msgstr "Colocar a malha selecionada na aba Personagem, no slot a que pertence (armadura, roupa, cabelo…)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
@@ -12613,71 +12608,74 @@ msgid ""
 "\n"
 "Drag to rotate · right-drag to pan · scroll to zoom · double-click to re-frame."
 msgstr ""
+"Selecione uma malha (.nif) ou textura (.dds) à esquerda.\n"
+"\n"
+"Arraste para girar · arraste com o botão direito para mover · role para dar zoom · clique duplo para reenquadrar."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Could not index the game's meshes and textures."
-msgstr ""
+msgstr "Não foi possível indexar as malhas e texturas do jogo."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "{0} overridden file(s)"
-msgstr ""
+msgstr "{0} arquivo(s) sobrescrito(s)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "{0} match(es)"
-msgstr ""
+msgstr "{0} resultado(s)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "{0} + {1} mod(s) with meshes or textures"
-msgstr ""
+msgstr "{0} + {1} mod(s) com malhas ou texturas"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "{0} incompatible mesh(es) hidden"
-msgstr ""
+msgstr "{0} malha(s) incompatível(is) oculta(s)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "{0} incompatible mesh(es) marked in amber"
-msgstr ""
+msgstr "{0} malha(s) incompatível(is) marcada(s) em âmbar"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Checking mesh formats… {0}%"
-msgstr ""
+msgstr "Verificando formatos de malha… {0}%"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Sent {0} to the Character tab."
-msgstr ""
+msgstr "{0} enviado para a aba Personagem."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "✓ Added"
-msgstr ""
+msgstr "✓ Adicionado"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Put this mesh on the Character tab, in the slot it belongs to"
-msgstr ""
+msgstr "Colocar esta malha na aba Personagem, no slot a que pertence"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Jump to override ({0})"
-msgstr ""
+msgstr "Ir para a sobrescrita ({0})"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Could not find that file in the tree."
-msgstr ""
+msgstr "Não foi possível encontrar esse arquivo na árvore."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Loading {0}…"
-msgstr ""
+msgstr "Carregando {0}…"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
@@ -12686,71 +12684,69 @@ msgid ""
 "\n"
 "The viewer can only draw Skyrim SE meshes so far. Meshes in another game's format are not converted for this game and can cause crashes."
 msgstr ""
+"Esta malha está no formato {0} (NIF {1}, BS {2}).\n"
+"\n"
+"Por enquanto, o visualizador só consegue desenhar malhas do Skyrim SE. Malhas no formato de outro jogo não são convertidas para este jogo e podem causar travamentos."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Unexpected error"
-msgstr ""
+msgstr "Erro inesperado"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "This texture could not be decoded."
-msgstr ""
+msgstr "Não foi possível decodificar esta textura."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "{0} shape(s)"
-msgstr ""
+msgstr "{0} forma(s)"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "{0:,} triangles"
-msgstr ""
+msgstr "{0:,} triângulos"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
-msgid "worn on the {0} body"
-msgstr ""
+msgid "worn on the female body"
+msgstr "vestido no corpo feminino"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
-msgid "female"
-msgstr ""
-
-#: gui_qt/nif_viewer/nif_viewer_view.py
-msgctxt "NifViewerView"
-msgid "male"
-msgstr ""
+msgid "worn on the male body"
+msgstr "vestido no corpo masculino"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "skeleton: {0} bones"
-msgstr ""
+msgstr "esqueleto: {0} ossos"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "textures: {0} found"
-msgstr ""
+msgstr "texturas: {0} encontradas"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid ", {0} missing"
-msgstr ""
+msgstr ", faltam {0}"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "This file has no drawable geometry (animation or collision only)."
-msgstr ""
+msgstr "Este arquivo não tem geometria para desenhar (só animação ou colisão)."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "This mesh has no diffuse texture to show."
-msgstr ""
+msgstr "Esta malha não tem textura difusa para mostrar."
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "3D view unavailable: {0}"
-msgstr ""
+msgstr "Visualização 3D indisponível: {0}"
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
@@ -13309,52 +13305,47 @@ msgstr ""
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
 msgid "Choose a mesh"
-msgstr ""
+msgstr "Escolher uma malha"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
 msgid "Choose: {0}"
-msgstr ""
+msgstr "Escolher: {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
 msgid "Search by file name or mod…"
-msgstr ""
+msgstr "Pesquisar por nome de arquivo ou mod…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
-msgid "Only meshes for a {0} body (or not specified)"
-msgstr ""
+msgid "Only meshes for a female body (or not specified)"
+msgstr "Só malhas para corpo feminino (ou não especificado)"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
-msgid "female"
-msgstr ""
-
-#: gui_qt/nif_viewer/character_view.py
-msgctxt "PickMeshDialog"
-msgid "male"
-msgstr ""
+msgid "Only meshes for a male body (or not specified)"
+msgstr "Só malhas para corpo masculino (ou não especificado)"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
 msgid "Checking which meshes fit…"
-msgstr ""
+msgstr "Verificando quais malhas servem…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
 msgid "Checking which meshes fit… {0}%"
-msgstr ""
+msgstr "Verificando quais malhas servem… {0}%"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
 msgid " — showing the first {0}"
-msgstr ""
+msgstr " — mostrando as primeiras {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
 msgid "{0} mesh(es) fit{1}"
-msgstr ""
+msgstr "{0} malha(s) servem{1}"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"

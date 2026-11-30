@@ -557,8 +557,8 @@ class NifViewerView(QWidget):
             parts += [self.tr("{0} shape(s)").format(len(scene.shapes)),
                       self.tr("{0:,} triangles").format(tris)]
         if res["worn_on"]:
-            parts.append(self.tr("worn on the {0} body").format(
-                self.tr("female") if res["worn_on"] == "female" else self.tr("male")))
+            parts.append(self.tr("worn on the female body") if res["worn_on"] == "female"
+                         else self.tr("worn on the male body"))
         if skeleton:
             from Utils.nif.skeleton import is_bone
             parts.append(self.tr("skeleton: {0} bones").format(sum(is_bone(n) for n in skeleton)))
