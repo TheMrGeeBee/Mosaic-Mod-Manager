@@ -18774,12 +18774,12 @@ msgstr "選択"
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unofficial Patch — {0}"
-msgstr ""
+msgstr "非公式パッチ — {0}"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Step 2: Download the patch"
-msgstr ""
+msgstr "ステップ 2: パッチをダウンロード"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18790,6 +18790,9 @@ msgid ""
 "file (VTMBup….exe, about 600 MB), then press Next. Don't use “Mod\n"
 "Manager Download” — Mosaic would try to install it as a mod."
 msgstr ""
+"プレミアムアカウントはインストーラーを自動でダウンロードします。そのままお待ちください。\n"
+"\n"
+"それ以外の場合は Nexus のページを開き、メインファイル（VTMBup….exe、約 600 MB）で MANUAL download を使い、「次へ」を押してください。「Mod Manager Download」は使わないでください。Mosaic が Mod としてインストールしようとしてしまいます。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18799,12 +18802,12 @@ msgstr "ネクサス変更ページを開く"
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Step 3: Install"
-msgstr ""
+msgstr "ステップ 3: インストール"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Step 1: Check"
-msgstr ""
+msgstr "ステップ 1: 確認"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18814,32 +18817,32 @@ msgid ""
 "Vampire/, together with the Loader. Like the official installer, it\n"
 "also replaces Steam's vampire.exe with the 4 GB-patched one. The\n"
 "vanilla Vampire/ folder and the Bin/ DLLs are never modified."
-msgstr ""
+msgstr "非公式パッチは、ほぼすべての Bloodlines Mod の土台となるベースレイヤーです。Vampire/ の隣の Unofficial_Patch/ フォルダーに Loader と一緒に展開されます。公式インストーラーと同じく、Steam の vampire.exe も 4 GB パッチ済みのものに置き換えます。バニラの Vampire/ フォルダーと Bin/ の DLL は一切変更されません。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Use an installer I have…"
-msgstr ""
+msgstr "手元のインストーラーを使う…"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Install / update →"
-msgstr ""
+msgstr "インストール / 更新 →"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "No installer downloaded yet to compare against — Install / update fetches the latest."
-msgstr ""
+msgstr "比較するインストーラーがまだダウンロードされていません。「インストール / 更新」で最新版を取得します。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Up to date: the downloaded installer is {0}."
-msgstr ""
+msgstr "最新です。ダウンロード済みのインストーラーはバージョン {0} です。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "A newer patch is available: the downloaded installer is {0}."
-msgstr ""
+msgstr "新しいパッチがあります。ダウンロード済みのインストーラーはバージョン {0} です。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18849,87 +18852,87 @@ msgstr "ゲームパスが設定されていません。"
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "No Vampire/ folder in the game path — check the game path."
-msgstr ""
+msgstr "ゲームパスに Vampire/ フォルダーがありません。ゲームパスを確認してください。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unofficial Patch {0} is installed (in {1}/)."
-msgstr ""
+msgstr "非公式パッチ {0} がインストールされています（{1}/ 内）。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unofficial_Patch/ is installed, but its version couldn't be read."
-msgstr ""
+msgstr "Unofficial_Patch/ はインストールされていますが、バージョンを読み取れませんでした。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "The Unofficial Patch is not installed yet."
-msgstr ""
+msgstr "非公式パッチはまだインストールされていません。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Loader (Loader.exe, Bin/loader/) is present."
-msgstr ""
+msgstr "Loader（Loader.exe、Bin/loader/）があります。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Loader (Loader.exe, Bin/loader/) is not installed yet."
-msgstr ""
+msgstr "Loader（Loader.exe、Bin/loader/）はまだインストールされていません。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "vampire.exe was not found in the game folder."
-msgstr ""
+msgstr "ゲームフォルダーに vampire.exe が見つかりませんでした。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "vampire.exe is the 4 GB-patched exe (supports -game)."
-msgstr ""
+msgstr "vampire.exe は 4 GB パッチ済みの exe です（-game に対応）。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "vampire.exe is Steam's stock exe (no 4 GB patch) — it crashes on large mod sets. The wizard replaces it with the patched one."
-msgstr ""
+msgstr "vampire.exe は Steam の標準 exe です（4 GB パッチなし）。大規模な Mod 構成ではクラッシュします。ウィザードがパッチ済みのものに置き換えます。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "innoextract is not installed (needed to unpack the installer). Install it with your package manager, e.g. `sudo pacman -S innoextract` or `sudo apt install innoextract`."
-msgstr ""
+msgstr "innoextract がインストールされていません（インストーラーの展開に必要です）。パッケージマネージャーでインストールしてください。例: `sudo pacman -S innoextract` または `sudo apt install innoextract`。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Select the Unofficial Patch installer"
-msgstr ""
+msgstr "非公式パッチのインストーラーを選択"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Installers (*.exe)"
-msgstr ""
+msgstr "インストーラー (*.exe)"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unpacking the patch…"
-msgstr ""
+msgstr "パッチを展開中…"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "No VTMBup….exe found in Downloads or Mosaic's download cache yet."
-msgstr ""
+msgstr "ダウンロードフォルダーにも Mosaic のダウンロードキャッシュにも、まだ VTMBup….exe がありません。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "the Unofficial Patch"
-msgstr ""
+msgstr "非公式パッチ"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Installer not found."
-msgstr ""
+msgstr "インストーラーが見つかりません。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unpacking the patch… {0}%"
-msgstr ""
+msgstr "パッチを展開中… {0}%"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18940,11 +18943,16 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"非公式パッチを Unofficial_Patch/ にインストールしました。\n"
+"\n"
+"これからは Mod がその上に重なる Mosaic_<profile>/ フォルダーにデプロイされ、「プレイ」はそのフォルダーを指定した -game 付きで起動します。vampire.exe は 4 GB パッチ済みの exe になりました。バニラの Vampire/ フォルダーは変更されていません。\n"
+"\n"
+"「完了」をクリックして閉じます。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "予期しないエラー: {0}"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19520,12 +19528,12 @@ msgstr "エラー: {0}"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloading {0} from Nexus… {1}%"
-msgstr "Nexusから{0}をダウンロード... {1}%"
+msgstr "Nexus から {0} をダウンロード中… {1}%"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Premium account — downloading {0} from Nexus…"
-msgstr ""
+msgstr "プレミアムアカウント — Nexus から {0} をダウンロード中…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"

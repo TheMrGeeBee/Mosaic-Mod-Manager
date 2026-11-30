@@ -18774,12 +18774,12 @@ msgstr "Vybrat"
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unofficial Patch — {0}"
-msgstr ""
+msgstr "Neoficiální patch — {0}"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Step 2: Download the patch"
-msgstr ""
+msgstr "Krok 2: Stažení patche"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18790,6 +18790,9 @@ msgid ""
 "file (VTMBup….exe, about 600 MB), then press Next. Don't use “Mod\n"
 "Manager Download” — Mosaic would try to install it as a mod."
 msgstr ""
+"Prémiové účty stáhnou instalátor automaticky — stačí počkat.\n"
+"\n"
+"Jinak otevřete stránku na Nexusu, u hlavního souboru (VTMBup….exe, asi 600 MB) použijte MANUAL download a pak stiskněte Další. Nepoužívejte „Mod Manager Download“ — Mosaic by se ho pokusil nainstalovat jako mod."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18799,12 +18802,12 @@ msgstr "Otevřít stránku Nexus Mods"
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Step 3: Install"
-msgstr ""
+msgstr "Krok 3: Instalace"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Step 1: Check"
-msgstr ""
+msgstr "Krok 1: Kontrola"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18814,32 +18817,32 @@ msgid ""
 "Vampire/, together with the Loader. Like the official installer, it\n"
 "also replaces Steam's vampire.exe with the 4 GB-patched one. The\n"
 "vanilla Vampire/ folder and the Bin/ DLLs are never modified."
-msgstr ""
+msgstr "Neoficiální patch je základní vrstva, na které staví téměř každý mod pro Bloodlines. Rozbalí se do složky Unofficial_Patch/ vedle Vampire/ spolu s Loaderem. Stejně jako oficiální instalátor také nahradí vampire.exe ze Steamu verzí s patchem na 4 GB. Původní složka Vampire/ a knihovny DLL v Bin/ se nikdy nemění."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Use an installer I have…"
-msgstr ""
+msgstr "Použít instalátor, který mám…"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Install / update →"
-msgstr ""
+msgstr "Instalovat / aktualizovat →"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "No installer downloaded yet to compare against — Install / update fetches the latest."
-msgstr ""
+msgstr "Zatím není stažený žádný instalátor k porovnání — Instalovat / aktualizovat stáhne nejnovější."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Up to date: the downloaded installer is {0}."
-msgstr ""
+msgstr "Aktuální: stažený instalátor má verzi {0}."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "A newer patch is available: the downloaded installer is {0}."
-msgstr ""
+msgstr "Je k dispozici novější patch: stažený instalátor má verzi {0}."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18849,87 +18852,87 @@ msgstr "Cesta ke hře není nastavena."
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "No Vampire/ folder in the game path — check the game path."
-msgstr ""
+msgstr "V cestě ke hře není složka Vampire/ — zkontrolujte cestu ke hře."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unofficial Patch {0} is installed (in {1}/)."
-msgstr ""
+msgstr "Neoficiální patch {0} je nainstalován (v {1}/)."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unofficial_Patch/ is installed, but its version couldn't be read."
-msgstr ""
+msgstr "Unofficial_Patch/ je nainstalován, ale jeho verzi se nepodařilo přečíst."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "The Unofficial Patch is not installed yet."
-msgstr ""
+msgstr "Neoficiální patch zatím není nainstalován."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Loader (Loader.exe, Bin/loader/) is present."
-msgstr ""
+msgstr "Loader (Loader.exe, Bin/loader/) je přítomen."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Loader (Loader.exe, Bin/loader/) is not installed yet."
-msgstr ""
+msgstr "Loader (Loader.exe, Bin/loader/) zatím není nainstalován."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "vampire.exe was not found in the game folder."
-msgstr ""
+msgstr "Ve složce hry nebyl nalezen vampire.exe."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "vampire.exe is the 4 GB-patched exe (supports -game)."
-msgstr ""
+msgstr "vampire.exe je verze s patchem na 4 GB (podporuje -game)."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "vampire.exe is Steam's stock exe (no 4 GB patch) — it crashes on large mod sets. The wizard replaces it with the patched one."
-msgstr ""
+msgstr "vampire.exe je původní exe ze Steamu (bez patche na 4 GB) — s velkými sadami modů padá. Průvodce ho nahradí verzí s patchem."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "innoextract is not installed (needed to unpack the installer). Install it with your package manager, e.g. `sudo pacman -S innoextract` or `sudo apt install innoextract`."
-msgstr ""
+msgstr "innoextract není nainstalován (je potřeba k rozbalení instalátoru). Nainstalujte ho správcem balíčků, např. `sudo pacman -S innoextract` nebo `sudo apt install innoextract`."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Select the Unofficial Patch installer"
-msgstr ""
+msgstr "Vyberte instalátor neoficiálního patche"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Installers (*.exe)"
-msgstr ""
+msgstr "Instalátory (*.exe)"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unpacking the patch…"
-msgstr ""
+msgstr "Rozbaluji patch…"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "No VTMBup….exe found in Downloads or Mosaic's download cache yet."
-msgstr ""
+msgstr "Ve Stažených souborech ani v mezipaměti stahování Mosaicu zatím není žádný VTMBup….exe."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "the Unofficial Patch"
-msgstr ""
+msgstr "neoficiální patch"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Installer not found."
-msgstr ""
+msgstr "Instalátor nebyl nalezen."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unpacking the patch… {0}%"
-msgstr ""
+msgstr "Rozbaluji patch… {0} %"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -18940,11 +18943,16 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Neoficiální patch je nainstalován v Unofficial_Patch/.\n"
+"\n"
+"Mody se teď nasazují do složky Mosaic_<profile>/ navrstvené nad ním a Hrát spouští hru s -game pro tuto složku. vampire.exe je teď verze s patchem na 4 GB; původní složka Vampire/ nebyla změněna.\n"
+"\n"
+"Kliknutím na Hotovo zavřete."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "Neočekávaná chyba: {0}"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19520,12 +19528,12 @@ msgstr "Chyba: {0}"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloading {0} from Nexus… {1}%"
-msgstr "Stahování {0} z Nexu... {1}%"
+msgstr "Stahuji {0} z Nexusu… {1} %"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Premium account — downloading {0} from Nexus…"
-msgstr ""
+msgstr "Prémiový účet — stahuji {0} z Nexusu…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
