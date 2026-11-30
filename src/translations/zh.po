@@ -2959,7 +2959,7 @@ msgstr "继续安装"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Create / Publish Collection"
-msgstr ""
+msgstr "创建 / 发布合集"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -2969,17 +2969,17 @@ msgstr "✕ 关闭"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "New collection"
-msgstr ""
+msgstr "新合集"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish to:"
-msgstr ""
+msgstr "发布到："
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "3–36 characters"
-msgstr ""
+msgstr "3–36 个字符"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -2989,17 +2989,17 @@ msgstr "名称"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Description"
-msgstr "说明"
+msgstr "描述"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Shown to the user before installation starts (Markdown supported)"
-msgstr ""
+msgstr "在安装开始前向用户显示（支持 Markdown）"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Instructions"
-msgstr ""
+msgstr "说明"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3019,12 +3019,12 @@ msgstr "包含成人内容"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish as listed (public)"
-msgstr ""
+msgstr "以公开列出方式发布（公开）"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Recommend new profile"
-msgstr ""
+msgstr "推荐使用新个人资料"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3034,17 +3034,17 @@ msgstr "排除插件规则"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Search mods…"
-msgstr "搜索模组……"
+msgstr "搜索 Mod…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Rescan"
-msgstr ""
+msgstr "重新扫描"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Re-check the modlist for mods enabled or disabled since this tab opened, without losing what you've already set up here"
-msgstr ""
+msgstr "重新检查 Mod 列表中自打开此标签页以来启用或禁用的 Mod，不会丢失你在此处已设置的内容"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3054,32 +3054,32 @@ msgstr "全选"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Select none"
-msgstr ""
+msgstr "全不选"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "0 selected"
-msgstr ""
+msgstr "已选 0 个"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Optional:"
-msgstr ""
+msgstr "可选："
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Yes"
-msgstr "对"
+msgstr "是"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No"
-msgstr ""
+msgstr "否"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Update Policy:"
-msgstr ""
+msgstr "更新策略："
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3089,7 +3089,7 @@ msgstr "应用"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Mod Name"
-msgstr "模式名称"
+msgstr "Mod 名称"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3114,52 +3114,47 @@ msgstr "可选"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Fomod"
-msgstr "泡沫"
+msgstr "Fomod"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Update Policy"
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid ""
-msgstr ""
+msgstr "更新策略"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Export to file…"
-msgstr ""
+msgstr "导出到文件…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish to Nexus"
-msgstr ""
+msgstr "发布到 Nexus"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} mod(s) added"
-msgstr ""
+msgstr "已添加 {0} 个 Mod"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} removed (no longer enabled)"
-msgstr ""
+msgstr "已移除 {0} 个（不再启用）"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "no changes"
-msgstr ""
+msgstr "无更改"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} (of {1} in the modlist)"
-msgstr ""
+msgstr "{0}（共 {1} 个在 Mod 列表中）"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Edit…"
-msgstr ""
+msgstr "编辑…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3174,62 +3169,42 @@ msgstr "删除"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "+ Variant"
-msgstr ""
+msgstr "+ 变体"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} selected"
-msgstr ""
+msgstr "已选 {0} 个"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No mods selected."
-msgstr ""
+msgstr "未选择任何 Mod。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No Nexus mod id for this row."
-msgstr ""
+msgstr "此行没有 Nexus Mod ID。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No files found for this mod."
-msgstr ""
+msgstr "未找到此 Mod 的文件。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
-msgid "mod"
-msgstr "模式"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "mods"
-msgstr "模式"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "is"
-msgstr "实值"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "are"
-msgstr "为:"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
-msgstr "{0} Nexus {1} {2} 缺少文件 ID，必须在导出前进行设置。"
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
+msgstr "缺少文件 ID 的 Nexus Mod：{0} 个。请在导出前设置。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Export Collection"
-msgstr "导出收藏"
+msgstr "导出合集"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "7-Zip Archive (*.7z)"
-msgstr ""
+msgstr "7-Zip 压缩包 (*.7z)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3239,42 +3214,42 @@ msgstr "所有文件"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Sign in to Nexus first."
-msgstr ""
+msgstr "请先登录 Nexus。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Preparing…"
-msgstr "正在准备……"
+msgstr "正在准备…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Requesting upload URL…"
-msgstr ""
+msgstr "正在请求上传 URL…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Uploading…"
-msgstr "正在上传.."
+msgstr "正在上传…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Creating revision…"
-msgstr ""
+msgstr "正在创建修订版…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publishing…"
-msgstr ""
+msgstr "正在发布…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Collection"
-msgstr ""
+msgstr "合集"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Collection failed: {0}"
-msgstr ""
+msgstr "合集失败：{0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"

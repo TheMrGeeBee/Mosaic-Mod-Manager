@@ -2959,7 +2959,7 @@ msgstr "Continua l'installazione"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Create / Publish Collection"
-msgstr ""
+msgstr "Crea / pubblica collezione"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -2969,17 +2969,17 @@ msgstr "✕ Chiudi"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "New collection"
-msgstr ""
+msgstr "Nuova collezione"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish to:"
-msgstr ""
+msgstr "Pubblica in:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "3–36 characters"
-msgstr ""
+msgstr "3–36 caratteri"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -2989,17 +2989,17 @@ msgstr "Nome"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Description"
-msgstr "Designazione"
+msgstr "Descrizione"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Shown to the user before installation starts (Markdown supported)"
-msgstr ""
+msgstr "Mostrato all'utente prima dell'inizio dell'installazione (supporta Markdown)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Instructions"
-msgstr ""
+msgstr "Istruzioni"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3019,17 +3019,17 @@ msgstr "Contiene contenuti per adulti"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish as listed (public)"
-msgstr ""
+msgstr "Pubblica come elencata (pubblica)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Recommend new profile"
-msgstr ""
+msgstr "Consiglia un nuovo profilo"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Exclude plugin rules"
-msgstr "Escludere le regole del plugin"
+msgstr "Escludi le regole dei plugin"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3039,12 +3039,12 @@ msgstr "Cerca mod…"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Rescan"
-msgstr ""
+msgstr "Ripeti scansione"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Re-check the modlist for mods enabled or disabled since this tab opened, without losing what you've already set up here"
-msgstr ""
+msgstr "Ricontrolla l'elenco delle mod per quelle attivate o disattivate dall'apertura di questa scheda, senza perdere ciò che hai già impostato qui"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3054,17 +3054,17 @@ msgstr "Seleziona tutto"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Select none"
-msgstr ""
+msgstr "Deseleziona tutto"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "0 selected"
-msgstr ""
+msgstr "0 selezionate"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Optional:"
-msgstr ""
+msgstr "Facoltativo:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3074,12 +3074,12 @@ msgstr "Sì"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No"
-msgstr ""
+msgstr "No"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Update Policy:"
-msgstr ""
+msgstr "Criterio di aggiornamento:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3089,7 +3089,7 @@ msgstr "Applica"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Mod Name"
-msgstr "Nome Mod"
+msgstr "Nome della mod"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3119,47 +3119,42 @@ msgstr "Fomod"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Update Policy"
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid ""
-msgstr ""
+msgstr "Criterio di aggiornamento"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Export to file…"
-msgstr ""
+msgstr "Esporta su file…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish to Nexus"
-msgstr ""
+msgstr "Pubblica su Nexus"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} mod(s) added"
-msgstr ""
+msgstr "Mod aggiunte: {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} removed (no longer enabled)"
-msgstr ""
+msgstr "Rimosse: {0} (non più attive)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "no changes"
-msgstr ""
+msgstr "nessuna modifica"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} (of {1} in the modlist)"
-msgstr ""
+msgstr "{0} (su {1} nell'elenco delle mod)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Edit…"
-msgstr ""
+msgstr "Modifica…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3174,62 +3169,42 @@ msgstr "Rimuovi"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "+ Variant"
-msgstr ""
+msgstr "+ Variante"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} selected"
-msgstr ""
+msgstr "{0} selezionate"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No mods selected."
-msgstr ""
+msgstr "Nessuna mod selezionata."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No Nexus mod id for this row."
-msgstr ""
+msgstr "Questa riga non ha un ID mod Nexus."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No files found for this mod."
-msgstr ""
+msgstr "Nessun file trovato per questa mod."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
-msgid "mod"
-msgstr "mod"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "mods"
-msgstr "mod"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "is"
-msgstr "è"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "are"
-msgstr "sono"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
-msgstr "{0} Nexus {1} {2} manca un ID file, che deve essere impostato prima dell'esportazione."
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
+msgstr "Mod Nexus senza ID file: {0}. Impostali prima di esportare."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Export Collection"
-msgstr "Collezione di esportazione"
+msgstr "Esporta collezione"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "7-Zip Archive (*.7z)"
-msgstr ""
+msgstr "Archivio 7-Zip (*.7z)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3239,42 +3214,42 @@ msgstr "Tutti i file"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Sign in to Nexus first."
-msgstr ""
+msgstr "Accedi prima a Nexus."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Preparing…"
-msgstr "In fase di preparazione…"
+msgstr "Preparazione…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Requesting upload URL…"
-msgstr ""
+msgstr "Richiesta dell'URL di caricamento…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Uploading…"
-msgstr "Caricamento.."
+msgstr "Caricamento…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Creating revision…"
-msgstr ""
+msgstr "Creazione della revisione…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publishing…"
-msgstr ""
+msgstr "Pubblicazione…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Collection"
-msgstr ""
+msgstr "Collezione"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Collection failed: {0}"
-msgstr ""
+msgstr "Collezione non riuscita: {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"

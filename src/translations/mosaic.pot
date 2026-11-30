@@ -3072,11 +3072,6 @@ msgstr ""
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
-msgid ""
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
 msgid "Export to file…"
 msgstr ""
 
@@ -3147,27 +3142,7 @@ msgstr ""
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
-msgid "mod"
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "mods"
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "is"
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "are"
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
 msgstr ""
 
 #: gui_qt/views/create_collection_view.py

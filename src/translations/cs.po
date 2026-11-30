@@ -2959,7 +2959,7 @@ msgstr "Pokračovat v instalaci"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Create / Publish Collection"
-msgstr ""
+msgstr "Vytvořit / publikovat kolekci"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -2969,17 +2969,17 @@ msgstr "✕ Zavřít"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "New collection"
-msgstr ""
+msgstr "Nová kolekce"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish to:"
-msgstr ""
+msgstr "Publikovat do:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "3–36 characters"
-msgstr ""
+msgstr "3–36 znaků"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -2994,12 +2994,12 @@ msgstr "Popis"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Shown to the user before installation starts (Markdown supported)"
-msgstr ""
+msgstr "Zobrazí se uživateli před začátkem instalace (podporuje Markdown)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Instructions"
-msgstr ""
+msgstr "Pokyny"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3019,17 +3019,17 @@ msgstr "Obsahuje obsah pro dospělé"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish as listed (public)"
-msgstr ""
+msgstr "Publikovat jako veřejnou (listed)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Recommend new profile"
-msgstr ""
+msgstr "Doporučit nový profil"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Exclude plugin rules"
-msgstr "Vyloučit pravidla pluginu"
+msgstr "Vyloučit pravidla pluginů"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3039,12 +3039,12 @@ msgstr "Vyhledat mody…"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Rescan"
-msgstr ""
+msgstr "Znovu skenovat"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Re-check the modlist for mods enabled or disabled since this tab opened, without losing what you've already set up here"
-msgstr ""
+msgstr "Znovu zkontrolovat seznam modů kvůli modům zapnutým nebo vypnutým od otevření této karty, aniž byste přišli o to, co už tu máte nastavené"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3054,17 +3054,17 @@ msgstr "Vybrat vše"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Select none"
-msgstr ""
+msgstr "Nevybrat nic"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "0 selected"
-msgstr ""
+msgstr "Vybráno: 0"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Optional:"
-msgstr ""
+msgstr "Nepovinné:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3074,12 +3074,12 @@ msgstr "Ano"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No"
-msgstr ""
+msgstr "Ne"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Update Policy:"
-msgstr ""
+msgstr "Zásady aktualizace:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3119,47 +3119,42 @@ msgstr "Fomod"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Update Policy"
-msgstr ""
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid ""
-msgstr ""
+msgstr "Zásady aktualizace"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Export to file…"
-msgstr ""
+msgstr "Exportovat do souboru…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publish to Nexus"
-msgstr ""
+msgstr "Publikovat na Nexus"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} mod(s) added"
-msgstr ""
+msgstr "Přidáno modů: {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} removed (no longer enabled)"
-msgstr ""
+msgstr "Odebráno: {0} (už nejsou zapnuté)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "no changes"
-msgstr ""
+msgstr "žádné změny"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} (of {1} in the modlist)"
-msgstr ""
+msgstr "{0} (z {1} v seznamu modů)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Edit…"
-msgstr ""
+msgstr "Upravit…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3174,62 +3169,42 @@ msgstr "Odstranit"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "+ Variant"
-msgstr ""
+msgstr "+ Varianta"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "{0} selected"
-msgstr ""
+msgstr "Vybráno: {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No mods selected."
-msgstr ""
+msgstr "Nejsou vybrány žádné mody."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No Nexus mod id for this row."
-msgstr ""
+msgstr "Tento řádek nemá ID modu na Nexusu."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "No files found for this mod."
-msgstr ""
+msgstr "Pro tento mod nebyly nalezeny žádné soubory."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
-msgid "mod"
-msgstr "mod"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "mods"
-msgstr "mody"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "is"
-msgstr "vá"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "are"
-msgstr "jsou"
-
-#: gui_qt/views/create_collection_view.py
-msgctxt "CreateCollectionView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
-msgstr "{0} Nexus {1} {2} chybí ID souboru, které je nutné nastavit před exportem."
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
+msgstr "Mody z Nexusu bez ID souboru: {0}. Nastavte je před exportem."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Export Collection"
-msgstr "Vývoz"
+msgstr "Exportovat kolekci"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "7-Zip Archive (*.7z)"
-msgstr ""
+msgstr "Archiv 7-Zip (*.7z)"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3239,7 +3214,7 @@ msgstr "Všechny soubory"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Sign in to Nexus first."
-msgstr ""
+msgstr "Nejdřív se přihlaste k Nexusu."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3249,32 +3224,32 @@ msgstr "Připravuje se…"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Requesting upload URL…"
-msgstr ""
+msgstr "Žádám o URL pro nahrání…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Uploading…"
-msgstr "Nahrávám.."
+msgstr "Nahrávám…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Creating revision…"
-msgstr ""
+msgstr "Vytvářím revizi…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Publishing…"
-msgstr ""
+msgstr "Publikuji…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Collection"
-msgstr ""
+msgstr "Kolekce"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Collection failed: {0}"
-msgstr ""
+msgstr "Kolekce selhala: {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"

@@ -422,7 +422,7 @@ class CreateCollectionView(QWidget):
         self._table.setHorizontalHeaderLabels([
             self.tr("Mod Name"), self.tr("Select"), self.tr("Source"), self.tr("File"),
             self.tr("Optional"), self.tr("Fomod"), self.tr("Update Policy"),
-            self.tr("Instructions"), self.tr(""),
+            self.tr("Instructions"), "",
         ])
         self._table.verticalHeader().setVisible(False)
         self._table.setSelectionMode(QAbstractItemView.NoSelection)
@@ -1094,11 +1094,9 @@ class CreateCollectionView(QWidget):
             return None
         missing = profile_export.nexus_missing_file_ids(self._all_rows)
         if missing:
-            count = len(missing)
-            noun = self.tr("mod") if count == 1 else self.tr("mods")
-            verb = self.tr("is") if count == 1 else self.tr("are")
             self._notify(
-                self.tr("{0} Nexus {1} {2} missing a File ID and must be set before exporting.").format(count, noun, verb), "warning")
+                self.tr("Nexus mods missing a File ID: {0}. Set them before exporting.").format(len(missing)),
+                "warning")
             return None
         return {
             "name": name,
