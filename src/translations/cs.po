@@ -11463,12 +11463,12 @@ msgstr "Nainstalovat"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Recently updated"
-msgstr ""
+msgstr "Nedávno aktualizované"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Newest"
-msgstr ""
+msgstr "Nejnovější"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11478,12 +11478,12 @@ msgstr "Nejstaženější"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most vouched"
-msgstr ""
+msgstr "Nejvíce doporučované"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Rising"
-msgstr ""
+msgstr "Stoupající"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11493,12 +11493,12 @@ msgstr "Název"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Search {0} on Modhold…"
-msgstr ""
+msgstr "Hledat {0} na Modholdu…"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Show adult mods"
-msgstr ""
+msgstr "Zobrazit mody pro dospělé"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11508,32 +11508,32 @@ msgstr "Hledat"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Account…"
-msgstr ""
+msgstr "Účet…"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "◀ Previous"
-msgstr ""
+msgstr "◀ Předchozí"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Next ▶"
-msgstr ""
+msgstr "Další ▶"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Connected as {0}"
-msgstr ""
+msgstr "Připojeno jako {0}"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Connected to Modhold"
-msgstr ""
+msgstr "Připojeno k Modholdu"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Not connected — browsing is open, but downloads need your Modhold account."
-msgstr ""
+msgstr "Nepřipojeno — procházet můžete, ale ke stahování je potřeba váš účet Modhold."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11543,52 +11543,52 @@ msgstr "Načítání…"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Could not load Modhold: {0}"
-msgstr ""
+msgstr "Modhold se nepodařilo načíst: {0}"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Page {0} of {1} · {2} mods"
-msgstr ""
+msgstr "Strana {0} z {1} · modů: {2}"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "No mods found."
-msgstr ""
+msgstr "Nenalezeny žádné mody."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "{0} adult mod(s) hidden on this page."
-msgstr ""
+msgstr "Skryté mody pro dospělé na této stránce: {0}."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Connect your Modhold account first, then press Install again."
-msgstr ""
+msgstr "Nejdřív připojte svůj účet Modhold a pak znovu stiskněte Nainstalovat."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Fetching files for {0}…"
-msgstr ""
+msgstr "Načítám soubory pro {0}…"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Could not load the mod: {0}"
-msgstr ""
+msgstr "Mod se nepodařilo načíst: {0}"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "{0} has no downloadable files."
-msgstr ""
+msgstr "{0} nemá žádné soubory ke stažení."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "It is a Pass, paid or beta release, and this account cannot download it."
-msgstr ""
+msgstr "Jde o vydání pro Pass, placené nebo beta a tento účet ho nemůže stáhnout."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "This account cannot download it."
-msgstr ""
+msgstr "Tento účet ho nemůže stáhnout."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11598,47 +11598,47 @@ msgstr "{0}: {1}"
 #: gui_qt/modhold/modhold_external_items.py
 msgctxt "ModholdExternalItems"
 msgid "Items to get yourself"
-msgstr ""
+msgstr "Položky k obstarání sami"
 
 #: gui_qt/modhold/modhold_external_items.py
 msgctxt "ModholdExternalItems"
 msgid "{0} includes {1} item(s) that are not hosted on Modhold, so Mosaic could not download them. Get each one from its link and install it with Install Mod. The same list is saved in the profile ({2})."
-msgstr ""
+msgstr "{0} obsahuje položky, které nejsou na Modholdu, a Mosaic je proto nemohl stáhnout (počet: {1}). Každou získejte z jejího odkazu a nainstalujte pomocí Nainstalovat mod. Stejný seznam je uložen v profilu ({2})."
 
 #: gui_qt/modhold/modhold_external_items.py
 msgctxt "ModholdExternalItems"
 msgid "These links come from the loadout's author. Neither Mosaic nor Modhold checks where they lead, and a site can change hands or disappear. Only download from sites you trust."
-msgstr ""
+msgstr "Tyto odkazy pocházejí od autora loadoutu. Mosaic ani Modhold nekontrolují, kam vedou, a web může změnit majitele nebo zmizet. Stahujte jen z webů, kterým důvěřujete."
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "Choose version"
-msgstr ""
+msgstr "Vybrat verzi"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "Choose files"
-msgstr ""
+msgstr "Vybrat soubory"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "Files for {0}"
-msgstr ""
+msgstr "Soubory pro {0}"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "main"
-msgstr ""
+msgstr "hlavní"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "optional"
-msgstr ""
+msgstr "volitelný"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid " — installed"
-msgstr ""
+msgstr " — nainstalováno"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
@@ -11648,7 +11648,7 @@ msgstr "Nainstalovat"
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Install loadout"
-msgstr ""
+msgstr "Nainstalovat loadout"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
@@ -11658,47 +11658,47 @@ msgstr "autor: {0}"
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Optional items (untick to leave out):"
-msgstr ""
+msgstr "Volitelné položky (odškrtnutím vynecháte):"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " (hosted elsewhere)"
-msgstr ""
+msgstr " (hostováno jinde)"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Download from Nexus (untick any you would rather install yourself):"
-msgstr ""
+msgstr "Stáhnout z Nexusu (odškrtněte ty, které chcete nainstalovat sami):"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " — made for game version {0}"
-msgstr ""
+msgstr " — pro verzi hry {0}"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " — newest of several main files"
-msgstr ""
+msgstr " — nejnovější z více hlavních souborů"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} — can't be chosen automatically: {1}"
-msgstr ""
+msgstr "{0} — nelze vybrat automaticky: {1}"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Continue in the existing profile “{0}” (keeps what is installed)"
-msgstr ""
+msgstr "Pokračovat ve stávajícím profilu „{0}“ (ponechá, co je nainstalováno)"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Create a new profile “{0}”"
-msgstr ""
+msgstr "Vytvořit nový profil „{0}“"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Profile name:"
-msgstr ""
+msgstr "Název profilu:"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
@@ -11708,57 +11708,57 @@ msgstr "Nainstalovat"
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "this game"
-msgstr ""
+msgstr "tuto hru"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Made for {0} {1}; listed as working on your version ({2})."
-msgstr ""
+msgstr "Vytvořeno pro {0} {1}; uvedeno jako funkční na vaší verzi ({2})."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " (also tested on {0})"
-msgstr ""
+msgstr " (testováno také na {0})"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
-msgid "Version warning: this loadout was made for {0} {1}{2}, and your game reports {3}. Mods built for another version can fail to load. If you can, switch the game version first (Wizard ▸ Game Version). You can still install it as it is."
-msgstr ""
+msgid "Version warning: this loadout was made for {0} {1}{2}, and your game reports {3}. Mods built for another version can fail to load. If you can, switch the game version first with Wizard ▸ Game version (Steam). You can still install it as it is."
+msgstr "Varování k verzi: tento loadout byl vytvořen pro {0} {1}{2} a vaše hra hlásí {3}. Mody pro jinou verzi se nemusí načíst. Pokud můžete, přepněte nejdřív verzi hry přes Průvodce ▸ Verze hry (Steam). Nainstalovat ho můžete i tak."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} mod(s) from Modhold — {1} file(s), {2} to download."
-msgstr ""
+msgstr "Mody z Modholdu: {0} — soubory: {1}, ke stažení {2}."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} item(s) will be downloaded from Nexus (Premium)."
-msgstr ""
+msgstr "Položky ke stažení z Nexusu (Premium): {0}."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} item(s) are hosted elsewhere and can't be downloaded here. They are listed when the install finishes, with their links."
-msgstr ""
+msgstr "Položky hostované jinde, které zde nelze stáhnout: {0}. Po dokončení instalace se zobrazí jejich seznam s odkazy."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} item(s) are beta releases. They download only if your Modhold account has access."
-msgstr ""
+msgstr "Položky ve verzi beta: {0}. Stáhnou se, jen pokud k nim má váš účet Modhold přístup."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} optional item(s) left out."
-msgstr ""
+msgstr "Vynechané volitelné položky: {0}."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Connect your Modhold account before installing."
-msgstr ""
+msgstr "Před instalací připojte svůj účet Modhold."
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
 msgid "Search {0} loadouts…"
-msgstr ""
+msgstr "Hledat loadouty pro {0}…"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
@@ -11773,17 +11773,17 @@ msgstr "Načítání…"
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
 msgid "Could not load loadouts: {0}"
-msgstr ""
+msgstr "Loadouty se nepodařilo načíst: {0}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
 msgid "No loadouts found."
-msgstr ""
+msgstr "Nenalezeny žádné loadouty."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Modhold account"
-msgstr ""
+msgstr "Účet Modhold"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
@@ -11792,11 +11792,14 @@ msgid ""
 "\n"
 "With a Modhold Pass you also get alpha/beta and paid mods. The key is stored securely (system keyring, or an encrypted file when no keyring is available) and you can remove it at any time."
 msgstr ""
+"Připojte svůj účet Modhold, abyste mohli stahovat mody a loadouty. Přihlásíte se na modholdmods.com a jednou to schválíte; Mosaic vaše heslo nikdy nevidí.\n"
+"\n"
+"S Modhold Pass získáte i alfa/beta a placené mody. Klíč je uložen bezpečně (v systémové klíčence, nebo v šifrovaném souboru, když klíčenka není k dispozici) a kdykoli ho můžete odebrat."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Disconnect"
-msgstr ""
+msgstr "Odpojit"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
@@ -11806,62 +11809,62 @@ msgstr "Zrušit"
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Connect to Modhold"
-msgstr ""
+msgstr "Připojit k Modholdu"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Or paste a key from your Modhold account if the browser flow does not work for you."
-msgstr ""
+msgstr "Nebo vložte klíč ze svého účtu Modhold, pokud vám přihlášení přes prohlížeč nefunguje."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Modhold key (mhm_…)"
-msgstr ""
+msgstr "Klíč Modhold (mhm_…)"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Save key"
-msgstr ""
+msgstr "Uložit klíč"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Waiting for you to approve in the browser…"
-msgstr ""
+msgstr "Čekám na vaše schválení v prohlížeči…"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Connected as {0}."
-msgstr ""
+msgstr "Připojeno jako {0}."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Connected."
-msgstr ""
+msgstr "Připojeno."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Not connected."
-msgstr ""
+msgstr "Nepřipojeno."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Could not start the sign-in listener: {0}"
-msgstr ""
+msgstr "Nepodařilo se spustit naslouchání pro přihlášení: {0}"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Could not save the key: {0}"
-msgstr ""
+msgstr "Klíč se nepodařilo uložit: {0}"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Enter a key first."
-msgstr ""
+msgstr "Nejdřív zadejte klíč."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Could not remove the key: {0}"
-msgstr ""
+msgstr "Klíč se nepodařilo odebrat: {0}"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"

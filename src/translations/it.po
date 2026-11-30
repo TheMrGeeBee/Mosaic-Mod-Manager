@@ -8062,7 +8062,7 @@ msgstr ".NET {0}"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Wizard"
-msgstr "Mago"
+msgstr "Procedure guidate"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -11463,12 +11463,12 @@ msgstr "Installa"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Recently updated"
-msgstr ""
+msgstr "Aggiornate di recente"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Newest"
-msgstr ""
+msgstr "Più recenti"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11478,12 +11478,12 @@ msgstr "Più scaricato"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most vouched"
-msgstr ""
+msgstr "Più raccomandate"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Rising"
-msgstr ""
+msgstr "In ascesa"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11493,12 +11493,12 @@ msgstr "Nome"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Search {0} on Modhold…"
-msgstr ""
+msgstr "Cerca su Modhold ({0})…"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Show adult mods"
-msgstr ""
+msgstr "Mostra mod per adulti"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11508,32 +11508,32 @@ msgstr "Cerca"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Account…"
-msgstr ""
+msgstr "Account…"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "◀ Previous"
-msgstr ""
+msgstr "◀ Precedente"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Next ▶"
-msgstr ""
+msgstr "Avanti ▶"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Connected as {0}"
-msgstr ""
+msgstr "Connesso come {0}"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Connected to Modhold"
-msgstr ""
+msgstr "Connesso a Modhold"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Not connected — browsing is open, but downloads need your Modhold account."
-msgstr ""
+msgstr "Non connesso: puoi sfogliare, ma per scaricare serve il tuo account Modhold."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11543,52 +11543,52 @@ msgstr "Caricamento in corso…"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Could not load Modhold: {0}"
-msgstr ""
+msgstr "Impossibile caricare Modhold: {0}"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Page {0} of {1} · {2} mods"
-msgstr ""
+msgstr "Pagina {0} di {1} · {2} mod"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "No mods found."
-msgstr ""
+msgstr "Nessuna mod trovata."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "{0} adult mod(s) hidden on this page."
-msgstr ""
+msgstr "Mod per adulti nascoste in questa pagina: {0}."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Connect your Modhold account first, then press Install again."
-msgstr ""
+msgstr "Collega prima il tuo account Modhold, poi premi di nuovo Installa."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Fetching files for {0}…"
-msgstr ""
+msgstr "Recupero dei file di {0}…"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Could not load the mod: {0}"
-msgstr ""
+msgstr "Impossibile caricare la mod: {0}"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "{0} has no downloadable files."
-msgstr ""
+msgstr "{0} non ha file scaricabili."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "It is a Pass, paid or beta release, and this account cannot download it."
-msgstr ""
+msgstr "È una release Pass, a pagamento o beta, e questo account non può scaricarla."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "This account cannot download it."
-msgstr ""
+msgstr "Questo account non può scaricarlo."
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11598,47 +11598,47 @@ msgstr "{0}: {1}"
 #: gui_qt/modhold/modhold_external_items.py
 msgctxt "ModholdExternalItems"
 msgid "Items to get yourself"
-msgstr ""
+msgstr "Elementi da procurarti da solo"
 
 #: gui_qt/modhold/modhold_external_items.py
 msgctxt "ModholdExternalItems"
 msgid "{0} includes {1} item(s) that are not hosted on Modhold, so Mosaic could not download them. Get each one from its link and install it with Install Mod. The same list is saved in the profile ({2})."
-msgstr ""
+msgstr "{0} include elementi non ospitati su Modhold, quindi Mosaic non ha potuto scaricarli (numero: {1}). Procurati ciascuno dal suo link e installalo con Installa la mod. Lo stesso elenco è salvato nel profilo ({2})."
 
 #: gui_qt/modhold/modhold_external_items.py
 msgctxt "ModholdExternalItems"
 msgid "These links come from the loadout's author. Neither Mosaic nor Modhold checks where they lead, and a site can change hands or disappear. Only download from sites you trust."
-msgstr ""
+msgstr "Questi link provengono dall'autore del loadout. Né Mosaic né Modhold controllano dove portano, e un sito può cambiare proprietario o sparire. Scarica solo da siti di cui ti fidi."
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "Choose version"
-msgstr ""
+msgstr "Scegli la versione"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "Choose files"
-msgstr ""
+msgstr "Scegli i file"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "Files for {0}"
-msgstr ""
+msgstr "File di {0}"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "main"
-msgstr ""
+msgstr "principale"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid "optional"
-msgstr ""
+msgstr "opzionale"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
 msgid " — installed"
-msgstr ""
+msgstr " — installato"
 
 #: gui_qt/modhold/modhold_file_chooser.py
 msgctxt "ModholdFileChooser"
@@ -11648,7 +11648,7 @@ msgstr "Installa"
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Install loadout"
-msgstr ""
+msgstr "Installa il loadout"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
@@ -11658,47 +11658,47 @@ msgstr "di {0}"
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Optional items (untick to leave out):"
-msgstr ""
+msgstr "Elementi opzionali (togli la spunta per escluderli):"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " (hosted elsewhere)"
-msgstr ""
+msgstr " (ospitato altrove)"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Download from Nexus (untick any you would rather install yourself):"
-msgstr ""
+msgstr "Scarica da Nexus (togli la spunta a quelli che preferisci installare da solo):"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " — made for game version {0}"
-msgstr ""
+msgstr " — fatto per la versione del gioco {0}"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " — newest of several main files"
-msgstr ""
+msgstr " — il più recente di diversi file principali"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} — can't be chosen automatically: {1}"
-msgstr ""
+msgstr "{0}: non può essere scelto automaticamente: {1}"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Continue in the existing profile “{0}” (keeps what is installed)"
-msgstr ""
+msgstr "Continua nel profilo esistente «{0}» (mantiene ciò che è installato)"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Create a new profile “{0}”"
-msgstr ""
+msgstr "Crea un nuovo profilo «{0}»"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Profile name:"
-msgstr ""
+msgstr "Nome del profilo:"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
@@ -11708,57 +11708,57 @@ msgstr "Installa"
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "this game"
-msgstr ""
+msgstr "questo gioco"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Made for {0} {1}; listed as working on your version ({2})."
-msgstr ""
+msgstr "Fatto per {0} {1}; indicato come funzionante sulla tua versione ({2})."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid " (also tested on {0})"
-msgstr ""
+msgstr " (testato anche su {0})"
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
-msgid "Version warning: this loadout was made for {0} {1}{2}, and your game reports {3}. Mods built for another version can fail to load. If you can, switch the game version first (Wizard ▸ Game Version). You can still install it as it is."
-msgstr ""
+msgid "Version warning: this loadout was made for {0} {1}{2}, and your game reports {3}. Mods built for another version can fail to load. If you can, switch the game version first with Wizard ▸ Game version (Steam). You can still install it as it is."
+msgstr "Avviso di versione: questo loadout è stato fatto per {0} {1}{2} e il tuo gioco riporta {3}. Le mod create per un'altra versione possono non caricarsi. Se puoi, cambia prima la versione del gioco con Procedure guidate ▸ Versione del gioco (Steam). Puoi comunque installarlo così com'è."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} mod(s) from Modhold — {1} file(s), {2} to download."
-msgstr ""
+msgstr "Mod da Modhold: {0} — file: {1}, {2} da scaricare."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} item(s) will be downloaded from Nexus (Premium)."
-msgstr ""
+msgstr "Elementi da scaricare da Nexus (Premium): {0}."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} item(s) are hosted elsewhere and can't be downloaded here. They are listed when the install finishes, with their links."
-msgstr ""
+msgstr "Elementi ospitati altrove che non si possono scaricare qui: {0}. Verranno elencati con i loro link al termine dell'installazione."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} item(s) are beta releases. They download only if your Modhold account has access."
-msgstr ""
+msgstr "Elementi in versione beta: {0}. Vengono scaricati solo se il tuo account Modhold ha accesso."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "{0} optional item(s) left out."
-msgstr ""
+msgstr "Elementi opzionali esclusi: {0}."
 
 #: gui_qt/modhold/modhold_loadout_preflight.py
 msgctxt "ModholdLoadoutPreflight"
 msgid "Connect your Modhold account before installing."
-msgstr ""
+msgstr "Collega il tuo account Modhold prima di installare."
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
 msgid "Search {0} loadouts…"
-msgstr ""
+msgstr "Cerca loadout di {0}…"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
@@ -11773,17 +11773,17 @@ msgstr "Caricamento in corso…"
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
 msgid "Could not load loadouts: {0}"
-msgstr ""
+msgstr "Impossibile caricare i loadout: {0}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "ModholdLoadoutsView"
 msgid "No loadouts found."
-msgstr ""
+msgstr "Nessun loadout trovato."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Modhold account"
-msgstr ""
+msgstr "Account Modhold"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
@@ -11792,11 +11792,14 @@ msgid ""
 "\n"
 "With a Modhold Pass you also get alpha/beta and paid mods. The key is stored securely (system keyring, or an encrypted file when no keyring is available) and you can remove it at any time."
 msgstr ""
+"Collega il tuo account Modhold per scaricare mod e loadout. Accedi su modholdmods.com e approvi una volta; Mosaic non vede mai la tua password.\n"
+"\n"
+"Con un Modhold Pass ottieni anche mod alpha/beta e a pagamento. La chiave è conservata in modo sicuro (nel portachiavi di sistema, o in un file cifrato se il portachiavi non è disponibile) e puoi rimuoverla in qualsiasi momento."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Disconnect"
-msgstr ""
+msgstr "Disconnetti"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
@@ -11806,62 +11809,62 @@ msgstr "Annulla"
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Connect to Modhold"
-msgstr ""
+msgstr "Collega a Modhold"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Or paste a key from your Modhold account if the browser flow does not work for you."
-msgstr ""
+msgstr "Oppure incolla una chiave dal tuo account Modhold se l'accesso tramite browser non funziona."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Modhold key (mhm_…)"
-msgstr ""
+msgstr "Chiave Modhold (mhm_…)"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Save key"
-msgstr ""
+msgstr "Salva chiave"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Waiting for you to approve in the browser…"
-msgstr ""
+msgstr "In attesa della tua approvazione nel browser…"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Connected as {0}."
-msgstr ""
+msgstr "Connesso come {0}."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Connected."
-msgstr ""
+msgstr "Connesso."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Not connected."
-msgstr ""
+msgstr "Non connesso."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Could not start the sign-in listener: {0}"
-msgstr ""
+msgstr "Impossibile avviare l'ascolto per l'accesso: {0}"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Could not save the key: {0}"
-msgstr ""
+msgstr "Impossibile salvare la chiave: {0}"
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Enter a key first."
-msgstr ""
+msgstr "Inserisci prima una chiave."
 
 #: wizards_qt/modhold_settings_view.py
 msgctxt "ModholdSettingsView"
 msgid "Could not remove the key: {0}"
-msgstr ""
+msgstr "Impossibile rimuovere la chiave: {0}"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"

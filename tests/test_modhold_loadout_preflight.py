@@ -261,7 +261,7 @@ def test_a_different_game_version_shows_a_warning_but_install_stays_possible(qap
     dlg = ModholdLoadoutPreflight(_targeted(), set(), version_check=_check("1.7.104"))
     note = dlg._version_note
     assert note is not None
-    for part in ("Version warning", "Skyrim SE 1.6.1170", "reports 1.7.104", "Wizard ▸ Game Version"):
+    for part in ("Version warning", "Skyrim SE 1.6.1170", "reports 1.7.104", "Wizard ▸ Game version (Steam)"):
         assert part in note.text()
     assert dlg.findChild(QDialogButtonBox).button(QDialogButtonBox.Ok).isEnabled()
     assert "font-weight:bold" in note.styleSheet()

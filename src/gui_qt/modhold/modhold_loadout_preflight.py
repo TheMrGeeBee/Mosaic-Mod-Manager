@@ -197,7 +197,7 @@ class ModholdLoadoutPreflight(QDialog):
         return self.tr(
             "Version warning: this loadout was made for {0} {1}{2}, and your game reports {3}. "
             "Mods built for another version can fail to load. If you can, switch the game "
-            "version first (Wizard ▸ Game Version). You can still install it as it is."
+            "version first with Wizard ▸ Game version (Steam). You can still install it as it is."
         ).format(game, vc.target, also, vc.installed)
 
     # ---- state -------------------------------------------------------------
