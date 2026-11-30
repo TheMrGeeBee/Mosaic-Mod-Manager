@@ -46,7 +46,7 @@ msgstr ""
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Load Order (*.json)"
-msgstr ""
+msgstr "ロード順 (*.json)"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -56,12 +56,12 @@ msgstr "すべてのファイル"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Import BG3MM Load Order — {0}"
-msgstr ""
+msgstr "BG3MM のロード順をインポート — {0}"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Step 1: Select a BG3 Mod Manager order file"
-msgstr ""
+msgstr "ステップ 1: BG3 Mod Manager の順序ファイルを選択"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -69,6 +69,8 @@ msgid ""
 "Choose a modlist.json (or an exported saved-order .json) from BG3 Mod Manager.\n"
 "Mods are matched to your installed mods by UUID."
 msgstr ""
+"BG3 Mod Manager の modlist.json（またはエクスポートした保存済み順序の .json）を選んでください。\n"
+"Mod は UUID でインストール済みの Mod と照合されます。"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -78,7 +80,7 @@ msgstr "ファイルが選択されていません。"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Browse…"
-msgstr "閲覧…"
+msgstr "参照…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -88,7 +90,7 @@ msgstr "プレビュー →"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Select a BG3MM order .json"
-msgstr ""
+msgstr "BG3MM の順序 .json を選択"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -108,17 +110,17 @@ msgstr "← 戻る"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Apply Order"
-msgstr "注文を確定する"
+msgstr "順序を適用"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Reading order and scanning installed mods…"
-msgstr "読み込み順序と、インストール済みのMODのスキャン中…"
+msgstr "順序を読み込み、インストール済みの Mod をスキャン中…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Breaks {0} of your Load Order Insights decision(s) — see below; you can re-apply them after importing."
-msgstr ""
+msgstr "ロード順の分析での決定のうち {0} 件に反します。下を参照してください。インポート後に再適用できます。"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -128,7 +130,7 @@ msgstr "エラー: {0}"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "This order broke {0} of your Load Order Insights decision(s)."
-msgstr ""
+msgstr "この順序はロード順の分析での決定のうち {0} 件に反しました。"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -146,16 +148,18 @@ msgid ""
 "The modlist has been reordered to match the BG3MM order.\n"
 "Deploy to push the new load order to the game."
 msgstr ""
+"Mod リストを BG3MM の順序に合わせて並べ替えました。\n"
+"デプロイすると新しいロード順がゲームに反映されます。"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Re-apply my decisions"
-msgstr ""
+msgstr "決定を再適用"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Move mods so every Load Order Insights decision holds again, keeping the rest of the imported order"
-msgstr ""
+msgstr "ロード順の分析での決定がすべて再び守られるよう Mod を移動し、インポートした順序の残りは維持します"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -165,17 +169,17 @@ msgstr "完了"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Re-applying decisions…"
-msgstr ""
+msgstr "決定を再適用中…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Re-applied {0}; {1} could not be (see the log)."
-msgstr ""
+msgstr "{0} 件を再適用しました。{1} 件はできませんでした（ログを参照）。"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "All your decisions hold again ({0} re-applied)."
-msgstr ""
+msgstr "すべての決定が再び守られています（{0} 件を再適用）。"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
@@ -455,87 +459,87 @@ msgstr "クリア"
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Sort Load Order — {0}"
-msgstr ""
+msgstr "ロード順の並べ替え — {0}"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Review the sorted load order"
-msgstr ""
+msgstr "並べ替えたロード順を確認"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Mods are arranged in layers, loading first to last: frameworks & UI, libraries, gameplay, story, items, visuals, miscellaneous, patches, late loaders. Inside a layer your current order is kept. Dependencies, your Load Order Insights decisions and a collection's own order always win over layers. Nothing changes until you click Apply."
-msgstr ""
+msgstr "Mod はレイヤーに分けて、最初から最後へ順に読み込まれます: フレームワークと UI、ライブラリ、ゲームプレイ、ストーリー、アイテム、ビジュアル、その他、パッチ、最後に読み込むもの。レイヤー内では現在の順序が維持されます。依存関係、ロード順の分析での決定、コレクション自身の順序は常にレイヤーより優先されます。「順序を適用」をクリックするまで何も変わりません。"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Mod (in load order)"
-msgstr ""
+msgstr "Mod（ロード順）"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Position"
-msgstr ""
+msgstr "位置"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Why"
-msgstr ""
+msgstr "理由"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Select a mod to see what its author says about load order (from its Nexus page)."
-msgstr ""
+msgstr "Mod を選ぶと、作者がロード順について書いていること（Nexus ページから）が表示されます。"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Load after:"
-msgstr ""
+msgstr "後に読み込む対象:"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Load after"
-msgstr ""
+msgstr "後に読み込む"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Always load the selected mod after this one (saved for this profile)"
-msgstr ""
+msgstr "選択した Mod を常にこの Mod の後に読み込みます（このプロフィールに保存）"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Clear load-after"
-msgstr ""
+msgstr "「後に読み込む」を解除"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Layer:"
-msgstr ""
+msgstr "レイヤー:"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Move to layer"
-msgstr ""
+msgstr "レイヤーへ移動"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Always put the selected mod in this layer (saved for this profile)"
-msgstr ""
+msgstr "選択した Mod を常にこのレイヤーに置きます（このプロフィールに保存）"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Reset layer"
-msgstr ""
+msgstr "レイヤーをリセット"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Apply Order"
-msgstr "注文を確定する"
+msgstr "順序を適用"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Reading installed mods…"
-msgstr ""
+msgstr "インストール済みの Mod を読み込み中…"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
@@ -545,42 +549,42 @@ msgstr "エラー: {0}"
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Could not be fully satisfied"
-msgstr ""
+msgstr "完全には満たせませんでした"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Follows your collection's order (not moved)"
-msgstr ""
+msgstr "コレクションの順序に従う（移動しない）"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Collection's load order"
-msgstr ""
+msgstr "コレクションのロード順"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "loads after {0} (your choice)"
-msgstr ""
+msgstr "{0} の後に読み込み（あなたの選択）"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "{0} mod(s) move (marked •)."
-msgstr ""
+msgstr "{0} 個の Mod が移動します（• 印）。"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "{0} mod(s) follow your collection's order and are not moved."
-msgstr ""
+msgstr "{0} 個の Mod はコレクションの順序に従うため移動しません。"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "{0} issue(s) listed at the top."
-msgstr ""
+msgstr "{0} 件の問題を上部に表示しています。"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "No load-order notes on this mod's Nexus page."
-msgstr ""
+msgstr "この Mod の Nexus ページにはロード順についてのメモがありません。"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
@@ -590,7 +594,7 @@ msgstr "失敗しました"
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Load order sorted"
-msgstr ""
+msgstr "ロード順を並べ替えました"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
@@ -598,6 +602,8 @@ msgid ""
 "The mod list has been sorted.\n"
 "Deploy to push the new load order to the game."
 msgstr ""
+"Mod リストを並べ替えました。\n"
+"デプロイすると新しいロード順がゲームに反映されます。"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"

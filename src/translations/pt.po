@@ -46,7 +46,7 @@ msgstr ""
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Load Order (*.json)"
-msgstr ""
+msgstr "Ordem de carregamento (*.json)"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -56,12 +56,12 @@ msgstr "Todos os arquivos"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Import BG3MM Load Order — {0}"
-msgstr ""
+msgstr "Importar ordem de carregamento do BG3MM — {0}"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Step 1: Select a BG3 Mod Manager order file"
-msgstr ""
+msgstr "Passo 1: Selecione um ficheiro de ordem do BG3 Mod Manager"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -69,6 +69,8 @@ msgid ""
 "Choose a modlist.json (or an exported saved-order .json) from BG3 Mod Manager.\n"
 "Mods are matched to your installed mods by UUID."
 msgstr ""
+"Escolha um modlist.json (ou um .json de ordem guardada exportado) do BG3 Mod Manager.\n"
+"Os mods são associados aos seus mods instalados pelo UUID."
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -88,7 +90,7 @@ msgstr "Pré-visualização →"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Select a BG3MM order .json"
-msgstr ""
+msgstr "Selecione um .json de ordem do BG3MM"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -108,17 +110,17 @@ msgstr "← Voltar"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Apply Order"
-msgstr "Aplicar encomenda"
+msgstr "Aplicar ordem"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Reading order and scanning installed mods…"
-msgstr "Ordem de leitura e análise dos mods instalados…"
+msgstr "A ler a ordem e a analisar os mods instalados…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Breaks {0} of your Load Order Insights decision(s) — see below; you can re-apply them after importing."
-msgstr ""
+msgstr "Quebra {0} das suas decisões da Análise da ordem de carregamento — veja abaixo; pode voltar a aplicá-las depois de importar."
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -128,7 +130,7 @@ msgstr "Erro: {0}"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "This order broke {0} of your Load Order Insights decision(s)."
-msgstr ""
+msgstr "Esta ordem quebrou {0} das suas decisões da Análise da ordem de carregamento."
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -146,16 +148,18 @@ msgid ""
 "The modlist has been reordered to match the BG3MM order.\n"
 "Deploy to push the new load order to the game."
 msgstr ""
+"A lista de mods foi reordenada de acordo com a ordem do BG3MM.\n"
+"Implemente para levar a nova ordem de carregamento para o jogo."
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Re-apply my decisions"
-msgstr ""
+msgstr "Voltar a aplicar as minhas decisões"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Move mods so every Load Order Insights decision holds again, keeping the rest of the imported order"
-msgstr ""
+msgstr "Mover os mods para que cada decisão da Análise da ordem de carregamento volte a valer, mantendo o resto da ordem importada"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -165,17 +169,17 @@ msgstr "Feito"
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Re-applying decisions…"
-msgstr ""
+msgstr "A voltar a aplicar as decisões…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "Re-applied {0}; {1} could not be (see the log)."
-msgstr ""
+msgstr "{0} voltaram a ser aplicadas; {1} não foi possível (consulte o registo)."
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
 msgid "All your decisions hold again ({0} re-applied)."
-msgstr ""
+msgstr "Todas as suas decisões voltam a valer ({0} aplicadas de novo)."
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
@@ -455,87 +459,87 @@ msgstr "Limpar"
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Sort Load Order — {0}"
-msgstr ""
+msgstr "Ordenar a ordem de carregamento — {0}"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Review the sorted load order"
-msgstr ""
+msgstr "Reveja a ordem de carregamento ordenada"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Mods are arranged in layers, loading first to last: frameworks & UI, libraries, gameplay, story, items, visuals, miscellaneous, patches, late loaders. Inside a layer your current order is kept. Dependencies, your Load Order Insights decisions and a collection's own order always win over layers. Nothing changes until you click Apply."
-msgstr ""
+msgstr "Os mods são organizados em camadas, carregadas da primeira à última: frameworks e interface, bibliotecas, jogabilidade, história, itens, visuais, diversos, patches, carregamento tardio. Dentro de uma camada mantém-se a sua ordem atual. As dependências, as suas decisões da Análise da ordem de carregamento e a ordem própria de uma coleção têm sempre prioridade sobre as camadas. Nada muda até clicar em Aplicar ordem."
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Mod (in load order)"
-msgstr ""
+msgstr "Mod (na ordem de carregamento)"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Position"
-msgstr ""
+msgstr "Posição"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Why"
-msgstr ""
+msgstr "Porquê"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Select a mod to see what its author says about load order (from its Nexus page)."
-msgstr ""
+msgstr "Selecione um mod para ver o que o autor diz sobre a ordem de carregamento (da página do Nexus)."
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Load after:"
-msgstr ""
+msgstr "Carregar depois de:"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Load after"
-msgstr ""
+msgstr "Carregar depois"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Always load the selected mod after this one (saved for this profile)"
-msgstr ""
+msgstr "Carregar sempre o mod selecionado depois deste (guardado para este perfil)"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Clear load-after"
-msgstr ""
+msgstr "Limpar carregar depois"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Layer:"
-msgstr ""
+msgstr "Camada:"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Move to layer"
-msgstr ""
+msgstr "Mover para a camada"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Always put the selected mod in this layer (saved for this profile)"
-msgstr ""
+msgstr "Colocar sempre o mod selecionado nesta camada (guardado para este perfil)"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Reset layer"
-msgstr ""
+msgstr "Repor camada"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Apply Order"
-msgstr "Aplicar encomenda"
+msgstr "Aplicar ordem"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Reading installed mods…"
-msgstr ""
+msgstr "A ler os mods instalados…"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
@@ -545,42 +549,42 @@ msgstr "Erro: {0}"
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Could not be fully satisfied"
-msgstr ""
+msgstr "Não foi possível cumprir totalmente"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Follows your collection's order (not moved)"
-msgstr ""
+msgstr "Segue a ordem da sua coleção (não movido)"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Collection's load order"
-msgstr ""
+msgstr "Ordem de carregamento da coleção"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "loads after {0} (your choice)"
-msgstr ""
+msgstr "carrega depois de {0} (escolha sua)"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "{0} mod(s) move (marked •)."
-msgstr ""
+msgstr "{0} mod(s) mudam de lugar (marcados com •)."
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "{0} mod(s) follow your collection's order and are not moved."
-msgstr ""
+msgstr "{0} mod(s) seguem a ordem da sua coleção e não são movidos."
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "{0} issue(s) listed at the top."
-msgstr ""
+msgstr "{0} problema(s) listados no topo."
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "No load-order notes on this mod's Nexus page."
-msgstr ""
+msgstr "Não há notas sobre a ordem de carregamento na página do Nexus deste mod."
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
@@ -590,7 +594,7 @@ msgstr "Falha"
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
 msgid "Load order sorted"
-msgstr ""
+msgstr "Ordem de carregamento ordenada"
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
@@ -598,6 +602,8 @@ msgid ""
 "The mod list has been sorted.\n"
 "Deploy to push the new load order to the game."
 msgstr ""
+"A lista de mods foi ordenada.\n"
+"Implemente para levar a nova ordem de carregamento para o jogo."
 
 #: wizards_qt/bg3_sort_view.py
 msgctxt "BG3SortView"
