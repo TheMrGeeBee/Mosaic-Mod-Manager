@@ -1207,22 +1207,22 @@ msgstr "发射错误: {0}"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} (Native Linux) — {1}"
-msgstr ""
+msgstr "{0}（原生 Linux 版）— {1}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 3: Run {0}"
-msgstr "第3步:运行 {0}"
+msgstr "第 3 步：运行 {0}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 1: Install / Update"
-msgstr ""
+msgstr "第 1 步：安装 / 更新"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Downloads and keeps up to date a shared, portable build of BodySlide and Outfit Studio — no Wine/Proton prefix needed. Shared across every game."
-msgstr ""
+msgstr "下载并持续更新 BodySlide 和 Outfit Studio 的共享便携版——无需 Wine/Proton 前缀。所有游戏共用。"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1232,22 +1232,22 @@ msgstr "正在启动 {0}…"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Checking for updates…"
-msgstr ""
+msgstr "正在检查更新…"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Ready."
-msgstr ""
+msgstr "已就绪。"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Install failed — see log."
-msgstr ""
+msgstr "安装失败——请查看日志。"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 2: Deploy Modlist"
-msgstr "第2步:部署模组列表"
+msgstr "第 2 步：部署模组列表"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1256,14 +1256,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} 必须从已部署的“Data”文件夹中运行。\n"
+"{0} 必须从已部署的 Data 文件夹运行。\n"
 "\n"
-"请先部署您的模组列表，然后点击“运行”。"
+"请先部署模组列表，然后点击“运行”。"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Output mod name:"
-msgstr ""
+msgstr "输出模组名称："
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1278,12 +1278,12 @@ msgstr "部署"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Could not create output mod: {0}"
-msgstr ""
+msgstr "无法创建输出模组：{0}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} does not support this game, or the build is not installed — reopen this wizard."
-msgstr ""
+msgstr "{0} 不支持此游戏，或尚未安装该版本——请重新打开此向导。"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1291,16 +1291,18 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} finished."
-msgstr "{0}完成了."
+msgstr "{0} 已结束。"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -12999,17 +13001,17 @@ msgstr "关闭"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Run PGPatcher — {0}"
-msgstr ""
+msgstr "运行 PGPatcher — {0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 1: Download PGPatcher"
-msgstr "步骤 1：下载 PGPatcher"
+msgstr "第 1 步：下载 PGPatcher"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 3: Install Dependencies"
-msgstr "步骤 3：安装依赖项"
+msgstr "第 3 步：安装依赖项"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13019,12 +13021,12 @@ msgstr "第 4 步：应用 PGPatcher 配置"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 6: Run PGPatcher"
-msgstr "第6步: 运行 PGPatcher"
+msgstr "第 6 步：运行 PGPatcher"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 5: Deploy Modlist"
-msgstr "第 5 步：部署 Modlist"
+msgstr "第 5 步：部署模组列表"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13034,15 +13036,15 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
-"部署前，请删除之前\n"
-"运行 PGPatcher 时生成的任何输出（即您模组列表/暂存文件夹中的“PGPatcher_output”模组）。\n"
+"部署前，请删除之前运行\n"
+"PGPatcher 生成的输出（模组列表／暂存文件夹中的“PGPatcher_output”模组）。\n"
 "\n"
-"完成此操作后，请点击“部署”。"
+"完成后，点击“部署”。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Per-mod conflict resolution (MO2 parity)"
-msgstr "按模块解决冲突（MO2 奇偶校验）"
+msgstr "按模组解决冲突（与 MO2 一致）"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13050,8 +13052,8 @@ msgid ""
 "Builds a synthetic MO2 instance so PGPatcher attributes\n"
 "conflicts per-mod, matching a real MO2 setup. Experimental."
 msgstr ""
-"构建一个合成 MO2 实例，使 PGPatcher 的属性\n"
-"在每个模组层面发生冲突，与真实的 MO2 配置相匹配。此功能处于实验阶段。"
+"构建一个模拟的 MO2 实例，让 PGPatcher 像在真实 MO2 环境中一样\n"
+"按模组归属冲突。实验性功能。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13066,7 +13068,7 @@ msgstr "部署"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 2: Choose Proton Version"
-msgstr "步骤 2：选择 Proton 版本"
+msgstr "第 2 步：选择 Proton 版本"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13074,8 +13076,8 @@ msgid ""
 "{0} was not found.\n"
 "Please restart the wizard and download PGPatcher first."
 msgstr ""
-"找不到 {0} 。\n"
-"请重新启动向导并首先下载 PGPatcher ."
+"未找到 {0}。\n"
+"请重新启动向导，并先下载 PGPatcher。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13085,7 +13087,7 @@ msgstr "正在检查 d3dcompiler_47…"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Applying config…"
-msgstr "正在应用配置……"
+msgstr "正在应用配置…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13095,32 +13097,32 @@ msgstr "正在启动 PGPatcher…"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Preparing PGPatcher's Wine prefix…"
-msgstr "准备 PGPatcher 的酒前缀.."
+msgstr "正在准备 PGPatcher 的 Wine 前缀…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装，然后重新打开此向导。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 already installed — skipping."
-msgstr ""
+msgstr "d3dcompiler_47 已安装——跳过。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Installing d3dcompiler_47… (may take a minute)"
-msgstr "正在安装 d3d 编译器  47... (可能需要一分钟)"
+msgstr "正在安装 d3dcompiler_47…（可能需要一分钟）"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 installed."
-msgstr "d3d编译器 47已安装."
+msgstr "d3dcompiler_47 已安装。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 install failed — continuing anyway."
-msgstr ""
+msgstr "d3dcompiler_47 安装失败——仍继续。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13130,57 +13132,57 @@ msgstr "正在检查 .NET 8…"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 already installed — skipping."
-msgstr ""
+msgstr ".NET 8 已安装——跳过。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 install failed (see log)."
-msgstr ".NET 8 安装失败(参见日志)."
+msgstr ".NET 8 安装失败（请查看日志）。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 ready."
-msgstr ".NET 8已经准备好了."
+msgstr ".NET 8 已就绪。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "{0} not found — please restart the wizard."
-msgstr ""
+msgstr "未找到 {0}——请重新启动向导。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Config applied."
-msgstr "应用配置 ."
+msgstr "配置已应用。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Config error: {0}"
-msgstr "配置错误: {0}"
+msgstr "配置错误：{0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Building MO2 instance…"
-msgstr "正在构建 MO2 实例……"
+msgstr "正在构建 MO2 实例…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "MO2 instance error: {0}"
-msgstr "MO2 实例错误: {0}"
+msgstr "MO2 实例错误：{0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "{0} was not found."
-msgstr "{0} 未找到。"
+msgstr "未找到 {0}。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13188,21 +13190,23 @@ msgid ""
 "PGPatcher is running.\n"
 "Wait for it to finish — this window closes by itself."
 msgstr ""
+"PGPatcher 正在运行。\n"
+"请等待它完成——此窗口会自动关闭。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "PGPatcher finished."
-msgstr "PGPatcher 完成了 ."
+msgstr "PGPatcher 已结束。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Run Pandora — {0}"
-msgstr ""
+msgstr "运行 Pandora — {0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13212,7 +13216,7 @@ msgstr "✕ 关闭"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 1: Deploy Modlist"
-msgstr "步骤 1：部署模组列表"
+msgstr "第 1 步：部署模组列表"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13222,10 +13226,10 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
-"部署前，请删除之前\n"
-"Pandora运行产生的任何输出（即模组列表中的“Pandora_output”模组）。\n"
+"部署前，请删除之前运行\n"
+"Pandora 生成的输出（模组列表中的“Pandora_output”模组）。\n"
 "\n"
-"完成此操作后，请点击“部署”。"
+"完成后，点击“部署”。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13240,12 +13244,12 @@ msgstr "部署"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploy is unavailable here."
-msgstr "此处无法进行部署。"
+msgstr "此处无法部署。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploying…"
-msgstr "正在部署……"
+msgstr "正在部署…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13255,17 +13259,17 @@ msgstr "部署完成。"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "部署失败——请查看日志。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "无法开始部署——请查看日志。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 2: Choose Proton Version"
-msgstr "步骤 2：选择 Proton 版本"
+msgstr "第 2 步：选择 Proton 版本"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13274,11 +13278,14 @@ msgid ""
 "\n"
 "Install Pandora Behaviour Engine+ as a mod, then reopen this wizard."
 msgstr ""
+"在模组暂存文件夹中未找到“{0}”。\n"
+"\n"
+"请将 Pandora Behaviour Engine+ 作为模组安装，然后重新打开此向导。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 3: Install Dependencies"
-msgstr "步骤 3：安装依赖项"
+msgstr "第 3 步：安装依赖项"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13288,37 +13295,37 @@ msgstr "正在检查 .NET 10…"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Preparing Pandora's Wine prefix…"
-msgstr "准备 Pandora 的酒前缀.."
+msgstr "正在准备 Pandora 的 Wine 前缀…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装，然后重新打开此向导。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid ".NET 10 already installed — skipping."
-msgstr ""
+msgstr ".NET 10 已安装——跳过。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid ".NET 10 installed successfully."
-msgstr ".NET 10成功安装."
+msgstr ".NET 10 安装成功。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 4: Run Pandora"
-msgstr ""
+msgstr "第 4 步：运行 Pandora"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Launching Pandora…"
-msgstr "正在启动潘多拉……"
+msgstr "正在启动 Pandora…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13328,7 +13335,7 @@ msgstr "完成"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Prefix was not prepared — go back and retry."
-msgstr ""
+msgstr "前缀未准备好——请返回并重试。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13336,18 +13343,18 @@ msgid ""
 "Pandora exited with error (code {0}).\n"
 "See the log for details. Click Done to close."
 msgstr ""
-"潘多拉以出错退出(代码为{0}).\n"
-"详情见日志。 点击完成以关闭 ."
+"Pandora 出错退出（代码 {0}）。\n"
+"详情请查看日志。点击“完成”关闭。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Pandora finished."
-msgstr ""
+msgstr "Pandora 已结束。"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13355,6 +13362,8 @@ msgid ""
 "Pandora is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Pandora 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
@@ -14061,17 +14070,17 @@ msgstr "{0} / {1}"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Choose Proton Version"
-msgstr "选择质子版本"
+msgstr "选择 Proton 版本"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Each version gets its own prefix; dependencies are installed into it automatically on the next step."
-msgstr "每个版本都获得自己的前缀;在下个步骤上自动将依赖性安装到其中."
+msgstr "每个版本都有自己的前缀；下一步会自动将依赖项安装到其中。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Change configuration"
-msgstr ""
+msgstr "更改配置"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14080,11 +14089,14 @@ msgid ""
 "\n"
 "Install a Proton version in Steam, then reopen this wizard."
 msgstr ""
+"未找到任何 Proton 版本。\n"
+"\n"
+"请在 Steam 中安装 Proton，然后重新打开此向导。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "{0} runs in its own Wine prefix, stored next to its exe and separate from the game's prefix, so you can pick any Proton version without affecting the game.\n\n"
-msgstr ""
+msgstr "{0} 在自己的 Wine 前缀中运行，该前缀保存在其 exe 旁边，与游戏的前缀分开，因此你可以选择任意 Proton 版本而不影响游戏。\n\n"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14094,7 +14106,7 @@ msgstr "使用共享前缀"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Reuse one prefix (per Proton version) shared by every wizard tool, kept in the app config folder instead of next to the exe."
-msgstr "重复使用一个前缀（每个 Proton 版本一个），该前缀由所有向导工具共享，并保存在应用程序配置文件夹中，而不是保存在可执行文件旁边。"
+msgstr "重复使用所有向导工具共享的同一个前缀（每个 Proton 版本一个），保存在应用的配置文件夹中，而不是 exe 旁边。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14104,17 +14116,17 @@ msgstr "使用游戏前缀"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Run inside the game's own prefix. No new prefix is created and the Proton version follows the game's Steam setting."
-msgstr "在游戏自带的前缀中运行。不会创建新的前缀，且 Proton 版本将遵循游戏在 Steam 中的设置。"
+msgstr "在游戏自己的前缀中运行。不会创建新前缀，Proton 版本跟随游戏在 Steam 中的设置。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Launch with plain Wine (winetricks-style)"
-msgstr "以平地葡萄酒( winetricks- style) 发射"
+msgstr "使用纯 Wine 启动（winetricks 方式）"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Use Winetricks style launch"
-msgstr ""
+msgstr "使用 Winetricks 方式启动"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14124,12 +14136,12 @@ msgstr "删除前缀"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Launch Arguments (optional)"
-msgstr "发射参数( 可选)"
+msgstr "启动参数（可选）"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Extra command-line arguments appended when the tool launches. Saved next to the exe and reapplied on every run."
-msgstr "工具启动时附加附加的命令行参数 。 保存在exe旁边,并在每次运行时重新应用."
+msgstr "工具启动时附加的额外命令行参数。保存在 exe 旁边，每次运行时都会应用。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14139,7 +14151,7 @@ msgstr "环境变量（可选）"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Space-separated KEY=VALUE pairs applied when the tool launches. Saved next to the exe and reapplied on every run."
-msgstr "工具启动时应用以空格分隔的“键=值”对。这些数据保存在可执行文件旁边，并在每次运行时重新应用。"
+msgstr "工具启动时应用的以空格分隔的 KEY=VALUE 对。保存在 exe 旁边，每次运行时都会应用。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14149,12 +14161,12 @@ msgstr "例如：PROTON_USE_WINED3D=1 WINEDLLOVERRIDES=dinput8=n,b"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Always use this configuration"
-msgstr ""
+msgstr "始终使用此配置"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Skip this step next time and start {0} straight away with these settings. You get {1} seconds to change your mind when it starts."
-msgstr ""
+msgstr "下次将跳过此步骤，直接以这些设置启动 {0}。启动时你有 {1} 秒可以改变主意。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14164,12 +14176,12 @@ msgstr "继续"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Using your saved configuration — continuing in {0} s…"
-msgstr ""
+msgstr "正在使用已保存的配置——{0} 秒后继续…"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Using the game's existing prefix — Proton version follows the game's Steam setting and no new prefix is created."
-msgstr ""
+msgstr "正在使用游戏现有的前缀——Proton 版本跟随游戏在 Steam 中的设置，不会创建新前缀。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14177,6 +14189,8 @@ msgid ""
 "A prefix already exists for this version. Delete it if {0}\n"
 "has issues — it is recreated automatically on the next step."
 msgstr ""
+"此版本已存在前缀。如果 {0}\n"
+"出现问题，请删除它——下一步会自动重新创建。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14191,17 +14205,17 @@ msgstr "再次点击以删除“{0}”。"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Deleting…"
-msgstr "正在删除……"
+msgstr "正在删除…"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Deleting '{0}'…"
-msgstr "正在删除“{0}”……"
+msgstr "正在删除“{0}”…"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Prefix deleted — a fresh one is created on the next step."
-msgstr ""
+msgstr "前缀已删除——下一步会创建新的前缀。"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"

@@ -1207,47 +1207,47 @@ msgstr "Chyba spuštění: {0}"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} (Native Linux) — {1}"
-msgstr ""
+msgstr "{0} (nativní pro Linux) — {1}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 3: Run {0}"
-msgstr "Krok 3: Spustit {0}"
+msgstr "Krok 3: Spuštění {0}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 1: Install / Update"
-msgstr ""
+msgstr "Krok 1: Instalace / aktualizace"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Downloads and keeps up to date a shared, portable build of BodySlide and Outfit Studio — no Wine/Proton prefix needed. Shared across every game."
-msgstr ""
+msgstr "Stáhne sdílené přenosné sestavení BodySlide a Outfit Studio a udržuje ho aktuální — bez potřeby prefixu Wine/Proton. Sdílí se mezi všemi hrami."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Launching {0}…"
-msgstr "Spouštím stránku {0}…"
+msgstr "Spouští se {0}…"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Checking for updates…"
-msgstr ""
+msgstr "Hledají se aktualizace…"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Ready."
-msgstr ""
+msgstr "Připraveno."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Install failed — see log."
-msgstr ""
+msgstr "Instalace selhala — viz protokol."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 2: Deploy Modlist"
-msgstr "Krok 2: Rozmístit Modlist"
+msgstr "Krok 2: Nasazení seznamu modů"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1256,14 +1256,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} musí být spuštěno ze složky „Data“, do které byl mod nasazen.\n"
+"{0} se musí spouštět z nasazené složky Data.\n"
 "\n"
-"Nejprve nasad'te svůj seznam modů a poté klikněte na „Spustit“."
+"Nejdřív nasaďte seznam modů, pak klikněte na „Spustit“."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Output mod name:"
-msgstr ""
+msgstr "Název výstupního modu:"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1278,12 +1278,12 @@ msgstr "Nasazení"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Could not create output mod: {0}"
-msgstr ""
+msgstr "Výstupní mod se nepodařilo vytvořit: {0}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} does not support this game, or the build is not installed — reopen this wizard."
-msgstr ""
+msgstr "{0} tuto hru nepodporuje, nebo sestavení není nainstalované — otevřete tohoto průvodce znovu."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1291,6 +1291,8 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -12999,32 +13001,32 @@ msgstr "Zavřít"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Run PGPatcher — {0}"
-msgstr ""
+msgstr "Spuštění PGPatcher — {0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 1: Download PGPatcher"
-msgstr "Krok 1: Stáhněte si PGPatcher"
+msgstr "Krok 1: Stažení PGPatcher"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 3: Install Dependencies"
-msgstr "Krok 3: Nainstalujte závislosti"
+msgstr "Krok 3: Instalace závislostí"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 4: Apply PGPatcher Config"
-msgstr "Krok 4: Použijte konfiguraci PGPatcher"
+msgstr "Krok 4: Použití konfigurace PGPatcheru"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 6: Run PGPatcher"
-msgstr "Krok 6: Spustit PGPatcher"
+msgstr "Krok 6: Spuštění PGPatcher"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 5: Deploy Modlist"
-msgstr "Krok 5: Nasazení seznamu modulů"
+msgstr "Krok 5: Nasazení seznamu modů"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13034,15 +13036,15 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
-"Před nasazením prosím smažte veškerý výstup z předchozího\n"
-"spuštění nástroje PGPatcher (mod „PGPatcher_output“ ve vašem seznamu modů / složce staging).\n"
+"Před nasazením smažte výstup z předchozího spuštění\n"
+"PGPatcher (mod „PGPatcher_output“ ve vašem seznamu modů / ve složce staging).\n"
 "\n"
-"Jakmile tak učiníte, klikněte na tlačítko „Deploy“."
+"Pak klikněte na „Nasazení“."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Per-mod conflict resolution (MO2 parity)"
-msgstr "Řešení konfliktů na úrovni modulů (parita MO2)"
+msgstr "Řešení konfliktů po jednotlivých modech (jako v MO2)"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13050,8 +13052,8 @@ msgid ""
 "Builds a synthetic MO2 instance so PGPatcher attributes\n"
 "conflicts per-mod, matching a real MO2 setup. Experimental."
 msgstr ""
-"Vytvoří syntetickou instanci MO2, takže atributy PGPatcheru\n"
-"vytvářejí konflikty na úrovni jednotlivých modů, což odpovídá skutečnému nastavení MO2. Experimentální funkce."
+"Vytvoří umělou instanci MO2, aby PGPatcher přiřazoval\n"
+"konflikty jednotlivým modům jako ve skutečném MO2. Experimentální."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13066,7 +13068,7 @@ msgstr "Nasazení"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Krok 2: Vyberte verzi programu Proton"
+msgstr "Krok 2: Výběr verze Protonu"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13075,72 +13077,72 @@ msgid ""
 "Please restart the wizard and download PGPatcher first."
 msgstr ""
 "{0} nebyl nalezen.\n"
-"Prosím, restartujte průvodce a nejprve stáhněte PGPatcher."
+"Spusťte průvodce znovu a nejdřív stáhněte PGPatcher."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Checking d3dcompiler_47…"
-msgstr "Kontrola d3dcompiler_47…"
+msgstr "Kontroluje se d3dcompiler_47…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Applying config…"
-msgstr "Načítání konfigurace…"
+msgstr "Použití konfigurace…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Launching PGPatcher…"
-msgstr "Spouštím PGPatcher…"
+msgstr "Spouští se PGPatcher…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Preparing PGPatcher's Wine prefix…"
-msgstr "Příprava PGPatcherovy předpony na víno.."
+msgstr "Připravuje se prefix Wine pro PGPatcher…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu, a otevřete tohoto průvodce znovu."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 already installed — skipping."
-msgstr ""
+msgstr "d3dcompiler_47 už je nainstalován — přeskakuje se."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Installing d3dcompiler_47… (may take a minute)"
-msgstr "Instalace d3dkompiler _ 47... (může trvat minutu)"
+msgstr "Instaluje se d3dcompiler_47… (může to chvíli trvat)"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 installed."
-msgstr "d3dkompiler _ 47 nainstalován."
+msgstr "d3dcompiler_47 je nainstalován."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 install failed — continuing anyway."
-msgstr ""
+msgstr "Instalace d3dcompiler_47 selhala — pokračuje se i tak."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Checking .NET 8…"
-msgstr "Kontrola .NET 8…"
+msgstr "Kontroluje se .NET 8…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 already installed — skipping."
-msgstr ""
+msgstr ".NET 8 už je nainstalován — přeskakuje se."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 install failed (see log)."
-msgstr ".NET 8 instalace selhala (viz záznam)."
+msgstr "Instalace .NET 8 selhala (viz protokol)."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 ready."
-msgstr ".NET 8 připraven."
+msgstr ".NET 8 je připraven."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13150,37 +13152,37 @@ msgstr "Chyba: {0}"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "{0} not found — please restart the wizard."
-msgstr ""
+msgstr "{0} nebyl nalezen — spusťte průvodce znovu."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Config applied."
-msgstr "Konfigurace použita."
+msgstr "Konfigurace byla použita."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Config error: {0}"
-msgstr "Chyba nastavení: {0}"
+msgstr "Chyba konfigurace: {0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Building MO2 instance…"
-msgstr "Vytváření instance MO2…"
+msgstr "Vytváří se instance MO2…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "MO2 instance error: {0}"
-msgstr "Chyba Mo2 instance: {0}"
+msgstr "Chyba instance MO2: {0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "{0} was not found."
-msgstr "{0} nebylo nalezeno."
+msgstr "{0} nebyl nalezen."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13188,6 +13190,8 @@ msgid ""
 "PGPatcher is running.\n"
 "Wait for it to finish — this window closes by itself."
 msgstr ""
+"PGPatcher běží.\n"
+"Počkejte, až skončí — toto okno se zavře samo."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13202,7 +13206,7 @@ msgstr "Chyba spuštění: {0}"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Run Pandora — {0}"
-msgstr ""
+msgstr "Spuštění Pandora — {0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13212,7 +13216,7 @@ msgstr "✕ Zavřít"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 1: Deploy Modlist"
-msgstr "Krok 1: Nasazení Modlistu"
+msgstr "Krok 1: Nasazení seznamu modů"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13222,10 +13226,10 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
-"Před nasazením prosím smažte veškerý výstup z předchozího\n"
-"spuštění Pandory (mod „Pandora_output“ ve vašem seznamu modů).\n"
+"Před nasazením smažte výstup z předchozího spuštění\n"
+"Pandora (mod „Pandora_output“ ve vašem seznamu modů).\n"
 "\n"
-"Jakmile to provedete, klikněte na „Nasadit“."
+"Pak klikněte na „Nasazení“."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13240,12 +13244,12 @@ msgstr "Nasazení"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploy is unavailable here."
-msgstr "Funkce „Deploy“ zde není k dispozici."
+msgstr "Nasazení zde není k dispozici."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploying…"
-msgstr "Probíhá nasazení…"
+msgstr "Nasazování…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13255,17 +13259,17 @@ msgstr "Nasazení dokončeno."
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Nasazení selhalo — viz protokol."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Nasazení se nepodařilo spustit — viz protokol."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Krok 2: Vyberte verzi programu Proton"
+msgstr "Krok 2: Výběr verze Protonu"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13274,36 +13278,39 @@ msgid ""
 "\n"
 "Install Pandora Behaviour Engine+ as a mod, then reopen this wizard."
 msgstr ""
+"„{0}“ nebyl ve složce staging modů nalezen.\n"
+"\n"
+"Nainstalujte Pandora Behaviour Engine+ jako mod a pak otevřete tohoto průvodce znovu."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 3: Install Dependencies"
-msgstr "Krok 3: Nainstalujte závislosti"
+msgstr "Krok 3: Instalace závislostí"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Checking .NET 10…"
-msgstr "Kontrola .NET 10…"
+msgstr "Kontroluje se .NET 10…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Preparing Pandora's Wine prefix…"
-msgstr "Připravuji prefix Pandořina vína.."
+msgstr "Připravuje se prefix Wine pro Pandora…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu, a otevřete tohoto průvodce znovu."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid ".NET 10 already installed — skipping."
-msgstr ""
+msgstr ".NET 10 už je nainstalován — přeskakuje se."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid ".NET 10 installed successfully."
-msgstr ".NET 10 nainstalován úspěšně."
+msgstr ".NET 10 byl úspěšně nainstalován."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13313,12 +13320,12 @@ msgstr "Chyba: {0}"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 4: Run Pandora"
-msgstr ""
+msgstr "Krok 4: Spuštění Pandora"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Launching Pandora…"
-msgstr "Spouštím Pandoru…"
+msgstr "Spouští se Pandora…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13328,7 +13335,7 @@ msgstr "Hotovo"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Prefix was not prepared — go back and retry."
-msgstr ""
+msgstr "Prefix nebyl připraven — vraťte se a zkuste to znovu."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13336,13 +13343,13 @@ msgid ""
 "Pandora exited with error (code {0}).\n"
 "See the log for details. Click Done to close."
 msgstr ""
-"Pandora vyšla s chybou (kód {0}).\n"
-"Podrobnosti naleznete v deníku. Klepněte na tlačítko Hotovo pro uzavření."
+"Pandora skončila s chybou (kód {0}).\n"
+"Podrobnosti najdete v protokolu. Zavřete kliknutím na „Hotovo“."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Pandora finished."
-msgstr ""
+msgstr "Pandora skončil."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13355,6 +13362,8 @@ msgid ""
 "Pandora is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Pandora běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
@@ -14061,17 +14070,17 @@ msgstr "{0} / {1}"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Choose Proton Version"
-msgstr "Vyberte verzi Proton"
+msgstr "Výběr verze Protonu"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Each version gets its own prefix; dependencies are installed into it automatically on the next step."
-msgstr "Každá verze dostane svou vlastní prefix; závislosti jsou do ní nainstalovány automaticky na dalším kroku."
+msgstr "Každá verze dostane vlastní prefix; závislosti se do něj nainstalují automaticky v dalším kroku."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Change configuration"
-msgstr ""
+msgstr "Změnit konfiguraci"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14080,56 +14089,59 @@ msgid ""
 "\n"
 "Install a Proton version in Steam, then reopen this wizard."
 msgstr ""
+"Nebyla nalezena žádná verze Protonu.\n"
+"\n"
+"Nainstalujte některou verzi Protonu ve Steamu a pak otevřete tohoto průvodce znovu."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "{0} runs in its own Wine prefix, stored next to its exe and separate from the game's prefix, so you can pick any Proton version without affecting the game.\n\n"
-msgstr ""
+msgstr "{0} běží ve vlastním prefixu Wine, uloženém vedle jeho exe a odděleném od prefixu hry, takže můžete zvolit libovolnou verzi Protonu, aniž by to hru ovlivnilo.\n\n"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Use shared prefix"
-msgstr "Použít sdílenou předponu"
+msgstr "Použít sdílený prefix"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Reuse one prefix (per Proton version) shared by every wizard tool, kept in the app config folder instead of next to the exe."
-msgstr "Použít jeden prefix (pro každou verzi Protonu), který je společný pro všechny nástroje průvodce a který je uložen ve složce s konfigurací aplikace namísto vedle souboru exe."
+msgstr "Znovu použije jeden prefix (pro každou verzi Protonu) sdílený všemi nástroji průvodců, uložený ve složce konfigurace aplikace místo vedle exe."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Use game prefix"
-msgstr "Použít předponu hry"
+msgstr "Použít prefix hry"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Run inside the game's own prefix. No new prefix is created and the Proton version follows the game's Steam setting."
-msgstr "Spustí se v rámci vlastního prefixu hry. Nevytvoří se žádný nový prefix a verze v Protonu se řídí nastavením hry na Steamu."
+msgstr "Spustí se uvnitř vlastního prefixu hry. Nový prefix se nevytváří a verze Protonu se řídí nastavením hry ve Steamu."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Launch with plain Wine (winetricks-style)"
-msgstr "Start s prostým vínem (ve stylu vinaře)"
+msgstr "Spouštět prostým Wine (jako winetricks)"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Use Winetricks style launch"
-msgstr ""
+msgstr "Použije spouštění ve stylu Winetricks"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Delete Prefix"
-msgstr "Odstranit předponu"
+msgstr "Smazat prefix"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Launch Arguments (optional)"
-msgstr "Spustit argumenty (nepovinné)"
+msgstr "Argumenty spuštění (volitelné)"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Extra command-line arguments appended when the tool launches. Saved next to the exe and reapplied on every run."
-msgstr "Extra velitelské argumenty přidány při spuštění nástroje. Uložen vedle exe a znovu aplikován na každém běhu."
+msgstr "Další argumenty příkazového řádku přidané při spuštění nástroje. Ukládají se vedle exe a použijí se při každém spuštění."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14139,7 +14151,7 @@ msgstr "Proměnné prostředí (volitelné)"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Space-separated KEY=VALUE pairs applied when the tool launches. Saved next to the exe and reapplied on every run."
-msgstr "Páry KEY=VALUE oddělené mezerami se použijí při spuštění nástroje. Ukládají se vedle souboru exe a při každém spuštění se znovu použijí."
+msgstr "Dvojice KEY=VALUE oddělené mezerami, které se použijí při spuštění nástroje. Ukládají se vedle exe a použijí se při každém spuštění."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14149,12 +14161,12 @@ msgstr "např. PROTON_USE_WINED3D=1 WINEDLLOVERRIDES=dinput8=n,b"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Always use this configuration"
-msgstr ""
+msgstr "Vždy použít tuto konfiguraci"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Skip this step next time and start {0} straight away with these settings. You get {1} seconds to change your mind when it starts."
-msgstr ""
+msgstr "Příště tento krok přeskočí a spustí {0} rovnou s tímto nastavením. Při spuštění budete mít {1} s na to, abyste si to rozmysleli."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14164,12 +14176,12 @@ msgstr "Pokračovat"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Using your saved configuration — continuing in {0} s…"
-msgstr ""
+msgstr "Používá se uložená konfigurace — pokračování za {0} s…"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Using the game's existing prefix — Proton version follows the game's Steam setting and no new prefix is created."
-msgstr ""
+msgstr "Používá se stávající prefix hry — verze Protonu se řídí nastavením hry ve Steamu a nový prefix se nevytváří."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14177,6 +14189,8 @@ msgid ""
 "A prefix already exists for this version. Delete it if {0}\n"
 "has issues — it is recreated automatically on the next step."
 msgstr ""
+"Pro tuto verzi už prefix existuje. Pokud má {0}\n"
+"potíže, smažte ho — v dalším kroku se automaticky vytvoří znovu."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14186,7 +14200,7 @@ msgstr "Potvrdit smazání"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Click again to delete '{0}'."
-msgstr "Klikněte znovu, abyste odstranili „{0}“."
+msgstr "Dalším kliknutím smažete „{0}“."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14196,17 +14210,17 @@ msgstr "Mazání…"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Deleting '{0}'…"
-msgstr "Odstraňování souboru „{0}“…"
+msgstr "Maže se „{0}“…"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Prefix deleted — a fresh one is created on the next step."
-msgstr ""
+msgstr "Prefix byl smazán — v dalším kroku se vytvoří nový."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Could not delete prefix: {0}"
-msgstr "Nepodařilo se odstranit předponu: {0}"
+msgstr "Prefix se nepodařilo smazat: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"

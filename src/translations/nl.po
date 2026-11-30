@@ -1207,7 +1207,7 @@ msgstr "Startfout: {0}"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} (Native Linux) — {1}"
-msgstr ""
+msgstr "{0} (native Linux) — {1}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1217,37 +1217,37 @@ msgstr "Stap 3: {0} uitvoeren"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 1: Install / Update"
-msgstr ""
+msgstr "Stap 1: Installeren / bijwerken"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Downloads and keeps up to date a shared, portable build of BodySlide and Outfit Studio — no Wine/Proton prefix needed. Shared across every game."
-msgstr ""
+msgstr "Downloadt een gedeelde, draagbare build van BodySlide en Outfit Studio en houdt die bijgewerkt — geen Wine/Proton-prefix nodig. Gedeeld door alle games."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Launching {0}…"
-msgstr "{0} wordt gelanceerd…"
+msgstr "{0} starten…"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Checking for updates…"
-msgstr ""
+msgstr "Zoeken naar updates…"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Ready."
-msgstr ""
+msgstr "Klaar."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Install failed — see log."
-msgstr ""
+msgstr "Installatie mislukt — zie het logboek."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Step 2: Deploy Modlist"
-msgstr "Stap 2: Modlist inzetten"
+msgstr "Stap 2: Modlijst implementeren"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1256,14 +1256,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} moet worden uitgevoerd vanuit de geïmplementeerde map „Data“.\n"
+"{0} moet vanuit de geïmplementeerde Data-map worden gestart.\n"
 "\n"
-"Implementeer eerst je modlijst en klik vervolgens op „Uitvoeren“."
+"Implementeer eerst je modlijst en klik daarna op 'Uitvoeren'."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Output mod name:"
-msgstr ""
+msgstr "Naam van de uitvoermod:"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1278,12 +1278,12 @@ msgstr "Implementeren"
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Could not create output mod: {0}"
-msgstr ""
+msgstr "Kan uitvoermod niet aanmaken: {0}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} does not support this game, or the build is not installed — reopen this wizard."
-msgstr ""
+msgstr "{0} ondersteunt deze game niet of de build is niet geïnstalleerd — open deze wizard opnieuw."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1291,16 +1291,18 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} draait.\n"
+"Sluit het als je klaar bent — dit venster sluit vanzelf."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "{0} finished."
-msgstr "{0} klaar."
+msgstr "{0} is afgesloten."
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
 msgid "Launch error: {0}"
-msgstr "Startfout: {0}"
+msgstr "Fout bij starten: {0}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -12999,7 +13001,7 @@ msgstr "Sluiten"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Run PGPatcher — {0}"
-msgstr ""
+msgstr "PGPatcher uitvoeren — {0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13024,7 +13026,7 @@ msgstr "Stap 6: PGPatcher uitvoeren"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 5: Deploy Modlist"
-msgstr "Stap 5: Modlist implementeren"
+msgstr "Stap 5: Modlijst implementeren"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13034,15 +13036,15 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
-"Verwijder vóór het implementeren alle uitvoer van een eerdere\n"
-"PGPatcher-run (de mod ‘PGPatcher_output’ in je modlijst of staging-map).\n"
+"Verwijder vóór het implementeren de uitvoer van een eerdere\n"
+"PGPatcher-run (de mod 'PGPatcher_output' in je modlijst of de stagingmap).\n"
 "\n"
-"Zodra je dit hebt gedaan, klik je op ‘Deploy’."
+"Klik daarna op 'Implementeren'."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Per-mod conflict resolution (MO2 parity)"
-msgstr "Conflictoplossing per module (MO2-pariteit)"
+msgstr "Conflictoplossing per mod (zoals MO2)"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13050,8 +13052,8 @@ msgid ""
 "Builds a synthetic MO2 instance so PGPatcher attributes\n"
 "conflicts per-mod, matching a real MO2 setup. Experimental."
 msgstr ""
-"Maakt een synthetische MO2-instantie aan, zodat de attributen van PGPatcher\n"
-"per mod conflicteren, net als bij een echte MO2-configuratie. Experimenteel."
+"Bouwt een kunstmatige MO2-instantie zodat PGPatcher conflicten\n"
+"per mod toewijst, net als bij een echte MO2-opzet. Experimenteel."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13066,7 +13068,7 @@ msgstr "Implementeren"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Stap 2: Kies de Proton-versie"
+msgstr "Stap 2: Proton-versie kiezen"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13075,72 +13077,72 @@ msgid ""
 "Please restart the wizard and download PGPatcher first."
 msgstr ""
 "{0} is niet gevonden.\n"
-"Herstart de wizard en download eerst PGPatcher."
+"Start de wizard opnieuw en download eerst PGPatcher."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Checking d3dcompiler_47…"
-msgstr "d3dcompiler_47 wordt gecontroleerd…"
+msgstr "d3dcompiler_47 controleren…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Applying config…"
-msgstr "Configuratie wordt toegepast…"
+msgstr "Configuratie toepassen…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Launching PGPatcher…"
-msgstr "PGPatcher wordt gestart…"
+msgstr "PGPatcher starten…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Preparing PGPatcher's Wine prefix…"
-msgstr "PGPatcher's wijnvoorvoegsel voorbereiden.."
+msgstr "Wine-prefix voor PGPatcher voorbereiden…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "Proton '{0}' niet gevonden — controleer of het in Steam is geïnstalleerd en open deze wizard daarna opnieuw."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 already installed — skipping."
-msgstr ""
+msgstr "d3dcompiler_47 is al geïnstalleerd — wordt overgeslagen."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Installing d3dcompiler_47… (may take a minute)"
-msgstr "Het installeren van d3dcompiler 47... (kan even duren)"
+msgstr "d3dcompiler_47 installeren… (kan een minuut duren)"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 installed."
-msgstr "d3dcompiler 47 geïnstalleerd."
+msgstr "d3dcompiler_47 geïnstalleerd."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "d3dcompiler_47 install failed — continuing anyway."
-msgstr ""
+msgstr "Installatie van d3dcompiler_47 mislukt — er wordt toch doorgegaan."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Checking .NET 8…"
-msgstr ".NET 8 wordt gecontroleerd…"
+msgstr ".NET 8 controleren…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 already installed — skipping."
-msgstr ""
+msgstr ".NET 8 is al geïnstalleerd — wordt overgeslagen."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 install failed (see log)."
-msgstr ".NET 8 installatie mislukt (zie log)."
+msgstr "Installatie van .NET 8 mislukt (zie het logboek)."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid ".NET 8 ready."
-msgstr ".NET 8 klaar."
+msgstr ".NET 8 is klaar."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13150,7 +13152,7 @@ msgstr "Fout: {0}"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "{0} not found — please restart the wizard."
-msgstr ""
+msgstr "{0} niet gevonden — start de wizard opnieuw."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13165,12 +13167,12 @@ msgstr "Configuratiefout: {0}"
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Building MO2 instance…"
-msgstr "MO2-instantie wordt opgestart…"
+msgstr "MO2-instantie bouwen…"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "MO2 instance error: {0}"
-msgstr "MO2 instantiefout: {0}"
+msgstr "Fout in MO2-instantie: {0}"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13180,7 +13182,7 @@ msgstr "{0} is niet gevonden."
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton '{0}' niet gevonden — controleer of het in Steam is geïnstalleerd."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13188,21 +13190,23 @@ msgid ""
 "PGPatcher is running.\n"
 "Wait for it to finish — this window closes by itself."
 msgstr ""
+"PGPatcher draait.\n"
+"Wacht tot het klaar is — dit venster sluit vanzelf."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "PGPatcher finished."
-msgstr "PGPatcher klaar."
+msgstr "PGPatcher is afgesloten."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
 msgid "Launch error: {0}"
-msgstr "Startfout: {0}"
+msgstr "Fout bij starten: {0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Run Pandora — {0}"
-msgstr ""
+msgstr "Pandora uitvoeren — {0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13212,7 +13216,7 @@ msgstr "✕ Sluiten"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 1: Deploy Modlist"
-msgstr "Stap 1: Modlist implementeren"
+msgstr "Stap 1: Modlijst implementeren"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13222,10 +13226,10 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
-"Verwijder vóór het implementeren alle uitvoer van een eerdere\n"
-"Pandora-run (de mod ‘Pandora_output’ in je modlijst).\n"
+"Verwijder vóór het implementeren de uitvoer van een eerdere\n"
+"Pandora-run (de mod 'Pandora_output' in je modlijst).\n"
 "\n"
-"Zodra je dit hebt gedaan, klik je op ‘Implementeren’."
+"Klik daarna op 'Implementeren'."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13240,12 +13244,12 @@ msgstr "Implementeren"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploy is unavailable here."
-msgstr "Deploy is hier niet beschikbaar."
+msgstr "Implementeren is hier niet beschikbaar."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploying…"
-msgstr "Bezig met implementeren…"
+msgstr "Implementeren…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13255,17 +13259,17 @@ msgstr "Implementatie voltooid."
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Implementatie mislukt — zie het logboek."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Kan implementatie niet starten — zie het logboek."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Stap 2: Kies de Proton-versie"
+msgstr "Stap 2: Proton-versie kiezen"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13274,6 +13278,9 @@ msgid ""
 "\n"
 "Install Pandora Behaviour Engine+ as a mod, then reopen this wizard."
 msgstr ""
+"'{0}' is niet gevonden in je stagingmap voor mods.\n"
+"\n"
+"Installeer Pandora Behaviour Engine+ als mod en open deze wizard daarna opnieuw."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13283,27 +13290,27 @@ msgstr "Stap 3: Afhankelijkheden installeren"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Checking .NET 10…"
-msgstr ".NET 10 wordt gecontroleerd…"
+msgstr ".NET 10 controleren…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Preparing Pandora's Wine prefix…"
-msgstr "Het voorbereiden van Pandora's wijnvoorvoegsel.."
+msgstr "Wine-prefix voor Pandora voorbereiden…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "Proton '{0}' niet gevonden — controleer of het in Steam is geïnstalleerd en open deze wizard daarna opnieuw."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid ".NET 10 already installed — skipping."
-msgstr ""
+msgstr ".NET 10 is al geïnstalleerd — wordt overgeslagen."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid ".NET 10 installed successfully."
-msgstr ".NET 10 met succes geïnstalleerd."
+msgstr ".NET 10 is geïnstalleerd."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13313,12 +13320,12 @@ msgstr "Fout: {0}"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Step 4: Run Pandora"
-msgstr ""
+msgstr "Stap 4: Pandora uitvoeren"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Launching Pandora…"
-msgstr "Pandora wordt gestart…"
+msgstr "Pandora starten…"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13328,7 +13335,7 @@ msgstr "Klaar"
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Prefix was not prepared — go back and retry."
-msgstr ""
+msgstr "De prefix is niet voorbereid — ga terug en probeer het opnieuw."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13336,18 +13343,18 @@ msgid ""
 "Pandora exited with error (code {0}).\n"
 "See the log for details. Click Done to close."
 msgstr ""
-"Pandora eindigde met een foutmelding (code {0}).\n"
-"Zie het logboek voor details. Klik op Gereed om te sluiten."
+"Pandora is afgesloten met een fout (code {0}).\n"
+"Zie het logboek voor details. Klik op 'Klaar' om te sluiten."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Pandora finished."
-msgstr ""
+msgstr "Pandora is afgesloten."
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
 msgid "Launch error: {0}"
-msgstr "Startfout: {0}"
+msgstr "Fout bij starten: {0}"
 
 #: wizards_qt/pandora_view.py
 msgctxt "PandoraView"
@@ -13355,6 +13362,8 @@ msgid ""
 "Pandora is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Pandora draait.\n"
+"Sluit het als je klaar bent — dit venster sluit vanzelf."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "PickMeshDialog"
@@ -14061,17 +14070,17 @@ msgstr "{0} / {1}"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Choose Proton Version"
-msgstr "Kies Protonversie"
+msgstr "Proton-versie kiezen"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Each version gets its own prefix; dependencies are installed into it automatically on the next step."
-msgstr "Elke versie krijgt zijn eigen prefix; afhankelijkheden worden automatisch geïnstalleerd in de volgende stap."
+msgstr "Elke versie krijgt een eigen prefix; afhankelijkheden worden daar in de volgende stap automatisch in geïnstalleerd."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Change configuration"
-msgstr ""
+msgstr "Configuratie wijzigen"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14080,56 +14089,59 @@ msgid ""
 "\n"
 "Install a Proton version in Steam, then reopen this wizard."
 msgstr ""
+"Er zijn geen Proton-versies gevonden.\n"
+"\n"
+"Installeer een Proton-versie in Steam en open deze wizard daarna opnieuw."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "{0} runs in its own Wine prefix, stored next to its exe and separate from the game's prefix, so you can pick any Proton version without affecting the game.\n\n"
-msgstr ""
+msgstr "{0} draait in een eigen Wine-prefix, opgeslagen naast de exe en los van de prefix van de game, zodat je elke Proton-versie kunt kiezen zonder dat de game er last van heeft.\n\n"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Use shared prefix"
-msgstr "Gebruik een gemeenschappelijk voorvoegsel"
+msgstr "Gedeelde prefix gebruiken"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Reuse one prefix (per Proton version) shared by every wizard tool, kept in the app config folder instead of next to the exe."
-msgstr "Gebruik één voorvoegsel (per Proton-versie) dat door alle wizard-tools wordt gedeeld; dit wordt opgeslagen in de configuratiemap van de app in plaats van naast het exe-bestand."
+msgstr "Hergebruikt één prefix (per Proton-versie) die door alle wizardtools wordt gedeeld en in de configuratiemap van de app staat in plaats van naast de exe."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Use game prefix"
-msgstr "Gebruik het spelvoorvoegsel"
+msgstr "Prefix van de game gebruiken"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Run inside the game's own prefix. No new prefix is created and the Proton version follows the game's Steam setting."
-msgstr "Wordt uitgevoerd binnen het eigen prefix van de game. Er wordt geen nieuw prefix aangemaakt en de Proton-versie volgt de Steam-instelling van de game."
+msgstr "Draait in de eigen prefix van de game. Er wordt geen nieuwe prefix gemaakt en de Proton-versie volgt de Steam-instelling van de game."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Launch with plain Wine (winetricks-style)"
-msgstr "Lanceren met gewone wijn (wijnricks-stijl)"
+msgstr "Starten met gewone Wine (zoals winetricks)"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Use Winetricks style launch"
-msgstr ""
+msgstr "Gebruikt een start zoals Winetricks"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Delete Prefix"
-msgstr "Voorvoegsel verwijderen"
+msgstr "Prefix verwijderen"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Launch Arguments (optional)"
-msgstr "Argumenten starten (facultatief)"
+msgstr "Startargumenten (optioneel)"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Extra command-line arguments appended when the tool launches. Saved next to the exe and reapplied on every run."
-msgstr "Extra commandoregel argumenten toegevoegd bij het opstarten van het gereedschap. Opgeslagen naast de exe en opnieuw toegepast op elke run."
+msgstr "Extra opdrachtregelargumenten die worden toegevoegd wanneer de tool start. Opgeslagen naast de exe en bij elke start opnieuw toegepast."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14139,7 +14151,7 @@ msgstr "Omgevingsvariabelen (optioneel)"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Space-separated KEY=VALUE pairs applied when the tool launches. Saved next to the exe and reapplied on every run."
-msgstr "Door spaties gescheiden KEY=VALUE-paren die worden toegepast bij het opstarten van het programma. Deze worden naast het exe-bestand opgeslagen en bij elke uitvoering opnieuw toegepast."
+msgstr "Door spaties gescheiden KEY=VALUE-paren die worden toegepast wanneer de tool start. Opgeslagen naast de exe en bij elke start opnieuw toegepast."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14149,12 +14161,12 @@ msgstr "bijv. PROTON_USE_WINED3D=1 WINEDLLOVERRIDES=dinput8=n,b"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Always use this configuration"
-msgstr ""
+msgstr "Altijd deze configuratie gebruiken"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Skip this step next time and start {0} straight away with these settings. You get {1} seconds to change your mind when it starts."
-msgstr ""
+msgstr "Slaat deze stap de volgende keer over en start {0} meteen met deze instellingen. Bij het starten heb je {1} seconden om van gedachten te veranderen."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14164,12 +14176,12 @@ msgstr "Doorgaan"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Using your saved configuration — continuing in {0} s…"
-msgstr ""
+msgstr "Je opgeslagen configuratie wordt gebruikt — verder over {0} s…"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Using the game's existing prefix — Proton version follows the game's Steam setting and no new prefix is created."
-msgstr ""
+msgstr "De bestaande prefix van de game wordt gebruikt — de Proton-versie volgt de Steam-instelling van de game en er wordt geen nieuwe prefix gemaakt."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14177,11 +14189,13 @@ msgid ""
 "A prefix already exists for this version. Delete it if {0}\n"
 "has issues — it is recreated automatically on the next step."
 msgstr ""
+"Er bestaat al een prefix voor deze versie. Verwijder die als {0}\n"
+"problemen geeft — hij wordt in de volgende stap automatisch opnieuw aangemaakt."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Confirm Delete"
-msgstr "Bevestig verwijderen"
+msgstr "Verwijderen bevestigen"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14191,7 +14205,7 @@ msgstr "Klik nogmaals om '{0}' te verwijderen."
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Deleting…"
-msgstr "Bezig met verwijderen…"
+msgstr "Verwijderen…"
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
@@ -14201,12 +14215,12 @@ msgstr "'{0}' verwijderen…"
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Prefix deleted — a fresh one is created on the next step."
-msgstr ""
+msgstr "Prefix verwijderd — in de volgende stap wordt een nieuwe gemaakt."
 
 #: wizards_qt/proton_step.py
 msgctxt "ProtonStepWidget"
 msgid "Could not delete prefix: {0}"
-msgstr "Het voorvoegsel kon niet worden verwijderd: {0}"
+msgstr "Kan prefix niet verwijderen: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
