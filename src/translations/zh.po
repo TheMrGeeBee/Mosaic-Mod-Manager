@@ -3634,12 +3634,12 @@ msgstr "导出游戏"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Share this code to send someone your \"{0}\" custom game setup. They can add it with Import code in Define Custom Game."
-msgstr "共享此代码以发送某人您的\"{0}\"自定义游戏设置. 他们可以在\"定义自定义游戏\"中用导入代码来添加."
+msgstr "分享此代码即可将自定义游戏“{0}”的设置发送给他人。对方可在“定义自定义游戏”中通过“导入代码…”添加。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Share this code to send someone this custom game setup. They can add it with Import code in Define Custom Game."
-msgstr "共享此代码以发送自定义游戏设置 。 他们可以在\"定义自定义游戏\"中用导入代码来添加."
+msgstr "分享此代码即可将此自定义游戏的设置发送给他人。对方可在“定义自定义游戏”中通过“导入代码…”添加。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
@@ -3664,7 +3664,7 @@ msgstr "导入游戏"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Paste a share code below to prefill the form from another custom game's setup. You still need to give it a unique name."
-msgstr "在下面粘贴一个共享代码来预填来自另一个自定义游戏设置的表格. 你还需要给它一个独特的名字."
+msgstr "在下方粘贴分享代码，即可用其他自定义游戏的设置预先填写表单。你仍需为它取一个唯一的名称。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
@@ -3684,12 +3684,12 @@ msgstr "导入"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Not a valid game code."
-msgstr "不是有效的游戏代码 ."
+msgstr "不是有效的游戏代码。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "{0} deploy"
-msgstr "{0} 部署"
+msgstr "部署：{0}"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3699,17 +3699,17 @@ msgstr "标准"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mods install into a single sub-folder (e.g. Data/, BepInEx/plugins/). Same as Bethesda games and BepInEx."
-msgstr "模组安装到一个子文件夹中（例如 Data/、BepInEx/plugins/）。这与贝塞斯达的游戏和 BepInEx 相同。"
+msgstr "模组安装到单个子文件夹中（例如 Data/、BepInEx/plugins/）。与 Bethesda 游戏和 BepInEx 相同。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Root"
-msgstr "根"
+msgstr "根目录"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mods deploy directly to the game's root folder. Same as The Witcher 3 and Cyberpunk 2077."
-msgstr "模组直接部署到游戏的根目录中。这与《巫师3》和《赛博朋克2077》的做法相同。"
+msgstr "模组直接部署到游戏根目录。与 The Witcher 3 和 Cyberpunk 2077 相同。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3719,22 +3719,22 @@ msgstr "UE5"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Unreal Engine 5 — pak files → Content/Paks/~mods/, UE4SS/lua → Binaries/Win64/, DLLs → Binaries/Win64/. Same routing as Hogwarts Legacy / Oblivion Remastered."
-msgstr ""
+msgstr "Unreal Engine 5 — pak 文件 → Content/Paks/~mods/，UE4SS/lua → Binaries/Win64/，DLL → Binaries/Win64/。与 Hogwarts Legacy / Oblivion Remastered 的路由相同。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Most uppercase"
-msgstr "大部分大写"
+msgstr "大写字母最多"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Most lowercase"
-msgstr "最多小写字母"
+msgstr "小写字母最多"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Lowercase everything"
-msgstr "将所有内容转为小写"
+msgstr "全部小写"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3749,77 +3749,77 @@ msgstr "去除前缀"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated top-level folder names to strip from mod files during filemap building (case-insensitive). e.g. Data, data"
-msgstr "在构建文件映射时，从 mod 文件中过滤掉的以逗号分隔的顶级文件夹名称（不区分大小写）。例如：Data、data"
+msgstr "构建文件映射时从模组文件中去除的顶层文件夹名称，以逗号分隔（不区分大小写）。例如：Data, data"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Prepend Prefix"
-msgstr "在开头添加前缀"
+msgstr "添加前缀"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path segment prepended to every installed file. e.g. 'mods' so files land at mods/<ModName>/…"
-msgstr "每个已安装文件的路径前缀。例如“mods”，这样文件就会位于 mods/<ModName>/… 目录下。"
+msgstr "添加到每个已安装文件路径前面的路径段。例如“mods”，文件就会放到 mods/<ModName>/… 下"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Required Top-Level Folders"
-msgstr "必需的顶级文件夹"
+msgstr "必需的顶层文件夹"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated folder names a mod must contain at its root. If none match, the user is prompted to set a data directory."
-msgstr "模组根目录下必须包含的、以逗号分隔的文件夹名称。如果没有匹配项，系统会提示用户设置数据目录。"
+msgstr "模组根目录中必须包含的文件夹名称，以逗号分隔。如果都不匹配，会提示用户设置数据目录。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Required File Types"
-msgstr "所需文件类型"
+msgstr "必需的文件类型"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated file extensions a mod must contain at its root. e.g. .esp, .esm — works standalone or as a fallback after Required Top-Level Folders."
-msgstr ""
+msgstr "模组根目录中必须包含的文件扩展名，以逗号分隔。例如 .esp, .esm — 可单独使用，也可作为“必需的顶层文件夹”之后的后备检查。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Strip Prefixes (post-install)"
-msgstr "移除前缀（安装后）"
+msgstr "去除前缀（安装后）"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Like Strip Prefixes but applied after Required Top-Level Folders validation. e.g. reframework"
-msgstr "与“剥离前缀”类似，但应用于“必需的顶级文件夹”验证之后。例如：reframework"
+msgstr "与“去除前缀”类似，但在“必需的顶层文件夹”检查之后应用。例如 reframework"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Conflict Ignore Filenames"
-msgstr "冲突忽略文件名"
+msgstr "冲突检测中忽略的文件名"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated filenames excluded from conflict detection. Supports glob patterns: *.<ext> matches any file with that extension, <name>.* matches that name with any extension. e.g. modinfo.ini, manifest.json, *.txt, LICENCE.*"
-msgstr "用逗号分隔的文件名将从冲突检测中排除。支持通配符模式：*.<ext> 匹配任何具有该扩展名的文件，<name>.* 匹配该名称的任何扩展名。例如：modinfo.ini、manifest.json、*.txt、LICENCE.*"
+msgstr "从冲突检测中排除的文件名，以逗号分隔。支持 glob 模式：*.<ext> 匹配具有该扩展名的任意文件，<name>.* 匹配该名称的任意扩展名文件。例如 modinfo.ini, manifest.json, *.txt, LICENCE.*"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Auto Strip Until Required"
-msgstr "自动剥离，直至需要为止"
+msgstr "自动去除至必需文件夹"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled and Required Top-Level Folders is set, strip leading path segments automatically instead of prompting the user."
-msgstr "启用此功能并设置了“必需的顶级文件夹”后，系统将自动去除路径开头的段，而不会提示用户。"
+msgstr "启用且已设置“必需的顶层文件夹”时，自动去除路径开头的段，而不是询问用户。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Install As-Is If No Match"
-msgstr "若无匹配项，则按原样安装"
+msgstr "无匹配时按原样安装"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled, if both Required Top-Level Folders and Required File Types checks fail, the mod is installed as-is without showing the prefix dialog."
-msgstr "启用此选项后，如果“必需的顶级文件夹”和“必需的文件类型”两项检查均未通过，则该模组将按原样安装，且不会显示前缀对话框。"
+msgstr "启用后，如果“必需的顶层文件夹”和“必需的文件类型”两项检查都未通过，模组将按原样安装，不显示前缀对话框。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3829,17 +3829,17 @@ msgstr "部署前恢复"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled (default), the manager runs Restore before every Deploy to clean the game state first. Disable only if the game's deploy cycle handles its own cleanup internally."
-msgstr "启用此选项（默认启用）后，管理器会在每次部署前运行“还原”操作，以先清理游戏状态。仅当游戏的部署周期能在内部自行处理清理工作时，才应禁用此选项。"
+msgstr "启用时（默认），管理器会在每次部署前先运行“恢复”，清理游戏状态。仅当游戏的部署流程会自行完成清理时才禁用。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Normalize Folder Case"
-msgstr "规范文件夹名称的大小写"
+msgstr "统一文件夹大小写"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled (default), folder names that differ only in case across mods are unified to a single casing. Disable for Linux-native games where folder casing is significant."
-msgstr "启用此选项（默认）后，不同模组中仅大小写不同的文件夹名称将被统一为一种大小写形式。对于文件夹大小写区分重要的 Linux 原生游戏，请禁用此选项。"
+msgstr "启用时（默认），不同模组中仅大小写不同的文件夹名称会统一为同一种写法。对于文件夹大小写有意义的 Linux 原生游戏，请禁用此项。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3854,37 +3854,37 @@ msgstr "定义自定义游戏"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Export code…"
-msgstr "导出代码……"
+msgstr "导出代码…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Load Preset  (optional)"
-msgstr ""
+msgstr "加载预设  (可选)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Prepopulate the fields below from an existing custom game as a starting template. You still need to give the new game its own unique name."
-msgstr "从已有自定义游戏中将下面的字段作为起始模板。 您仍需要给新游戏自己取出独有的名称 ."
+msgstr "以现有的自定义游戏为起始模板，预先填写下面的字段。你仍需为新游戏取一个唯一的名称。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "— Select a game to copy from —"
-msgstr ""
+msgstr "— 选择要复制的游戏 —"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "{0}  (built-in template)"
-msgstr "{0}(内建模板)"
+msgstr "{0}  (内置模板)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Or paste a share code exported from another custom game to prefill every field below."
-msgstr "或者粘贴从另一个自定义游戏导出的一个共享代码来预填下面的每个字段."
+msgstr "或者粘贴从其他自定义游戏导出的分享代码，预先填写下面的所有字段。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Import code…"
-msgstr "导入代码……"
+msgstr "导入代码…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3894,12 +3894,12 @@ msgstr "游戏名称"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The display name shown in the game selector (must be unique)."
-msgstr "在游戏选择器中显示的显示名称（必须是唯一的）。"
+msgstr "在游戏选择器中显示的名称（必须唯一）。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. My Favourite Game"
-msgstr "例如：《我最喜欢的游戏》"
+msgstr "例如：我最喜欢的游戏"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3909,62 +3909,62 @@ msgstr "可执行文件名"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The .exe location from the game's root folder. e.g. bin/bg3.exe for BG3 or SkyrimSELauncher.exe for Skyrim SE"
-msgstr "游戏根目录下的 .exe 文件位置。例如：《博德之门3》的 bin/bg3.exe 或《上古卷轴5：天际》特别版的 SkyrimSELauncher.exe"
+msgstr "从游戏根目录算起的 .exe 位置。例如 BG3 为 bin/bg3.exe，Skyrim SE 为 SkyrimSELauncher.exe"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. MyGame.exe"
-msgstr ""
+msgstr "例如：MyGame.exe"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Deploy Method"
-msgstr "部署方法"
+msgstr "部署方式"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mod Sub-folder"
-msgstr "Mod 子文件夹"
+msgstr "模组子文件夹"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Steam App ID  (optional)"
-msgstr ""
+msgstr "Steam App ID  (可选)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Used to auto-detect the Proton prefix. Leave empty if not on Steam."
-msgstr "用于自动检测 Proton 前缀。若不在 Steam 上，请留空。"
+msgstr "用于自动检测 Proton 前缀。如果游戏不在 Steam 上，请留空。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. 377160"
-msgstr "例如 377160"
+msgstr "例如：377160"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Nexus Mods Domain  (optional)"
-msgstr ""
+msgstr "Nexus Mods 域名  (可选)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The game's slug on nexusmods.com. e.g. 'skyrimspecialedition'."
-msgstr "该游戏在 nexusmods.com 上的名称。例如“skyrimspecialedition”。"
+msgstr "游戏在 nexusmods.com 网址中的标识名。例如“skyrimspecialedition”。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. myfavouritegame"
-msgstr "例如：myfavouritegame简体中文（大陆）"
+msgstr "例如：myfavouritegame"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Banner Image URL  (optional)"
-msgstr ""
+msgstr "横幅图片 URL  (可选)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "A direct URL to a PNG/JPG image shown in the game picker card. The image is downloaded once and cached locally."
-msgstr "游戏选择卡中显示的 PNG/JPG 图片的直接 URL。该图片仅下载一次，并缓存到本地。"
+msgstr "游戏选择卡片上显示的 PNG/JPG 图片的直接 URL。图片只下载一次并缓存在本地。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3974,7 +3974,7 @@ msgstr "https://example.com/banner.jpg"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Advanced Options  (optional)"
-msgstr ""
+msgstr "高级选项  (可选)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3989,12 +3989,12 @@ msgstr "启用"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Filemap Casing"
-msgstr "文件映射大写规则"
+msgstr "文件映射的大小写"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "How to pick canonical folder casing when mods disagree. Only used when Normalize Folder Case is enabled."
-msgstr ""
+msgstr "当模组之间不一致时，如何选定文件夹的标准大小写。仅在启用“统一文件夹大小写”时使用。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4004,7 +4004,7 @@ msgstr "Wine DLL 覆盖"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "One override per line: dll_name=load_order  e.g. winhttp=native,builtin"
-msgstr "每行一个覆盖项：dll_name=加载顺序  例如：winhttp=native,builtin"
+msgstr "每行一个覆盖：dll_name=load_order  例如 winhttp=native,builtin"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4014,7 +4014,7 @@ msgstr "自定义路由规则"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Route specific files to alternate destinations during deploy. Each rule maps files (by extension, folder or filename) to a game-root-relative directory. For extensions, append (.ext, .ext) to also route same-stem siblings (e.g. .asi (.ini) sends Foo.ini alongside Foo.asi). Flatten drops subfolders below the matched folder. To Prefix routes relative to the Proton/Wine prefix root instead of the game install root."
-msgstr ""
+msgstr "部署时将特定文件路由到其他目标位置。每条规则按扩展名、文件夹或文件名，将文件映射到相对于游戏根目录的目录。对于扩展名，可追加 (.ext, .ext) 以同时路由同名的配套文件（例如 .asi (.ini) 会将 Foo.ini 与 Foo.asi 一起发送）。“扁平化”会丢弃匹配文件夹以下的子文件夹。“到前缀”以 Proton/Wine 前缀的根目录而不是游戏安装根目录为基准。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4024,7 +4024,7 @@ msgstr "+ 添加规则"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Destination"
-msgstr ""
+msgstr "目标位置"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4034,27 +4034,27 @@ msgstr "文件/文件夹"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Restore Whitelist"
-msgstr "恢复白名单"
+msgstr "恢复时的保护列表"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Protect runtime-generated files from being moved out of the game folder on restore. Each rule anchors at a path relative to the game root (empty = the game root) and matches folder names (protecting the folder's whole contents), filenames, or extensions directly at that path. Matching is case-insensitive and anchored — the same name at any other path needs its own rule. Folder and filename values accept wildcards (e.g. ego_dlc* or *.log)."
-msgstr ""
+msgstr "防止运行时生成的文件在恢复时被移出游戏文件夹。每条规则以相对于游戏根目录的路径为起点（留空 = 游戏根目录），在该路径下直接匹配文件夹名称（保护该文件夹的全部内容）、文件名或扩展名。匹配不区分大小写且固定于该路径——其他路径下的同名项需要单独的规则。文件夹和文件名的值支持通配符（例如 ego_dlc* 或 *.log）。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path in game root"
-msgstr "游戏根中的路径"
+msgstr "游戏根目录中的路径"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Framework Detection"
-msgstr "帧检测"
+msgstr "框架检测"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Display a status banner in the Plugins tab when a framework is installed. Enter the framework name on the left and its file path relative to the game root on the right."
-msgstr "安装框架时，在“插件”选项卡中显示一条状态横幅。请在左侧输入框架名称，在右侧输入相对于游戏根目录的文件路径。"
+msgstr "安装了框架时，在“插件”选项卡中显示状态横幅。在左侧输入框架名称，在右侧输入其文件相对于游戏根目录的路径。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4079,42 +4079,42 @@ msgstr "取消"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Game Sub-folder  (optional)"
-msgstr ""
+msgstr "游戏子文件夹  (可选)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Location of the folder from root where deployed mods are sent to. e.g. Phoenix for Hogwarts Legacy."
-msgstr "从根目录开始，已部署模组被发送到的文件夹位置。例如：《霍格沃茨：遗产》中的“Phoenix”文件夹。"
+msgstr "已部署模组的目标文件夹相对于根目录的位置。例如 Hogwarts Legacy 为 Phoenix。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. OblivionRemastered"
-msgstr "例如：《上古卷轴：湮没 重制版》"
+msgstr "例如：OblivionRemastered"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path relative to the game root where mod files are installed. e.g. 'Data' for Bethesda games, 'BepInEx/plugins' for BepInEx. Leave empty to target the game root directly."
-msgstr "模组文件的安装路径（相对于游戏根目录）。例如：Bethesda 游戏为“Data”，BepInEx 为“BepInEx/plugins”。若留空，则直接指向游戏根目录。"
+msgstr "模组文件安装位置相对于游戏根目录的路径。例如 Bethesda 游戏为“Data”，BepInEx 为“BepInEx/plugins”。留空则直接使用游戏根目录。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. Data   (leave empty for game root)"
-msgstr "例如：数据  （若为游戏根目录，请留空）"
+msgstr "例如：Data   (留空表示游戏根目录)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Move up"
-msgstr "向上移动"
+msgstr "上移"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Move down"
-msgstr "向下移动"
+msgstr "下移"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "extensions"
-msgstr "扩展"
+msgstr "扩展名"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4134,22 +4134,22 @@ msgstr "文件/文件夹"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Loose only"
-msgstr ""
+msgstr "仅独立文件"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Flatten"
-msgstr ""
+msgstr "扁平化"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Include Siblings"
-msgstr ""
+msgstr "包含同级文件"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "To Prefix"
-msgstr ""
+msgstr "到前缀"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4159,7 +4159,7 @@ msgstr "删除规则"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. output/extensions"
-msgstr "例如,产出/扩展"
+msgstr "例如：output/extensions"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4174,22 +4174,22 @@ msgstr "例如：skse64_loader.exe"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Remove framework"
-msgstr "移除框架"
+msgstr "删除框架"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Downloading image…"
-msgstr "正在下载图像.."
+msgstr "正在下载图片…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Image cached."
-msgstr "图像缓存 ."
+msgstr "图片已缓存。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Image download failed: {0}"
-msgstr "图像下载失败: {0}"
+msgstr "图片下载失败：{0}"
 
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
@@ -8212,12 +8212,12 @@ msgstr "配置游戏…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Define custom game…"
-msgstr "定义自定义游戏……"
+msgstr "定义自定义游戏…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Edit custom game…"
-msgstr "编辑自定义游戏……"
+msgstr "编辑自定义游戏…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"

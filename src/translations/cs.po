@@ -3634,12 +3634,12 @@ msgstr "Exportovat hru"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Share this code to send someone your \"{0}\" custom game setup. They can add it with Import code in Define Custom Game."
-msgstr "Sdílet tento kód poslat někomu vlastní nastavení hry \"{0}\". Mohou jej přidat s importním kódem v Definovat vlastní hru."
+msgstr "Pošlete tento kód někomu, s kým chcete sdílet nastavení vlastní hry „{0}“. Může ho přidat tlačítkem „Importovat kód…“ v okně „Definovat vlastní hru“."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Share this code to send someone this custom game setup. They can add it with Import code in Define Custom Game."
-msgstr "Sdílet tento kód poslat někomu tento vlastní nastavení hry. Mohou jej přidat s importním kódem v Definovat vlastní hru."
+msgstr "Pošlete tento kód někomu, s kým chcete sdílet toto nastavení vlastní hry. Může ho přidat tlačítkem „Importovat kód…“ v okně „Definovat vlastní hru“."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
@@ -3654,7 +3654,7 @@ msgstr "Kopírovat do schránky"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Copied ✓"
-msgstr "Name"
+msgstr "Zkopírováno ✓"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
@@ -3664,12 +3664,12 @@ msgstr "Importovat hru"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Paste a share code below to prefill the form from another custom game's setup. You still need to give it a unique name."
-msgstr "Vložte níže kód sdílení pro předvyplnění formuláře z jiného nastavení vlastní hry. Pořád tomu musíte dát jedinečné jméno."
+msgstr "Vložte níže kód pro sdílení a formulář se předvyplní nastavením jiné vlastní hry. Hře je ale stále potřeba dát jedinečný název."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Paste from clipboard"
-msgstr "Vložit z schránky"
+msgstr "Vložit ze schránky"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
@@ -3684,12 +3684,12 @@ msgstr "Importovat"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Not a valid game code."
-msgstr "To není platný herní kód."
+msgstr "Toto není platný kód hry."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "{0} deploy"
-msgstr "{0} nasazení"
+msgstr "Nasazení: {0}"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3699,17 +3699,17 @@ msgstr "Standardní"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mods install into a single sub-folder (e.g. Data/, BepInEx/plugins/). Same as Bethesda games and BepInEx."
-msgstr "Modifikace se instalují do jedné podsložky (např. Data/, BepInEx/plugins/). Stejně jako u her od Bethesdy a BepInEx."
+msgstr "Mody se instalují do jedné podsložky (např. Data/, BepInEx/plugins/). Stejně jako u her od Bethesdy a u BepInEx."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Root"
-msgstr "Kořen"
+msgstr "Kořenová složka"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mods deploy directly to the game's root folder. Same as The Witcher 3 and Cyberpunk 2077."
-msgstr "Modifikace se instalují přímo do kořenové složky hry. Stejně jako u her The Witcher 3 a Cyberpunk 2077."
+msgstr "Mody se nasazují přímo do kořenové složky hry. Stejně jako u The Witcher 3 a Cyberpunk 2077."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3719,27 +3719,27 @@ msgstr "UE5"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Unreal Engine 5 — pak files → Content/Paks/~mods/, UE4SS/lua → Binaries/Win64/, DLLs → Binaries/Win64/. Same routing as Hogwarts Legacy / Oblivion Remastered."
-msgstr ""
+msgstr "Unreal Engine 5 — soubory pak → Content/Paks/~mods/, UE4SS/lua → Binaries/Win64/, DLL → Binaries/Win64/. Stejné směrování jako u Hogwarts Legacy / Oblivion Remastered."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Most uppercase"
-msgstr "Nejvíce velkých písmen"
+msgstr "Nejvíc velkých písmen"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Most lowercase"
-msgstr "Většinou malá písmena"
+msgstr "Nejvíc malých písmen"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Lowercase everything"
-msgstr "Všechno přepsat malými písmeny"
+msgstr "Vše malými písmeny"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Uppercase everything"
-msgstr "Všechno psát velkými písmeny"
+msgstr "Vše velkými písmeny"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3749,17 +3749,17 @@ msgstr "Odebrat předpony"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated top-level folder names to strip from mod files during filemap building (case-insensitive). e.g. Data, data"
-msgstr "Názvy složek nejvyšší úrovně oddělené čárkami, které se mají při vytváření mapy souborů odstranit ze souborů mod (bez rozlišování velkých a malých písmen). Např. Data, data"
+msgstr "Názvy složek nejvyšší úrovně oddělené čárkami, které se při sestavování mapy souborů odeberou z cest souborů modu (bez ohledu na velikost písmen). Např. Data, data"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Prepend Prefix"
-msgstr "Připojit předponu"
+msgstr "Přidat předponu"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path segment prepended to every installed file. e.g. 'mods' so files land at mods/<ModName>/…"
-msgstr "Úsek cesty, který se připojuje na začátek každého nainstalovaného souboru. Např. „mods“, takže soubory se ukládají do složky mods/<ModName>/…"
+msgstr "Část cesty, která se přidá před každý nainstalovaný soubor. Např. „mods“, aby soubory skončily v mods/<ModName>/…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3769,57 +3769,57 @@ msgstr "Povinné složky nejvyšší úrovně"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated folder names a mod must contain at its root. If none match, the user is prompted to set a data directory."
-msgstr "Názvy složek oddělené čárkami, které musí modul obsahovat ve svém kořenovém adresáři. Pokud se žádná z nich neshoduje, uživatel je vyzván k nastavení adresáře s daty."
+msgstr "Názvy složek oddělené čárkami, které mod musí obsahovat ve svém kořeni. Pokud žádná neodpovídá, uživatel je vyzván, aby nastavil datovou složku."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Required File Types"
-msgstr "Požadované typy souborů"
+msgstr "Povinné typy souborů"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated file extensions a mod must contain at its root. e.g. .esp, .esm — works standalone or as a fallback after Required Top-Level Folders."
-msgstr ""
+msgstr "Přípony souborů oddělené čárkami, které mod musí obsahovat ve svém kořeni. Např. .esp, .esm — funguje samostatně nebo jako záloha po „Povinné složky nejvyšší úrovně“."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Strip Prefixes (post-install)"
-msgstr "Odstranění předpon (po instalaci)"
+msgstr "Odebrat předpony (po instalaci)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Like Strip Prefixes but applied after Required Top-Level Folders validation. e.g. reframework"
-msgstr "Podobně jako předpony „Strip“, avšak uplatňují se až po ověření povinných složek nejvyšší úrovně. Např. reframework"
+msgstr "Jako „Odebrat předpony“, ale použije se až po kontrole „Povinné složky nejvyšší úrovně“. Např. reframework"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Conflict Ignore Filenames"
-msgstr "Ignorovat názvy souborů při řešení konfliktů"
+msgstr "Názvy souborů ignorované při konfliktech"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated filenames excluded from conflict detection. Supports glob patterns: *.<ext> matches any file with that extension, <name>.* matches that name with any extension. e.g. modinfo.ini, manifest.json, *.txt, LICENCE.*"
-msgstr "Názvy souborů oddělené čárkami, které jsou vyloučeny z detekce konfliktů. Podporuje vzory glob: *.<ext> odpovídá libovolnému souboru s danou příponou, <name>.* odpovídá danému názvu s libovolnou příponou. Např. modinfo.ini, manifest.json, *.txt, LICENCE.*"
+msgstr "Názvy souborů oddělené čárkami, které se vynechají z detekce konfliktů. Podporuje vzory glob: *.<ext> odpovídá libovolnému souboru s danou příponou, <name>.* odpovídá danému názvu s libovolnou příponou. Např. modinfo.ini, manifest.json, *.txt, LICENCE.*"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Auto Strip Until Required"
-msgstr "Automatické odstraňování, dokud to není nutné"
+msgstr "Automaticky odebírat až k povinné složce"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled and Required Top-Level Folders is set, strip leading path segments automatically instead of prompting the user."
-msgstr "Je-li tato funkce zapnutá a je nastavena možnost „Povinné složky nejvyšší úrovně“, budou úvodní části cesty automaticky odstraněny, aniž by byl uživatel vyzván k potvrzení."
+msgstr "Když je zapnuto a jsou nastaveny „Povinné složky nejvyšší úrovně“, úvodní části cesty se odeberou automaticky, místo aby se ptal uživatel."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Install As-Is If No Match"
-msgstr "Pokud se nenajde žádná shoda, nainstalovat v původním stavu"
+msgstr "Instalovat beze změn, když nic neodpovídá"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled, if both Required Top-Level Folders and Required File Types checks fail, the mod is installed as-is without showing the prefix dialog."
-msgstr "Je-li tato možnost zapnutá, a pokud selžou obě kontroly („Povinné složky nejvyšší úrovně“ a „Povinné typy souborů“), mod se nainstaluje v původním stavu, aniž by se zobrazil dialog pro zadání předpony."
+msgstr "Když je zapnuto a selžou obě kontroly, „Povinné složky nejvyšší úrovně“ i „Povinné typy souborů“, mod se nainstaluje beze změn bez zobrazení dialogu s předponou."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3829,17 +3829,17 @@ msgstr "Obnovit před nasazením"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled (default), the manager runs Restore before every Deploy to clean the game state first. Disable only if the game's deploy cycle handles its own cleanup internally."
-msgstr "Je-li tato funkce zapnutá (výchozí nastavení), správce před každým nasazením spustí funkci „Obnovit“, aby nejprve vyčistil stav hry. Tuto funkci vypněte pouze v případě, že cyklus nasazení hry provádí vlastní vyčištění interně."
+msgstr "Když je zapnuto (výchozí), správce před každým nasazením spustí „Obnovit“, aby nejprve vyčistil stav hry. Vypněte jen tehdy, když si hra při nasazení uklízí sama."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Normalize Folder Case"
-msgstr "Normalizovat velká a malá písmena ve jménech složek"
+msgstr "Sjednotit velikost písmen složek"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled (default), folder names that differ only in case across mods are unified to a single casing. Disable for Linux-native games where folder casing is significant."
-msgstr "Je-li tato funkce zapnutá (výchozí nastavení), názvy složek v různých modech, které se liší pouze velkými a malými písmeny, se sjednotí na jednotný způsob psaní. Tuto funkci vypněte u her nativních pro Linux, u nichž je způsob psaní názvů složek důležitý."
+msgstr "Když je zapnuto (výchozí), názvy složek, které se mezi mody liší jen velikostí písmen, se sjednotí na jeden tvar. Vypněte u nativních linuxových her, kde na velikosti písmen ve složkách záleží."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3854,37 +3854,37 @@ msgstr "Definovat vlastní hru"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Export code…"
-msgstr "Vývozní kód.."
+msgstr "Exportovat kód…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Load Preset  (optional)"
-msgstr ""
+msgstr "Načíst předvolbu  (volitelné)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Prepopulate the fields below from an existing custom game as a starting template. You still need to give the new game its own unique name."
-msgstr "Předběžné pole níže ze stávající vlastní hry jako výchozí šablona. Stále musíte dát nové hře své vlastní jedinečné jméno."
+msgstr "Předvyplní pole níže podle existující vlastní hry jako výchozí šablonu. Nové hře je ale stále potřeba dát vlastní jedinečný název."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "— Select a game to copy from —"
-msgstr ""
+msgstr "— Vyberte hru, ze které kopírovat —"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "{0}  (built-in template)"
-msgstr "{0} (built- in šablona)"
+msgstr "{0}  (vestavěná šablona)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Or paste a share code exported from another custom game to prefill every field below."
-msgstr "Nebo vložit kód akcie vyvážený z jiné vlastní hry předvyplnit každé pole níže."
+msgstr "Nebo vložte kód pro sdílení exportovaný z jiné vlastní hry a předvyplňte všechna pole níže."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Import code…"
-msgstr "Dovozní kód.."
+msgstr "Importovat kód…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3894,7 +3894,7 @@ msgstr "Název hry"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The display name shown in the game selector (must be unique)."
-msgstr "Zobrazovaný název v nabídce her (musí být jedinečný)."
+msgstr "Zobrazovaný název ve výběru her (musí být jedinečný)."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3909,32 +3909,32 @@ msgstr "Název spustitelného souboru"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The .exe location from the game's root folder. e.g. bin/bg3.exe for BG3 or SkyrimSELauncher.exe for Skyrim SE"
-msgstr "Umístění souboru .exe v kořenové složce hry. Např. bin/bg3.exe pro BG3 nebo SkyrimSELauncher.exe pro Skyrim SE"
+msgstr "Umístění souboru .exe od kořenové složky hry. Např. bin/bg3.exe pro BG3 nebo SkyrimSELauncher.exe pro Skyrim SE"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. MyGame.exe"
-msgstr ""
+msgstr "např. MyGame.exe"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Deploy Method"
-msgstr "Metoda nasazení"
+msgstr "Způsob nasazení"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mod Sub-folder"
-msgstr "Podsložka „Mod“"
+msgstr "Podsložka modů"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Steam App ID  (optional)"
-msgstr ""
+msgstr "Steam App ID  (volitelné)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Used to auto-detect the Proton prefix. Leave empty if not on Steam."
-msgstr "Slouží k automatické detekci předpony „Proton“. Pokud hru nemáte na Steamu, ponechte pole prázdné."
+msgstr "Slouží k automatickému zjištění prefixu Protonu. Pokud hra není ze Steamu, nechte prázdné."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3944,27 +3944,27 @@ msgstr "např. 377160"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Nexus Mods Domain  (optional)"
-msgstr ""
+msgstr "Doména na Nexus Mods  (volitelné)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The game's slug on nexusmods.com. e.g. 'skyrimspecialedition'."
-msgstr "Název modifikace na webu nexusmods.com. Např. „skyrimspecialedition“."
+msgstr "Zkrácený název hry v adrese na nexusmods.com. Např. „skyrimspecialedition“."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. myfavouritegame"
-msgstr "např. mojeoblíbenáhra"
+msgstr "např. myfavouritegame"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Banner Image URL  (optional)"
-msgstr ""
+msgstr "URL obrázku banneru  (volitelné)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "A direct URL to a PNG/JPG image shown in the game picker card. The image is downloaded once and cached locally."
-msgstr "Přímá adresa URL obrázku ve formátu PNG/JPG zobrazeného na kartě výběru hry. Obrázek se stáhne pouze jednou a uloží se do lokální mezipaměti."
+msgstr "Přímá URL obrázku PNG/JPG, který se zobrazí na kartě hry ve výběru her. Obrázek se stáhne jednou a uloží do místní mezipaměti."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3974,32 +3974,32 @@ msgstr "https://example.com/banner.jpg"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Advanced Options  (optional)"
-msgstr ""
+msgstr "Pokročilé možnosti  (volitelné)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Used to change the folder structure of an installed mod to match what is required by the manager."
-msgstr "Slouží ke změně struktury složek nainstalovaného modu tak, aby odpovídala požadavkům správce."
+msgstr "Slouží ke změně struktury složek nainstalovaného modu tak, aby odpovídala tomu, co správce vyžaduje."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Enable"
-msgstr "Povolit"
+msgstr "Zapnout"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Filemap Casing"
-msgstr "Velká a malá písmena v názvech souborů"
+msgstr "Velikost písmen v mapě souborů"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "How to pick canonical folder casing when mods disagree. Only used when Normalize Folder Case is enabled."
-msgstr ""
+msgstr "Jak zvolit jednotnou velikost písmen složky, když se mody neshodnou. Použije se jen při zapnutém „Sjednotit velikost písmen složek“."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Wine DLL Overrides"
-msgstr "Přepsání DLL pro Wine"
+msgstr "Přepsání DLL ve Wine"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4014,7 +4014,7 @@ msgstr "Vlastní pravidla směrování"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Route specific files to alternate destinations during deploy. Each rule maps files (by extension, folder or filename) to a game-root-relative directory. For extensions, append (.ext, .ext) to also route same-stem siblings (e.g. .asi (.ini) sends Foo.ini alongside Foo.asi). Flatten drops subfolders below the matched folder. To Prefix routes relative to the Proton/Wine prefix root instead of the game install root."
-msgstr ""
+msgstr "Během nasazení přesměruje určité soubory do jiných cílů. Každé pravidlo přiřadí soubory (podle přípony, složky nebo názvu souboru) ke složce relativní ke kořeni hry. U přípon připište (.ext, .ext), aby se přesměrovaly i soubory se stejným základem názvu (např. .asi (.ini) pošle Foo.ini spolu s Foo.asi). „Zploštit“ zahodí podsložky pod nalezenou složkou. „Do prefixu“ směruje relativně ke kořeni prefixu Proton/Wine místo ke kořeni instalace hry."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4024,7 +4024,7 @@ msgstr "+ Přidat pravidlo"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Destination"
-msgstr ""
+msgstr "Cíl"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4034,27 +4034,27 @@ msgstr "Soubor/složka"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Restore Whitelist"
-msgstr "Obnovit Whitelist"
+msgstr "Výjimky pro obnovení"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Protect runtime-generated files from being moved out of the game folder on restore. Each rule anchors at a path relative to the game root (empty = the game root) and matches folder names (protecting the folder's whole contents), filenames, or extensions directly at that path. Matching is case-insensitive and anchored — the same name at any other path needs its own rule. Folder and filename values accept wildcards (e.g. ego_dlc* or *.log)."
-msgstr ""
+msgstr "Chrání soubory vytvořené za běhu hry, aby se při obnovení nepřesunuly ze složky hry. Každé pravidlo vychází z cesty relativní ke kořeni hry (prázdné = kořen hry) a přímo na této cestě odpovídá názvům složek (chrání celý obsah složky), názvům souborů nebo příponám. Porovnání nerozlišuje velikost písmen a je vázané na cestu — stejný název na jiné cestě potřebuje vlastní pravidlo. Hodnoty složek a názvů souborů přijímají zástupné znaky (např. ego_dlc* nebo *.log)."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path in game root"
-msgstr "Cesta v kořenu hry"
+msgstr "Cesta v kořeni hry"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Framework Detection"
-msgstr "Detekce rámců"
+msgstr "Rozpoznání frameworků"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Display a status banner in the Plugins tab when a framework is installed. Enter the framework name on the left and its file path relative to the game root on the right."
-msgstr "Po instalaci frameworku se na záložce „Pluginy“ zobrazí stavový pruh. Do levého pole zadejte název frameworku a do pravého pole jeho relativní cestu k kořenovému adresáři hry."
+msgstr "Zobrazí na kartě „Pluginy“ stavový pruh, když je framework nainstalovaný. Vlevo zadejte název frameworku a vpravo cestu k jeho souboru relativní ke kořeni hry."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4079,27 +4079,27 @@ msgstr "Zrušit"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Game Sub-folder  (optional)"
-msgstr ""
+msgstr "Podsložka hry  (volitelné)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Location of the folder from root where deployed mods are sent to. e.g. Phoenix for Hogwarts Legacy."
-msgstr "Umístění složky v kořenovém adresáři, do které se ukládají nasazené mody. Např. Phoenix pro hru Hogwarts Legacy."
+msgstr "Umístění složky (od kořene hry), kam se nasazené mody posílají. Např. Phoenix pro Hogwarts Legacy."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. OblivionRemastered"
-msgstr "např. Oblivion Remastered"
+msgstr "např. OblivionRemastered"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path relative to the game root where mod files are installed. e.g. 'Data' for Bethesda games, 'BepInEx/plugins' for BepInEx. Leave empty to target the game root directly."
-msgstr "Cesta relativní ke kořenovému adresáři hry, do kterého jsou nainstalovány soubory modů. Např. „Data“ u her od Bethesdy, „BepInEx/plugins“ u BepInEx. Pokud chcete cílit přímo na kořenový adresář hry, ponechte pole prázdné."
+msgstr "Cesta relativní ke kořeni hry, kam se instalují soubory modů. Např. „Data“ pro hry od Bethesdy, „BepInEx/plugins“ pro BepInEx. Nechte prázdné, aby se cílilo přímo na kořen hry."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. Data   (leave empty for game root)"
-msgstr "např. Data   (pro kořenový adresář hry nechte prázdné)"
+msgstr "např. Data   (pro kořen hry nechte prázdné)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4109,12 +4109,12 @@ msgstr "Posunout nahoru"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Move down"
-msgstr "Přejít dolů"
+msgstr "Posunout dolů"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "extensions"
-msgstr "rozšíření"
+msgstr "přípony"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4129,37 +4129,37 @@ msgstr "názvy souborů"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "File/Folder"
-msgstr "Soubor/Složka"
+msgstr "Soubor/složka"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Loose only"
-msgstr ""
+msgstr "Jen volné soubory"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Flatten"
-msgstr ""
+msgstr "Zploštit"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Include Siblings"
-msgstr ""
+msgstr "Včetně sousedních souborů"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "To Prefix"
-msgstr ""
+msgstr "Do prefixu"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Remove rule"
-msgstr "Odstranit pravidlo"
+msgstr "Odebrat pravidlo"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. output/extensions"
-msgstr "např. výstup / rozšíření"
+msgstr "např. output/extensions"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4174,12 +4174,12 @@ msgstr "např. skse64_loader.exe"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Remove framework"
-msgstr "Odstranit rámec"
+msgstr "Odebrat framework"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Downloading image…"
-msgstr "Stahuji obrázek.."
+msgstr "Stahování obrázku…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4189,7 +4189,7 @@ msgstr "Obrázek uložen do mezipaměti."
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Image download failed: {0}"
-msgstr "Stáhnout obrázek selhalo: {0}"
+msgstr "Stažení obrázku selhalo: {0}"
 
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
@@ -8217,7 +8217,7 @@ msgstr "Definovat vlastní hru…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Edit custom game…"
-msgstr "Upravit vlastní hru.."
+msgstr "Upravit vlastní hru…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"

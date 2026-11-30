@@ -3629,17 +3629,17 @@ msgstr "Klaar"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Export game"
-msgstr "Spel exporteren"
+msgstr "Game exporteren"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Share this code to send someone your \"{0}\" custom game setup. They can add it with Import code in Define Custom Game."
-msgstr "Deel deze code om iemand uw \"{0}\" aangepaste spel setup te sturen. Ze kunnen het toevoegen met Importcode in Aangepast Spel definiëren."
+msgstr "Deel deze code om iemand de instellingen van je aangepaste game '{0}' te sturen. Diegene kan ze toevoegen met 'Code importeren…' in 'Aangepaste game definiëren'."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Share this code to send someone this custom game setup. They can add it with Import code in Define Custom Game."
-msgstr "Deel deze code om iemand deze aangepaste game setup te sturen. Ze kunnen het toevoegen met Importcode in Aangepast Spel definiëren."
+msgstr "Deel deze code om iemand deze instellingen van een aangepaste game te sturen. Diegene kan ze toevoegen met 'Code importeren…' in 'Aangepaste game definiëren'."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
@@ -3649,27 +3649,27 @@ msgstr "Sluiten"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Copy to clipboard"
-msgstr "Kopiëren naar klembord"
+msgstr "Naar klembord kopiëren"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameExportOverlay"
 msgid "Copied ✓"
-msgstr "Gekopiëerd"
+msgstr "Gekopieerd ✓"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Import game"
-msgstr "Spel importeren"
+msgstr "Game importeren"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Paste a share code below to prefill the form from another custom game's setup. You still need to give it a unique name."
-msgstr "Plakken een gedeelde code hieronder om het formulier voor te vullen van een ander aangepast spel setup. Je moet het nog een unieke naam geven."
+msgstr "Plak hieronder een deelcode om het formulier vooraf in te vullen met de instellingen van een andere aangepaste game. Je moet er nog wel een unieke naam aan geven."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Paste from clipboard"
-msgstr "Plakken vanaf klembord"
+msgstr "Plakken van klembord"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
@@ -3684,12 +3684,12 @@ msgstr "Importeren"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "Not a valid game code."
-msgstr "Geen geldige spelcode."
+msgstr "Geen geldige gamecode."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "CustomGameImportOverlay"
 msgid "{0} deploy"
-msgstr "{0}-implementatie"
+msgstr "Implementatie: {0}"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3704,12 +3704,12 @@ msgstr "Mods worden in één submap geïnstalleerd (bijv. Data/, BepInEx/plugins
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Root"
-msgstr "Hoofd"
+msgstr "Hoofdmap"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mods deploy directly to the game's root folder. Same as The Witcher 3 and Cyberpunk 2077."
-msgstr "Mods worden rechtstreeks in de hoofdmap van het spel geplaatst. Net als bij The Witcher 3 en Cyberpunk 2077."
+msgstr "Mods worden rechtstreeks in de hoofdmap van de game geïmplementeerd. Net als bij The Witcher 3 en Cyberpunk 2077."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3719,12 +3719,12 @@ msgstr "UE5"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Unreal Engine 5 — pak files → Content/Paks/~mods/, UE4SS/lua → Binaries/Win64/, DLLs → Binaries/Win64/. Same routing as Hogwarts Legacy / Oblivion Remastered."
-msgstr ""
+msgstr "Unreal Engine 5 — pak-bestanden → Content/Paks/~mods/, UE4SS/lua → Binaries/Win64/, DLL's → Binaries/Win64/. Dezelfde routering als Hogwarts Legacy / Oblivion Remastered."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Most uppercase"
-msgstr "De meeste hoofdletters"
+msgstr "Meeste hoofdletters"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3734,7 +3734,7 @@ msgstr "Meeste kleine letters"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Lowercase everything"
-msgstr "Alles in kleine letters zetten"
+msgstr "Alles in kleine letters"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3744,12 +3744,12 @@ msgstr "Alles in hoofdletters"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Strip Prefixes"
-msgstr "Voorvoegsels van reeksen"
+msgstr "Voorvoegsels verwijderen"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated top-level folder names to strip from mod files during filemap building (case-insensitive). e.g. Data, data"
-msgstr "Door komma’s gescheiden namen van hoofdmappen die tijdens het samenstellen van de filemap uit mod-bestanden moeten worden verwijderd (hoofdlettergevoelig). Bijvoorbeeld: Data, data"
+msgstr "Door komma's gescheiden mapnamen op het hoogste niveau die bij het opbouwen van de bestandstoewijzing uit de modbestanden worden verwijderd (niet hoofdlettergevoelig). Bijv. Data, data"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3759,17 +3759,17 @@ msgstr "Voorvoegsel toevoegen"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path segment prepended to every installed file. e.g. 'mods' so files land at mods/<ModName>/…"
-msgstr "Een padsegment dat aan elk geïnstalleerd bestand wordt toegevoegd. Bijvoorbeeld 'mods', zodat bestanden in de map mods/<ModName>/… terechtkomen."
+msgstr "Paddeel dat voor elk geïnstalleerd bestand wordt gezet. Bijv. 'mods', zodat bestanden in mods/<ModName>/… terechtkomen"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Required Top-Level Folders"
-msgstr "Vereiste mappen op het hoogste niveau"
+msgstr "Vereiste mappen op hoogste niveau"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated folder names a mod must contain at its root. If none match, the user is prompted to set a data directory."
-msgstr "Door komma's gescheiden mapnamen die een mod in de hoofdmap moet bevatten. Als er geen overeenkomsten zijn, wordt de gebruiker gevraagd een gegevensmap in te stellen."
+msgstr "Door komma's gescheiden mapnamen die een mod in de hoofdmap moet bevatten. Als geen ervan overeenkomt, wordt de gebruiker gevraagd een gegevensmap in te stellen."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3779,142 +3779,142 @@ msgstr "Vereiste bestandstypen"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated file extensions a mod must contain at its root. e.g. .esp, .esm — works standalone or as a fallback after Required Top-Level Folders."
-msgstr ""
+msgstr "Door komma's gescheiden bestandsextensies die een mod in de hoofdmap moet bevatten. Bijv. .esp, .esm — werkt los of als terugval na 'Vereiste mappen op hoogste niveau'."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Strip Prefixes (post-install)"
-msgstr "Strip-voorvoegsels (na de installatie)"
+msgstr "Voorvoegsels verwijderen (na installatie)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Like Strip Prefixes but applied after Required Top-Level Folders validation. e.g. reframework"
-msgstr "Net als ‘Strip Prefixes’, maar dan toegepast na de validatie van de vereiste mappen op het hoogste niveau. Bijvoorbeeld: reframework"
+msgstr "Zoals 'Voorvoegsels verwijderen', maar toegepast na de controle van 'Vereiste mappen op hoogste niveau'. Bijv. reframework"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Conflict Ignore Filenames"
-msgstr "Conflict: bestandsnamen negeren"
+msgstr "Bestandsnamen negeren bij conflicten"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Comma-separated filenames excluded from conflict detection. Supports glob patterns: *.<ext> matches any file with that extension, <name>.* matches that name with any extension. e.g. modinfo.ini, manifest.json, *.txt, LICENCE.*"
-msgstr "Door komma’s gescheiden bestandsnamen die worden uitgesloten van conflictdetectie. Ondersteunt glob-patronen: *.<ext> komt overeen met elk bestand met die extensie, <name>.* komt overeen met die naam met elke willekeurige extensie. Bijvoorbeeld: modinfo.ini, manifest.json, *.txt, LICENCE.*"
+msgstr "Door komma's gescheiden bestandsnamen die worden uitgesloten van conflictdetectie. Ondersteunt glob-patronen: *.<ext> komt overeen met elk bestand met die extensie, <name>.* met die naam met elke extensie. Bijv. modinfo.ini, manifest.json, *.txt, LICENCE.*"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Auto Strip Until Required"
-msgstr "Automatisch verwijderen totdat nodig is"
+msgstr "Automatisch inkorten tot de vereiste map"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled and Required Top-Level Folders is set, strip leading path segments automatically instead of prompting the user."
-msgstr "Wanneer deze optie is ingeschakeld en ‘Verplichte mappen op het hoogste niveau’ is ingesteld, worden de eerste padsegmenten automatisch verwijderd in plaats van dat de gebruiker hierom wordt gevraagd."
+msgstr "Als dit is ingeschakeld en 'Vereiste mappen op hoogste niveau' is ingesteld, worden de eerste paddelen automatisch verwijderd in plaats van het de gebruiker te vragen."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Install As-Is If No Match"
-msgstr "Installeer in de huidige staat als er geen overeenkomst is"
+msgstr "Ongewijzigd installeren als niets overeenkomt"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled, if both Required Top-Level Folders and Required File Types checks fail, the mod is installed as-is without showing the prefix dialog."
-msgstr "Als deze optie is ingeschakeld en zowel de controle op ‘Vereiste mappen op het hoogste niveau’ als die op ‘Vereiste bestandstypen’ mislukt, wordt de mod geïnstalleerd zoals hij is, zonder dat het dialoogvenster voor het voorvoegsel wordt weergegeven."
+msgstr "Als dit is ingeschakeld en zowel de controle 'Vereiste mappen op hoogste niveau' als 'Vereiste bestandstypen' mislukt, wordt de mod ongewijzigd geïnstalleerd zonder het voorvoegseldialoogvenster te tonen."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Restore Before Deploy"
-msgstr "Terugzetten vóór implementatie"
+msgstr "Herstellen voor implementatie"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled (default), the manager runs Restore before every Deploy to clean the game state first. Disable only if the game's deploy cycle handles its own cleanup internally."
-msgstr "Wanneer deze optie is ingeschakeld (standaard), voert de manager vóór elke implementatie de functie ‘Restore’ uit om eerst de spelstatus op te schonen. Schakel deze optie alleen uit als de implementatiecyclus van het spel de opschoning intern zelf afhandelt."
+msgstr "Als dit is ingeschakeld (standaard), voert de manager vóór elke implementatie 'Herstellen' uit om eerst de gamestatus op te schonen. Schakel dit alleen uit als de implementatiecyclus van de game zelf voor de opschoning zorgt."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Normalize Folder Case"
-msgstr "Hoofdletters en kleine letters in mapnamen normaliseren"
+msgstr "Hoofdlettergebruik van mappen gelijktrekken"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "When enabled (default), folder names that differ only in case across mods are unified to a single casing. Disable for Linux-native games where folder casing is significant."
-msgstr "Wanneer deze optie is ingeschakeld (standaard), worden mapnamen die tussen mods onderling alleen in hoofdletters en kleine letters verschillen, in één schrijfwijze verenigd. Schakel deze optie uit voor games die specifiek voor Linux zijn ontwikkeld, waarbij het gebruik van hoofdletters en kleine letters in mapnamen van belang is."
+msgstr "Als dit is ingeschakeld (standaard), worden mapnamen die tussen mods alleen in hoofdlettergebruik verschillen gelijkgetrokken tot één schrijfwijze. Schakel dit uit voor native Linux-games waarbij hoofdlettergebruik van mappen ertoe doet."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Edit Custom Game"
-msgstr "Aangepast spel bewerken"
+msgstr "Aangepaste game bewerken"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Define Custom Game"
-msgstr "Een aangepast spel instellen"
+msgstr "Aangepaste game definiëren"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Export code…"
-msgstr "Code exporteren.."
+msgstr "Code exporteren…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Load Preset  (optional)"
-msgstr ""
+msgstr "Voorinstelling laden  (optioneel)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Prepopulate the fields below from an existing custom game as a starting template. You still need to give the new game its own unique name."
-msgstr "Prepopuleer de velden hieronder van een bestaand aangepast spel als een startsjabloon. Je moet nog steeds om het nieuwe spel zijn eigen unieke naam te geven."
+msgstr "Vult de velden hieronder vooraf in vanuit een bestaande aangepaste game als startsjabloon. Je moet de nieuwe game nog steeds een eigen, unieke naam geven."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "— Select a game to copy from —"
-msgstr ""
+msgstr "— Kies een game om van te kopiëren —"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "{0}  (built-in template)"
-msgstr "{0} (ingebouwd sjabloon)"
+msgstr "{0}  (ingebouwde sjabloon)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Or paste a share code exported from another custom game to prefill every field below."
-msgstr "Of plak een gedeelde code geëxporteerd van een ander aangepast spel om elk veld hieronder voor te vullen."
+msgstr "Of plak een deelcode die uit een andere aangepaste game is geëxporteerd om alle velden hieronder vooraf in te vullen."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Import code…"
-msgstr "Code importeren.."
+msgstr "Code importeren…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Game Name"
-msgstr "Naam van het spel"
+msgstr "Gamenaam"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The display name shown in the game selector (must be unique)."
-msgstr "De weergavenaam die in de spelkiezer wordt weergegeven (moet uniek zijn)."
+msgstr "De naam die in de gamekiezer wordt getoond (moet uniek zijn)."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. My Favourite Game"
-msgstr "bijv. Mijn favoriete spel"
+msgstr "bijv. Mijn favoriete game"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Executable Filename"
-msgstr "Naam van het uitvoerbare bestand"
+msgstr "Bestandsnaam van uitvoerbaar bestand"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The .exe location from the game's root folder. e.g. bin/bg3.exe for BG3 or SkyrimSELauncher.exe for Skyrim SE"
-msgstr "De locatie van het .exe-bestand in de hoofdmap van het spel. Bijvoorbeeld bin/bg3.exe voor BG3 of SkyrimSELauncher.exe voor Skyrim SE"
+msgstr "Locatie van de .exe vanaf de hoofdmap van de game. Bijv. bin/bg3.exe voor BG3 of SkyrimSELauncher.exe voor Skyrim SE"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. MyGame.exe"
-msgstr ""
+msgstr "bijv. MyGame.exe"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3924,17 +3924,17 @@ msgstr "Implementatiemethode"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Mod Sub-folder"
-msgstr "Submap ‘Mod’"
+msgstr "Submap voor mods"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Steam App ID  (optional)"
-msgstr ""
+msgstr "Steam-app-ID  (optioneel)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Used to auto-detect the Proton prefix. Leave empty if not on Steam."
-msgstr "Wordt gebruikt om het voorvoegsel ‘Proton’ automatisch te detecteren. Laat dit veld leeg als het niet op Steam staat."
+msgstr "Wordt gebruikt om de Proton-prefix automatisch te detecteren. Laat leeg als de game niet via Steam is."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3944,42 +3944,42 @@ msgstr "bijv. 377160"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Nexus Mods Domain  (optional)"
-msgstr ""
+msgstr "Nexus Mods-domein  (optioneel)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "The game's slug on nexusmods.com. e.g. 'skyrimspecialedition'."
-msgstr "De naam van de mod op nexusmods.com. Bijvoorbeeld 'skyrimspecialedition'."
+msgstr "De korte naam van de game in de URL op nexusmods.com. Bijv. 'skyrimspecialedition'."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. myfavouritegame"
-msgstr "bijv. mijnfavorietespel"
+msgstr "bijv. myfavouritegame"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Banner Image URL  (optional)"
-msgstr ""
+msgstr "URL van bannerafbeelding  (optioneel)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "A direct URL to a PNG/JPG image shown in the game picker card. The image is downloaded once and cached locally."
-msgstr "Een directe URL naar een PNG-/JPG-afbeelding die op de spelkeuzekaart wordt weergegeven. De afbeelding wordt eenmalig gedownload en lokaal in de cache opgeslagen."
+msgstr "Een directe URL naar een PNG/JPG-afbeelding die op de kaart in de gamekiezer wordt getoond. De afbeelding wordt één keer gedownload en lokaal in de cache opgeslagen."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "https://example.com/banner.jpg"
-msgstr "https://voorbeeld.com/banner.jpg"
+msgstr "https://example.com/banner.jpg"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Advanced Options  (optional)"
-msgstr ""
+msgstr "Geavanceerde opties  (optioneel)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Used to change the folder structure of an installed mod to match what is required by the manager."
-msgstr "Wordt gebruikt om de mappenstructuur van een geïnstalleerde mod aan te passen aan de vereisten van de manager."
+msgstr "Wordt gebruikt om de mapstructuur van een geïnstalleerde mod aan te passen aan wat de manager nodig heeft."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -3989,22 +3989,22 @@ msgstr "Inschakelen"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Filemap Casing"
-msgstr "Filemap-hoes"
+msgstr "Hoofdlettergebruik in bestandstoewijzing"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "How to pick canonical folder casing when mods disagree. Only used when Normalize Folder Case is enabled."
-msgstr ""
+msgstr "Hoe de geldende schrijfwijze van een map wordt gekozen als mods verschillen. Alleen gebruikt als 'Hoofdlettergebruik van mappen gelijktrekken' is ingeschakeld."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Wine DLL Overrides"
-msgstr "Overschrijvingen van Wine-DLL’s"
+msgstr "Wine-DLL-overrides"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "One override per line: dll_name=load_order  e.g. winhttp=native,builtin"
-msgstr "Eén overschrijving per regel: dll_naam=laadvolgorde  bijv. winhttp=native,builtin"
+msgstr "Eén override per regel: dll_name=load_order  bijv. winhttp=native,builtin"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4014,7 +4014,7 @@ msgstr "Aangepaste routeringsregels"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Route specific files to alternate destinations during deploy. Each rule maps files (by extension, folder or filename) to a game-root-relative directory. For extensions, append (.ext, .ext) to also route same-stem siblings (e.g. .asi (.ini) sends Foo.ini alongside Foo.asi). Flatten drops subfolders below the matched folder. To Prefix routes relative to the Proton/Wine prefix root instead of the game install root."
-msgstr ""
+msgstr "Stuurt bepaalde bestanden tijdens de implementatie naar andere bestemmingen. Elke regel koppelt bestanden (op extensie, map of bestandsnaam) aan een map ten opzichte van de hoofdmap van de game. Voeg bij extensies (.ext, .ext) toe om ook bestanden met dezelfde basisnaam mee te sturen (bijv. .asi (.ini) stuurt Foo.ini mee met Foo.asi). 'Afvlakken' laat submappen onder de gevonden map weg. 'Naar prefix' gaat uit van de hoofdmap van de Proton/Wine-prefix in plaats van de installatiemap van de game."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4024,7 +4024,7 @@ msgstr "+ Regel toevoegen"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Destination"
-msgstr ""
+msgstr "Bestemming"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4034,27 +4034,27 @@ msgstr "Bestand/map"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Restore Whitelist"
-msgstr "Whitelist herstellen"
+msgstr "Uitzonderingen bij herstellen"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Protect runtime-generated files from being moved out of the game folder on restore. Each rule anchors at a path relative to the game root (empty = the game root) and matches folder names (protecting the folder's whole contents), filenames, or extensions directly at that path. Matching is case-insensitive and anchored — the same name at any other path needs its own rule. Folder and filename values accept wildcards (e.g. ego_dlc* or *.log)."
-msgstr ""
+msgstr "Beschermt bestanden die tijdens het spelen worden aangemaakt, zodat ze bij herstellen niet uit de gamemap worden verplaatst. Elke regel gaat uit van een pad ten opzichte van de hoofdmap van de game (leeg = de hoofdmap) en komt direct op dat pad overeen met mapnamen (de hele inhoud van de map wordt beschermd), bestandsnamen of extensies. De vergelijking is niet hoofdlettergevoelig en gebonden aan het pad — dezelfde naam op een ander pad heeft een eigen regel nodig. Map- en bestandsnamen accepteren jokertekens (bijv. ego_dlc* of *.log)."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path in game root"
-msgstr "Pad in spelwortel"
+msgstr "Pad in hoofdmap van de game"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Framework Detection"
-msgstr "Detectie van structuren"
+msgstr "Frameworkdetectie"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Display a status banner in the Plugins tab when a framework is installed. Enter the framework name on the left and its file path relative to the game root on the right."
-msgstr "Geef een statusbanner weer op het tabblad ‘Plugins’ wanneer een framework is geïnstalleerd. Voer links de naam van het framework in en rechts het bestandspad ten opzichte van de hoofdmap van het spel."
+msgstr "Toont een statusbanner op het tabblad 'Plug-ins' als een framework is geïnstalleerd. Vul links de naam van het framework in en rechts het pad naar het bestand ervan, ten opzichte van de hoofdmap van de game."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4069,7 +4069,7 @@ msgstr "Verwijderen"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Save Game"
-msgstr "Spel opslaan"
+msgstr "Game opslaan"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4079,12 +4079,12 @@ msgstr "Annuleren"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Game Sub-folder  (optional)"
-msgstr ""
+msgstr "Submap van de game  (optioneel)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Location of the folder from root where deployed mods are sent to. e.g. Phoenix for Hogwarts Legacy."
-msgstr "Locatie van de map vanaf de hoofdmap waar geïmplementeerde mods naartoe worden gestuurd. Bijvoorbeeld Phoenix voor Hogwarts Legacy."
+msgstr "Locatie van de map, vanaf de hoofdmap, waar geïmplementeerde mods naartoe gaan. Bijv. Phoenix voor Hogwarts Legacy."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4094,12 +4094,12 @@ msgstr "bijv. OblivionRemastered"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Path relative to the game root where mod files are installed. e.g. 'Data' for Bethesda games, 'BepInEx/plugins' for BepInEx. Leave empty to target the game root directly."
-msgstr "Pad ten opzichte van de hoofdmap van het spel waar de mod-bestanden zijn geïnstalleerd. Bijvoorbeeld 'Data' voor Bethesda-spellen, 'BepInEx/plugins' voor BepInEx. Laat dit veld leeg om rechtstreeks naar de hoofdmap van het spel te verwijzen."
+msgstr "Pad ten opzichte van de hoofdmap van de game waar modbestanden worden geïnstalleerd. Bijv. 'Data' voor Bethesda-games, 'BepInEx/plugins' voor BepInEx. Laat leeg om rechtstreeks de hoofdmap te gebruiken."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. Data   (leave empty for game root)"
-msgstr "bijv. Gegevens   (leeg laten voor de hoofdmap van het spel)"
+msgstr "bijv. Data   (leeg voor de hoofdmap)"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4109,12 +4109,12 @@ msgstr "Omhoog"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Move down"
-msgstr "Naar beneden gaan"
+msgstr "Omlaag"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "extensions"
-msgstr "uitbreidingen"
+msgstr "extensies"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4134,22 +4134,22 @@ msgstr "Bestand/map"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Loose only"
-msgstr ""
+msgstr "Alleen losse bestanden"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Flatten"
-msgstr ""
+msgstr "Afvlakken"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Include Siblings"
-msgstr ""
+msgstr "Naastgelegen bestanden meenemen"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "To Prefix"
-msgstr ""
+msgstr "Naar prefix"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4159,7 +4159,7 @@ msgstr "Regel verwijderen"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "e.g. output/extensions"
-msgstr "b.v. output/uitbreidingen"
+msgstr "bijv. output/extensions"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -4179,17 +4179,17 @@ msgstr "Framework verwijderen"
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Downloading image…"
-msgstr "Afbeelding wordt gedownload.."
+msgstr "Afbeelding downloaden…"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Image cached."
-msgstr "Afbeelding gecached."
+msgstr "Afbeelding in cache opgeslagen."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
 msgid "Image download failed: {0}"
-msgstr "Downloaden van afbeelding is mislukt: {0}"
+msgstr "Downloaden van afbeelding mislukt: {0}"
 
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
@@ -8212,12 +8212,12 @@ msgstr "Spel instellen…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Define custom game…"
-msgstr "Een aangepast spel definiëren…"
+msgstr "Aangepaste game definiëren…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Edit custom game…"
-msgstr "Aangepast spel bewerken.."
+msgstr "Aangepaste game bewerken…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -9780,12 +9780,12 @@ msgstr "Thema-editor"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Define custom game"
-msgstr "Een aangepast spel instellen"
+msgstr "Aangepaste game definiëren"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Edit custom game"
-msgstr "Aangepast spel bewerken"
+msgstr "Aangepaste game bewerken"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
