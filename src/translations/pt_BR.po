@@ -6405,42 +6405,42 @@ msgstr ""
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Build: "
-msgstr ""
+msgstr "Build: "
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Game version wizard…"
-msgstr ""
+msgstr "Assistente de versão do jogo…"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Which Steam build of the game is installed. Builds Mosaic already has the files for switch over without downloading anything."
-msgstr ""
+msgstr "Qual build da Steam do jogo está instalada. Builds cujos arquivos o Mosaic já tem são trocadas sem baixar nada."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "{0}   ·  no download"
-msgstr ""
+msgstr "{0}   ·  sem download"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "{0}   ·  needs downloading"
-msgstr ""
+msgstr "{0}   ·  precisa baixar"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Mosaic no longer has {0} in its version list."
-msgstr ""
+msgstr "O Mosaic não tem mais {0} na lista de versões."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Mods are deployed ({0}), and a build switch replaces the game's own files, so the game has to be restored first."
-msgstr ""
+msgstr "Há mods implantados ({0}) e trocar de build substitui os arquivos do próprio jogo, então o jogo precisa ser restaurado primeiro."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Switch build"
-msgstr ""
+msgstr "Trocar de build"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
@@ -6449,206 +6449,209 @@ msgid ""
 "\n"
 "Restore now and then switch to {1}?"
 msgstr ""
+"{0}\n"
+"\n"
+"Restaurar agora e depois trocar para {1}?"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Restore and switch"
-msgstr ""
+msgstr "Restaurar e trocar"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "{0} isn't on this computer yet — {1} depot(s) have to come from Steam first. Open the Game version wizard?"
-msgstr ""
+msgstr "{0} ainda não está neste computador — primeiro {1} depot(s) precisam vir da Steam. Abrir o assistente de versão do jogo?"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Open wizard"
-msgstr ""
+msgstr "Abrir assistente"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Switch to {0} using the {1} of its files Mosaic keeps. Nothing is downloaded. The build you're on now is kept in its place, so you can switch straight back."
-msgstr ""
+msgstr "Trocar para {0} usando os {1} de arquivos que o Mosaic guarda. Nada é baixado. A build atual é mantida, então você pode voltar na hora."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Switch to {0} using the {1} depot(s) Steam has already downloaded. The build you're on now is kept, so you can switch straight back."
-msgstr ""
+msgstr "Trocar para {0} usando os {1} depot(s) que a Steam já baixou. A build atual é mantida, então você pode voltar na hora."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Switch"
-msgstr ""
+msgstr "Trocar"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "The restore didn't finish, so the build wasn't switched. See the log for why."
-msgstr ""
+msgstr "A restauração não terminou, então a build não foi trocada. Veja o log para saber o motivo."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Restore can't start right now -- a deploy or restore is already running. Try again in a moment."
-msgstr ""
+msgstr "Não é possível iniciar a restauração agora — uma implantação ou restauração já está em andamento. Tente de novo em instantes."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Switching to {0}…"
-msgstr ""
+msgstr "Trocando para {0}…"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Now on {0}."
-msgstr ""
+msgstr "Agora em {0}."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Game version (Steam) — {0}"
-msgstr ""
+msgstr "Versão do jogo (Steam) — {0}"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Step 4: Switch"
-msgstr ""
+msgstr "Passo 4: Trocar"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Step 1: Check"
-msgstr ""
+msgstr "Passo 1: Verificar"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Switch this game to another build using Valve's own downloads. You paste Steam console commands; Mosaic backs up every file it replaces and can switch back. Mods must not be deployed while switching."
-msgstr ""
+msgstr "Troque este jogo para outra build usando os downloads da própria Valve. Você cola comandos no console da Steam; o Mosaic faz backup de cada arquivo que substitui e consegue voltar. Os mods não podem estar implantados durante a troca."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Re-check"
-msgstr ""
+msgstr "Verificar de novo"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Restore game files"
-msgstr ""
+msgstr "Restaurar arquivos do jogo"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Switch back"
-msgstr ""
+msgstr "Voltar"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Free Steam's downloads"
-msgstr ""
+msgstr "Liberar os downloads da Steam"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Mosaic keeps its own copy of every build it isn't running, so Steam's download folders are only needed until a build has been applied once. Emptying them doesn't affect switching between the builds Mosaic has."
-msgstr ""
+msgstr "O Mosaic guarda sua própria cópia de cada build que não está em uso, então as pastas de download da Steam só são necessárias até uma build ser aplicada uma vez. Esvaziá-las não afeta a troca entre as builds que o Mosaic tem."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Choose a version →"
-msgstr ""
+msgstr "Escolher uma versão →"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "This game needs a configured game folder and a Steam app id."
-msgstr ""
+msgstr "Este jogo precisa de uma pasta do jogo configurada e de um app ID da Steam."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Couldn't read Steam's appmanifest for app {0} next to the game folder. Is this the Steam copy of the game?"
-msgstr ""
+msgstr "Não foi possível ler o appmanifest da Steam do app {0} ao lado da pasta do jogo. Esta é a cópia da Steam do jogo?"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Steam app {0}: {1} — {2} installed depot(s)."
-msgstr ""
+msgstr "App da Steam {0}: {1} — {2} depot(s) instalado(s)."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Mods are deployed: restore first ({0})."
-msgstr ""
+msgstr "Há mods implantados: restaure primeiro ({0})."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Mods aren't deployed."
-msgstr ""
+msgstr "Não há mods implantados."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "The game is running: close it first."
-msgstr ""
+msgstr "O jogo está rodando: feche-o primeiro."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Switched to {0} on {1} (from {2})."
-msgstr ""
+msgstr "Trocado para {0} em {1} (de {2})."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Mosaic keeps {0} ({1}), so you can switch to them from the Build dropdown next to Play without downloading anything."
-msgstr ""
+msgstr "O Mosaic guarda {0} ({1}), então você pode trocar para elas no menu Build ao lado de Jogar sem baixar nada."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Steam's download folders hold {0} for this game, which is only needed until a build has been applied once."
-msgstr ""
+msgstr "As pastas de download da Steam têm {0} deste jogo, que só é necessário até uma build ser aplicada uma vez."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Freed {0} of Steam downloads."
-msgstr ""
+msgstr "Liberados {0} de downloads da Steam."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "Use Restaurar na janela principal e depois clique em Verificar de novo."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Restoring…"
-msgstr ""
+msgstr "Restaurando…"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Restore finished."
-msgstr ""
+msgstr "Restauração concluída."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "A restauração falhou — veja o log."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Couldn't start Restore right now. Try again in a moment."
-msgstr ""
+msgstr "Não foi possível iniciar a restauração agora. Tente de novo em instantes."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Switching back…"
-msgstr ""
+msgstr "Voltando…"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Switched back to {0}."
-msgstr ""
+msgstr "Voltou para {0}."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Step 2: Choose a version"
-msgstr ""
+msgstr "Passo 2: Escolher uma versão"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Version label, e.g. 1.11.221"
-msgstr ""
+msgstr "Rótulo da versão, ex.: 1.11.221"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Exe version (optional), e.g. 1.11.221.0"
-msgstr ""
+msgstr "Versão do exe (opcional), ex.: 1.11.221.0"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -6656,16 +6659,18 @@ msgid ""
 "Paste depot and manifest ids from SteamDB, one depot per line:\n"
 "377162   5847529232406005096"
 msgstr ""
+"Cole os IDs de depot e de manifesto do SteamDB, um depot por linha:\n"
+"377162   5847529232406005096"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Open SteamDB depots"
-msgstr ""
+msgstr "Abrir os depots no SteamDB"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Add this version"
-msgstr ""
+msgstr "Adicionar esta versão"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -6680,67 +6685,67 @@ msgstr "Próximo →"
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "  (added by you)"
-msgstr ""
+msgstr "  (adicionada por você)"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Mosaic has no versions on file for this game yet. Add one from SteamDB below."
-msgstr ""
+msgstr "O Mosaic ainda não tem versões registradas para este jogo. Adicione uma do SteamDB abaixo."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "{0} depot(s) to download (about {1:.1f} GB at today's sizes)"
-msgstr ""
+msgstr "{0} depot(s) para baixar (cerca de {1:.1f} GB nos tamanhos atuais)"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "{0} already match"
-msgstr ""
+msgstr "{0} já correspondem"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "{0} of yours aren't in this version and stay as they are: {1}"
-msgstr ""
+msgstr "{0} dos seus não estão nesta versão e ficam como estão: {1}"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Your installed depots already match this version."
-msgstr ""
+msgstr "Seus depots instalados já correspondem a esta versão."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Enter a label and at least one line with a depot id and a manifest id."
-msgstr ""
+msgstr "Digite um rótulo e pelo menos uma linha com um ID de depot e um ID de manifesto."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Added by you from SteamDB"
-msgstr ""
+msgstr "Adicionada por você a partir do SteamDB"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Added {0} ({1} depot(s))."
-msgstr ""
+msgstr "{0} adicionada ({1} depot(s))."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Step 3: Download in Steam"
-msgstr ""
+msgstr "Passo 3: Baixar na Steam"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Open Steam's console, then copy and paste the commands below one at a time (Steam only runs the first line of a paste). Each line ticks off when Steam has finished it. Your game folder isn't touched until the next step."
-msgstr ""
+msgstr "Abra o console da Steam e copie e cole os comandos abaixo um de cada vez (a Steam só executa a primeira linha do que é colado). Cada linha é marcada quando a Steam a conclui. Sua pasta do jogo não é tocada até o próximo passo."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Open Steam console"
-msgstr ""
+msgstr "Abrir o console da Steam"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Switch to this version"
-msgstr ""
+msgstr "Trocar para esta versão"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -6750,32 +6755,32 @@ msgstr "copiar"
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Clear old download"
-msgstr ""
+msgstr "Limpar o download antigo"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Steam's download folder for this depot holds another version. Steam doesn't shorten files that got smaller, so downloading over it can leave old bytes at the end of files. Clear it first, then paste the command."
-msgstr ""
+msgstr "A pasta de download da Steam deste depot tem outra versão. A Steam não encurta arquivos que ficaram menores, então baixar por cima pode deixar bytes antigos no fim dos arquivos. Limpe-a primeiro e depois cole o comando."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "waiting"
-msgstr ""
+msgstr "aguardando"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "{0} of {1} depot(s) downloaded."
-msgstr ""
+msgstr "{0} de {1} depot(s) baixado(s)."
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Backing up and switching… (large files take a while)"
-msgstr ""
+msgstr "Fazendo backup e trocando… (arquivos grandes demoram um pouco)"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Switched to {0}. Launch the game from Mosaic (for Fallout 4: the f4se_loader.exe entry), not with Play in Steam: Steam may update it back. In Steam, set this game to \"Only update this game when I launch it\". Mosaic keeps both builds now, so the Build dropdown next to Play switches between them without downloading again."
-msgstr ""
+msgstr "Trocado para {0}. Inicie o jogo pelo Mosaic (no Fallout 4: a entrada f4se_loader.exe), não com Jogar na Steam: a Steam pode atualizá-lo de volta. Na Steam, configure este jogo para “Atualizar este jogo apenas ao iniciá-lo”. O Mosaic guarda as duas builds agora, então o menu Build ao lado de Jogar troca entre elas sem baixar de novo."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
