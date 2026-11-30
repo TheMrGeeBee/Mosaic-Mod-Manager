@@ -1766,7 +1766,7 @@ msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
-msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck, most at Light weight."
+msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck, most at low body weight."
 msgstr ""
 
 #: gui_qt/nif_viewer/character_view.py

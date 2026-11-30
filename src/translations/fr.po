@@ -1738,52 +1738,52 @@ msgstr ""
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Gender"
-msgstr ""
+msgstr "Sexe"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Female"
-msgstr ""
+msgstr "Féminin"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Male"
-msgstr ""
+msgstr "Masculin"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Body weight, 0 (slim) to 100 (heavy). The game morphs the body and worn pieces between their _0 and _1 meshes in the same way."
-msgstr ""
+msgstr "Poids du corps, de 0 (mince) à 100 (corpulent). Le jeu déforme le corps et les pièces portées entre leurs maillages _0 et _1 de la même façon."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Show skeleton"
-msgstr ""
+msgstr "Afficher le squelette"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Equipment"
-msgstr ""
+msgstr "Équipement"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "— none —"
-msgstr ""
+msgstr "— aucune —"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Choose…"
-msgstr ""
+msgstr "Choisir…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Remove this piece"
-msgstr ""
+msgstr "Retirer cette pièce"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Remove all"
-msgstr ""
+msgstr "Tout retirer"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
@@ -1793,136 +1793,140 @@ msgid ""
 "Drag to rotate · right-drag to pan · scroll to zoom · double-click to re-frame.\n"
 "\n"
 msgstr ""
+"Ajoutez des pièces depuis la Visionneuse NIF (sélectionnez un maillage d'armure, de vêtement ou de cheveux et cliquez sur « Ajouter au personnage »), ou choisissez-les ici. Une pièce va dans l'emplacement auquel appartient son maillage et masque les parties du corps qu'elle couvre.\n"
+"\n"
+"Faites glisser pour pivoter · clic droit glissé pour déplacer · molette pour zoomer · double-clic pour recadrer.\n"
+"\n"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
-msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck, most at Light weight."
-msgstr ""
+msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck, most at low body weight."
+msgstr "La tête n'est pas soudée au corps comme le fait le jeu (il construit la tête de chaque personnage à l'exécution), donc une couture peut apparaître au cou, surtout avec un poids du corps faible."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck."
-msgstr ""
+msgstr "La tête n'est pas soudée au corps comme le fait le jeu (il construit la tête de chaque personnage à l'exécution), donc une couture peut apparaître au cou."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Building the character…"
-msgstr ""
+msgstr "Construction du personnage…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Body weight {0}%"
-msgstr ""
+msgstr "Poids du corps {0} %"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Could not index the game's meshes."
-msgstr ""
+msgstr "Impossible d'indexer les maillages du jeu."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Reading {0}…"
-msgstr ""
+msgstr "Lecture de {0}…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} is in {1} format — only Skyrim/Fallout 4 meshes can be worn."
-msgstr ""
+msgstr "{0} est au format {1} — seuls les maillages de Skyrim/Fallout 4 peuvent être portés."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Could not read {0}: {1}"
-msgstr ""
+msgstr "Impossible de lire {0} : {1}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} isn't a wearable armor/clothing mesh (a first-person-only, creature/race, child, or scenery file)."
-msgstr ""
+msgstr "{0} n'est pas un maillage d'armure/de vêtement portable (fichier de vue à la première personne uniquement, de créature/race, d'enfant ou de décor)."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} has no body slots — it looks like an item's display model, not a worn mesh. Worn versions in the same folder: {1}."
-msgstr ""
+msgstr "{0} n'a aucun emplacement corporel — on dirait le modèle d'affichage d'un objet, pas un maillage porté. Versions portées dans le même dossier : {1}."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} has no body slots, so it can't be worn (props, weapons and shields aren't supported yet)."
-msgstr ""
+msgstr "{0} n'a aucun emplacement corporel, il ne peut donc pas être porté (les accessoires, armes et boucliers ne sont pas encore pris en charge)."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Unexpected error"
-msgstr ""
+msgstr "Erreur inattendue"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Added {0} to the character ({1})"
-msgstr ""
+msgstr "{0} ajouté au personnage ({1})"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Building…"
-msgstr ""
+msgstr "Construction…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "The game's base body could not be found."
-msgstr ""
+msgstr "Le corps de base du jeu est introuvable."
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} piece(s) worn"
-msgstr ""
+msgstr "{0} pièce(s) portée(s)"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0:,} triangles"
-msgstr ""
+msgstr "{0:,} triangles"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "skeleton: {0} bones"
-msgstr ""
+msgstr "squelette : {0} os"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "textures: {0} found"
-msgstr ""
+msgstr "textures : {0} trouvée(s)"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid ", {0} missing"
-msgstr ""
+msgstr ", {0} manquante(s)"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "matched to body weight: {0}"
-msgstr ""
+msgstr "adapté au poids du corps : {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "blended at weight {0}%: {1}"
-msgstr ""
+msgstr "mélangé au poids {0} % : {1}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "⚠ made for the female body: {0}"
-msgstr ""
+msgstr "⚠ conçu pour le corps féminin : {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "⚠ made for the male body: {0}"
-msgstr ""
+msgstr "⚠ conçu pour le corps masculin : {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "could not load: {0}"
-msgstr ""
+msgstr "impossible à charger : {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "3D view unavailable: {0}"
-msgstr ""
+msgstr "Vue 3D indisponible : {0}"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"

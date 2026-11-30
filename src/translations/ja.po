@@ -1738,52 +1738,52 @@ msgstr ""
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Gender"
-msgstr ""
+msgstr "性別"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Female"
-msgstr ""
+msgstr "女性"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Male"
-msgstr ""
+msgstr "男性"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Body weight, 0 (slim) to 100 (heavy). The game morphs the body and worn pieces between their _0 and _1 meshes in the same way."
-msgstr ""
+msgstr "体重。0（細身）から 100（がっしり）まで。ゲームも同じように、体と着用パーツを _0 と _1 のメッシュの間で変形させます。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Show skeleton"
-msgstr ""
+msgstr "スケルトンを表示"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Equipment"
-msgstr ""
+msgstr "装備"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "— none —"
-msgstr ""
+msgstr "— なし —"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Choose…"
-msgstr ""
+msgstr "選択…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Remove this piece"
-msgstr ""
+msgstr "このパーツを外す"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Remove all"
-msgstr ""
+msgstr "すべて外す"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
@@ -1793,136 +1793,140 @@ msgid ""
 "Drag to rotate · right-drag to pan · scroll to zoom · double-click to re-frame.\n"
 "\n"
 msgstr ""
+"NIF ビューアからパーツを追加するか（防具・衣服・髪のメッシュを選んで「キャラクターに追加」を押します）、ここで選んでください。パーツはメッシュが属するスロットに入り、覆う体の部位を隠します。\n"
+"\n"
+"ドラッグで回転 · 右ドラッグで移動 · スクロールでズーム · ダブルクリックで表示をリセット。\n"
+"\n"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
-msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck, most at Light weight."
-msgstr ""
+msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck, most at low body weight."
+msgstr "頭はゲームと同じ方法では体に接合されていません（ゲームは各キャラクターの頭を実行時に生成します）。そのため首に継ぎ目が見えることがあります。体重が低いほど目立ちます。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "The head is not welded to the body the way the game does it (it builds each character's head at runtime), so a seam can show at the neck."
-msgstr ""
+msgstr "頭はゲームと同じ方法では体に接合されていません（ゲームは各キャラクターの頭を実行時に生成します）。そのため首に継ぎ目が見えることがあります。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Building the character…"
-msgstr ""
+msgstr "キャラクターを構築中…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Body weight {0}%"
-msgstr ""
+msgstr "体重 {0}%"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Could not index the game's meshes."
-msgstr ""
+msgstr "ゲームのメッシュをインデックスできませんでした。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Reading {0}…"
-msgstr ""
+msgstr "{0} を読み込み中…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} is in {1} format — only Skyrim/Fallout 4 meshes can be worn."
-msgstr ""
+msgstr "{0} は {1} 形式です。着用できるのは Skyrim/Fallout 4 のメッシュだけです。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Could not read {0}: {1}"
-msgstr ""
+msgstr "{0} を読み込めませんでした: {1}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} isn't a wearable armor/clothing mesh (a first-person-only, creature/race, child, or scenery file)."
-msgstr ""
+msgstr "{0} は着用できる防具/衣服のメッシュではありません（一人称専用、クリーチャー/種族用、子供用、または背景用のファイルです）。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} has no body slots — it looks like an item's display model, not a worn mesh. Worn versions in the same folder: {1}."
-msgstr ""
+msgstr "{0} には体のスロットがありません。着用メッシュではなく、アイテムの表示用モデルのようです。同じフォルダーにある着用版: {1}。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} has no body slots, so it can't be worn (props, weapons and shields aren't supported yet)."
-msgstr ""
+msgstr "{0} には体のスロットがないため着用できません（小道具、武器、盾にはまだ対応していません）。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Unexpected error"
-msgstr ""
+msgstr "予期しないエラー"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Added {0} to the character ({1})"
-msgstr ""
+msgstr "{0} をキャラクターに追加しました（{1}）"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "Building…"
-msgstr ""
+msgstr "構築中…"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "The game's base body could not be found."
-msgstr ""
+msgstr "ゲームの基本ボディが見つかりませんでした。"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0} piece(s) worn"
-msgstr ""
+msgstr "着用パーツ {0} 個"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "{0:,} triangles"
-msgstr ""
+msgstr "{0:,} 三角形"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "skeleton: {0} bones"
-msgstr ""
+msgstr "スケルトン: ボーン {0} 本"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "textures: {0} found"
-msgstr ""
+msgstr "テクスチャ: {0} 個見つかりました"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid ", {0} missing"
-msgstr ""
+msgstr "、{0} 個不足"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "matched to body weight: {0}"
-msgstr ""
+msgstr "体重に合わせたもの: {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "blended at weight {0}%: {1}"
-msgstr ""
+msgstr "体重 {0}% でブレンド: {1}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "⚠ made for the female body: {0}"
-msgstr ""
+msgstr "⚠ 女性の体用: {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "⚠ made for the male body: {0}"
-msgstr ""
+msgstr "⚠ 男性の体用: {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "could not load: {0}"
-msgstr ""
+msgstr "読み込めませんでした: {0}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
 msgid "3D view unavailable: {0}"
-msgstr ""
+msgstr "3D 表示を利用できません: {0}"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"

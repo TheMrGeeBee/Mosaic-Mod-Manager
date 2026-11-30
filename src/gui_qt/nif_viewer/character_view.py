@@ -309,7 +309,7 @@ class CharacterView(QWidget):
             "Drag to rotate · right-drag to pan · scroll to zoom · double-click to re-frame.\n\n")
             + (self.tr(
                 "The head is not welded to the body the way the game does it (it builds each "
-                "character's head at runtime), so a seam can show at the neck, most at Light weight.")
+                "character's head at runtime), so a seam can show at the neck, most at low body weight.")
                if self._profile.has_weight_suffix else self.tr(
                 "The head is not welded to the body the way the game does it (it builds each "
                 "character's head at runtime), so a seam can show at the neck.")))
