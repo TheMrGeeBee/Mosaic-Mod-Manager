@@ -16538,32 +16538,32 @@ msgstr "{0}: {1}"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Run Synthesis — {0}"
-msgstr ""
+msgstr "Spuštění Synthesis — {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 1: Download Synthesis"
-msgstr "Krok 1: Stažení programu Synthesis"
+msgstr "Krok 1: Stažení Synthesis"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Fetching latest release from GitHub …"
-msgstr "Načítání nejnovější verze z GitHubu …"
+msgstr "Načítání nejnovějšího vydání z GitHubu…"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Installed Synthesis {0}."
-msgstr "Nainstaloval Syntézu {0}."
+msgstr "Synthesis {0} je nainstalován."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Download failed: {0}"
-msgstr "Stahování selhalo: {0}"
+msgstr "Stažení selhalo: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 2: Select Proton Version"
-msgstr "Krok 2: Výběr verze programu Proton"
+msgstr "Krok 2: Výběr verze Protonu"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16571,8 +16571,8 @@ msgid ""
 "Synthesis will run in its own Wine prefix next to Synthesis.exe.\n"
 "Pick a Proton version to create that prefix with."
 msgstr ""
-"Synthesis bude spuštěn ve vlastním prefixu Wine vedle souboru Synthesis.exe.\n"
-"Vyberte verzi Protonu, pomocí které chcete tento prefix vytvořit."
+"Synthesis poběží ve vlastním prefixu Wine vedle Synthesis.exe.\n"
+"Vyberte verzi Protonu, se kterou se tento prefix vytvoří."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16582,42 +16582,42 @@ msgstr "Pokračovat →"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "No Proton installations found. Install Proton (e.g. GE-Proton) via Steam and try again."
-msgstr ""
+msgstr "Nebyla nalezena žádná instalace Protonu. Nainstalujte Proton (např. GE-Proton) přes Steam a zkuste to znovu."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 3: Prepare Prefix"
-msgstr "Krok 3: Příprava předpony"
+msgstr "Krok 3: Příprava prefixu"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Preparing …"
-msgstr "Připravuje se …"
+msgstr "Příprava…"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Launch Synthesis"
-msgstr "Spuštění syntézy"
+msgstr "Spustit Synthesis"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path is not configured; aborting."
-msgstr ""
+msgstr "Cesta ke hře není nastavená; ruší se."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "No Proton selected; aborting."
-msgstr "Žádný Proton vybrán; potrat."
+msgstr "Není vybrán žádný Proton; ruší se."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Synthesis dir: {0}"
-msgstr ""
+msgstr "Složka Synthesis: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16627,27 +16627,27 @@ msgstr "Proton: {0}"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path: {0}"
-msgstr ""
+msgstr "Cesta ke hře: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Prefix setup raised: {0}"
-msgstr "Nastavení prefixu zvýšeno: {0}"
+msgstr "Při přípravě prefixu došlo k chybě: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Prefix ready. Click Launch Synthesis."
-msgstr ""
+msgstr "Prefix je připraven. Klikněte na „Spustit Synthesis“."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Setup completed with errors — launch may still work."
-msgstr ""
+msgstr "Příprava skončila s chybami — spuštění přesto může fungovat."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Running …"
-msgstr "Běh …"
+msgstr "Běží…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -19552,7 +19552,7 @@ msgstr "Rušení…"
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "Instalace {0} — {1}"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19565,6 +19565,8 @@ msgid ""
 "Installing {0} into the game's Proton prefix…\n"
 "This can take several minutes."
 msgstr ""
+"Instaluje se {0} do prefixu Protonu této hry…\n"
+"Může to trvat několik minut."
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19578,11 +19580,14 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"{0} byl úspěšně nainstalován.\n"
+"\n"
+"Zavřete kliknutím na „Hotovo“."
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
 msgid "{0} install failed — see the log for details."
-msgstr ""
+msgstr "Instalace {0} selhala — podrobnosti najdete v protokolu."
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19602,7 +19607,7 @@ msgstr "Prémiový účet — stahuji {0} z Nexusu…"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "The archive is picked up automatically once the download finishes."
-msgstr "Po ukončení stahování se archiv automaticky vyzvedne."
+msgstr "Archiv se převezme automaticky, jakmile stahování skončí."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19617,7 +19622,7 @@ msgstr "Hotovo"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Open Download Page"
-msgstr "Otevřít stránku ke stažení"
+msgstr "Otevřít stránku stažení"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19632,7 +19637,7 @@ msgstr "Staženo: {0}"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Locate the Archive"
-msgstr "Najít archiv"
+msgstr "Vyhledání archivu"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19642,37 +19647,37 @@ msgstr "Procházet…"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Try Again"
-msgstr "Zkus to znovu"
+msgstr "Zkusit znovu"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Searching Downloads folder…"
-msgstr "Prohledávám složku „Downloads“…"
+msgstr "Prohledává se složka Stažené…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Found: {0}"
-msgstr "Zdroj: {0}"
+msgstr "Nalezeno: {0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Selected: {0}"
-msgstr "Vybrané: {0}"
+msgstr "Vybráno: {0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracting…"
-msgstr "Načítání…"
+msgstr "Rozbalování…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Archive not found."
-msgstr "Archiv nenalezen."
+msgstr "Archiv nebyl nalezen."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracting {0}…"
-msgstr "Extrakce {0}.."
+msgstr "Rozbaluje se {0}…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19680,8 +19685,8 @@ msgid ""
 "'{0}' folder not found after extraction.\n"
 "Check that the archive contains {1}."
 msgstr ""
-"Složka '{0}' nebyla po extrakci nalezena.\n"
-"Zkontrolujte, zda archiv obsahuje {1}."
+"Po rozbalení nebyla nalezena složka „{0}“.\n"
+"Zkontrolujte, že archiv obsahuje {1}."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19689,13 +19694,13 @@ msgid ""
 "{0} not found after extraction.\n"
 "Check that the archive contains {0}."
 msgstr ""
-"{0} nebyl nalezen po extrakci.\n"
-"Zkontrolujte, zda archiv obsahuje {0}."
+"Po rozbalení nebyl nalezen {0}.\n"
+"Zkontrolujte, že archiv obsahuje {0}."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracted {0} file(s)."
-msgstr "Extrahovaný soubor (soubory) {0}."
+msgstr "Rozbalené soubory: {0}."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19705,27 +19710,27 @@ msgstr "Chyba: {0}"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Fetching latest release from GitHub…"
-msgstr "Načítání nejnovější verze z GitHubu…"
+msgstr "Načítání nejnovějšího vydání z GitHubu…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloading {0}…"
-msgstr "Stahování souboru „{0}“…"
+msgstr "Stahuje se {0}…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "{0} not found after extraction."
-msgstr "{0} nebyl nalezen po extrakci."
+msgstr "Po rozbalení nebyl nalezen {0}."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloaded and extracted {0}."
-msgstr "Stáhnout a extrahovat {0}."
+msgstr "{0} byl stažen a rozbalen."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Choose Proton Version"
-msgstr "Vyberte verzi Proton"
+msgstr "Výběr verze Protonu"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19734,17 +19739,17 @@ msgid ""
 "Reopen this wizard."
 msgstr ""
 "{0} nebyl nalezen.\n"
-"Znovu otevřete toho čaroděje."
+"Otevřete tohoto průvodce znovu."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploy is unavailable here."
-msgstr "Funkce „Deploy“ zde není k dispozici."
+msgstr "Nasazení zde není k dispozici."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploying…"
-msgstr "Probíhá nasazení…"
+msgstr "Nasazování…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19754,12 +19759,12 @@ msgstr "Nasazení dokončeno."
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Nasazení selhalo — viz protokol."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Nasazení se nepodařilo spustit — viz protokol."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19774,17 +19779,17 @@ msgstr "Nasazení"
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Run Wrye Bash — {0}"
-msgstr ""
+msgstr "Spuštění Wrye Bash — {0}"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 1: Download Wrye Bash"
-msgstr "Krok 1: Stáhněte si program Wrye Bash"
+msgstr "Krok 1: Stažení Wrye Bash"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 2: Deploy Modlist"
-msgstr "Krok 2: Rozmístit Modlist"
+msgstr "Krok 2: Nasazení seznamu modů"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19793,16 +19798,19 @@ msgid ""
 "Bashed Patch it creates lands in the modded Data folder.\n"
 "On restore, the new plugin is moved to Overwrite."
 msgstr ""
+"Nasaďte seznam modů, aby Wrye Bash viděl vaše mody a\n"
+"Bashed Patch, který vytvoří, skončil v modované složce Data.\n"
+"Při obnovení se nový plugin přesune do složky Overwrite."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 4: Run Wrye Bash"
-msgstr "Krok 4: Běh Wrye Bash"
+msgstr "Krok 4: Spuštění Wrye Bash"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 3: Choose Proton Version"
-msgstr "Krok 3: Vyberte Proton verzi"
+msgstr "Krok 3: Výběr verze Protonu"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19810,23 +19818,23 @@ msgid ""
 "'{0}' was not found.\n"
 "Please restart the wizard to reinstall Wrye Bash."
 msgstr ""
-"'{0}' nebyl nalezen.\n"
-"Prosím, restartujte průvodce k reinstalaci Wrye Bash."
+"„{0}“ nebyl nalezen.\n"
+"Spusťte průvodce znovu a přeinstalujte Wrye Bash."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "'{0}' was not found."
-msgstr "Soubor „{0}“ nebyl nalezen."
+msgstr "„{0}“ nebyl nalezen."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Launching Wrye Bash…"
-msgstr "Spouštíme Wrye Bash…"
+msgstr "Spouští se Wrye Bash…"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19834,6 +19842,8 @@ msgid ""
 "Wrye Bash is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Wrye Bash běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19848,7 +19858,7 @@ msgstr "Chyba spuštění: {0}"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Run {0} — {1}"
-msgstr ""
+msgstr "Spuštění {0} — {1}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19858,7 +19868,7 @@ msgstr "✕ Zavřít"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 1: Download {0}"
-msgstr "Krok 1: Stáhněte si soubor „{0}“"
+msgstr "Krok 1: Stažení {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19867,14 +19877,14 @@ msgid ""
 "\n"
 "Download the archive manually (do NOT use the Mod Manager download button), then click Next."
 msgstr ""
-"Klikněte na tlačítko níže a otevřete stránku „{0}“ na webu Nexus Mods.\n"
+"Kliknutím na tlačítko níže otevřete stránku {0} na Nexus Mods.\n"
 "\n"
-"Archiv si stáhněte ručně (NEPOUŽÍVEJTE tlačítko pro stažení v Mod Manageru) a poté klikněte na „Další“."
+"Stáhněte archiv ručně (NEPOUŽÍVEJTE tlačítko „Mod Manager Download“), pak klikněte na „Další“."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Open Download Page"
-msgstr "Otevřít stránku ke stažení"
+msgstr "Otevřít stránku stažení"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19884,7 +19894,7 @@ msgstr "Další →"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 1: Download xEdit (Discord version)"
-msgstr "Krok 1: Stáhnout xEdit (Discord verze)"
+msgstr "Krok 1: Stažení xEditu (verze z Discordu)"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19898,6 +19908,14 @@ msgid ""
 "\n"
 "It contains xFOEdit (Fallout), xSFEdit (Starfield) and xTESEdit (Elder Scrolls); the wizard runs the one for this game automatically."
 msgstr ""
+"Nejnovější oficiální xEdit teď vychází přes Discord xEditu — jako jedno stažení pro více her, které NENÍ na Nexus Mods.\n"
+"\n"
+"Jak ho získat:\n"
+"  1. Najděte discordový server xEditu a připojte se (vyhledejte ho sami — odkaz tu neuvádíme, protože pozvánka se může změnit).\n"
+"  2. Stáhněte nejnovější archiv xEditu (např. „xEdit 4.1.5q.7z“) z kanálu #xedit-builds.\n"
+"  3. Nechte archiv ve složce Stažené a klikněte na „Další“.\n"
+"\n"
+"Obsahuje xFOEdit (Fallout), xSFEdit (Starfield) a xTESEdit (Elder Scrolls); průvodce automaticky spustí ten pro tuto hru."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19907,7 +19925,7 @@ msgstr "Staženo: {0}"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 2: Locate the Archive"
-msgstr "Krok 2: Vyhledejte archiv"
+msgstr "Krok 2: Vyhledání archivu"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19917,12 +19935,12 @@ msgstr "Procházet…"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Try Again"
-msgstr "Zkus to znovu"
+msgstr "Zkusit znovu"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Found: {0}"
-msgstr "Zdroj: {0}"
+msgstr "Nalezeno: {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19931,34 +19949,34 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} Archiv nebyl nalezen ve složce „Downloads“.\n"
-"Zkontrolujte, zda jste soubor stáhli, a poté klikněte na „Zkusit znovu“,\n"
-"nebo použijte tlačítko „Procházet“ a vyberte jej ručně."
+"Archiv {0} nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste ho stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně tlačítkem „Procházet…“."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Select the {0} archive"
-msgstr "Vybrat archiv {0}"
+msgstr "Vyberte archiv {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Selected: {0}"
-msgstr "Vybrané: {0}"
+msgstr "Vybráno: {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 3: Extract {0}"
-msgstr "Krok 3: Rozbalte soubor „{0}“"
+msgstr "Krok 3: Rozbalení {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Archive not found."
-msgstr "Archiv nenalezen."
+msgstr "Archiv nebyl nalezen."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracting {0}…"
-msgstr "Extrakce {0}.."
+msgstr "Rozbaluje se {0}…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19966,13 +19984,13 @@ msgid ""
 "{0} not found after extraction.\n"
 "Check that the archive contains {0}."
 msgstr ""
-"{0} nebyl nalezen po extrakci.\n"
-"Zkontrolujte, zda archiv obsahuje {0}."
+"Po rozbalení nebyl nalezen {0}.\n"
+"Zkontrolujte, že archiv obsahuje {0}."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracted {0} file(s)."
-msgstr "Extrahovaný soubor (soubory) {0}."
+msgstr "Rozbalené soubory: {0}."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19982,7 +20000,7 @@ msgstr "Chyba: {0}"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 4: Deploy Modlist"
-msgstr "Krok 4: Nasazení seznamu modulů"
+msgstr "Krok 4: Nasazení seznamu modů"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19992,12 +20010,12 @@ msgstr "Přeskočit"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploy is unavailable here — Skip to continue."
-msgstr ""
+msgstr "Nasazení zde není k dispozici — pokračujte tlačítkem „Přeskočit“."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploying…"
-msgstr "Probíhá nasazení…"
+msgstr "Nasazování…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20007,12 +20025,12 @@ msgstr "Nasazení dokončeno."
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Nasazení selhalo — viz protokol."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Nasazení se nepodařilo spustit — viz protokol."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20021,17 +20039,17 @@ msgid ""
 "Please restart the wizard and install {1} first."
 msgstr ""
 "{0} nebyl nalezen.\n"
-"Spusťte prosím průvodce znovu a nejprve nainstalujte soubor {1}."
+"Spusťte průvodce znovu a nejdřív nainstalujte {1}."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 5: Choose Proton Version"
-msgstr "Krok 5: Vyberte Proton verzi"
+msgstr "Krok 5: Výběr verze Protonu"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 6: Run {0}"
-msgstr "Krok 6: Spusťte příkaz „{0}“"
+msgstr "Krok 6: Spuštění {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20041,27 +20059,27 @@ msgstr "Hotovo"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Plugins needing cleaning ({0}):"
-msgstr "Pluginy, které je třeba vyčistit ({0}):"
+msgstr "Pluginy, které potřebují vyčistit ({0}):"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "{0} was not found."
-msgstr "{0} nebylo nalezeno."
+msgstr "{0} nebyl nalezen."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Launching {0}…"
-msgstr "Spouštím stránku {0}…"
+msgstr "Spouští se {0}…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Game path not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20079,16 +20097,18 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Searching Downloads folder…"
-msgstr "Prohledávám složku „Downloads“…"
+msgstr "Prohledává se složka Stažené…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracting…"
-msgstr "Načítání…"
+msgstr "Rozbalování…"
 
 #: gui_qt/userlist_bars.py
 msgctxt "_BarBase"

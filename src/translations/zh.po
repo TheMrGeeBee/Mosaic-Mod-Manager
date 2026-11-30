@@ -16538,32 +16538,32 @@ msgstr "{0}: {1}"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Run Synthesis — {0}"
-msgstr ""
+msgstr "运行 Synthesis — {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 1: Download Synthesis"
-msgstr "步骤 1：下载 Synthesis"
+msgstr "第 1 步：下载 Synthesis"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Fetching latest release from GitHub …"
-msgstr "正在从 GitHub 获取最新版本……"
+msgstr "正在从 GitHub 获取最新版本…"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Installed Synthesis {0}."
-msgstr "已安装合成 {0}."
+msgstr "已安装 Synthesis {0}。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Download failed: {0}"
-msgstr "下载失败: {0}"
+msgstr "下载失败：{0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 2: Select Proton Version"
-msgstr "步骤 2：选择 Proton 版本"
+msgstr "第 2 步：选择 Proton 版本"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16571,8 +16571,8 @@ msgid ""
 "Synthesis will run in its own Wine prefix next to Synthesis.exe.\n"
 "Pick a Proton version to create that prefix with."
 msgstr ""
-"Synthesis 将在 Synthesis.exe 旁边的独立 Wine 前缀中运行。\n"
-"请选择一个 Proton 版本来创建该前缀。"
+"Synthesis 将在 Synthesis.exe 旁边它自己的 Wine 前缀中运行。\n"
+"请选择用来创建该前缀的 Proton 版本。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16582,7 +16582,7 @@ msgstr "继续 →"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "No Proton installations found. Install Proton (e.g. GE-Proton) via Steam and try again."
-msgstr ""
+msgstr "未找到 Proton 安装。请通过 Steam 安装 Proton（例如 GE-Proton）后重试。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16592,62 +16592,62 @@ msgstr "第 3 步：准备前缀"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Preparing …"
-msgstr "正在准备……"
+msgstr "正在准备…"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Launch Synthesis"
-msgstr "发射合成"
+msgstr "启动 Synthesis"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path is not configured; aborting."
-msgstr ""
+msgstr "未配置游戏路径；已中止。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path not configured."
-msgstr "未配置游戏路径 ."
+msgstr "未配置游戏路径。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "No Proton selected; aborting."
-msgstr "没有选择质子; 中止 ."
+msgstr "未选择 Proton；已中止。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Synthesis dir: {0}"
-msgstr ""
+msgstr "Synthesis 目录：{0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Proton: {0}"
-msgstr "质子: {0}"
+msgstr "Proton：{0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path: {0}"
-msgstr ""
+msgstr "游戏路径：{0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Prefix setup raised: {0}"
-msgstr "前置设置 : {0}"
+msgstr "准备前缀时出错：{0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Prefix ready. Click Launch Synthesis."
-msgstr ""
+msgstr "前缀已就绪。请点击“启动 Synthesis”。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Setup completed with errors — launch may still work."
-msgstr ""
+msgstr "准备已完成但有错误——仍可能可以启动。"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Running …"
-msgstr "正在运行……"
+msgstr "正在运行…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -19552,7 +19552,7 @@ msgstr "正在取消.."
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "安装 {0} — {1}"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19565,6 +19565,8 @@ msgid ""
 "Installing {0} into the game's Proton prefix…\n"
 "This can take several minutes."
 msgstr ""
+"正在将 {0} 安装到游戏的 Proton 前缀中…\n"
+"这可能需要几分钟。"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19578,16 +19580,19 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"{0} 安装成功。\n"
+"\n"
+"点击“完成”关闭。"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
 msgid "{0} install failed — see the log for details."
-msgstr ""
+msgstr "{0} 安装失败——详情请查看日志。"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19602,7 +19607,7 @@ msgstr "高级账户——正在从 Nexus 下载 {0}…"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "The archive is picked up automatically once the download finishes."
-msgstr "下载完成后自动取出归档 ."
+msgstr "下载完成后会自动获取该压缩包。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19622,17 +19627,17 @@ msgstr "打开下载页面"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloaded: {0}"
-msgstr "已下载 : {0}"
+msgstr "已下载：{0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Locate the Archive"
-msgstr "查找档案"
+msgstr "找到压缩包"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19647,22 +19652,22 @@ msgstr "重试"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Searching Downloads folder…"
-msgstr "正在搜索“下载”文件夹……"
+msgstr "正在搜索下载文件夹…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Found: {0}"
-msgstr "来源：{0}"
+msgstr "已找到：{0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Selected: {0}"
-msgstr "已选中：{0}"
+msgstr "已选择：{0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracting…"
-msgstr "正在提取……"
+msgstr "正在解压…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19672,7 +19677,7 @@ msgstr "未找到压缩包。"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracting {0}…"
-msgstr "正在提取 {0}.."
+msgstr "正在解压 {0}…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19680,8 +19685,8 @@ msgid ""
 "'{0}' folder not found after extraction.\n"
 "Check that the archive contains {1}."
 msgstr ""
-"提取后找不到“ {0}” 文件夹 。\n"
-"请检查access-date=中的日期值 (帮助) 档案中包含{1}."
+"解压后未找到“{0}”文件夹。\n"
+"请检查压缩包中是否包含 {1}。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19689,23 +19694,23 @@ msgid ""
 "{0} not found after extraction.\n"
 "Check that the archive contains {0}."
 msgstr ""
-"{0}在取出后未发现.\n"
-"请检查access-date=中的日期值 (帮助) 档案中包含{0}."
+"解压后未找到 {0}。\n"
+"请检查压缩包中是否包含 {0}。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracted {0} file(s)."
-msgstr "已提取出 {0} 文件 ."
+msgstr "已解压 {0} 个文件。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Fetching latest release from GitHub…"
-msgstr "正在从 GitHub 获取最新版本……"
+msgstr "正在从 GitHub 获取最新版本…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19715,17 +19720,17 @@ msgstr "正在下载 {0}…"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "{0} not found after extraction."
-msgstr "{0}在取出后未发现."
+msgstr "解压后未找到 {0}。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloaded and extracted {0}."
-msgstr "已下载并提取出{0}."
+msgstr "已下载并解压 {0}。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Choose Proton Version"
-msgstr "选择质子版本"
+msgstr "选择 Proton 版本"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19733,18 +19738,18 @@ msgid ""
 "{0} was not found.\n"
 "Reopen this wizard."
 msgstr ""
-"找不到 {0} 。\n"
-"重新打开此向导 ."
+"未找到 {0}。\n"
+"请重新打开此向导。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploy is unavailable here."
-msgstr "此处无法进行部署。"
+msgstr "此处无法部署。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploying…"
-msgstr "正在部署……"
+msgstr "正在部署…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19754,12 +19759,12 @@ msgstr "部署完成。"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "部署失败——请查看日志。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "无法开始部署——请查看日志。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19774,17 +19779,17 @@ msgstr "部署"
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Run Wrye Bash — {0}"
-msgstr ""
+msgstr "运行 Wrye Bash — {0}"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 1: Download Wrye Bash"
-msgstr "步骤 1：下载 Wrye Bash"
+msgstr "第 1 步：下载 Wrye Bash"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 2: Deploy Modlist"
-msgstr "第2步:部署模块"
+msgstr "第 2 步：部署模组列表"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19793,16 +19798,19 @@ msgid ""
 "Bashed Patch it creates lands in the modded Data folder.\n"
 "On restore, the new plugin is moved to Overwrite."
 msgstr ""
+"部署模组列表，让 Wrye Bash 能看到你的模组，\n"
+"并让它创建的 Bashed Patch 放进已安装模组的 Data 文件夹。\n"
+"恢复时，新插件会被移到 Overwrite。"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 4: Run Wrye Bash"
-msgstr "第4步:跑出Wrye Bash"
+msgstr "第 4 步：运行 Wrye Bash"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 3: Choose Proton Version"
-msgstr "第3步: 选择质子版本"
+msgstr "第 3 步：选择 Proton 版本"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19810,8 +19818,8 @@ msgid ""
 "'{0}' was not found.\n"
 "Please restart the wizard to reinstall Wrye Bash."
 msgstr ""
-"找不到“ {0} ” 。\n"
-"请重新启动向导以重新安装 Wrye Bash ."
+"未找到“{0}”。\n"
+"请重新启动向导以重新安装 Wrye Bash。"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19821,12 +19829,12 @@ msgstr "未找到“{0}”。"
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Launching Wrye Bash…"
-msgstr "启动 Wrye Bash……"
+msgstr "正在启动 Wrye Bash…"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19834,21 +19842,23 @@ msgid ""
 "Wrye Bash is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Wrye Bash 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Wrye Bash finished."
-msgstr "Wrye Bash 结束了."
+msgstr "Wrye Bash 已结束。"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Run {0} — {1}"
-msgstr ""
+msgstr "运行 {0} — {1}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19858,7 +19868,7 @@ msgstr "✕ 关闭"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 1: Download {0}"
-msgstr "步骤 1：下载 {0}"
+msgstr "第 1 步：下载 {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19867,9 +19877,9 @@ msgid ""
 "\n"
 "Download the archive manually (do NOT use the Mod Manager download button), then click Next."
 msgstr ""
-"点击下方的按钮，在 Nexus Mods 上打开“{0}”页面。\n"
+"点击下方按钮，在 Nexus Mods 上打开 {0} 的页面。\n"
 "\n"
-"手动下载压缩包（请勿使用 Mod Manager 上的下载按钮），然后点击“下一步”。"
+"请手动下载压缩包（不要使用“Mod Manager Download”按钮），然后点击“下一步”。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19879,12 +19889,12 @@ msgstr "打开下载页面"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 1: Download xEdit (Discord version)"
-msgstr "步骤 1：下载 xEdit（Discord 版本）"
+msgstr "第 1 步：下载 xEdit（Discord 版）"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19898,21 +19908,29 @@ msgid ""
 "\n"
 "It contains xFOEdit (Fallout), xSFEdit (Starfield) and xTESEdit (Elder Scrolls); the wizard runs the one for this game automatically."
 msgstr ""
+"最新的官方 xEdit 现在通过 xEdit 的 Discord 发布——这是一个支持多款游戏的单一下载，不在 Nexus Mods 上。\n"
+"\n"
+"获取方法：\n"
+"  1. 找到并加入 xEdit 的 Discord 服务器（请自行搜索——邀请链接可能会变，所以这里不提供）。\n"
+"  2. 从 #xedit-builds 频道下载最新的 xEdit 压缩包（例如“xEdit 4.1.5q.7z”）。\n"
+"  3. 将压缩包留在下载文件夹中，然后点击“下一步”。\n"
+"\n"
+"其中包含 xFOEdit（Fallout）、xSFEdit（Starfield）和 xTESEdit（Elder Scrolls）；向导会自动运行适用于此游戏的那个。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Downloaded: {0}"
-msgstr "已下载 : {0}"
+msgstr "已下载：{0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 2: Locate the Archive"
-msgstr "步骤 2：找到存档"
+msgstr "第 2 步：找到压缩包"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Browse…"
-msgstr "浏览……"
+msgstr "浏览…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19922,7 +19940,7 @@ msgstr "重试"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Found: {0}"
-msgstr "来源：{0}"
+msgstr "已找到：{0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19931,34 +19949,34 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} 在“下载”中未找到该存档。\n"
-"请确认您已下载该文件，然后点击“重试”，\n"
-"或使用“浏览”手动选择该文件。"
+"在下载文件夹中未找到 {0} 的压缩包。\n"
+"请确认已下载，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Select the {0} archive"
-msgstr "选择 {0} 归档"
+msgstr "选择 {0} 的压缩包"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Selected: {0}"
-msgstr "已选中：{0}"
+msgstr "已选择：{0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 3: Extract {0}"
-msgstr "步骤 3：解压{0}"
+msgstr "第 3 步：解压 {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Archive not found."
-msgstr "未找到归档 ."
+msgstr "未找到压缩包。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracting {0}…"
-msgstr "正在提取 {0}.."
+msgstr "正在解压 {0}…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19966,23 +19984,23 @@ msgid ""
 "{0} not found after extraction.\n"
 "Check that the archive contains {0}."
 msgstr ""
-"{0}在取出后未发现.\n"
-"请检查access-date=中的日期值 (帮助) 档案中包含{0}."
+"解压后未找到 {0}。\n"
+"请检查压缩包中是否包含 {0}。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracted {0} file(s)."
-msgstr "已提取出 {0} 文件 ."
+msgstr "已解压 {0} 个文件。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 4: Deploy Modlist"
-msgstr "第 4 步：部署 Modlist"
+msgstr "第 4 步：部署模组列表"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19992,12 +20010,12 @@ msgstr "跳过"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploy is unavailable here — Skip to continue."
-msgstr ""
+msgstr "此处无法部署——点击“跳过”继续。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploying…"
-msgstr "正在部署……"
+msgstr "正在部署…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20007,12 +20025,12 @@ msgstr "部署完成。"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "部署失败——请查看日志。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "无法开始部署——请查看日志。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20020,18 +20038,18 @@ msgid ""
 "{0} was not found.\n"
 "Please restart the wizard and install {1} first."
 msgstr ""
-"{0} 未找到。\n"
-"请重新启动向导，并先安装{1}。"
+"未找到 {0}。\n"
+"请重新启动向导，并先安装 {1}。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 5: Choose Proton Version"
-msgstr "第5步: 选择质子版本"
+msgstr "第 5 步：选择 Proton 版本"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 6: Run {0}"
-msgstr "第 6 步：运行{0}"
+msgstr "第 6 步：运行 {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20046,7 +20064,7 @@ msgstr "需要清理的插件（{0}）："
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "{0} was not found."
-msgstr "{0} 未找到。"
+msgstr "未找到 {0}。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20056,22 +20074,22 @@ msgstr "正在启动 {0}…"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Game path not configured."
-msgstr "未配置游戏路径 ."
+msgstr "未配置游戏路径。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "{0} finished."
-msgstr "{0}完成了."
+msgstr "{0} 已结束。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20079,16 +20097,18 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Searching Downloads folder…"
-msgstr "正在搜索“下载”文件夹……"
+msgstr "正在搜索下载文件夹…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracting…"
-msgstr "正在提取……"
+msgstr "正在解压…"
 
 #: gui_qt/userlist_bars.py
 msgctxt "_BarBase"

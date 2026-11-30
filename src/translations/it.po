@@ -16538,32 +16538,32 @@ msgstr "{0}: {1}"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Run Synthesis — {0}"
-msgstr ""
+msgstr "Avvia Synthesis — {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 1: Download Synthesis"
-msgstr "Fase 1: Scarica Synthesis"
+msgstr "Passo 1: Scarica Synthesis"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Fetching latest release from GitHub …"
-msgstr "Recupero dell'ultima versione da GitHub …"
+msgstr "Recupero dell'ultima versione da GitHub…"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Installed Synthesis {0}."
-msgstr "Installato Sintesi {0}."
+msgstr "Synthesis {0} installato."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Download failed: {0}"
-msgstr "Scarica fallito: {0}"
+msgstr "Download non riuscito: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 2: Select Proton Version"
-msgstr "Fase 2: Selezionare la versione di Proton"
+msgstr "Passo 2: Scegli la versione di Proton"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16571,8 +16571,8 @@ msgid ""
 "Synthesis will run in its own Wine prefix next to Synthesis.exe.\n"
 "Pick a Proton version to create that prefix with."
 msgstr ""
-"Synthesis verrà eseguito nel proprio prefisso Wine accanto a Synthesis.exe.\n"
-"Scegli una versione di Proton con cui creare tale prefisso."
+"Synthesis verrà eseguito in un proprio prefisso Wine accanto a Synthesis.exe.\n"
+"Scegli la versione di Proton con cui creare quel prefisso."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
@@ -16582,72 +16582,72 @@ msgstr "Continua →"
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "No Proton installations found. Install Proton (e.g. GE-Proton) via Steam and try again."
-msgstr ""
+msgstr "Nessuna installazione di Proton trovata. Installa Proton (ad es. GE-Proton) tramite Steam e riprova."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Step 3: Prepare Prefix"
-msgstr "Fase 3: Preparazione del prefisso"
+msgstr "Passo 3: Prepara il prefisso"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Preparing …"
-msgstr "Preparazione in corso…"
+msgstr "Preparazione…"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Launch Synthesis"
-msgstr "Sintesi del lancio"
+msgstr "Avvia Synthesis"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path is not configured; aborting."
-msgstr ""
+msgstr "Il percorso del gioco non è configurato; operazione annullata."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path not configured."
-msgstr "Percorso di gioco non configurato."
+msgstr "Il percorso del gioco non è configurato."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "No Proton selected; aborting."
-msgstr "Nessun Proton selezionato; abortire."
+msgstr "Nessun Proton selezionato; operazione annullata."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Synthesis dir: {0}"
-msgstr ""
+msgstr "Cartella di Synthesis: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Proton: {0}"
-msgstr "Protone: {0}"
+msgstr "Proton: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Game path: {0}"
-msgstr ""
+msgstr "Percorso del gioco: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Prefix setup raised: {0}"
-msgstr "Impostazione prefisso sollevata: {0}"
+msgstr "Errore durante la preparazione del prefisso: {0}"
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Prefix ready. Click Launch Synthesis."
-msgstr ""
+msgstr "Prefisso pronto. Fai clic su \"Avvia Synthesis\"."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Setup completed with errors — launch may still work."
-msgstr ""
+msgstr "Preparazione completata con errori: l'avvio potrebbe funzionare comunque."
 
 #: wizards_qt/synthesis_view.py
 msgctxt "SynthesisView"
 msgid "Running …"
-msgstr "Corsa…"
+msgstr "In esecuzione…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -19552,7 +19552,7 @@ msgstr "Annullamento…"
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "Installa {0} — {1}"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19565,6 +19565,8 @@ msgid ""
 "Installing {0} into the game's Proton prefix…\n"
 "This can take several minutes."
 msgstr ""
+"Installazione di {0} nel prefisso Proton del gioco…\n"
+"Può richiedere diversi minuti."
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19578,11 +19580,14 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"{0} installato correttamente.\n"
+"\n"
+"Fai clic su \"Fatto\" per chiudere."
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
 msgid "{0} install failed — see the log for details."
-msgstr ""
+msgstr "Installazione di {0} non riuscita: vedi il log per i dettagli."
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
@@ -19602,7 +19607,7 @@ msgstr "Account Premium: sto scaricando {0} da Nexus…"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "The archive is picked up automatically once the download finishes."
-msgstr "L'archivio viene raccolto automaticamente una volta terminato il download."
+msgstr "L'archivio viene rilevato automaticamente al termine del download."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19632,7 +19637,7 @@ msgstr "Scaricato: {0}"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Locate the Archive"
-msgstr "Individuare l'archivio"
+msgstr "Trova l'archivio"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19647,12 +19652,12 @@ msgstr "Riprova"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Searching Downloads folder…"
-msgstr "Ricerca nella cartella \"Download\"..."
+msgstr "Ricerca nella cartella Download…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Found: {0}"
-msgstr "Trovato su: {0}"
+msgstr "Trovato: {0}"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19662,7 +19667,7 @@ msgstr "Selezionato: {0}"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracting…"
-msgstr "Estrazione in corso…"
+msgstr "Estrazione…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19672,7 +19677,7 @@ msgstr "Archivio non trovato."
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracting {0}…"
-msgstr "Estrarre {0}.."
+msgstr "Estrazione di {0}…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19680,8 +19685,8 @@ msgid ""
 "'{0}' folder not found after extraction.\n"
 "Check that the archive contains {1}."
 msgstr ""
-"'{0}' cartella non trovata dopo l'estrazione.\n"
-"Controllare che l'archivio contenga {1}."
+"Cartella \"{0}\" non trovata dopo l'estrazione.\n"
+"Verifica che l'archivio contenga {1}."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19690,12 +19695,12 @@ msgid ""
 "Check that the archive contains {0}."
 msgstr ""
 "{0} non trovato dopo l'estrazione.\n"
-"Controllare che l'archivio contenga {0}."
+"Verifica che l'archivio contenga {0}."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Extracted {0} file(s)."
-msgstr "File {0} estratti."
+msgstr "File estratti: {0}."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19710,7 +19715,7 @@ msgstr "Recupero dell'ultima versione da GitHub…"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloading {0}…"
-msgstr "Scaricamento di {0}…"
+msgstr "Download di {0}…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19720,12 +19725,12 @@ msgstr "{0} non trovato dopo l'estrazione."
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Downloaded and extracted {0}."
-msgstr "Scaricato ed estratto {0}."
+msgstr "{0} scaricato ed estratto."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Choose Proton Version"
-msgstr "Scegli la versione Proton"
+msgstr "Scegli la versione di Proton"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19733,33 +19738,33 @@ msgid ""
 "{0} was not found.\n"
 "Reopen this wizard."
 msgstr ""
-"{0} non è stato trovato.\n"
-"Riaprire questo mago."
+"{0} non trovato.\n"
+"Riapri questa procedura guidata."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploy is unavailable here."
-msgstr "La funzione \"Deploy\" non è disponibile qui."
+msgstr "L'implementazione non è disponibile qui."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploying…"
-msgstr "In fase di implementazione…"
+msgstr "Implementazione in corso…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploy complete."
-msgstr "Distribuzione completata."
+msgstr "Implementazione completata."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Implementazione non riuscita: vedi il log."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Impossibile avviare l'implementazione: vedi il log."
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19774,17 +19779,17 @@ msgstr "Implementazione"
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Run Wrye Bash — {0}"
-msgstr ""
+msgstr "Avvia Wrye Bash — {0}"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 1: Download Wrye Bash"
-msgstr "Passaggio 1: Scarica Wrye Bash"
+msgstr "Passo 1: Scarica Wrye Bash"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 2: Deploy Modlist"
-msgstr "Fase 2: Deploy Modlist"
+msgstr "Passo 2: Implementa l'elenco delle mod"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19793,16 +19798,19 @@ msgid ""
 "Bashed Patch it creates lands in the modded Data folder.\n"
 "On restore, the new plugin is moved to Overwrite."
 msgstr ""
+"Implementa l'elenco delle mod perché Wrye Bash veda le tue mod e il\n"
+"Bashed Patch che crea finisca nella cartella Data con le mod.\n"
+"Al ripristino, il nuovo plugin viene spostato in Overwrite."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 4: Run Wrye Bash"
-msgstr "Passo 4: Run Wrye Bash"
+msgstr "Passo 4: Avvia Wrye Bash"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Step 3: Choose Proton Version"
-msgstr "Passo 3: Scegliere la versione Proton"
+msgstr "Passo 3: Scegli la versione di Proton"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19810,23 +19818,23 @@ msgid ""
 "'{0}' was not found.\n"
 "Please restart the wizard to reinstall Wrye Bash."
 msgstr ""
-"'{0}' non è stato trovato.\n"
-"Si prega di riavviare la procedura guidata per reinstallare Wrye Bash."
+"\"{0}\" non trovato.\n"
+"Riavvia la procedura guidata per reinstallare Wrye Bash."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "'{0}' was not found."
-msgstr "\"{0}\" non è stato trovato."
+msgstr "\"{0}\" non trovato."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Launching Wrye Bash…"
-msgstr "Al via il Wrye Bash…"
+msgstr "Avvio di Wrye Bash…"
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton \"{0}\" non trovato: verifica che sia installato in Steam."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
@@ -19834,21 +19842,23 @@ msgid ""
 "Wrye Bash is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Wrye Bash è in esecuzione.\n"
+"Chiudilo quando hai finito: questa finestra si chiuderà da sola."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Wrye Bash finished."
-msgstr "Wrye Bash ha finito."
+msgstr "Wrye Bash ha terminato."
 
 #: wizards_qt/wrye_bash_view.py
 msgctxt "WryeBashView"
 msgid "Launch error: {0}"
-msgstr "Errore di lancio: {0}"
+msgstr "Errore di avvio: {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Run {0} — {1}"
-msgstr ""
+msgstr "Avvia {0} — {1}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19858,7 +19868,7 @@ msgstr "✕ Chiudi"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 1: Download {0}"
-msgstr "Passaggio 1: Scarica {0}"
+msgstr "Passo 1: Scarica {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19867,9 +19877,9 @@ msgid ""
 "\n"
 "Download the archive manually (do NOT use the Mod Manager download button), then click Next."
 msgstr ""
-"Clicca sul pulsante qui sotto per aprire la pagina \"{0}\" su Nexus Mods.\n"
+"Fai clic sul pulsante qui sotto per aprire la pagina di {0} su Nexus Mods.\n"
 "\n"
-"Scarica manualmente l'archivio (NON utilizzare il pulsante di download di Mod Manager), quindi clicca su Avanti."
+"Scarica l'archivio manualmente (NON usare il pulsante \"Mod Manager Download\"), poi fai clic su \"Avanti\"."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19884,7 +19894,7 @@ msgstr "Avanti →"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 1: Download xEdit (Discord version)"
-msgstr "Passaggio 1: Scarica xEdit (versione Discord)"
+msgstr "Passo 1: Scarica xEdit (versione Discord)"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19898,6 +19908,14 @@ msgid ""
 "\n"
 "It contains xFOEdit (Fallout), xSFEdit (Starfield) and xTESEdit (Elder Scrolls); the wizard runs the one for this game automatically."
 msgstr ""
+"L'ultima versione ufficiale di xEdit ora viene pubblicata sul Discord di xEdit: un unico download per più giochi che NON è su Nexus Mods.\n"
+"\n"
+"Per ottenerla:\n"
+"  1. Trova il server Discord di xEdit e unisciti (cercalo da te: non lo colleghiamo qui perché l'invito può cambiare).\n"
+"  2. Scarica l'archivio più recente di xEdit (ad es. \"xEdit 4.1.5q.7z\") dal canale #xedit-builds.\n"
+"  3. Lascia l'archivio nella cartella Download e fai clic su \"Avanti\".\n"
+"\n"
+"Contiene xFOEdit (Fallout), xSFEdit (Starfield) e xTESEdit (Elder Scrolls); la procedura guidata avvia automaticamente quello di questo gioco."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19907,7 +19925,7 @@ msgstr "Scaricato: {0}"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 2: Locate the Archive"
-msgstr "Fase 2: Individuare l'archivio"
+msgstr "Passo 2: Trova l'archivio"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19922,7 +19940,7 @@ msgstr "Riprova"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Found: {0}"
-msgstr "Trovato su: {0}"
+msgstr "Trovato: {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19931,14 +19949,14 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} Archivio non trovato nella cartella \"Download\".\n"
-"Assicurati di averlo scaricato, quindi premi \"Riprova\",\n"
-"oppure usa \"Sfoglia\" per selezionarlo manualmente."
+"Archivio di {0} non trovato in Download.\n"
+"Verifica di averlo scaricato, poi fai clic su \"Riprova\",\n"
+"oppure selezionalo manualmente con \"Sfoglia…\"."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Select the {0} archive"
-msgstr "Selezionare l'archivio {0}"
+msgstr "Seleziona l'archivio di {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19948,7 +19966,7 @@ msgstr "Selezionato: {0}"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 3: Extract {0}"
-msgstr "Fase 3: Estrarre il file “{0}”"
+msgstr "Passo 3: Estrai {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19958,7 +19976,7 @@ msgstr "Archivio non trovato."
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracting {0}…"
-msgstr "Estrarre {0}.."
+msgstr "Estrazione di {0}…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19967,12 +19985,12 @@ msgid ""
 "Check that the archive contains {0}."
 msgstr ""
 "{0} non trovato dopo l'estrazione.\n"
-"Controllare che l'archivio contenga {0}."
+"Verifica che l'archivio contenga {0}."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracted {0} file(s)."
-msgstr "File {0} estratti."
+msgstr "File estratti: {0}."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19982,7 +20000,7 @@ msgstr "Errore: {0}"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 4: Deploy Modlist"
-msgstr "Fase 4: Distribuzione di Modlist"
+msgstr "Passo 4: Implementa l'elenco delle mod"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -19992,27 +20010,27 @@ msgstr "Salta"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploy is unavailable here — Skip to continue."
-msgstr ""
+msgstr "L'implementazione non è disponibile qui: fai clic su \"Salta\" per continuare."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploying…"
-msgstr "In fase di implementazione…"
+msgstr "Implementazione in corso…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploy complete."
-msgstr "Distribuzione completata."
+msgstr "Implementazione completata."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Implementazione non riuscita: vedi il log."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Impossibile avviare l'implementazione: vedi il log."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20020,18 +20038,18 @@ msgid ""
 "{0} was not found.\n"
 "Please restart the wizard and install {1} first."
 msgstr ""
-"{0} Non è stato trovato.\n"
-"Si prega di riavviare la procedura guidata e di installare prima {1}."
+"{0} non trovato.\n"
+"Riavvia la procedura guidata e installa prima {1}."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 5: Choose Proton Version"
-msgstr "Passo 5: Scegli la versione Proton"
+msgstr "Passo 5: Scegli la versione di Proton"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Step 6: Run {0}"
-msgstr "Passaggio 6: Eseguire il comando `{0}`"
+msgstr "Passo 6: Avvia {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20041,12 +20059,12 @@ msgstr "Fatto"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Plugins needing cleaning ({0}):"
-msgstr "Plugin da ripulire ({0}):"
+msgstr "Plugin da pulire ({0}):"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "{0} was not found."
-msgstr "{0} non è stato trovato."
+msgstr "{0} non trovato."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20056,22 +20074,22 @@ msgstr "Avvio di {0}…"
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton \"{0}\" non trovato: verifica che sia installato in Steam."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Game path not configured."
-msgstr "Percorso di gioco non configurato."
+msgstr "Il percorso del gioco non è configurato."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "{0} finished."
-msgstr "{0} finito."
+msgstr "{0} ha terminato."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Launch error: {0}"
-msgstr "Errore di lancio: {0}"
+msgstr "Errore di avvio: {0}"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
@@ -20079,16 +20097,18 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} è in esecuzione.\n"
+"Chiudilo quando hai finito: questa finestra si chiuderà da sola."
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Searching Downloads folder…"
-msgstr "Ricerca nella cartella \"Download\"..."
+msgstr "Ricerca nella cartella Download…"
 
 #: wizards_qt/xedit_view.py
 msgctxt "XEditView"
 msgid "Extracting…"
-msgstr "Estrazione in corso…"
+msgstr "Estrazione…"
 
 #: gui_qt/userlist_bars.py
 msgctxt "_BarBase"
