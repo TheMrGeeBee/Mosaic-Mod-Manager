@@ -11233,7 +11233,7 @@ msgstr "Requisitos que faltan"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "A FOMOD patch option's plugin is now installed — click to re-run the FOMOD installer"
-msgstr ""
+msgstr "Ya está instalado el plugin que necesita una opción de parche del FOMOD: haz clic para volver a ejecutar el instalador FOMOD"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11248,7 +11248,7 @@ msgstr "Actualización disponible en mod.io"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Update available on Modhold"
-msgstr ""
+msgstr "Actualización disponible en Modhold"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11258,7 +11258,7 @@ msgstr "Respaldado"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Liked on mod.io"
-msgstr ""
+msgstr "Te gusta en mod.io"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11273,7 +11273,7 @@ msgstr "Este mod es un mod de colección"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod has diff patches applied by the collection install"
-msgstr ""
+msgstr "La instalación de la colección aplicó parches diff a este mod"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11298,7 +11298,7 @@ msgstr "Este mod contiene archivos que ruta a la raíz del juego"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod's priority is set by your Collection's load order — dragging it may conflict with that order (see Load Order Insights)"
-msgstr ""
+msgstr "La prioridad de este mod la fija el orden de carga de tu colección; arrastrarlo puede entrar en conflicto con ese orden (consulta el Análisis del orden de carga)"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11353,7 +11353,7 @@ msgstr "Directo"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Browse"
-msgstr "Navega"
+msgstr "Navegar"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11363,7 +11363,7 @@ msgstr "Paquete"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Ignore"
-msgstr "Ignoro"
+msgstr "Ignorar"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11373,42 +11373,42 @@ msgstr "Cancelar"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Nexus Mods"
-msgstr ""
+msgstr "Nexus Mods"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Download mod from Nexus"
-msgstr ""
+msgstr "Descargar el mod desde Nexus"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "This mod's real mod.io page — the user downloads it from there"
-msgstr ""
+msgstr "La página real del mod en mod.io; el usuario lo descarga desde allí"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct URL"
-msgstr ""
+msgstr "URL directa"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "For off-site mods with a directly downloadable link"
-msgstr ""
+msgstr "Para mods de otros sitios con un enlace de descarga directa"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Off-site webpage — the user downloads it manually"
-msgstr ""
+msgstr "Página web de otro sitio; el usuario lo descarga manualmente"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Include mod in the output (e.g. DynDOLOD output)"
-msgstr ""
+msgstr "Incluir el mod en la salida (p. ej., la salida de DynDOLOD)"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Exclude this mod from the export entirely"
-msgstr ""
+msgstr "Excluir este mod de la exportación por completo"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11879,7 +11879,7 @@ msgstr "Versión"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Date Added"
-msgstr ""
+msgstr "Fecha de adición"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -11889,7 +11889,7 @@ msgstr "Tamaño"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Change Version (mod.io) — {0}"
-msgstr ""
+msgstr "Cambiar versión (mod.io): {0}"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -11940,6 +11940,11 @@ msgid ""
 "The key is read-only and stored securely (system keyring,\n"
 "or an encrypted file when no keyring is available)."
 msgstr ""
+"Pega tu clave de API de mod.io de solo lectura para activar la búsqueda de actualizaciones\n"
+"de los mods de Baldur's Gate 3 instalados manualmente desde mod.io.\n"
+"\n"
+"La clave es de solo lectura y se guarda de forma segura (llavero del sistema,\n"
+"o un archivo cifrado si no hay llavero disponible)."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -11954,7 +11959,7 @@ msgstr "Clave de API de mod.io"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Clear key"
-msgstr "Tecla «Borrar»"
+msgstr "Borrar la clave"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -11967,41 +11972,43 @@ msgid ""
 "Optional: log in with email to Like mods on mod.io from the app.\n"
 "Not needed for update checks — only for Like."
 msgstr ""
+"Opcional: inicia sesión con tu correo para dar «Me gusta» a mods de mod.io desde la aplicación.\n"
+"No hace falta para buscar actualizaciones, solo para «Me gusta»."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Email address"
-msgstr ""
+msgstr "Correo electrónico"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Send code"
-msgstr ""
+msgstr "Enviar código"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Code from email"
-msgstr ""
+msgstr "Código del correo"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Log out"
-msgstr ""
+msgstr "Cerrar sesión"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Verify"
-msgstr ""
+msgstr "Verificar"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Logged in to mod.io — Like is available."
-msgstr ""
+msgstr "Sesión iniciada en mod.io: ya puedes dar «Me gusta»."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Enter a key first."
-msgstr ""
+msgstr "Introduce primero una clave."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12041,47 +12048,47 @@ msgstr "No podía aclarar la clave: {0}"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Enter an email address first."
-msgstr ""
+msgstr "Introduce primero un correo electrónico."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Enter and save your mod.io API key first."
-msgstr ""
+msgstr "Introduce y guarda primero tu clave de API de mod.io."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Sending code…"
-msgstr ""
+msgstr "Enviando el código…"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Code sent — check your email, then enter it below."
-msgstr ""
+msgstr "Código enviado: revisa tu correo e introdúcelo abajo."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not send code: {0}"
-msgstr ""
+msgstr "No se pudo enviar el código: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Enter the code from your email."
-msgstr ""
+msgstr "Introduce el código del correo."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Verifying…"
-msgstr ""
+msgstr "Verificando…"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not verify code: {0}"
-msgstr ""
+msgstr "No se pudo verificar el código: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not log out: {0}"
-msgstr ""
+msgstr "No se pudo cerrar la sesión: {0}"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -12136,12 +12143,12 @@ msgstr "Cancelar"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "Download {0} selected mod(s)"
-msgstr ""
+msgstr "Descargar {0} mod(s) seleccionado(s)"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "Mods with a single main file have it ticked already. Mods with several main files (usually different versions or variants) need you to tick the one you want. Tick any optional files you also want. A mod with nothing ticked is skipped."
-msgstr ""
+msgstr "Los mods con un solo archivo principal ya lo tienen marcado. En los mods con varios archivos principales (normalmente versiones o variantes distintas) marca el que quieras. Marca también los archivos opcionales que quieras. Los mods sin nada marcado se omiten."
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
@@ -12161,12 +12168,12 @@ msgstr "Tamaño"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "couldn't load the file list, skipped"
-msgstr ""
+msgstr "no se pudo cargar la lista de archivos, omitido"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "no downloadable files, skipped"
-msgstr ""
+msgstr "no hay archivos descargables, omitido"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
@@ -12181,32 +12188,32 @@ msgstr "Cancelar"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "nothing ticked, will be skipped"
-msgstr ""
+msgstr "nada marcado, se omitirá"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "1 file"
-msgstr ""
+msgstr "1 archivo"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "{0} files"
-msgstr ""
+msgstr "{0} archivos"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "Download {0} file(s)"
-msgstr ""
+msgstr "Descargar {0} archivo(s)"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "{0} mod(s), {1} skipped: {2}"
-msgstr ""
+msgstr "{0} mod(s), {1} omitido(s): {2}"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "{0} mod(s)"
-msgstr ""
+msgstr "{0} mod(s)"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
@@ -12216,7 +12223,7 @@ msgstr "No se ha proporcionado descripción."
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "☰ Categories"
-msgstr ""
+msgstr "☰ Categorías"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12236,7 +12243,7 @@ msgstr "Actualizar"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Categories"
-msgstr ""
+msgstr "Categorías"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12246,7 +12253,7 @@ msgstr "Cargando…"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Languages"
-msgstr ""
+msgstr "Idiomas"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12356,17 +12363,17 @@ msgstr "Abstención"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "{0} mod(s) selected"
-msgstr ""
+msgstr "{0} mod(s) seleccionado(s)"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Browser downloads: file {0} of {1}. Click Slow download on the Nexus page that opened; the next page opens once the file has arrived."
-msgstr ""
+msgstr "Descargas en el navegador: archivo {0} de {1}. Haz clic en «Slow download» en la página de Nexus que se abrió; la siguiente página se abre cuando llega el archivo."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Preparing the download…"
-msgstr ""
+msgstr "Preparando la descarga…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12421,7 +12428,7 @@ msgstr "Selecciona el archivo que quieres instalar, o marca varios para instalar
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Select which file to install:"
-msgstr ""
+msgstr "Selecciona el archivo que quieres instalar:"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12464,6 +12471,8 @@ msgid ""
 "Nexus API rate limits — no data yet.\n"
 "Values appear after the first API request."
 msgstr ""
+"Límites de la API de Nexus: aún no hay datos.\n"
+"Los valores aparecen tras la primera solicitud a la API."
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
@@ -12479,7 +12488,7 @@ msgstr ""
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
 msgid "Select for \"Download selected\""
-msgstr ""
+msgstr "Seleccionar para «Descargar seleccionado»"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
@@ -20152,7 +20161,7 @@ msgstr "No hay descripción proporcionada."
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Ignore"
-msgstr "Ignoro"
+msgstr "Ignorar"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
