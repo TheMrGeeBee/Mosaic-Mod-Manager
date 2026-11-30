@@ -5565,12 +5565,12 @@ msgstr "导出失败：{0}"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Downgrade Fallout 4 — {0}"
-msgstr ""
+msgstr "降级 Fallout 4 — {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 2: Download the patch"
-msgstr ""
+msgstr "第 2 步：下载补丁"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5582,26 +5582,29 @@ msgid ""
 "downgrade patch”, then press Next. Don't use “Mod Manager\n"
 "Download” — Mosaic would install the patch as a mod."
 msgstr ""
+"高级账户会自动下载补丁——请稍候。\n"
+"\n"
+"否则请打开 Nexus 页面，对“AnniversaryEdition(1.11.240) to LastGen(1.10.163) downgrade patch”的主文件使用 MANUAL download，然后点击“下一页”。不要使用“Mod Manager Download”——Mosaic 会把补丁当作 Mod 安装。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Open Nexus Mods Page"
-msgstr "打开 Nexus 模式页面"
+msgstr "打开 Nexus Mods 页面"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 3: Locate the archive"
-msgstr ""
+msgstr "第 3 步：定位压缩包"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 4: Apply"
-msgstr ""
+msgstr "第 4 步：应用"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 1: Check"
-msgstr ""
+msgstr "第 1 步：检查"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5610,22 +5613,22 @@ msgid ""
 "Anniversary Edition. This applies the community patch to Fallout4.exe,\n"
 "Fallout4Launcher.exe and steam_api64.dll. Your originals are backed up\n"
 "first and can be restored from here."
-msgstr ""
+msgstr "Old-Gen 合集需要 Fallout 4 1.10.163，但 Steam 提供的是 Anniversary Edition。此步骤会将社区补丁应用到 Fallout4.exe、Fallout4Launcher.exe 和 steam_api64.dll。原始文件会先备份，并可在此处恢复。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Re-check"
-msgstr ""
+msgstr "重新检查"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "恢复游戏文件"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Revert downgrade"
-msgstr ""
+msgstr "撤销降级"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5640,62 +5643,62 @@ msgstr "未配置游戏路径。"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "unreadable"
-msgstr ""
+msgstr "无法读取"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} (Anniversary Edition) — can be downgraded to {1}."
-msgstr ""
+msgstr "Fallout 4 {0}（Anniversary Edition）——可降级到 {1}。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} — downgraded by Mosaic. The originals are backed up and can be restored."
-msgstr ""
+msgstr "Fallout 4 {0}——已由 Mosaic 降级。原始文件已备份，可以恢复。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is already {0} — nothing to do."
-msgstr ""
+msgstr "Fallout 4 已经是 {0}——无需操作。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout4.exe is {0}; this wizard only handles {1} → {2}."
-msgstr ""
+msgstr "Fallout4.exe 为 {0}；此向导只处理 {1} → {2}。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is switched to {0} by the Game version (Steam) wizard. Switch back there first."
-msgstr ""
+msgstr "Fallout 4 已通过“游戏版本 (Steam)”向导切换到 {0}。请先在那里切换回来。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "此处无法恢复——请在主窗口中使用“恢复”，然后点击“重新检查”。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "正在恢复…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "恢复失败——请查看日志。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "暂时无法开始恢复（可能有部署或恢复正在运行）。请稍后重试。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "the downgrade patch"
-msgstr ""
+msgstr "降级补丁"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Select the Fallout 4 downgrade patch archive"
-msgstr ""
+msgstr "选择 Fallout 4 降级补丁压缩包"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5704,26 +5707,29 @@ msgid ""
 "Make sure you downloaded the patch, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
+"在“下载”中未找到压缩包。\n"
+"请确认已下载补丁，然后点击“重试”，\n"
+"或使用“浏览”手动选择。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Extracting the patch…"
-msgstr ""
+msgstr "正在解压补丁…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "正在恢复原始文件…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Archive not found."
-msgstr "未找到归档 ."
+msgstr "未找到压缩包。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Applying the patch — this takes a few seconds…"
-msgstr ""
+msgstr "正在应用补丁——需要几秒钟…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5732,6 +5738,9 @@ msgid ""
 "\n"
 "Next: install the Old-Gen script extender (F4SE 0.6.23 — the collection's own file), then Deploy.\n"
 msgstr ""
+"Fallout 4 现在是 1.10.163。\n"
+"\n"
+"下一步：安装 Old-Gen 脚本扩展器（F4SE 0.6.23——合集自带的文件），然后部署。\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5739,6 +5748,8 @@ msgid ""
 "\n"
 "Important: {0} of this install's game archives are in the newer Anniversary/Next-Gen format, which Old-Gen Fallout 4 cannot read by itself. Also install “{1}” (Nexus mod {2}) and “{3}” (Nexus mod {4} — the 1.10.163 file) next to F4SE 0.6.23. Without them the game shows a black screen and exits with no error.\n"
 msgstr ""
+"\n"
+"重要：此安装中有 {0} 个游戏压缩包采用较新的 Anniversary/Next-Gen 格式，Old-Gen 版 Fallout 4 本身无法读取。请在 F4SE 0.6.23 之外同时安装“{1}”（Nexus Mod {2}）和“{3}”（Nexus Mod {4}——1.10.163 版文件）。没有它们，游戏会黑屏并无报错退出。\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5748,11 +5759,15 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"\n"
+"如果 Steam 更新了 Fallout 4，这些文件会被替换；之后请重新运行此向导。\n"
+"\n"
+"点击“完成”关闭。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "意外错误：{0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5761,6 +5776,9 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Fallout 4 已恢复为 Anniversary Edition。\n"
+"\n"
+"点击“完成”关闭。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -16133,22 +16151,22 @@ msgstr "关闭"
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim Runtime — {0}"
-msgstr ""
+msgstr "Skyrim 运行时 — {0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching"
-msgstr ""
+msgstr "切换"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Locate the runtime swap"
-msgstr ""
+msgstr "定位运行时替换"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Game version"
-msgstr ""
+msgstr "游戏版本"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16157,27 +16175,27 @@ msgid ""
 "build. Only the exe and a few files it ships with are patched — the game's\n"
 "data stays on the build you have, which is what these lists are built\n"
 "against. The original files are backed up first, so the switch can be undone."
-msgstr ""
+msgstr "为 SKSE64 构建的 Modlist 需要 Skyrim 1.6.1170，但 Steam 提供的是更新的版本。只会修补 exe 及其附带的少数文件——游戏数据保持在你现有的版本上，这些列表正是基于它构建的。原始文件会先备份，因此切换可以撤销。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Re-check"
-msgstr ""
+msgstr "重新检查"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "恢复游戏文件"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switch to the older runtime…"
-msgstr ""
+msgstr "切换到旧版运行时…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Revert to the original version"
-msgstr ""
+msgstr "恢复为原始版本"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16187,47 +16205,47 @@ msgstr "未配置游戏路径。"
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "unreadable"
-msgstr ""
+msgstr "无法读取"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0} — switched by Mosaic from {1}. The original files are backed up and can be restored."
-msgstr ""
+msgstr "Skyrim 为 {0}——由 Mosaic 从 {1} 切换而来。原始文件已备份，可以恢复。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0}. Mosaic has not switched it, so there is nothing to revert here. (If Steam updated the game since a switch, the switch is gone too.)"
-msgstr ""
+msgstr "Skyrim 为 {0}。Mosaic 没有切换过它，因此这里没有可还原的内容。（如果切换后 Steam 更新了游戏，切换也已失效。）"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "To switch it, point Mosaic at a runtime-swap mod's archive — the patches inside say which version they go from and to."
-msgstr ""
+msgstr "要切换，请让 Mosaic 指向一个运行时替换 Mod 的压缩包——其中的补丁会说明从哪个版本切换到哪个版本。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "此处无法恢复——请在主窗口中使用“恢复”，然后点击“重新检查”。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "正在恢复…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "恢复失败——请查看日志。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "暂时无法开始恢复（可能有部署或恢复正在运行）。请稍后重试。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Get the runtime swap"
-msgstr ""
+msgstr "获取运行时替换"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16240,61 +16258,64 @@ msgid ""
 "A copy already in your Downloads folder or Mosaic's download cache is\n"
 "found on the next page, so a file you have is not downloaded again."
 msgstr ""
+"补丁在一个 Nexus Mod 中。请用 MANUAL download 下载你想要的文件——任何变体都可以，选哪个由你决定：普通的 swapper 改动最少，\"Best of All Worlds\" 和 \"Cleaned\" 文件还会修复游戏自身的主文件。\n"
+"\n"
+"已在“下载”文件夹或 Mosaic 下载缓存中的副本会在下一页找到，因此已有的文件不会重复下载。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Open the Nexus page"
-msgstr ""
+msgstr "打开 Nexus 页面"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "I have it →"
-msgstr ""
+msgstr "我已下载 →"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Select the runtime swap archive"
-msgstr ""
+msgstr "选择运行时替换压缩包"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "No runtime swap archive found. Download it, or use Browse… to pick the file yourself."
-msgstr ""
+msgstr "未找到运行时替换压缩包。请下载它，或使用“浏览…”自行选择文件。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Reading {0}…"
-msgstr ""
+msgstr "正在读取 {0}…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "意外错误：{0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't read the patches."
-msgstr ""
+msgstr "无法读取补丁。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching Skyrim from {0} to {1}…"
-msgstr ""
+msgstr "正在将 Skyrim 从 {0} 切换到 {1}…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Mosaic's mods are deployed and Restore isn't available here. Use Restore in the main window, then run this wizard again."
-msgstr ""
+msgstr "Mosaic 的 Mod 已部署，此处无法恢复。请在主窗口中使用“恢复”，然后重新运行此向导。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the game to vanilla first…"
-msgstr ""
+msgstr "正在先将游戏恢复为原版…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log. Nothing was patched."
-msgstr ""
+msgstr "恢复失败——请查看日志。未修补任何内容。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16305,11 +16326,16 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim 现在是 {0}。\n"
+"\n"
+"再次部署你的 Mod，修补后的文件会像其他原版文件一样被记录快照。不要在 Steam 中验证游戏文件——那会把新版本装回来。\n"
+"\n"
+"点击“完成”关闭。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "正在恢复原始文件…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16320,6 +16346,11 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim 已恢复为原始版本。\n"
+"\n"
+"下次安装需要旧版运行时的合集时，会再次切换。\n"
+"\n"
+"点击“完成”关闭。"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -19558,7 +19589,7 @@ msgstr "查找档案"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Browse…"
-msgstr "浏览……"
+msgstr "浏览…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19588,7 +19619,7 @@ msgstr "正在提取……"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Archive not found."
-msgstr "未找到归档 ."
+msgstr "未找到压缩包。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"

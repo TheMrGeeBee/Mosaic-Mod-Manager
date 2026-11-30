@@ -5565,12 +5565,12 @@ msgstr "Error en la exportación: {0}"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Downgrade Fallout 4 — {0}"
-msgstr ""
+msgstr "Degradar Fallout 4: {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 2: Download the patch"
-msgstr ""
+msgstr "Paso 2: Descargar el parche"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5582,6 +5582,9 @@ msgid ""
 "downgrade patch”, then press Next. Don't use “Mod Manager\n"
 "Download” — Mosaic would install the patch as a mod."
 msgstr ""
+"Las cuentas Premium descargan el parche automáticamente; solo espera.\n"
+"\n"
+"Si no, abre la página de Nexus, usa MANUAL download en el archivo principal de “AnniversaryEdition(1.11.240) to LastGen(1.10.163) downgrade patch” y luego pulsa Siguiente. No uses “Mod Manager Download”: Mosaic instalaría el parche como un mod."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5591,17 +5594,17 @@ msgstr "Abrir página de Nexus Mods"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 3: Locate the archive"
-msgstr ""
+msgstr "Paso 3: Localizar el archivo"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 4: Apply"
-msgstr ""
+msgstr "Paso 4: Aplicar"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 1: Check"
-msgstr ""
+msgstr "Paso 1: Comprobar"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5610,22 +5613,22 @@ msgid ""
 "Anniversary Edition. This applies the community patch to Fallout4.exe,\n"
 "Fallout4Launcher.exe and steam_api64.dll. Your originals are backed up\n"
 "first and can be restored from here."
-msgstr ""
+msgstr "Las colecciones Old-Gen necesitan Fallout 4 1.10.163, pero Steam ofrece la Anniversary Edition. Esto aplica el parche de la comunidad a Fallout4.exe, Fallout4Launcher.exe y steam_api64.dll. Antes se hace copia de seguridad de tus originales, que se pueden restaurar desde aquí."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Re-check"
-msgstr ""
+msgstr "Volver a comprobar"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "Restaurar archivos del juego"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Revert downgrade"
-msgstr ""
+msgstr "Revertir el downgrade"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5640,62 +5643,62 @@ msgstr "La ruta del juego no está configurada."
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "unreadable"
-msgstr ""
+msgstr "ilegible"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} (Anniversary Edition) — can be downgraded to {1}."
-msgstr ""
+msgstr "Fallout 4 {0} (Anniversary Edition): se puede degradar a {1}."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} — downgraded by Mosaic. The originals are backed up and can be restored."
-msgstr ""
+msgstr "Fallout 4 {0}: degradado por Mosaic. Los originales tienen copia de seguridad y se pueden restaurar."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is already {0} — nothing to do."
-msgstr ""
+msgstr "Fallout 4 ya es {0}: no hay nada que hacer."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout4.exe is {0}; this wizard only handles {1} → {2}."
-msgstr ""
+msgstr "Fallout4.exe es {0}; este asistente solo gestiona {1} → {2}."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is switched to {0} by the Game version (Steam) wizard. Switch back there first."
-msgstr ""
+msgstr "Fallout 4 está cambiado a {0} con el asistente Versión del juego (Steam). Vuelve a cambiarlo allí primero."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "Restaurar no está disponible aquí: usa Restaurar en la ventana principal y luego pulsa Volver a comprobar."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "Restaurando…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "Falló la restauración; consulta el registro."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "No se pudo iniciar Restaurar ahora (puede que haya una implementación o restauración en curso). Inténtalo de nuevo en un momento."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "the downgrade patch"
-msgstr ""
+msgstr "el parche de downgrade"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Select the Fallout 4 downgrade patch archive"
-msgstr ""
+msgstr "Selecciona el archivo del parche de downgrade de Fallout 4"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5704,16 +5707,19 @@ msgid ""
 "Make sure you downloaded the patch, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
+"No se encontró el archivo en Descargas.\n"
+"Asegúrate de haber descargado el parche y pulsa Inténtalo de nuevo,\n"
+"o usa Explorar para seleccionarlo manualmente."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Extracting the patch…"
-msgstr ""
+msgstr "Extrayendo el parche…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "Restaurando los archivos originales…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5723,7 +5729,7 @@ msgstr "Archivo no encontrado."
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Applying the patch — this takes a few seconds…"
-msgstr ""
+msgstr "Aplicando el parche; tarda unos segundos…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5732,6 +5738,9 @@ msgid ""
 "\n"
 "Next: install the Old-Gen script extender (F4SE 0.6.23 — the collection's own file), then Deploy.\n"
 msgstr ""
+"Fallout 4 ahora es 1.10.163.\n"
+"\n"
+"Siguiente: instala el script extender Old-Gen (F4SE 0.6.23, el archivo propio de la colección) y luego implementa.\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5739,6 +5748,8 @@ msgid ""
 "\n"
 "Important: {0} of this install's game archives are in the newer Anniversary/Next-Gen format, which Old-Gen Fallout 4 cannot read by itself. Also install “{1}” (Nexus mod {2}) and “{3}” (Nexus mod {4} — the 1.10.163 file) next to F4SE 0.6.23. Without them the game shows a black screen and exits with no error.\n"
 msgstr ""
+"\n"
+"Importante: {0} de los archivos del juego de esta instalación están en el formato más nuevo Anniversary/Next-Gen, que Fallout 4 Old-Gen no puede leer por sí solo. Instala también “{1}” (mod de Nexus {2}) y “{3}” (mod de Nexus {4}, el archivo para 1.10.163) junto a F4SE 0.6.23. Sin ellos, el juego muestra una pantalla negra y se cierra sin ningún error.\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5748,11 +5759,15 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"\n"
+"Si Steam actualiza Fallout 4, reemplazará estos archivos; vuelve a ejecutar este asistente después.\n"
+"\n"
+"Haz clic en Hecho para cerrar."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "Error inesperado: {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5761,6 +5776,9 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Fallout 4 ha vuelto a la Anniversary Edition.\n"
+"\n"
+"Haz clic en Hecho para cerrar."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -16133,22 +16151,22 @@ msgstr "Cerrar"
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim Runtime — {0}"
-msgstr ""
+msgstr "Runtime de Skyrim: {0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching"
-msgstr ""
+msgstr "Cambio"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Locate the runtime swap"
-msgstr ""
+msgstr "Localizar el cambio de runtime"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Game version"
-msgstr ""
+msgstr "Versión del juego"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16157,27 +16175,27 @@ msgid ""
 "build. Only the exe and a few files it ships with are patched — the game's\n"
 "data stays on the build you have, which is what these lists are built\n"
 "against. The original files are backed up first, so the switch can be undone."
-msgstr ""
+msgstr "Las listas de mods creadas para SKSE64 necesitan Skyrim 1.6.1170, pero Steam ofrece una compilación más nueva. Solo se parchean el exe y unos pocos archivos que lo acompañan; los datos del juego se quedan en la compilación que tienes, que es contra la que se crean estas listas. Antes se hace copia de seguridad de los archivos originales, así que el cambio se puede deshacer."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Re-check"
-msgstr ""
+msgstr "Volver a comprobar"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "Restaurar archivos del juego"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switch to the older runtime…"
-msgstr ""
+msgstr "Cambiar al runtime anterior…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Revert to the original version"
-msgstr ""
+msgstr "Volver a la versión original"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16187,47 +16205,47 @@ msgstr "La ruta del juego no está configurada."
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "unreadable"
-msgstr ""
+msgstr "ilegible"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0} — switched by Mosaic from {1}. The original files are backed up and can be restored."
-msgstr ""
+msgstr "Skyrim es {0}: Mosaic lo cambió desde {1}. Los archivos originales tienen copia de seguridad y se pueden restaurar."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0}. Mosaic has not switched it, so there is nothing to revert here. (If Steam updated the game since a switch, the switch is gone too.)"
-msgstr ""
+msgstr "Skyrim es {0}. Mosaic no lo ha cambiado, así que aquí no hay nada que revertir. (Si Steam actualizó el juego después de un cambio, el cambio también se perdió)."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "To switch it, point Mosaic at a runtime-swap mod's archive — the patches inside say which version they go from and to."
-msgstr ""
+msgstr "Para cambiarlo, indica a Mosaic el archivo de un mod de cambio de runtime: los parches que contiene indican de qué versión a qué versión van."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "Restaurar no está disponible aquí: usa Restaurar en la ventana principal y luego pulsa Volver a comprobar."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "Restaurando…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "Falló la restauración; consulta el registro."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "No se pudo iniciar Restaurar ahora (puede que haya una implementación o restauración en curso). Inténtalo de nuevo en un momento."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Get the runtime swap"
-msgstr ""
+msgstr "Obtener el cambio de runtime"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16240,61 +16258,64 @@ msgid ""
 "A copy already in your Downloads folder or Mosaic's download cache is\n"
 "found on the next page, so a file you have is not downloaded again."
 msgstr ""
+"Los parches están en un mod de Nexus. Descarga el archivo que quieras con MANUAL download; cualquier variante sirve y la elección es tuya: el swapper simple es el que menos cambia, los archivos \"Best of All Worlds\" y \"Cleaned\" además corrigen los masters del propio juego.\n"
+"\n"
+"Si ya hay una copia en tu carpeta Descargas o en la caché de descargas de Mosaic, se encuentra en la página siguiente, así que un archivo que ya tienes no se vuelve a descargar."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Open the Nexus page"
-msgstr ""
+msgstr "Abrir la página de Nexus"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "I have it →"
-msgstr ""
+msgstr "Ya lo tengo →"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Select the runtime swap archive"
-msgstr ""
+msgstr "Selecciona el archivo del cambio de runtime"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "No runtime swap archive found. Download it, or use Browse… to pick the file yourself."
-msgstr ""
+msgstr "No se encontró ningún archivo de cambio de runtime. Descárgalo o usa Explorar… para elegir el archivo tú mismo."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Reading {0}…"
-msgstr ""
+msgstr "Leyendo {0}…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "Error inesperado: {0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't read the patches."
-msgstr ""
+msgstr "No se pudieron leer los parches."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching Skyrim from {0} to {1}…"
-msgstr ""
+msgstr "Cambiando Skyrim de {0} a {1}…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Mosaic's mods are deployed and Restore isn't available here. Use Restore in the main window, then run this wizard again."
-msgstr ""
+msgstr "Los mods de Mosaic están implementados y Restaurar no está disponible aquí. Usa Restaurar en la ventana principal y luego vuelve a ejecutar este asistente."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the game to vanilla first…"
-msgstr ""
+msgstr "Primero restaurando el juego a vanilla…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log. Nothing was patched."
-msgstr ""
+msgstr "Falló la restauración; consulta el registro. No se parcheó nada."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16305,11 +16326,16 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim ahora es {0}.\n"
+"\n"
+"Vuelve a implementar tus mods y los archivos parcheados se guardan como cualquier otro archivo vanilla. No verifiques los archivos del juego en Steam: eso vuelve a poner la compilación más nueva.\n"
+"\n"
+"Haz clic en Hecho para cerrar."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "Restaurando los archivos originales…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16320,6 +16346,11 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim ha vuelto a su versión original.\n"
+"\n"
+"La próxima instalación de colección que necesite el runtime anterior lo volverá a cambiar.\n"
+"\n"
+"Haz clic en Hecho para cerrar."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"

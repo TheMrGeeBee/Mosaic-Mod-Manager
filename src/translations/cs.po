@@ -5565,12 +5565,12 @@ msgstr "Export se nezdařil: {0}"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Downgrade Fallout 4 — {0}"
-msgstr ""
+msgstr "Downgrade Falloutu 4 — {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 2: Download the patch"
-msgstr ""
+msgstr "Krok 2: Stažení patche"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5582,6 +5582,9 @@ msgid ""
 "downgrade patch”, then press Next. Don't use “Mod Manager\n"
 "Download” — Mosaic would install the patch as a mod."
 msgstr ""
+"Prémiové účty stáhnou patch automaticky — stačí počkat.\n"
+"\n"
+"Jinak otevřete stránku na Nexusu, u hlavního souboru „AnniversaryEdition(1.11.240) to LastGen(1.10.163) downgrade patch“ použijte MANUAL download a pak stiskněte Další. Nepoužívejte „Mod Manager Download“ — Mosaic by patch nainstaloval jako mod."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5591,17 +5594,17 @@ msgstr "Otevřít stránku Nexus Mods"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 3: Locate the archive"
-msgstr ""
+msgstr "Krok 3: Najít archiv"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 4: Apply"
-msgstr ""
+msgstr "Krok 4: Použít"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 1: Check"
-msgstr ""
+msgstr "Krok 1: Kontrola"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5610,22 +5613,22 @@ msgid ""
 "Anniversary Edition. This applies the community patch to Fallout4.exe,\n"
 "Fallout4Launcher.exe and steam_api64.dll. Your originals are backed up\n"
 "first and can be restored from here."
-msgstr ""
+msgstr "Kolekce Old-Gen potřebují Fallout 4 1.10.163, ale Steam dodává Anniversary Edition. Tento krok použije komunitní patch na Fallout4.exe, Fallout4Launcher.exe a steam_api64.dll. Vaše originály se nejdřív zálohují a odsud je lze obnovit."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Re-check"
-msgstr ""
+msgstr "Zkontrolovat znovu"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "Obnovit soubory hry"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Revert downgrade"
-msgstr ""
+msgstr "Vrátit downgrade"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5640,62 +5643,62 @@ msgstr "Cesta ke hře není nastavena."
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "unreadable"
-msgstr ""
+msgstr "nečitelná"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} (Anniversary Edition) — can be downgraded to {1}."
-msgstr ""
+msgstr "Fallout 4 {0} (Anniversary Edition) — lze downgradovat na {1}."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} — downgraded by Mosaic. The originals are backed up and can be restored."
-msgstr ""
+msgstr "Fallout 4 {0} — downgradováno Mosaicem. Originály jsou zálohované a dají se obnovit."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is already {0} — nothing to do."
-msgstr ""
+msgstr "Fallout 4 už je {0} — není co dělat."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout4.exe is {0}; this wizard only handles {1} → {2}."
-msgstr ""
+msgstr "Fallout4.exe je {0}; tento průvodce zvládá jen {1} → {2}."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is switched to {0} by the Game version (Steam) wizard. Switch back there first."
-msgstr ""
+msgstr "Fallout 4 je přepnutý na {0} průvodcem Verze hry (Steam). Nejdřív ho přepněte zpět tam."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "Obnovení tady není k dispozici — použijte Obnovit v hlavním okně a pak stiskněte Zkontrolovat znovu."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "Obnovuji…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "Obnovení selhalo — viz protokol."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "Obnovení teď nelze spustit (možná probíhá nasazení nebo obnovení). Zkuste to za chvíli znovu."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "the downgrade patch"
-msgstr ""
+msgstr "patch pro downgrade"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Select the Fallout 4 downgrade patch archive"
-msgstr ""
+msgstr "Vyberte archiv s patchem pro downgrade Falloutu 4"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5704,16 +5707,19 @@ msgid ""
 "Make sure you downloaded the patch, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
+"Archiv nebyl nalezen ve složce Stažené.\n"
+"Ověřte, že jste patch stáhli, a stiskněte Zkus to znovu,\n"
+"nebo ho vyberte ručně přes Procházet."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Extracting the patch…"
-msgstr ""
+msgstr "Rozbaluji patch…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "Obnovuji původní soubory…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5723,7 +5729,7 @@ msgstr "Archiv nenalezen."
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Applying the patch — this takes a few seconds…"
-msgstr ""
+msgstr "Používám patch — zabere to pár sekund…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5732,6 +5738,9 @@ msgid ""
 "\n"
 "Next: install the Old-Gen script extender (F4SE 0.6.23 — the collection's own file), then Deploy.\n"
 msgstr ""
+"Fallout 4 je teď 1.10.163.\n"
+"\n"
+"Dále: nainstalujte Old-Gen script extender (F4SE 0.6.23 — vlastní soubor kolekce) a pak proveďte nasazení.\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5739,6 +5748,8 @@ msgid ""
 "\n"
 "Important: {0} of this install's game archives are in the newer Anniversary/Next-Gen format, which Old-Gen Fallout 4 cannot read by itself. Also install “{1}” (Nexus mod {2}) and “{3}” (Nexus mod {4} — the 1.10.163 file) next to F4SE 0.6.23. Without them the game shows a black screen and exits with no error.\n"
 msgstr ""
+"\n"
+"Důležité: {0} herních archivů této instalace je v novějším formátu Anniversary/Next-Gen, který Old-Gen Fallout 4 sám nepřečte. Vedle F4SE 0.6.23 nainstalujte také „{1}“ (mod na Nexusu {2}) a „{3}“ (mod na Nexusu {4} — soubor pro 1.10.163). Bez nich hra ukáže černou obrazovku a ukončí se bez chyby.\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5748,11 +5759,15 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"\n"
+"Pokud Steam Fallout 4 aktualizuje, tyto soubory nahradí; potom spusťte tohoto průvodce znovu.\n"
+"\n"
+"Kliknutím na Hotovo zavřete."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "Neočekávaná chyba: {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5761,6 +5776,9 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Fallout 4 je zpět na Anniversary Edition.\n"
+"\n"
+"Kliknutím na Hotovo zavřete."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -16133,22 +16151,22 @@ msgstr "Zavřít"
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim Runtime — {0}"
-msgstr ""
+msgstr "Runtime Skyrimu — {0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching"
-msgstr ""
+msgstr "Přepínání"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Locate the runtime swap"
-msgstr ""
+msgstr "Najít výměnu runtime"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Game version"
-msgstr ""
+msgstr "Verze hry"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16157,27 +16175,27 @@ msgid ""
 "build. Only the exe and a few files it ships with are patched — the game's\n"
 "data stays on the build you have, which is what these lists are built\n"
 "against. The original files are backed up first, so the switch can be undone."
-msgstr ""
+msgstr "Modlisty postavené pro SKSE64 potřebují Skyrim 1.6.1170, ale Steam dodává novější sestavení. Upraví se jen exe a pár souborů, které s ním přicházejí — data hry zůstanou na sestavení, které máte, a právě proti nim jsou tyto listy postavené. Původní soubory se nejdřív zálohují, takže přepnutí jde vrátit."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Re-check"
-msgstr ""
+msgstr "Zkontrolovat znovu"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "Obnovit soubory hry"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switch to the older runtime…"
-msgstr ""
+msgstr "Přepnout na starší runtime…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Revert to the original version"
-msgstr ""
+msgstr "Vrátit původní verzi"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16187,47 +16205,47 @@ msgstr "Cesta ke hře není nastavena."
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "unreadable"
-msgstr ""
+msgstr "nečitelná"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0} — switched by Mosaic from {1}. The original files are backed up and can be restored."
-msgstr ""
+msgstr "Skyrim je {0} — Mosaic ho přepnul z {1}. Původní soubory jsou zálohované a dají se obnovit."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0}. Mosaic has not switched it, so there is nothing to revert here. (If Steam updated the game since a switch, the switch is gone too.)"
-msgstr ""
+msgstr "Skyrim je {0}. Mosaic ho nepřepnul, takže tu není co vracet. (Pokud Steam od přepnutí hru aktualizoval, přepnutí je pryč také.)"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "To switch it, point Mosaic at a runtime-swap mod's archive — the patches inside say which version they go from and to."
-msgstr ""
+msgstr "Pro přepnutí ukažte Mosaicu archiv modu s výměnou runtime — patche uvnitř říkají, ze které verze na kterou vedou."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "Obnovení tady není k dispozici — použijte Obnovit v hlavním okně a pak stiskněte Zkontrolovat znovu."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "Obnovuji…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "Obnovení selhalo — viz protokol."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "Obnovení teď nelze spustit (možná probíhá nasazení nebo obnovení). Zkuste to za chvíli znovu."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Get the runtime swap"
-msgstr ""
+msgstr "Stáhnout výměnu runtime"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16240,61 +16258,64 @@ msgid ""
 "A copy already in your Downloads folder or Mosaic's download cache is\n"
 "found on the next page, so a file you have is not downloaded again."
 msgstr ""
+"Patche jsou v modu na Nexusu. Stáhněte požadovaný soubor přes MANUAL download — funguje kterákoli varianta a volba je na vás: obyčejný swapper mění nejméně, soubory \"Best of All Worlds\" a \"Cleaned\" navíc opravují vlastní mastery hry.\n"
+"\n"
+"Kopie, která už je ve složce Stažené nebo v mezipaměti stahování Mosaicu, se najde na další stránce, takže soubor, který máte, se nestahuje znovu."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Open the Nexus page"
-msgstr ""
+msgstr "Otevřít stránku na Nexusu"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "I have it →"
-msgstr ""
+msgstr "Mám ho →"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Select the runtime swap archive"
-msgstr ""
+msgstr "Vyberte archiv s výměnou runtime"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "No runtime swap archive found. Download it, or use Browse… to pick the file yourself."
-msgstr ""
+msgstr "Archiv s výměnou runtime nebyl nalezen. Stáhněte ho, nebo vyberte soubor sami přes Procházet…."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Reading {0}…"
-msgstr ""
+msgstr "Čtu {0}…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "Neočekávaná chyba: {0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't read the patches."
-msgstr ""
+msgstr "Patche se nepodařilo přečíst."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching Skyrim from {0} to {1}…"
-msgstr ""
+msgstr "Přepínám Skyrim z {0} na {1}…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Mosaic's mods are deployed and Restore isn't available here. Use Restore in the main window, then run this wizard again."
-msgstr ""
+msgstr "Mody Mosaicu jsou nasazené a Obnovit tu není k dispozici. Použijte Obnovit v hlavním okně a pak spusťte tohoto průvodce znovu."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the game to vanilla first…"
-msgstr ""
+msgstr "Nejdřív obnovuji hru do původního stavu…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log. Nothing was patched."
-msgstr ""
+msgstr "Obnovení selhalo — viz protokol. Nic nebylo upraveno."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16305,11 +16326,16 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim je teď {0}.\n"
+"\n"
+"Znovu nasaďte mody a upravené soubory se zaznamenají jako kterýkoli jiný původní soubor. Neověřujte soubory hry ve Steamu — tím se vrátí novější sestavení.\n"
+"\n"
+"Kliknutím na Hotovo zavřete."
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "Obnovuji původní soubory…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16320,6 +16346,11 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim je zpět na původní verzi.\n"
+"\n"
+"Příští instalace kolekce, která potřebuje starší runtime, ho přepne znovu.\n"
+"\n"
+"Kliknutím na Hotovo zavřete."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"

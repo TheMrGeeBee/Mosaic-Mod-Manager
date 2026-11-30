@@ -5565,12 +5565,12 @@ msgstr "エクスポートに失敗しました：{0}"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Downgrade Fallout 4 — {0}"
-msgstr ""
+msgstr "Fallout 4 のダウングレード — {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 2: Download the patch"
-msgstr ""
+msgstr "ステップ 2: パッチをダウンロード"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5582,26 +5582,29 @@ msgid ""
 "downgrade patch”, then press Next. Don't use “Mod Manager\n"
 "Download” — Mosaic would install the patch as a mod."
 msgstr ""
+"プレミアムアカウントはパッチを自動でダウンロードします。そのままお待ちください。\n"
+"\n"
+"それ以外の場合は Nexus のページを開き、「AnniversaryEdition(1.11.240) to LastGen(1.10.163) downgrade patch」のメインファイルで MANUAL download を使い、「次へ」を押してください。「Mod Manager Download」は使わないでください。Mosaic がパッチを Mod としてインストールしてしまいます。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Open Nexus Mods Page"
-msgstr "ネクサス変更ページを開く"
+msgstr "Nexus Mods のページを開く"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 3: Locate the archive"
-msgstr ""
+msgstr "ステップ 3: アーカイブを探す"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 4: Apply"
-msgstr ""
+msgstr "ステップ 4: 適用"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Step 1: Check"
-msgstr ""
+msgstr "ステップ 1: 確認"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5610,22 +5613,22 @@ msgid ""
 "Anniversary Edition. This applies the community patch to Fallout4.exe,\n"
 "Fallout4Launcher.exe and steam_api64.dll. Your originals are backed up\n"
 "first and can be restored from here."
-msgstr ""
+msgstr "Old-Gen のコレクションには Fallout 4 1.10.163 が必要ですが、Steam は Anniversary Edition を配信しています。ここではコミュニティパッチを Fallout4.exe、Fallout4Launcher.exe、steam_api64.dll に適用します。元のファイルは先にバックアップされ、ここから復元できます。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Re-check"
-msgstr ""
+msgstr "再確認"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "ゲームファイルを復元"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Revert downgrade"
-msgstr ""
+msgstr "ダウングレードを元に戻す"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5640,62 +5643,62 @@ msgstr "ゲームパスが設定されていません。"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "unreadable"
-msgstr ""
+msgstr "読み取れません"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} (Anniversary Edition) — can be downgraded to {1}."
-msgstr ""
+msgstr "Fallout 4 {0}（Anniversary Edition）— {1} にダウングレードできます。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 {0} — downgraded by Mosaic. The originals are backed up and can be restored."
-msgstr ""
+msgstr "Fallout 4 {0} — Mosaic がダウングレード済み。元のファイルはバックアップ済みで、復元できます。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is already {0} — nothing to do."
-msgstr ""
+msgstr "Fallout 4 はすでに {0} です。何もする必要はありません。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout4.exe is {0}; this wizard only handles {1} → {2}."
-msgstr ""
+msgstr "Fallout4.exe は {0} です。このウィザードが扱えるのは {1} → {2} だけです。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Fallout 4 is switched to {0} by the Game version (Steam) wizard. Switch back there first."
-msgstr ""
+msgstr "Fallout 4 は「ゲームのバージョン (Steam)」ウィザードで {0} に切り替えられています。先にそちらで元に戻してください。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "ここでは復元を使えません。メインウィンドウの「復元」を使ってから「再確認」を押してください。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "復元中…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "復元に失敗しました。ログを確認してください。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "今は復元を開始できませんでした（デプロイまたは復元が実行中の可能性があります）。少ししてからもう一度お試しください。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "the downgrade patch"
-msgstr ""
+msgstr "ダウングレードパッチ"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Select the Fallout 4 downgrade patch archive"
-msgstr ""
+msgstr "Fallout 4 ダウングレードパッチのアーカイブを選択"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5704,26 +5707,29 @@ msgid ""
 "Make sure you downloaded the patch, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
+"ダウンロードフォルダーにアーカイブが見つかりません。\n"
+"パッチをダウンロードしたか確認してから「もう一度試す」を押すか、\n"
+"「参照」で手動で選択してください。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Extracting the patch…"
-msgstr ""
+msgstr "パッチを展開中…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "元のファイルを復元中…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Archive not found."
-msgstr "アーカイブが見つかりません."
+msgstr "アーカイブが見つかりません。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Applying the patch — this takes a few seconds…"
-msgstr ""
+msgstr "パッチを適用中です。数秒かかります…"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5732,6 +5738,9 @@ msgid ""
 "\n"
 "Next: install the Old-Gen script extender (F4SE 0.6.23 — the collection's own file), then Deploy.\n"
 msgstr ""
+"Fallout 4 は 1.10.163 になりました。\n"
+"\n"
+"次に、Old-Gen 用のスクリプトエクステンダー（F4SE 0.6.23 — コレクション自身のファイル）をインストールしてから、デプロイしてください。\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5739,6 +5748,8 @@ msgid ""
 "\n"
 "Important: {0} of this install's game archives are in the newer Anniversary/Next-Gen format, which Old-Gen Fallout 4 cannot read by itself. Also install “{1}” (Nexus mod {2}) and “{3}” (Nexus mod {4} — the 1.10.163 file) next to F4SE 0.6.23. Without them the game shows a black screen and exits with no error.\n"
 msgstr ""
+"\n"
+"重要: このインストールのゲームアーカイブのうち {0} 個は新しい Anniversary/Next-Gen 形式で、Old-Gen の Fallout 4 だけでは読み込めません。F4SE 0.6.23 と一緒に「{1}」（Nexus Mod {2}）と「{3}」（Nexus Mod {4} — 1.10.163 用のファイル）もインストールしてください。これらがないと、ゲームは黒い画面のままエラーなしで終了します。\n"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5748,11 +5759,15 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"\n"
+"Steam が Fallout 4 を更新すると、これらのファイルは置き換えられます。その後でこのウィザードをもう一度実行してください。\n"
+"\n"
+"「完了」をクリックして閉じます。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "予期しないエラー: {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5761,6 +5776,9 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Fallout 4 は Anniversary Edition に戻りました。\n"
+"\n"
+"「完了」をクリックして閉じます。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -16133,22 +16151,22 @@ msgstr "閉じる"
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim Runtime — {0}"
-msgstr ""
+msgstr "Skyrim ランタイム — {0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching"
-msgstr ""
+msgstr "切り替え"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Locate the runtime swap"
-msgstr ""
+msgstr "ランタイムスワップを探す"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Game version"
-msgstr ""
+msgstr "ゲームのバージョン"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16157,27 +16175,27 @@ msgid ""
 "build. Only the exe and a few files it ships with are patched — the game's\n"
 "data stays on the build you have, which is what these lists are built\n"
 "against. The original files are backed up first, so the switch can be undone."
-msgstr ""
+msgstr "SKSE64 向けに作られた Modlist には Skyrim 1.6.1170 が必要ですが、Steam はより新しいビルドを配信しています。パッチを当てるのは exe と付属する数個のファイルだけで、ゲームのデータは今のビルドのまま残ります。これらのリストはそのデータを前提に作られています。元のファイルは先にバックアップされるので、切り替えは元に戻せます。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Re-check"
-msgstr ""
+msgstr "再確認"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore game files"
-msgstr ""
+msgstr "ゲームファイルを復元"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switch to the older runtime…"
-msgstr ""
+msgstr "古いランタイムに切り替え…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Revert to the original version"
-msgstr ""
+msgstr "元のバージョンに戻す"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16187,47 +16205,47 @@ msgstr "ゲームパスが設定されていません。"
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "unreadable"
-msgstr ""
+msgstr "読み取れません"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0} — switched by Mosaic from {1}. The original files are backed up and can be restored."
-msgstr ""
+msgstr "Skyrim は {0} です（Mosaic が {1} から切り替え）。元のファイルはバックアップ済みで、復元できます。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Skyrim is {0}. Mosaic has not switched it, so there is nothing to revert here. (If Steam updated the game since a switch, the switch is gone too.)"
-msgstr ""
+msgstr "Skyrim は {0} です。Mosaic は切り替えていないので、ここで戻すものはありません。（切り替え後に Steam がゲームを更新した場合、切り替えも消えています。）"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "To switch it, point Mosaic at a runtime-swap mod's archive — the patches inside say which version they go from and to."
-msgstr ""
+msgstr "切り替えるには、ランタイムスワップ Mod のアーカイブを Mosaic に指定してください。中のパッチに、どのバージョンからどのバージョンへ変わるかが書かれています。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore is unavailable here — use Restore in the main window, then press Re-check."
-msgstr ""
+msgstr "ここでは復元を使えません。メインウィンドウの「復元」を使ってから「再確認」を押してください。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring…"
-msgstr ""
+msgstr "復元中…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log."
-msgstr ""
+msgstr "復元に失敗しました。ログを確認してください。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't start Restore right now (a deploy or restore may be running). Try again in a moment."
-msgstr ""
+msgstr "今は復元を開始できませんでした（デプロイまたは復元が実行中の可能性があります）。少ししてからもう一度お試しください。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Get the runtime swap"
-msgstr ""
+msgstr "ランタイムスワップを入手"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16240,61 +16258,64 @@ msgid ""
 "A copy already in your Downloads folder or Mosaic's download cache is\n"
 "found on the next page, so a file you have is not downloaded again."
 msgstr ""
+"パッチは Nexus の Mod に入っています。欲しいファイルを MANUAL download でダウンロードしてください。どのバリエーションでも動作し、どれを選ぶかは自由です。シンプルな swapper は変更が最も少なく、\"Best of All Worlds\" と \"Cleaned\" のファイルはゲーム本体のマスターも修正します。\n"
+"\n"
+"ダウンロードフォルダーや Mosaic のダウンロードキャッシュにすでにあるコピーは次のページで見つかるので、持っているファイルを再ダウンロードすることはありません。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Open the Nexus page"
-msgstr ""
+msgstr "Nexus のページを開く"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "I have it →"
-msgstr ""
+msgstr "入手した →"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Select the runtime swap archive"
-msgstr ""
+msgstr "ランタイムスワップのアーカイブを選択"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "No runtime swap archive found. Download it, or use Browse… to pick the file yourself."
-msgstr ""
+msgstr "ランタイムスワップのアーカイブが見つかりません。ダウンロードするか、「参照…」で自分でファイルを選んでください。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Reading {0}…"
-msgstr ""
+msgstr "{0} を読み込み中…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Unexpected error: {0}"
-msgstr ""
+msgstr "予期しないエラー: {0}"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Couldn't read the patches."
-msgstr ""
+msgstr "パッチを読み込めませんでした。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Switching Skyrim from {0} to {1}…"
-msgstr ""
+msgstr "Skyrim を {0} から {1} に切り替え中…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Mosaic's mods are deployed and Restore isn't available here. Use Restore in the main window, then run this wizard again."
-msgstr ""
+msgstr "Mosaic の Mod がデプロイされていて、ここでは復元を使えません。メインウィンドウの「復元」を使ってから、このウィザードをもう一度実行してください。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the game to vanilla first…"
-msgstr ""
+msgstr "まずゲームをバニラ状態に復元中…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restore failed — see the log. Nothing was patched."
-msgstr ""
+msgstr "復元に失敗しました。ログを確認してください。何もパッチされていません。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16305,11 +16326,16 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim は {0} になりました。\n"
+"\n"
+"Mod をもう一度デプロイすると、パッチを当てたファイルもほかのバニラファイルと同じようにスナップショットされます。Steam でゲームファイルの整合性を確認しないでください。新しいビルドに戻ってしまいます。\n"
+"\n"
+"「完了」をクリックして閉じます。"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
 msgid "Restoring the original files…"
-msgstr ""
+msgstr "元のファイルを復元中…"
 
 #: wizards_qt/skyrim_runtime_view.py
 msgctxt "SkyrimRuntimeView"
@@ -16320,6 +16346,11 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
+"Skyrim は元のバージョンに戻りました。\n"
+"\n"
+"古いランタイムが必要なコレクションを次にインストールするとき、再び切り替えられます。\n"
+"\n"
+"「完了」をクリックして閉じます。"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -19558,7 +19589,7 @@ msgstr "アーカイブの場所を確認する"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Browse…"
-msgstr "閲覧…"
+msgstr "参照…"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
@@ -19588,7 +19619,7 @@ msgstr "抽出中…"
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
 msgid "Archive not found."
-msgstr "アーカイブが見つかりません."
+msgstr "アーカイブが見つかりません。"
 
 #: wizards_qt/_view_base.py
 msgctxt "WizardViewBase"
