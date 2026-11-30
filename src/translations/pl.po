@@ -16918,32 +16918,32 @@ msgstr ""
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Load Order Insights — {0}"
-msgstr ""
+msgstr "Analiza kolejności wczytywania — {0}"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "What your mods ship in common"
-msgstr ""
+msgstr "Co Twoje mody wspólnie zawierają"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mods that ship the same file under content/ or bin/. The one that wins is decided by mods.settings' Priority (see Configure Game / deploy log). Nothing changes until you pick a winner or ignore a finding."
-msgstr ""
+msgstr "Mody, które zawierają ten sam plik w content/ lub bin/. O tym, który wygrywa, decyduje Priority w mods.settings (zobacz Skonfiguruj grę / dziennik wdrażania). Nic się nie zmieni, dopóki nie wybierzesz zwycięzcy albo nie zignorujesz wykrycia."
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mods (top = wins in your list)"
-msgstr ""
+msgstr "Mody (na górze = wygrywa na Twojej liście)"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Files"
-msgstr ""
+msgstr "Pliki"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Currently wins"
-msgstr ""
+msgstr "Obecnie wygrywa"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -16953,37 +16953,37 @@ msgstr "Stan"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Show harmless, intended and ignored"
-msgstr ""
+msgstr "Pokaż nieszkodliwe, zamierzone i zignorowane"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Winner:"
-msgstr ""
+msgstr "Zwycięzca:"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Make it win"
-msgstr ""
+msgstr "Niech wygrywa"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Keep current order"
-msgstr ""
+msgstr "Zachowaj obecną kolejność"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "It already looks right in-game (or you've already merged it with Script Merger): save the current winner as your decision. Nothing moves."
-msgstr ""
+msgstr "W grze już wygląda dobrze (albo już to scaliłeś w Script Merger): zapisz obecnego zwycięzcę jako swoją decyzję. Nic się nie przesuwa."
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Never Together"
-msgstr ""
+msgstr "Nigdy razem"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mark these as deliberately mutually-exclusive alternatives (e.g. the same mod from Nexus and mod.io) — keeps showing this finding on future rescans, with its own status, instead of dismissing it"
-msgstr ""
+msgstr "Oznacz je jako celowo wykluczające się alternatywy (np. ten sam mod z Nexusa i mod.io) — wykrycie nadal będzie widoczne przy kolejnych skanach, z własnym stanem, zamiast zostać odrzucone"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -16993,22 +16993,22 @@ msgstr "Ignoruj"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Rescan"
-msgstr ""
+msgstr "Skanuj ponownie"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Clear Decisions"
-msgstr ""
+msgstr "Wyczyść decyzje"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile (e.g. to clear a stale \"Your rule is broken\")"
-msgstr ""
+msgstr "Odrzuć wszystkich zapisanych zwycięzców, zignorowane wykrycia i oznaczenia Nigdy razem dla tego profilu (np. aby usunąć nieaktualne „Twoja reguła jest złamana”)"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Reading staged mod files…"
-msgstr ""
+msgstr "Odczytywanie przygotowanych plików modów…"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -17018,62 +17018,62 @@ msgstr "Błąd: {0}"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "{0} finding(s) need a decision, {1} in total."
-msgstr ""
+msgstr "Wymaga decyzji: {0}, łącznie wykryć: {1}."
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Nothing needs a decision ({0} finding(s) in total)."
-msgstr ""
+msgstr "Nic nie wymaga decyzji (łącznie wykryć: {0})."
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Ignored"
-msgstr ""
+msgstr "Zignorowane"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Harmless"
-msgstr ""
+msgstr "Nieszkodliwe"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Marked — never together"
-msgstr ""
+msgstr "Oznaczone — nigdy razem"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Your rule is broken"
-msgstr ""
+msgstr "Twoja reguła jest złamana"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Intended (collection's order)"
-msgstr ""
+msgstr "Zamierzone (kolejność kolekcji)"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Decided"
-msgstr ""
+msgstr "Zdecydowane"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Can't be decided — not in mods.settings"
-msgstr ""
+msgstr "Nie można zdecydować — brak w mods.settings"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Needs a decision"
-msgstr ""
+msgstr "Wymaga decyzji"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Un-mark Never Together"
-msgstr ""
+msgstr "Usuń oznaczenie Nigdy razem"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile? All of it will need to be decided again on the next scan."
-msgstr ""
+msgstr "Odrzucić wszystkich zapisanych zwycięzców, zignorowane wykrycia i oznaczenia Nigdy razem dla tego profilu? Przy następnym skanie trzeba będzie zdecydować o wszystkim od nowa."
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"

@@ -8177,7 +8177,7 @@ msgstr "添加游戏……"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Configure game…"
-msgstr "配置游戏……"
+msgstr "配置游戏…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -16921,32 +16921,32 @@ msgstr ""
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Load Order Insights — {0}"
-msgstr ""
+msgstr "加载顺序分析 — {0}"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "What your mods ship in common"
-msgstr ""
+msgstr "你的 Mod 共同包含的内容"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mods that ship the same file under content/ or bin/. The one that wins is decided by mods.settings' Priority (see Configure Game / deploy log). Nothing changes until you pick a winner or ignore a finding."
-msgstr ""
+msgstr "在 content/ 或 bin/ 下包含相同文件的 Mod。由 mods.settings 的 Priority 决定哪个胜出（参见“配置游戏”/ 部署日志）。在你选择胜出者或忽略某项发现之前，不会有任何改动。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mods (top = wins in your list)"
-msgstr ""
+msgstr "Mod（上方 = 在你的列表中胜出）"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Files"
-msgstr ""
+msgstr "文件"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Currently wins"
-msgstr ""
+msgstr "当前胜出"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -16956,37 +16956,37 @@ msgstr "状态"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Show harmless, intended and ignored"
-msgstr ""
+msgstr "显示无害、有意及已忽略的项"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Winner:"
-msgstr ""
+msgstr "胜出者："
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Make it win"
-msgstr ""
+msgstr "设为胜出"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Keep current order"
-msgstr ""
+msgstr "保持当前顺序"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "It already looks right in-game (or you've already merged it with Script Merger): save the current winner as your decision. Nothing moves."
-msgstr ""
+msgstr "游戏中看起来已经正确（或你已用 Script Merger 合并过）：将当前胜出者保存为你的决定。不会移动任何内容。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Never Together"
-msgstr ""
+msgstr "永不同用"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mark these as deliberately mutually-exclusive alternatives (e.g. the same mod from Nexus and mod.io) — keeps showing this finding on future rescans, with its own status, instead of dismissing it"
-msgstr ""
+msgstr "将它们标记为有意互斥的替代项（例如来自 Nexus 和 mod.io 的同一个 Mod）——今后重新扫描时此发现会以独立状态继续显示，而不是被忽略"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -16996,22 +16996,22 @@ msgstr "忽略"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Rescan"
-msgstr ""
+msgstr "重新扫描"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Clear Decisions"
-msgstr ""
+msgstr "清除决定"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile (e.g. to clear a stale \"Your rule is broken\")"
-msgstr ""
+msgstr "丢弃此个人资料中所有已保存的胜出者、已忽略的发现和“永不同用”标记（例如为了清除过时的“你的规则未被遵守”）"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Reading staged mod files…"
-msgstr ""
+msgstr "正在读取已暂存的 Mod 文件…"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -17021,62 +17021,62 @@ msgstr "错误: {0}"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "{0} finding(s) need a decision, {1} in total."
-msgstr ""
+msgstr "{0} 项发现需要决定，共 {1} 项。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Nothing needs a decision ({0} finding(s) in total)."
-msgstr ""
+msgstr "没有需要决定的项（共 {0} 项发现）。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Ignored"
-msgstr ""
+msgstr "已忽略"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Harmless"
-msgstr ""
+msgstr "无害"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Marked — never together"
-msgstr ""
+msgstr "已标记——永不同用"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Your rule is broken"
-msgstr ""
+msgstr "你的规则未被遵守"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Intended (collection's order)"
-msgstr ""
+msgstr "有意为之（合集顺序）"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Decided"
-msgstr ""
+msgstr "已决定"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Can't be decided — not in mods.settings"
-msgstr ""
+msgstr "无法决定——不在 mods.settings 中"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Needs a decision"
-msgstr ""
+msgstr "需要决定"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Un-mark Never Together"
-msgstr ""
+msgstr "取消“永不同用”标记"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile? All of it will need to be decided again on the next scan."
-msgstr ""
+msgstr "要丢弃此个人资料中所有已保存的胜出者、已忽略的发现和“永不同用”标记吗？下次扫描时需要重新决定全部内容。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"

@@ -16921,32 +16921,32 @@ msgstr ""
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Load Order Insights — {0}"
-msgstr ""
+msgstr "ロード順の分析 — {0}"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "What your mods ship in common"
-msgstr ""
+msgstr "Mod 同士で重なっているファイル"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mods that ship the same file under content/ or bin/. The one that wins is decided by mods.settings' Priority (see Configure Game / deploy log). Nothing changes until you pick a winner or ignore a finding."
-msgstr ""
+msgstr "content/ または bin/ に同じファイルを含む Mod です。どれが優先されるかは mods.settings の Priority で決まります（「ゲームの設定」/ デプロイログを参照）。優先する Mod を選ぶか検出結果を無視するまで、何も変わりません。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mods (top = wins in your list)"
-msgstr ""
+msgstr "Mod（上 = リストで優先）"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Files"
-msgstr ""
+msgstr "ファイル"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Currently wins"
-msgstr ""
+msgstr "現在優先"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -16956,62 +16956,62 @@ msgstr "ステータス"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Show harmless, intended and ignored"
-msgstr ""
+msgstr "無害・意図どおり・無視済みも表示"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Winner:"
-msgstr ""
+msgstr "優先:"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Make it win"
-msgstr ""
+msgstr "これを優先"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Keep current order"
-msgstr ""
+msgstr "現在の順序を維持"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "It already looks right in-game (or you've already merged it with Script Merger): save the current winner as your decision. Nothing moves."
-msgstr ""
+msgstr "ゲーム内ですでに正しく見える場合（または Script Merger ですでにマージ済みの場合）: 現在優先されている Mod を決定として保存します。何も移動しません。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Never Together"
-msgstr ""
+msgstr "同時使用しない"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Mark these as deliberately mutually-exclusive alternatives (e.g. the same mod from Nexus and mod.io) — keeps showing this finding on future rescans, with its own status, instead of dismissing it"
-msgstr ""
+msgstr "意図的に同時に使わない代替 Mod として印を付けます（例: Nexus と mod.io の同じ Mod）。この検出結果は破棄されず、今後の再スキャンでも専用のステータスで表示され続けます"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Ignore"
-msgstr "イグノー"
+msgstr "無視"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Rescan"
-msgstr ""
+msgstr "再スキャン"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Clear Decisions"
-msgstr ""
+msgstr "決定をクリア"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile (e.g. to clear a stale \"Your rule is broken\")"
-msgstr ""
+msgstr "このプロフィールの保存済みの優先 Mod、無視した検出結果、「同時使用しない」の印をすべて破棄します（例: 古くなった「ルールが守られていません」を消すため）"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Reading staged mod files…"
-msgstr ""
+msgstr "ステージングされた Mod ファイルを読み込み中…"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
@@ -17021,62 +17021,62 @@ msgstr "エラー: {0}"
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "{0} finding(s) need a decision, {1} in total."
-msgstr ""
+msgstr "決定が必要な検出結果: {0} 件（全 {1} 件）。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Nothing needs a decision ({0} finding(s) in total)."
-msgstr ""
+msgstr "決定が必要なものはありません（全 {0} 件）。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Ignored"
-msgstr ""
+msgstr "無視済み"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Harmless"
-msgstr ""
+msgstr "無害"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Marked — never together"
-msgstr ""
+msgstr "印付け済み — 同時使用しない"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Your rule is broken"
-msgstr ""
+msgstr "ルールが守られていません"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Intended (collection's order)"
-msgstr ""
+msgstr "意図どおり（コレクションの順序）"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Decided"
-msgstr ""
+msgstr "決定済み"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Can't be decided — not in mods.settings"
-msgstr ""
+msgstr "決定できません — mods.settings にありません"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Needs a decision"
-msgstr ""
+msgstr "決定が必要"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Un-mark Never Together"
-msgstr ""
+msgstr "「同時使用しない」を解除"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile? All of it will need to be decided again on the next scan."
-msgstr ""
+msgstr "このプロフィールの保存済みの優先 Mod、無視した検出結果、「同時使用しない」の印をすべて破棄しますか？次回のスキャンですべて決め直す必要があります。"
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
