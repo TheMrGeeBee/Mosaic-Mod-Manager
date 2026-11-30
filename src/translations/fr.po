@@ -613,12 +613,12 @@ msgstr "Terminé"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "BSA Decompressor — {0}"
-msgstr ""
+msgstr "BSA Decompressor — {0}"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Step 1: Install the MPI Installer"
-msgstr "Étape 1: Installez l'installateur MPI"
+msgstr "Étape 1 : Installer l'installateur MPI"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -628,11 +628,15 @@ msgid ""
 "\n"
 "Click Install to begin."
 msgstr ""
+"L'installateur MPI natif pour Linux (également utilisé pour Tale of Two Wastelands) sera téléchargé depuis GitHub ou Nexus\n"
+"et placé dans le dossier Applications de ce jeu.\n"
+"\n"
+"Cliquez sur Installer pour commencer."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Installer by SulfurNitride (TTW_Linux_Installer)"
-msgstr ""
+msgstr "Installateur par SulfurNitride (TTW_Linux_Installer)"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -647,7 +651,7 @@ msgstr "Connexion à GitHub…"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Installer ready."
-msgstr ""
+msgstr "Installateur prêt."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -657,7 +661,7 @@ msgstr "Erreur d'installation : {0}"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "The BSA Decompressor output is already installed"
-msgstr "La sortie BSA Decompressor est déjà installée"
+msgstr "La sortie de BSA Decompressor est déjà installée"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -666,6 +670,9 @@ msgid ""
 "\n"
 "Rebuild from scratch restores the game to vanilla and runs the decompressor again (needs the .mpi package)."
 msgstr ""
+"Le mod « {0} » est déjà dans votre liste de mods — il n'y a rien à réappliquer, vous pouvez donc simplement fermer cet assistant.\n"
+"\n"
+"« Reconstruire à partir de zéro » remet le jeu à l'état vanilla et relance le décompresseur (nécessite le paquet .mpi)."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -680,7 +687,7 @@ msgstr "Terminé"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Step 2: Game folder & package"
-msgstr "Étape 2: Dossier de jeu & paquet"
+msgstr "Étape 2 : Dossier du jeu et paquet"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -689,6 +696,9 @@ msgid ""
 "\n"
 "Download the 'FNV BSA Decompressor' main file from Nexus — the .mpi package inside the archive is detected automatically."
 msgstr ""
+"BSA Decompressor reconstruit les archives BSA vanilla sans compression pour un chargement plus rapide, et le résultat est ajouté comme mod.\n"
+"\n"
+"Téléchargez le fichier principal « FNV BSA Decompressor » sur Nexus — le paquet .mpi contenu dans l'archive est détecté automatiquement."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -703,22 +713,22 @@ msgstr "Fallout New Vegas :"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Select the Fallout New Vegas folder"
-msgstr "Sélectionnez le dossier Fallout New Vegas"
+msgstr "Sélectionnez le dossier de Fallout New Vegas"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "BSA Decompressor package:"
-msgstr "Paquet de décompresseur BSA:"
+msgstr "Paquet BSA Decompressor :"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Choose file…"
-msgstr "Choisir un fichier.."
+msgstr "Choisir un fichier…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Detect again"
-msgstr "Re-détecter"
+msgstr "Détecter à nouveau"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -733,62 +743,62 @@ msgstr "Parcourir…"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "— not set —"
-msgstr ""
+msgstr "— non défini —"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Looking for the BSA Decompressor download…"
-msgstr "A la recherche du téléchargement de BSA Decompressor.."
+msgstr "Recherche du téléchargement de BSA Decompressor…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Using previously extracted package."
-msgstr "Utilisation du paquet précédemment extrait."
+msgstr "Utilisation du paquet extrait précédemment."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Archive not found in your download folders — download it from Nexus, then click Detect again (or Choose file…)."
-msgstr ""
+msgstr "Archive introuvable dans vos dossiers de téléchargement — téléchargez-la sur Nexus, puis cliquez sur Détecter à nouveau (ou Choisir un fichier…)."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Extracting the .mpi package from {0}…"
-msgstr "Extraction du paquet .mpi de {0}.."
+msgstr "Extraction du paquet .mpi depuis {0}…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Auto-detected from {0}."
-msgstr "Détecté automatiquement par {0}."
+msgstr "Détecté automatiquement depuis {0}."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Auto-detect failed: {0}"
-msgstr "La détection automatique a échoué : {0}"
+msgstr "Échec de la détection automatique : {0}"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Downloading the BSA Decompressor package from Nexus… {0}%"
-msgstr "Téléchargement du paquet BSA Decompressor depuis Nexus... {0}%"
+msgstr "Téléchargement du paquet BSA Decompressor depuis Nexus… {0} %"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Premium account — downloading the BSA Decompressor package from Nexus…"
-msgstr ""
+msgstr "Compte Premium — téléchargement du paquet BSA Decompressor depuis Nexus…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Archive not found — download it from Nexus (button above). It will be picked up automatically as soon as the download finishes."
-msgstr ""
+msgstr "Archive introuvable — téléchargez-la sur Nexus (bouton ci-dessus). Elle sera prise en compte automatiquement dès la fin du téléchargement."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Select the BSA Decompressor .mpi or its archive"
-msgstr "Sélectionnez le BSA Decompressor .mpi ou son archive"
+msgstr "Sélectionnez le .mpi de BSA Decompressor ou son archive"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "MPI package or archive"
-msgstr "Paquet ou archive MPI"
+msgstr "Paquet MPI ou archive"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -813,17 +823,17 @@ msgstr "Erreur : {0}"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Please select the BSA Decompressor .mpi package (or its downloaded archive)."
-msgstr "Veuillez sélectionner le paquet BSA Decompressor .mpi (ou son archive téléchargée)."
+msgstr "Veuillez sélectionner le paquet .mpi de BSA Decompressor (ou son archive téléchargée)."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Fallout New Vegas folder is not set."
-msgstr "Le dossier « Fallout New Vegas » n'est pas défini."
+msgstr "Le dossier de Fallout New Vegas n'est pas défini."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Starting…"
-msgstr "Lancement…"
+msgstr "Démarrage…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -836,31 +846,33 @@ msgid ""
 "The game is first restored to a vanilla state, then the installer rebuilds the vanilla BSA archives without compression. This can take a while — please leave it running.\n"
 "Output is written directly into your mod list as the '{0}' mod."
 msgstr ""
+"Le jeu est d'abord remis à l'état vanilla, puis l'installateur reconstruit les archives BSA vanilla sans compression. Cela peut prendre un moment — laissez-le tourner.\n"
+"La sortie est écrite directement dans votre liste de mods sous le nom du mod « {0} »."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Installer binary is missing. Restart the wizard and let it install first."
-msgstr "Le binaire d'installation manque. Redémarrez l'assistant et laissez-le l'installer en premier."
+msgstr "L'exécutable de l'installateur est introuvable. Relancez l'assistant et laissez-le d'abord l'installer."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Restoring game to vanilla…"
-msgstr "Restauration du jeu à l'état d'origine..."
+msgstr "Remise du jeu à l'état vanilla…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Restoring game to a vanilla state before install…"
-msgstr "Restauration du jeu à l'état d'origine avant installation..."
+msgstr "Remise du jeu à l'état vanilla avant l'installation…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Restore failed — see the log. Fix the issue (or restore manually via the Restore button) and retry."
-msgstr ""
+msgstr "La restauration a échoué — voir le journal. Corrigez le problème (ou restaurez manuellement avec le bouton Restaurer) et réessayez."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Mod staging path is not configured."
-msgstr "Le chemin vers le dossier de stockage de mods n'est pas configuré."
+msgstr "Le chemin de staging des mods n'est pas configuré."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -868,7 +880,7 @@ msgid ""
 "ERROR: missing vanilla plugin files:\n"
 "{0}"
 msgstr ""
-"ERROR: il manque de fichiers de plugin d'origine :\n"
+"ERREUR : fichiers de plugin vanilla manquants :\n"
 "{0}"
 
 #: wizards_qt/bsa_decompressor_view.py
@@ -879,11 +891,15 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"Des fichiers de plugin vanilla manquent même après la remise à l'état vanilla — ils n'ont jamais été sauvegardés.\n"
+"Dans Steam, faites un clic droit sur le jeu → Propriétés → Fichiers installés → Vérifier l'intégrité des fichiers du jeu, puis réessayez.\n"
+"\n"
+"{0}"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Decompressing… (see log below)"
-msgstr "Décompression... (voir log ci-dessous)"
+msgstr "Décompression… (voir le journal ci-dessous)"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
@@ -893,22 +909,22 @@ msgstr "Erreur de lancement : {0}"
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Installer exited with error (code {0}). See the log for details."
-msgstr "Erreur lors de l'installation (code {0}). Consultez le journal pour plus de détails."
+msgstr "L'installateur s'est terminé avec une erreur (code {0}). Consultez le journal pour plus de détails."
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Build complete — registering mod…"
-msgstr ""
+msgstr "Génération terminée — enregistrement du mod…"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Build finished but registering the mod failed: {0}"
-msgstr "La compilation est terminée mais l'enregistrement du mod a échoué : {0}"
+msgstr "La génération est terminée, mais l'enregistrement du mod a échoué : {0}"
 
 #: wizards_qt/bsa_decompressor_view.py
 msgctxt "BSADecompressorView"
 msgid "Done! '{0}' was added to your mod list. Enable it and deploy."
-msgstr "Fait! '{0}' a été ajouté à votre liste mod. Activez-le et déployez-le."
+msgstr "Terminé ! « {0} » a été ajouté à votre liste de mods. Activez-le et déployez."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -4825,12 +4841,12 @@ msgstr "Erreur de lancement : {0}"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Ultimate Edition ESM Fixes — {0}"
-msgstr ""
+msgstr "Ultimate Edition ESM Fixes — {0}"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Step 1: Install the MPI Installer"
-msgstr "Étape 1: Installez l'installateur MPI"
+msgstr "Étape 1 : Installer l'installateur MPI"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4840,11 +4856,15 @@ msgid ""
 "\n"
 "Click Install to begin."
 msgstr ""
+"L'installateur MPI natif pour Linux (également utilisé pour Tale of Two Wastelands) sera téléchargé depuis GitHub ou Nexus\n"
+"et placé dans le dossier Applications de ce jeu.\n"
+"\n"
+"Cliquez sur Installer pour commencer."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Installer by SulfurNitride (TTW_Linux_Installer)"
-msgstr ""
+msgstr "Installateur par SulfurNitride (TTW_Linux_Installer)"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4859,7 +4879,7 @@ msgstr "Connexion à GitHub…"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Installer ready."
-msgstr ""
+msgstr "Installateur prêt."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4869,7 +4889,7 @@ msgstr "Erreur d'installation : {0}"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "The ESM Fixes output is already installed"
-msgstr "La sortie ESM Fixes est déjà installée"
+msgstr "La sortie d'ESM Fixes est déjà installée"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4878,6 +4898,9 @@ msgid ""
 "\n"
 "Rebuild from scratch restores the game to vanilla and runs the patcher again (needs the .mpi package)."
 msgstr ""
+"Le mod « {0} » est déjà dans votre liste de mods — il n'y a rien à réappliquer, vous pouvez donc simplement fermer cet assistant.\n"
+"\n"
+"« Reconstruire à partir de zéro » remet le jeu à l'état vanilla et relance le patcheur (nécessite le paquet .mpi)."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4892,7 +4915,7 @@ msgstr "Terminé"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Step 2: Game folder & package"
-msgstr "Étape 2: Dossier de jeu & paquet"
+msgstr "Étape 2 : Dossier du jeu et paquet"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4901,6 +4924,9 @@ msgid ""
 "\n"
 "Download the 'Ultimate Edition ESM Fixes Remastered' main file from Nexus — the .mpi package inside the archive is detected automatically."
 msgstr ""
+"Ultimate Edition ESM Fixes corrige les masters .esm vanilla (FalloutNV + tous les DLC) avec des correctifs de la communauté, et le résultat est ajouté comme mod.\n"
+"\n"
+"Téléchargez le fichier principal « Ultimate Edition ESM Fixes Remastered » sur Nexus — le paquet .mpi contenu dans l'archive est détecté automatiquement."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4915,22 +4941,22 @@ msgstr "Fallout New Vegas :"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Select the Fallout New Vegas folder"
-msgstr "Sélectionnez le dossier Fallout New Vegas"
+msgstr "Sélectionnez le dossier de Fallout New Vegas"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "ESM Fixes package:"
-msgstr "ESM corrige le paquet:"
+msgstr "Paquet ESM Fixes :"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Choose file…"
-msgstr "Choisir un fichier.."
+msgstr "Choisir un fichier…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Detect again"
-msgstr "Détecter encore"
+msgstr "Détecter à nouveau"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -4945,62 +4971,62 @@ msgstr "Parcourir…"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "— not set —"
-msgstr ""
+msgstr "— non défini —"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Looking for the ESM Fixes download…"
-msgstr "Recherche du téléchargement ESM Fixes.."
+msgstr "Recherche du téléchargement d'ESM Fixes…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Using previously extracted package."
-msgstr "Utilisation du paquet précédemment extrait."
+msgstr "Utilisation du paquet extrait précédemment."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Archive not found in your download folders — download it from Nexus, then click Detect again (or Choose file…)."
-msgstr ""
+msgstr "Archive introuvable dans vos dossiers de téléchargement — téléchargez-la sur Nexus, puis cliquez sur Détecter à nouveau (ou Choisir un fichier…)."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Extracting the .mpi package from {0}…"
-msgstr "Extraire le paquet .mpi de {0}.."
+msgstr "Extraction du paquet .mpi depuis {0}…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Auto-detected from {0}."
-msgstr "Détecté automatiquement par {0}."
+msgstr "Détecté automatiquement depuis {0}."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Auto-detect failed: {0}"
-msgstr "La détection automatique a échoué : {0}"
+msgstr "Échec de la détection automatique : {0}"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Downloading the ESM Fixes package from Nexus… {0}%"
-msgstr "Télécharger le paquet ESM Corrections depuis Nexus... {0}%"
+msgstr "Téléchargement du paquet ESM Fixes depuis Nexus… {0} %"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Premium account — downloading the ESM Fixes package from Nexus…"
-msgstr ""
+msgstr "Compte Premium — téléchargement du paquet ESM Fixes depuis Nexus…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Archive not found — download it from Nexus (button above). It will be picked up automatically as soon as the download finishes."
-msgstr ""
+msgstr "Archive introuvable — téléchargez-la sur Nexus (bouton ci-dessus). Elle sera prise en compte automatiquement dès la fin du téléchargement."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Select the ESM Fixes .mpi or its archive"
-msgstr "Sélectionnez ESM Corrections .mpi ou son archive"
+msgstr "Sélectionnez le .mpi d'ESM Fixes ou son archive"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "MPI package or archive"
-msgstr "Paquet ou archive MPI"
+msgstr "Paquet MPI ou archive"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -5015,7 +5041,7 @@ msgstr "Sélectionné : {0}"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Using the .mpi from {0}."
-msgstr "Utiliser le .mpi de {0}."
+msgstr "Utilisation du .mpi de {0}."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -5025,22 +5051,22 @@ msgstr "Erreur : {0}"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Please select the ESM Fixes .mpi package (or its downloaded archive)."
-msgstr "Veuillez sélectionner le paquet ESM Corrections .mpi (ou son archive téléchargée)."
+msgstr "Veuillez sélectionner le paquet .mpi d'ESM Fixes (ou son archive téléchargée)."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Fallout New Vegas folder is not set."
-msgstr "Le dossier « Fallout New Vegas » n'est pas défini."
+msgstr "Le dossier de Fallout New Vegas n'est pas défini."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Starting…"
-msgstr "C'est parti…"
+msgstr "Démarrage…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Step 3: Patching the vanilla masters"
-msgstr "Étape 3: Patcher les maîtres de la vanille"
+msgstr "Étape 3 : Correction des masters vanilla"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -5048,33 +5074,33 @@ msgid ""
 "The game is first restored to a vanilla state, then the installer patches the vanilla .esm masters with the community bugfixes.\n"
 "Output is written directly into your mod list as the '{0}' mod."
 msgstr ""
-"Le jeu est d'abord restauré à l'état de vanille, puis l'installateur installe les maîtres de la vanille .esm avec les bugfixs communautaires.\n"
-"La sortie est écrite directement dans votre liste de mod comme le mod '{0}'."
+"Le jeu est d'abord remis à l'état vanilla, puis l'installateur corrige les masters .esm vanilla avec les correctifs de la communauté.\n"
+"La sortie est écrite directement dans votre liste de mods sous le nom du mod « {0} »."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Installer binary is missing. Restart the wizard and let it install first."
-msgstr "L'installateur binaire manque. Redémarrez l'assistant et laissez-le installer en premier."
+msgstr "L'exécutable de l'installateur est introuvable. Relancez l'assistant et laissez-le d'abord l'installer."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Restoring game to vanilla…"
-msgstr "Restaurer le jeu à la vanille.."
+msgstr "Remise du jeu à l'état vanilla…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Restoring game to a vanilla state before install…"
-msgstr "Restaurer le jeu à l'état vanille avant d'installer.."
+msgstr "Remise du jeu à l'état vanilla avant l'installation…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Restore failed — see the log. Fix the issue (or restore manually via the Restore button) and retry."
-msgstr ""
+msgstr "La restauration a échoué — voir le journal. Corrigez le problème (ou restaurez manuellement avec le bouton Restaurer) et réessayez."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Mod staging path is not configured."
-msgstr "Le chemin de mise en scène Mod n'est pas configuré."
+msgstr "Le chemin de staging des mods n'est pas configuré."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -5082,7 +5108,7 @@ msgid ""
 "ERROR: missing vanilla plugin files:\n"
 "{0}"
 msgstr ""
-"ERROR: manque de fichiers plugin vanille:\n"
+"ERREUR : fichiers de plugin vanilla manquants :\n"
 "{0}"
 
 #: wizards_qt/esm_fixes_view.py
@@ -5093,16 +5119,20 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"Des fichiers de plugin vanilla manquent même après la remise à l'état vanilla — ils n'ont jamais été sauvegardés.\n"
+"Dans Steam, faites un clic droit sur le jeu → Propriétés → Fichiers installés → Vérifier l'intégrité des fichiers du jeu, puis réessayez.\n"
+"\n"
+"{0}"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "WARNING: FalloutNV.exe is 4GB-patched. The installer verifies the game exe and may refuse to run — if it fails below, restore the original exe via the 4GB Patch wizard, run this again, then re-apply the 4GB patch."
-msgstr ""
+msgstr "ATTENTION : FalloutNV.exe a reçu le patch 4GB. L'installateur vérifie l'exe du jeu et peut refuser de s'exécuter — s'il échoue ci-dessous, restaurez l'exe d'origine avec l'assistant 4GB Patch, relancez ceci, puis réappliquez le patch 4GB."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Patching… (see log below)"
-msgstr "Patching... (voir log ci-dessous)"
+msgstr "Correction… (voir le journal ci-dessous)"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
@@ -5112,22 +5142,22 @@ msgstr "Erreur de lancement : {0}"
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Installer exited with error (code {0}). See the log for details."
-msgstr "L'installateur est sorti par erreur (code {0}). Consultez le journal pour plus de détails."
+msgstr "L'installateur s'est terminé avec une erreur (code {0}). Consultez le journal pour plus de détails."
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Patching complete — registering mod…"
-msgstr ""
+msgstr "Correction terminée — enregistrement du mod…"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Patching finished but registering the mod failed: {0}"
-msgstr "Patching terminé mais l'enregistrement du mod a échoué : {0}"
+msgstr "La correction est terminée, mais l'enregistrement du mod a échoué : {0}"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
 msgid "Done! '{0}' was added to your mod list. Enable it and deploy."
-msgstr "Fait! '{0}' a été ajouté à votre liste mod. Activez-le et déployez-le."
+msgstr "Terminé ! « {0} » a été ajouté à votre liste de mods. Activez-le et déployez."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -16622,12 +16652,12 @@ msgstr "En cours…"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Install Tale of Two Wastelands — {0}"
-msgstr ""
+msgstr "Installer Tale of Two Wastelands — {0}"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Step 1: Install the TTW MPI Installer"
-msgstr ""
+msgstr "Étape 1 : Installer l'installateur MPI de TTW"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16637,16 +16667,20 @@ msgid ""
 "\n"
 "Click Install to begin."
 msgstr ""
+"L'installateur TTW natif pour Linux sera téléchargé depuis GitHub ou Nexus\n"
+"et placé dans le dossier Applications de ce jeu.\n"
+"\n"
+"Cliquez sur Installer pour commencer."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Installer by SulfurNitride (TTW_Linux_Installer)"
-msgstr ""
+msgstr "Installateur par SulfurNitride (TTW_Linux_Installer)"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "View on GitHub"
-msgstr ""
+msgstr "Voir sur GitHub"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16661,7 +16695,7 @@ msgstr "Connexion à GitHub…"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Installer ready."
-msgstr ""
+msgstr "Installateur prêt."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16671,7 +16705,7 @@ msgstr "Erreur d'installation : {0}"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Tale of Two Wastelands is already installed"
-msgstr "« Tale of Two Wastelands » est déjà installé"
+msgstr "Tale of Two Wastelands est déjà installé"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16682,11 +16716,16 @@ msgid ""
 "\n"
 "• Rebuild from scratch — restores to vanilla and runs the full installer again (needs the .mpi + both games)."
 msgstr ""
+"Le mod « {0} » est déjà dans votre liste de mods, la génération d'environ 18 Go peut donc être évitée.\n"
+"\n"
+"• Réappliquer seulement la configuration — refait la configuration des INI du profil + FalloutCustom.ini sans reconstruire (rapide).\n"
+"\n"
+"• Reconstruire à partir de zéro — remet à l'état vanilla et relance l'installateur complet (nécessite le .mpi + les deux jeux)."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Re-apply setup only"
-msgstr "Réappliquer uniquement la configuration"
+msgstr "Réappliquer seulement la configuration"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16701,7 +16740,7 @@ msgstr "Réapplication de la configuration TTW…"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Step 2: Game folders & TTW package"
-msgstr "Étape 2 : Dossiers du jeu et package TTW"
+msgstr "Étape 2 : Dossiers des jeux et paquet TTW"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16710,11 +16749,14 @@ msgid ""
 "\n"
 "Get the latest TTW .mpi from mod.pub (free account required) — extract the download and the .mpi is inside."
 msgstr ""
+"TTW fusionne des ressources de Fallout 3 et de Fallout New Vegas, les deux jeux doivent donc être installés. Confirmez les dossiers ci-dessous, puis sélectionnez le paquet .mpi de TTW.\n"
+"\n"
+"Récupérez le dernier .mpi de TTW sur mod.pub (compte gratuit requis) — extrayez le téléchargement, le .mpi se trouve à l'intérieur."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Open mod.pub TTW page"
-msgstr "Ouvrir la page TTW de mod.pub"
+msgstr "Ouvrir la page TTW sur mod.pub"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16724,27 +16766,27 @@ msgstr "Fallout New Vegas :"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Select the Fallout New Vegas folder"
-msgstr "Sélectionnez le dossier Fallout New Vegas"
+msgstr "Sélectionnez le dossier de Fallout New Vegas"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Fallout 3:"
-msgstr "Résultat 3:"
+msgstr "Fallout 3 :"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Select the Fallout 3 folder"
-msgstr "Sélectionnez le dossier Fallout 3"
+msgstr "Sélectionnez le dossier de Fallout 3"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "TTW .mpi package:"
-msgstr "Paquet TTW .mpi:"
+msgstr "Paquet .mpi de TTW :"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Choose .mpi…"
-msgstr "Choisissez .mpi.."
+msgstr "Choisir le .mpi…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16759,12 +16801,12 @@ msgstr "Parcourir…"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "— not set —"
-msgstr ""
+msgstr "— non défini —"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Select the TTW .mpi package"
-msgstr "Sélectionnez le paquet TTW .mpi"
+msgstr "Sélectionnez le paquet .mpi de TTW"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16779,27 +16821,27 @@ msgstr "Tous les fichiers"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Please select the TTW .mpi package."
-msgstr "Veuillez sélectionner le fichier .mpi « TTW »."
+msgstr "Veuillez sélectionner le paquet .mpi de TTW."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Fallout New Vegas folder is not set."
-msgstr "Le dossier « Fallout New Vegas » n'est pas défini."
+msgstr "Le dossier de Fallout New Vegas n'est pas défini."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Fallout 3 folder is not set. TTW requires Fallout 3 to be installed."
-msgstr "Le dossier Fallout 3 n'est pas défini. TTW nécessite l'installation de Fallout 3."
+msgstr "Le dossier de Fallout 3 n'est pas défini. TTW nécessite que Fallout 3 soit installé."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Starting…"
-msgstr "C'est parti…"
+msgstr "Démarrage…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Step 3: Building Tale of Two Wastelands"
-msgstr "Étape 3 : Créer « Tale of Two Wastelands »"
+msgstr "Étape 3 : Génération de Tale of Two Wastelands"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16808,6 +16850,9 @@ msgid ""
 "merges Fallout 3 and Fallout New Vegas assets. This produces ~18 GB of output and can take a long while — please leave it running.\n"
 "Output is written directly into your mod list as the '{0}' mod."
 msgstr ""
+"Le jeu est d'abord remis à l'état vanilla, puis l'installateur\n"
+"fusionne les ressources de Fallout 3 et de Fallout New Vegas. Cela produit environ 18 Go et peut être long — laissez-le tourner.\n"
+"La sortie est écrite directement dans votre liste de mods sous le nom du mod « {0} »."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16817,37 +16862,37 @@ msgstr "Terminé"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Installer binary is missing. Restart the wizard and let it install first."
-msgstr "L'installateur binaire manque. Redémarrez l'assistant et laissez-le installer en premier."
+msgstr "L'exécutable de l'installateur est introuvable. Relancez l'assistant et laissez-le d'abord l'installer."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Restoring game to vanilla…"
-msgstr "Restaurer le jeu à la vanille.."
+msgstr "Remise du jeu à l'état vanilla…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Restoring game to a vanilla state before install…"
-msgstr "Restaurer le jeu à l'état vanille avant d'installer.."
+msgstr "Remise du jeu à l'état vanilla avant l'installation…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Restore failed — see the log. Fix the issue (or restore manually via the Restore button) and retry."
-msgstr ""
+msgstr "La restauration a échoué — voir le journal. Corrigez le problème (ou restaurez manuellement avec le bouton Restaurer) et réessayez."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Mod staging path is not configured."
-msgstr "Le chemin de mise en scène Mod n'est pas configuré."
+msgstr "Le chemin de staging des mods n'est pas configuré."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Fallout New Vegas: {0}"
-msgstr "Fallout New Vegas: {0}"
+msgstr "Fallout New Vegas : {0}"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Fallout 3: {0}"
-msgstr "Échéance 3: {0}"
+msgstr "Fallout 3 : {0}"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16855,7 +16900,7 @@ msgid ""
 "ERROR: missing vanilla plugin files:\n"
 "{0}"
 msgstr ""
-"ERROR: manque de fichiers plugin vanille:\n"
+"ERREUR : fichiers de plugin vanilla manquants :\n"
 "{0}"
 
 #: wizards_qt/ttw_view.py
@@ -16866,11 +16911,15 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"Des fichiers de plugin vanilla manquent même après la remise à l'état vanilla — ils n'ont jamais été sauvegardés.\n"
+"Dans Steam, faites un clic droit sur chaque jeu → Propriétés → Fichiers installés → Vérifier l'intégrité des fichiers du jeu, puis réessayez.\n"
+"\n"
+"{0}"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Installing… (see log below)"
-msgstr "Installation... (voir log ci-dessous)"
+msgstr "Installation… (voir le journal ci-dessous)"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16880,47 +16929,47 @@ msgstr "Erreur de lancement : {0}"
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Installer exited with error (code {0}). See the log for details."
-msgstr "L'installateur est sorti par erreur (code {0}). Consultez le journal pour plus de détails."
+msgstr "L'installateur s'est terminé avec une erreur (code {0}). Consultez le journal pour plus de détails."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Install complete — registering mod…"
-msgstr ""
+msgstr "Installation terminée — enregistrement du mod…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Install finished but registering the mod failed: {0}"
-msgstr "L'installation terminée mais l'enregistrement du mod a échoué : {0}"
+msgstr "L'installation est terminée, mais l'enregistrement du mod a échoué : {0}"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Installed into the modlist's own '{0}' mod; its INIs and supporting mods come from the modlist."
-msgstr ""
+msgstr "Installé dans le mod « {0} » propre à la liste de mods ; ses INI et mods complémentaires proviennent de la liste de mods."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Done! '{0}' is ready, in the modlist's own place in the load order. Deploy, then play."
-msgstr ""
+msgstr "Terminé ! « {0} » est prêt, à la place que lui donne la liste de mods dans l'ordre de chargement. Déployez, puis jouez."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Setting up profile INIs + FalloutCustom.ini for TTW…"
-msgstr "Configuration du profil INS + FalloutCustom.ini pour TTW.."
+msgstr "Configuration des INI du profil + FalloutCustom.ini pour TTW…"
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Recommended Nexus mods are flagged on the TTW mod via the 'missing requirements' marker (installed ones are hidden automatically)."
-msgstr "Les mods Nexus recommandés sont marqués sur le mod TTW via le marqueur « Exigences manquantes » (les mods installés sont cachés automatiquement)."
+msgstr "Les mods Nexus recommandés sont signalés sur le mod TTW par le marqueur « Exigences manquantes » (ceux déjà installés sont masqués automatiquement)."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Done! '{0}' was added to your mod list. Enable it and deploy."
-msgstr "Fait! '{0}' a été ajouté à votre liste mod. Activez-le et déployez-le."
+msgstr "Terminé ! « {0} » a été ajouté à votre liste de mods. Activez-le et déployez."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
 msgid "Setup re-applied for the existing '{0}' mod. Enable it and deploy."
-msgstr "Configuration réappliquée pour le mod '{0}' existant. Activez-le et déployez-le."
+msgstr "Configuration réappliquée pour le mod existant « {0} ». Activez-le et déployez."
 
 #: wizards_qt/ttw_view.py
 msgctxt "TTWView"
@@ -16929,6 +16978,9 @@ msgid ""
 "\n"
 "TTW needs several supporting mods (script extender plugins, patches, etc.). These are flagged on the TTW mod via the red 'missing requirements' marker — click it to install them, then deploy."
 msgstr ""
+"\n"
+"\n"
+"TTW a besoin de plusieurs mods complémentaires (plugins du script extender, patchs, etc.). Ils sont signalés sur le mod TTW par le marqueur rouge « Exigences manquantes » — cliquez dessus pour les installer, puis déployez."
 
 #: wizards_qt/tw3_insights_view.py
 msgctxt "TW3InsightsView"
