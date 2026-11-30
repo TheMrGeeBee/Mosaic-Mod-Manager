@@ -180,32 +180,32 @@ msgstr ""
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Load Order Insights — {0}"
-msgstr ""
+msgstr "Analisi dell'ordine di caricamento — {0}"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "What your mods override in common"
-msgstr ""
+msgstr "Cosa sovrascrivono in comune le tue mod"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Mods that define the same stats entries, treasure tables, UI screens or files. The one that loads later wins. Nothing changes until you pick a winner or ignore a finding."
-msgstr ""
+msgstr "Mod che definiscono le stesse voci di statistiche, tabelle dei tesori, schermate dell'interfaccia o file. Vince quella caricata dopo. Non cambia nulla finché non scegli un vincitore o ignori un rilevamento."
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Mods (top = wins in your list)"
-msgstr ""
+msgstr "Mod (in alto = vince nella tua lista)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Items"
-msgstr ""
+msgstr "Elementi"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Currently wins"
-msgstr ""
+msgstr "Vince ora"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
@@ -215,77 +215,77 @@ msgstr "Stato"
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Accept author note"
-msgstr ""
+msgstr "Accetta la nota dell'autore"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Do what the mod author's note says: save it as a 'load after' choice (an incompatibility note is just acknowledged)"
-msgstr ""
+msgstr "Fai quello che dice la nota dell'autore della mod: salvala come scelta \"carica dopo\" (una nota di incompatibilità viene solo presa in carico)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Copy as known-rule suggestion"
-msgstr ""
+msgstr "Copia come suggerimento di regola nota"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Copy a ready bg3_known_rules.json entry for this note, to share it"
-msgstr ""
+msgstr "Copia una voce di bg3_known_rules.json pronta per questa nota, per condividerla"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Refresh author notes"
-msgstr ""
+msgstr "Aggiorna le note degli autori"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Re-read every enabled mod's Nexus page now (otherwise pages are re-read after 7 days)"
-msgstr ""
+msgstr "Rileggi ora la pagina Nexus di ogni mod attiva (altrimenti le pagine vengono rilette dopo 7 giorni)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Show harmless, intended and ignored"
-msgstr ""
+msgstr "Mostra innocui, voluti e ignorati"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Winner:"
-msgstr ""
+msgstr "Vincitore:"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Make it win"
-msgstr ""
+msgstr "Fallo vincere"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Keep current order"
-msgstr ""
+msgstr "Mantieni l'ordine attuale"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "It already looks right in-game: save the current winner as your decision. Nothing moves."
-msgstr ""
+msgstr "Nel gioco è già a posto: salva il vincitore attuale come tua decisione. Non si sposta nulla."
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Accept as patch"
-msgstr ""
+msgstr "Accetta come patch"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Make this patch win every overlap it has with the mods it patches"
-msgstr ""
+msgstr "Fai vincere questa patch in ogni sovrapposizione con le mod che modifica"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Never Together"
-msgstr ""
+msgstr "Mai insieme"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Mark these as deliberately mutually-exclusive alternatives (e.g. the same mod from Nexus and mod.io) — keeps showing this finding on future rescans, with its own status, instead of dismissing it"
-msgstr ""
+msgstr "Segnale come alternative volutamente esclusive (ad es. la stessa mod da Nexus e da mod.io): il rilevamento continua a comparire nelle scansioni future, con un suo stato, invece di essere scartato"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
@@ -295,27 +295,27 @@ msgstr "Ignora"
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Rescan"
-msgstr ""
+msgstr "Ripeti scansione"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Clear Decisions"
-msgstr ""
+msgstr "Cancella le decisioni"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile (e.g. to clear a stale \"Your rule is broken\")"
-msgstr ""
+msgstr "Scarta tutti i vincitori salvati, i rilevamenti ignorati e i contrassegni Mai insieme di questo profilo (ad es. per eliminare un \"La tua regola non è rispettata\" non più valido)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Reading mod .pak files…"
-msgstr ""
+msgstr "Lettura dei file .pak delle mod…"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Reading author notes from Nexus mod pages…"
-msgstr ""
+msgstr "Lettura delle note degli autori dalle pagine Nexus delle mod…"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
@@ -325,127 +325,127 @@ msgstr "Errore: {0}"
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "{0} finding(s) need a decision, {1} in total."
-msgstr ""
+msgstr "Rilevamenti da decidere: {0}, in totale {1}."
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Nothing needs a decision ({0} finding(s) in total)."
-msgstr ""
+msgstr "Niente da decidere (rilevamenti in totale: {0})."
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Ignored"
-msgstr ""
+msgstr "Ignorato"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Harmless"
-msgstr ""
+msgstr "Innocuo"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Marked — never together"
-msgstr ""
+msgstr "Contrassegnato: mai insieme"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Accepted — reorder to apply it"
-msgstr ""
+msgstr "Accettato: riordina per applicarlo"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Your rule is broken"
-msgstr ""
+msgstr "La tua regola non è rispettata"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Intended (author rule)"
-msgstr ""
+msgstr "Voluto (regola dell'autore)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Author note — already followed"
-msgstr ""
+msgstr "Nota dell'autore: già rispettata"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Intended (collection's order)"
-msgstr ""
+msgstr "Voluto (ordine della collezione)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Intended (patch for the other)"
-msgstr ""
+msgstr "Voluto (patch per l'altra)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Decided"
-msgstr ""
+msgstr "Deciso"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Looks like a patch — accept?"
-msgstr ""
+msgstr "Sembra una patch: accettare?"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Author says — accept?"
-msgstr ""
+msgstr "Secondo l'autore: accettare?"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Can't be decided — see notes"
-msgstr ""
+msgstr "Non decidibile: vedi le note"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Needs a decision"
-msgstr ""
+msgstr "Da decidere"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Suggested patch: {0} (its name says it is a patch, but it doesn't declare the mods it patches)"
-msgstr ""
+msgstr "Patch suggerita: {0} (il nome dice che è una patch, ma non dichiara le mod che modifica)"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Un-mark Never Together"
-msgstr ""
+msgstr "Rimuovi Mai insieme"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "load order"
-msgstr ""
+msgstr "ordine di caricamento"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "incompatible"
-msgstr ""
+msgstr "incompatibile"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "requires"
-msgstr ""
+msgstr "richiede"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "compatible"
-msgstr ""
+msgstr "compatibile"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Author notes — {0}:"
-msgstr ""
+msgstr "Note dell'autore — {0}:"
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Copied a known-rule entry to the clipboard."
-msgstr ""
+msgstr "Voce di regola nota copiata negli appunti."
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
 msgid "Discard every saved winner, ignored finding, and Never Together marking for this profile? All of it will need to be decided again on the next scan."
-msgstr ""
+msgstr "Scartare tutti i vincitori salvati, i rilevamenti ignorati e i contrassegni Mai insieme di questo profilo? Alla prossima scansione andrà tutto deciso di nuovo."
 
 #: wizards_qt/bg3_insights_view.py
 msgctxt "BG3InsightsView"
