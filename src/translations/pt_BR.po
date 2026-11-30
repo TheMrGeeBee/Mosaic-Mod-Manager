@@ -4480,7 +4480,7 @@ msgstr ""
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4490,7 +4490,7 @@ msgstr "✕ Fechar"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 1: Download DynDOLOD"
-msgstr "Passo 1: Baixe o DynDOLOD"
+msgstr "Passo 1: Baixar o DynDOLOD"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4501,7 +4501,7 @@ msgid ""
 msgstr ""
 "Clique no botão abaixo para abrir a página do DynDOLOD no Nexus Mods.\n"
 "\n"
-"Baixe o arquivo manualmente (NÃO use o botão de download do Mod Manager) e, em seguida, clique em Próximo."
+"Baixe o arquivo manualmente (NÃO use o botão \"Mod Manager Download\") e depois clique em \"Próximo\"."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4516,12 +4516,12 @@ msgstr "Próximo →"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 1: Download {0}"
-msgstr "Passo 1: Baixe {0}"
+msgstr "Passo 1: Baixar o {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Fetching latest release from GitHub…"
-msgstr "Buscando a versão mais recente no GitHub…"
+msgstr "Obtendo a versão mais recente do GitHub…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4551,7 +4551,7 @@ msgstr "Erro: {0}"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 2: Locate the Archive"
-msgstr "Passo 2: Localize o arquivo"
+msgstr "Passo 2: Localizar o arquivo"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4561,7 +4561,7 @@ msgstr "Procurar…"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Try Again"
-msgstr "Tente novamente"
+msgstr "Tentar novamente"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4575,14 +4575,14 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"O arquivo DynDOLOD não foi encontrado em Downloads.\n"
-"Verifique se você o baixou e, em seguida, clique em \"Tente novamente\",\n"
-"ou use \"Procurar\" para selecioná-lo manualmente."
+"Arquivo do DynDOLOD não encontrado em Downloads.\n"
+"Confirme que você o baixou e clique em \"Tentar novamente\",\n"
+"ou selecione-o manualmente com \"Procurar…\"."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Select the DynDOLOD archive"
-msgstr "Selecione o arquivo DynDOLOD"
+msgstr "Selecione o arquivo do DynDOLOD"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4616,12 +4616,12 @@ msgstr ""
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Extracted {0} file(s)."
-msgstr "{0} arquivo(s) extraído(s)."
+msgstr "Arquivos extraídos: {0}."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 4: Deploy Modlist"
-msgstr "Passo 4: Deploy da lista de mods"
+msgstr "Passo 4: Implantar a lista de mods"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4631,6 +4631,10 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
+"Antes de implantar, exclua a saída de uma execução anterior\n"
+"do {0} (o mod \"{1}\" na sua lista de mods).\n"
+"\n"
+"Depois, clique em \"Implantar\"."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4645,27 +4649,27 @@ msgstr "Implantar"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploy is unavailable here."
-msgstr "O Deploy não está disponível aqui."
+msgstr "A implantação não está disponível aqui."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploying…"
-msgstr "Fazendo deploy…"
+msgstr "Implantando…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploy complete."
-msgstr "Deploy concluído."
+msgstr "Implantação concluída."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "A implantação falhou — consulte o log."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Não foi possível iniciar a implantação — consulte o log."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4674,17 +4678,17 @@ msgid ""
 "Please restart the wizard and install {1} first."
 msgstr ""
 "{0} não foi encontrado.\n"
-"Reinicie o wizard e instale primeiro o {1}."
+"Reinicie o assistente e instale primeiro o {1}."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 5: Choose Proton Version"
-msgstr "Passo 5: Escolha a versão do Proton"
+msgstr "Passo 5: Escolher a versão do Proton"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 6: Run {0}"
-msgstr "Passo 6: Executar {0}"
+msgstr "Passo 6: Executar o {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4704,17 +4708,17 @@ msgstr "Iniciando {0}…"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton \"{0}\" não encontrado — verifique se ele está instalado na Steam."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Game path not configured."
-msgstr "Caminho do jogo não configurado."
+msgstr "O caminho do jogo não está configurado."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} finished."
-msgstr "{0} terminado."
+msgstr "{0} terminou."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4727,11 +4731,13 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} está em execução.\n"
+"Feche-o quando terminar — esta janela fecha sozinha."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Searching Downloads folder…"
-msgstr "Pesquisando na pasta Downloads…"
+msgstr "Procurando na pasta Downloads…"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -14217,7 +14223,7 @@ msgstr "Não foi possível excluir o prefixo: {0}"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair PAK files — {0}"
-msgstr ""
+msgstr "Reparar arquivos PAK — {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14232,12 +14238,12 @@ msgstr "O caminho do jogo não está definido ou é inválido."
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "If the game won't load (black screen) after removing mods, the PAK archives may still have invalidated entries. This restores the original PAK data from the failsafe manifest in the game root."
-msgstr "Se o jogo não carregar (tela preta) após a remoção dos mods, os arquivos PAK ainda podem conter entradas invalidadas. Isso restaura os dados PAK originais a partir do manifesto de restauração na raiz do jogo."
+msgstr "Se o jogo não carregar (tela preta) depois de remover mods, os arquivos PAK ainda podem ter entradas invalidadas. Isto restaura os dados PAK originais a partir do manifesto de segurança na raiz do jogo."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Game root: {0}"
-msgstr "Diretório raiz do jogo: {0}"
+msgstr "Raiz do jogo: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14246,6 +14252,9 @@ msgid ""
 "\n"
 "If the game is still broken, verify the game files via Steam."
 msgstr ""
+"Nenhum manifesto de restauração ({0}) foi encontrado na raiz do jogo. Não há nada a reparar — ou nenhum mod que altera os PAK foi implantado, ou o manifesto já foi usado por uma restauração limpa.\n"
+"\n"
+"Se o jogo continuar quebrado, verifique os arquivos do jogo pela Steam."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14270,7 +14279,7 @@ msgstr "{0} entradas invalidadas"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Found a restore manifest covering {0} and {1}."
-msgstr "Encontrado um manifesto de restauração que abrange {0} e {1}."
+msgstr "Foi encontrado um manifesto de restauração que abrange {0} e {1}."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14280,27 +14289,27 @@ msgstr "Reparar arquivos PAK"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Log:"
-msgstr "Registro:"
+msgstr "Log:"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repairing PAK files from game-root manifest …"
-msgstr "Reparando arquivos PAK do manifesto da raiz do jogo …"
+msgstr "Reparando os arquivos PAK a partir do manifesto na raiz do jogo…"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair complete — restored {0} entry to vanilla."
-msgstr ""
+msgstr "Reparo concluído — {0} entrada restaurada para vanilla."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair complete — restored {0} entries to vanilla."
-msgstr ""
+msgstr "Reparo concluído — {0} entradas restauradas para vanilla."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Nothing to repair — the PAK entries are already vanilla (or no manifest was found)."
-msgstr ""
+msgstr "Nada a reparar — as entradas PAK já estão em vanilla (ou nenhum manifesto foi encontrado)."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14310,7 +14319,7 @@ msgstr "Erro: {0}"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install ReShade — {0}"
-msgstr ""
+msgstr "Instalar o ReShade — {0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14320,12 +14329,12 @@ msgstr "✕ Fechar"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Step 1: Rendering API & Architecture"
-msgstr "Passo 1: API de renderização & Arquitetura"
+msgstr "Passo 1: API de renderização e arquitetura"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Choose the graphics API this game uses and its executable architecture. If you're not sure, dxgi.dll / 64-bit works for most modern games."
-msgstr "Escolha a API gráfica utilizada por este jogo e a arquitetura do seu executável. Se você não tiver certeza, o dxgi.dll / 64 bits funciona para a maioria dos jogos modernos."
+msgstr "Escolha a API gráfica que este jogo usa e a arquitetura do executável. Se não tiver certeza, dxgi.dll / 64 bits funciona na maioria dos jogos modernos."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14340,7 +14349,7 @@ msgstr "Arquitetura do executável"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "64-bit"
-msgstr "64"
+msgstr "64 bits"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14360,7 +14369,7 @@ msgstr "Passo 2: Selecionar pacotes de shaders"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "The official ReShade shaders are always included. Select any additional packs to download:"
-msgstr "Os shaders oficiais do ReShade estão sempre incluídos. Selecione quaisquer pacotes adicionais para baixar:"
+msgstr "Os shaders oficiais do ReShade estão sempre incluídos. Selecione os pacotes adicionais para baixar:"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14370,7 +14379,7 @@ msgstr "Instalar a partir de uma predefinição (opcional)"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Pick a ReShade preset (.ini) to install only the effects it uses. All packs are downloaded then trimmed to the preset."
-msgstr "Escolha uma predefinição do ReShade (.ini) para instalar apenas os efeitos que ela utiliza. Todos os pacotes são baixados e, em seguida, ajustados de acordo com a predefinição."
+msgstr "Escolha uma predefinição do ReShade (.ini) para instalar só os efeitos que ela usa. Todos os pacotes são baixados e depois reduzidos à predefinição."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14400,12 +14409,12 @@ msgstr "Selecione uma predefinição do ReShade (.ini)"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "{0} (no effects found — using pack selection)"
-msgstr ""
+msgstr "{0} (nenhum efeito encontrado — usando a seleção de pacotes)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "A preset is loaded — all packs will be downloaded and trimmed to it, so individual selection is disabled."
-msgstr ""
+msgstr "Uma predefinição está carregada — todos os pacotes serão baixados e reduzidos a ela, por isso a seleção individual está desativada."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14420,17 +14429,17 @@ msgstr "Obtendo a versão mais recente do ReShade…"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Downloading ReShade and shaders…"
-msgstr "Baixando ReShade e shaders…"
+msgstr "Baixando o ReShade e os shaders…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Downloaded ReShade and shaders successfully."
-msgstr "ReShade e shaders baixados com sucesso."
+msgstr "O ReShade e os shaders foram baixados com sucesso."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Trimming shaders to preset…"
-msgstr "Ajustando shaders à predefinição…"
+msgstr "Reduzindo os shaders à predefinição…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14440,17 +14449,17 @@ msgstr "Instalados {0} de {1} efeitos da predefinição."
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Missing (not in any pack): {0}"
-msgstr ""
+msgstr "Ausentes (não estão em nenhum pacote): {0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Skipped (renamed/removed upstream): {0}"
-msgstr "Ignorado (renomeado/removido upstream): {0}"
+msgstr "Pulados (renomeados/removidos pelo autor): {0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Trimmed shaders to {0} preset effect(s)."
-msgstr "Shaders ajustados a {0} efeito(s) da predefinição."
+msgstr "Shaders reduzidos a {0} efeito(s) da predefinição."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14483,7 +14492,7 @@ msgstr "Pular"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install d3dcompiler_47"
-msgstr "Instalar d3dcompiler_47"
+msgstr "Instalar o d3dcompiler_47"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14497,7 +14506,7 @@ msgstr ""
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "No Proton prefix or Steam ID is configured for this game — d3dcompiler_47 cannot be installed automatically. Install it manually via winecfg before running the game with ReShade."
-msgstr ""
+msgstr "Este jogo não tem prefixo do Proton nem ID da Steam configurado — o d3dcompiler_47 não pode ser instalado automaticamente. Instale-o manualmente pelo winecfg antes de executar o jogo com o ReShade."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14506,7 +14515,7 @@ msgid ""
 "\n"
 "This may take up to a minute."
 msgstr ""
-"O d3dcompiler_47 será instalado no prefixo do Proton para este jogo (por meio do protontricks, se disponível, caso contrário, pelo winetricks integrado).\n"
+"O d3dcompiler_47 será instalado no prefixo do Proton deste jogo (pelo protontricks, se disponível; caso contrário, pelo winetricks incluído).\n"
 "\n"
 "Isso pode levar até um minuto."
 
@@ -14526,13 +14535,13 @@ msgid ""
 "d3dcompiler_47 installed successfully.\n"
 "Click Next to continue."
 msgstr ""
-"d3dcompiler_47 instalado com sucesso.\n"
-"Clique em Próximo para continuar."
+"O d3dcompiler_47 foi instalado com sucesso.\n"
+"Clique em \"Próximo\" para continuar."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install failed — you can Skip and install it manually."
-msgstr ""
+msgstr "A instalação falhou — você pode clicar em \"Pular\" e instalá-lo manualmente."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14557,12 +14566,12 @@ msgstr "Pasta do jogo"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Root_Folder (staging)"
-msgstr "Root Folder (staging)"
+msgstr "Root_Folder (staging)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "As a managed mod (root-flagged)"
-msgstr "Como um mod gerenciado (root-flagged)"
+msgstr "Como mod gerenciado (marcado como root)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14586,11 +14595,14 @@ msgid ""
 "and the Wine DLL override  {1}=native,builtin\n"
 "will be written to the Proton prefix."
 msgstr ""
+"O ReShade será instalado como  {0}\n"
+"e a substituição de DLL do Wine  {1}=native,builtin\n"
+"será gravada no prefixo do Proton."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "{0} - ReShade"
-msgstr "{0} - Iluminação"
+msgstr "{0} - ReShade"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -15100,12 +15112,12 @@ msgstr "Erro: {0}"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Run Script Merger — {0}"
-msgstr ""
+msgstr "Executar o Script Merger — {0}"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 1: Deploy Modlist"
-msgstr "Passo 1: Deploy da lista de mods"
+msgstr "Passo 1: Implantar a lista de mods"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15115,7 +15127,7 @@ msgstr "Pular"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 2: Download Script Merger"
-msgstr "Passo 2: Download Script Merger"
+msgstr "Passo 2: Baixar o Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15126,19 +15138,19 @@ msgid ""
 "Once downloaded, click Next."
 msgstr ""
 "Clique no botão abaixo para abrir a página de download do Script Merger\n"
-"no Nexus Mods e, em seguida, baixe o arquivo.\n"
+"no Nexus Mods e depois baixe o arquivo.\n"
 "\n"
-"Após o download, clique em Próximo."
+"Depois de baixar, clique em \"Próximo\"."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 3: Locate the Archive"
-msgstr "Passo 3: Localize o arquivo"
+msgstr "Passo 3: Localizar o arquivo"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 4: Extract Script Merger"
-msgstr "Passo 4: Extrair Script Merger"
+msgstr "Passo 4: Extrair o Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15148,12 +15160,12 @@ msgstr "Passo 6: Instalar o .NET 8"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 7: Run Script Merger"
-msgstr "Passo 7: Executar Script Merger"
+msgstr "Passo 7: Executar o Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Select the Script Merger archive"
-msgstr "Selecione o arquivo Script Merger"
+msgstr "Selecione o arquivo do Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15163,13 +15175,13 @@ msgid ""
 "or use Browse to select it manually."
 msgstr ""
 "Arquivo do Script Merger não encontrado em Downloads.\n"
-"Verifique se você o baixou e, em seguida, clique em \"Tentar novamente\",\n"
-"ou use Procurar para selecioná-lo manualmente."
+"Confirme que você o baixou e clique em \"Tentar novamente\",\n"
+"ou selecione-o manualmente com \"Procurar…\"."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 5: Choose Proton Version"
-msgstr "Passo 5: Escolha a versão Proton"
+msgstr "Passo 5: Escolher a versão do Proton"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15178,7 +15190,7 @@ msgid ""
 "Please restart the wizard and install Script Merger first."
 msgstr ""
 "{0} não foi encontrado.\n"
-"Reinicie o wizard e instale primeiro o Script Merger."
+"Reinicie o assistente e instale primeiro o Script Merger."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15188,7 +15200,7 @@ msgstr "Verificando o .NET 8…"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Script Merger Update Available"
-msgstr ""
+msgstr "Atualização do Script Merger disponível"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15197,41 +15209,44 @@ msgid ""
 "\n"
 "Update now, or keep the currently installed copy?"
 msgstr ""
+"Há um Script Merger mais recente no Nexus e não está confirmado que esta instalação seja essa versão (ou ela é anterior ao Mosaic registrar de qual arquivo ela veio).\n"
+"\n"
+"Atualizar agora ou manter a cópia instalada?"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Keep Current"
-msgstr ""
+msgstr "Manter a atual"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Update Now"
-msgstr ""
+msgstr "Atualizar agora"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Preparing Script Merger's Wine prefix…"
-msgstr "Preparando o prefixo Wine do Script Merger…"
+msgstr "Preparando o prefixo do Wine do Script Merger…"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "Proton \"{0}\" não encontrado — verifique se ele está instalado na Steam e abra este assistente novamente."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 already installed — skipping."
-msgstr ""
+msgstr "O .NET 8 já está instalado — pulando."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 install failed (see log)."
-msgstr "Falha na instalação do .NET 8 (veja o log)."
+msgstr "A instalação do .NET 8 falhou (consulte o log)."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 ready."
-msgstr ".NET 8 pronto."
+msgstr "O .NET 8 está pronto."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15241,7 +15256,7 @@ msgstr "Erro: {0}"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Existing Merges Use Missing Mods"
-msgstr "As fusões existentes utilizam mods ausentes"
+msgstr "As mesclagens existentes usam mods ausentes"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15254,18 +15269,18 @@ msgid ""
 "\n"
 "Cancel and re-enable the listed mods to keep the merges, or delete the existing merges (removes the Merged_Mods mod) and re-create them in this run from the mods that are enabled."
 msgstr ""
-"{0} fusões existentes utilizam mods que não estão com deploy feito no momento (desativados ou removidos):\n"
+"{0} mesclagem(ns) existente(s) usam mods que não estão implantados no momento (desativados ou removidos):\n"
 "\n"
 "{1}\n"
 "\n"
 "O Script Merger não pode ser executado com segurança neste estado.\n"
 "\n"
-"Cancele e reative os mods listados para manter as fusões, ou exclua as fusões existentes (isso remove o mod Merged_Mods) e recrie-as nesta execução a partir dos mods que estão ativados."
+"Cancele e reative os mods listados para manter as mesclagens, ou exclua as mesclagens existentes (remove o mod Merged_Mods) e recrie-as nesta execução a partir dos mods ativados."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Delete Merges"
-msgstr "Excluir fusões"
+msgstr "Excluir mesclagens"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15275,12 +15290,12 @@ msgstr "Iniciando o WitcherScriptMerger…"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Launch cancelled — re-enable the merges' source mods, then reopen this wizard."
-msgstr ""
+msgstr "Inicialização cancelada — reative os mods de origem das mesclagens e depois abra este assistente novamente."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton \"{0}\" não encontrado — verifique se ele está instalado na Steam."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15288,11 +15303,13 @@ msgid ""
 "WitcherScriptMerger is running.\n"
 "Merge your conflicts, then close it — this window closes by itself."
 msgstr ""
+"O WitcherScriptMerger está em execução.\n"
+"Mescle os conflitos e depois feche-o — esta janela fecha sozinha."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "WitcherScriptMerger closed."
-msgstr "WitcherScriptMerger fechado."
+msgstr "O WitcherScriptMerger foi fechado."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15302,7 +15319,7 @@ msgstr "Erro ao iniciar: {0}"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Restoring game files (rescuing merges)…"
-msgstr ""
+msgstr "Restaurando os arquivos do jogo (salvando as mesclagens)…"
 
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
@@ -16374,17 +16391,17 @@ msgstr ""
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Install SMAPI — {0}"
-msgstr ""
+msgstr "Instalar o SMAPI — {0}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Step 1: Download SMAPI"
-msgstr "Passo 1: Baixe o SMAPI"
+msgstr "Passo 1: Baixar o SMAPI"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Checking for the latest SMAPI release…"
-msgstr "Verificando a versão mais recente do SMAPI…"
+msgstr "Procurando a versão mais recente do SMAPI…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16392,6 +16409,8 @@ msgid ""
 "A terminal window will open to run the installer.\n"
 "Follow its prompts, then press a key to close it."
 msgstr ""
+"Uma janela de terminal será aberta para executar o instalador.\n"
+"Siga as instruções e depois pressione uma tecla para fechá-la."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16406,17 +16425,17 @@ msgstr "Próximo →"
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Fetching latest SMAPI release from GitHub…"
-msgstr "Obtendo a versão mais recente do SMAPI no GitHub…"
+msgstr "Obtendo a versão mais recente do SMAPI do GitHub…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Downloading SMAPI {0}…"
-msgstr "Baixando SMAPI {0}…"
+msgstr "Baixando o SMAPI {0}…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Downloaded SMAPI {0}: {1}"
-msgstr ""
+msgstr "SMAPI {0} baixado: {1}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16427,7 +16446,7 @@ msgid ""
 msgstr ""
 "O download falhou: {0}\n"
 "\n"
-"Use Procurar para selecionar um arquivo baixado manualmente."
+"Use \"Procurar…\" para selecionar um arquivo baixado manualmente."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16452,7 +16471,7 @@ msgstr "Concluído"
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Extracting SMAPI archive…"
-msgstr ""
+msgstr "Extraindo o arquivo do SMAPI…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16461,6 +16480,9 @@ msgid ""
 "\n"
 "Follow the on-screen prompts, then press a key to close the terminal and click Done here."
 msgstr ""
+"Iniciando o instalador do SMAPI em um terminal.\n"
+"\n"
+"Siga as instruções na tela, pressione uma tecla para fechar o terminal e clique aqui em \"Concluído\"."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16470,6 +16492,10 @@ msgid ""
 "If it completed successfully, SMAPI is now installed.\n"
 "Click Done to close."
 msgstr ""
+"O instalador do SMAPI terminou.\n"
+"\n"
+"Se tiver sido concluído com sucesso, o SMAPI já está instalado.\n"
+"Clique em \"Concluído\" para fechar."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"

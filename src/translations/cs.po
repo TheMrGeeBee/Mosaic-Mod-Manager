@@ -4483,7 +4483,7 @@ msgstr ""
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4493,7 +4493,7 @@ msgstr "✕ Zavřít"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 1: Download DynDOLOD"
-msgstr "Krok 1: Stáhněte si DynDOLOD"
+msgstr "Krok 1: Stažení DynDOLOD"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4502,14 +4502,14 @@ msgid ""
 "\n"
 "Download the archive manually (do NOT use the Mod Manager download button), then click Next."
 msgstr ""
-"Klikněte na tlačítko níže a otevřete stránku DynDOLOD na webu Nexus Mods.\n"
+"Kliknutím na tlačítko níže otevřete stránku DynDOLOD na Nexus Mods.\n"
 "\n"
-"Archiv si stáhněte ručně (NEPOUŽÍVEJTE tlačítko pro stažení v Mod Manageru) a poté klikněte na „Další“."
+"Stáhněte archiv ručně (NEPOUŽÍVEJTE tlačítko „Mod Manager Download“), pak klikněte na „Další“."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Open Download Page"
-msgstr "Otevřít stránku ke stažení"
+msgstr "Otevřít stránku stažení"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4519,32 +4519,32 @@ msgstr "Další →"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 1: Download {0}"
-msgstr "Krok 1: Stáhněte si soubor „{0}“"
+msgstr "Krok 1: Stažení {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Fetching latest release from GitHub…"
-msgstr "Načítání nejnovější verze z GitHubu…"
+msgstr "Načítání nejnovějšího vydání z GitHubu…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Downloading {0}…"
-msgstr "Stahování souboru „{0}“…"
+msgstr "Stahuje se {0}…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Extracting…"
-msgstr "Načítání…"
+msgstr "Rozbalování…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} not found after extraction."
-msgstr "{0} nebyl nalezen po extrakci."
+msgstr "Po rozbalení nebyl nalezen {0}."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Downloaded and extracted {0}."
-msgstr "Stáhnout a extrahovat {0}."
+msgstr "{0} byl stažen a rozbalen."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4554,7 +4554,7 @@ msgstr "Chyba: {0}"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 2: Locate the Archive"
-msgstr "Krok 2: Vyhledejte archiv"
+msgstr "Krok 2: Vyhledání archivu"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4564,12 +4564,12 @@ msgstr "Procházet…"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Try Again"
-msgstr "Zkus to znovu"
+msgstr "Zkusit znovu"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Found: {0}"
-msgstr "Zdroj: {0}"
+msgstr "Nalezeno: {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4578,9 +4578,9 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"Archiv DynDOLOD nebyl nalezen ve složce „Downloads“.\n"
-"Zkontrolujte, zda jste jej stáhli, a poté klikněte na „Zkusit znovu“,\n"
-"nebo použijte tlačítko „Procházet“ a vyberte jej ručně."
+"Archiv DynDOLOD nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste ho stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně tlačítkem „Procházet…“."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4590,22 +4590,22 @@ msgstr "Vyberte archiv DynDOLOD"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Selected: {0}"
-msgstr "Vybrané: {0}"
+msgstr "Vybráno: {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 3: Extract DynDOLOD"
-msgstr "Krok 3: Rozbalte soubor DynDOLOD"
+msgstr "Krok 3: Rozbalení DynDOLOD"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Archive not found."
-msgstr "Archiv nenalezen."
+msgstr "Archiv nebyl nalezen."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Extracting {0}…"
-msgstr "Extrakce {0}.."
+msgstr "Rozbaluje se {0}…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4613,18 +4613,18 @@ msgid ""
 "{0} not found after extraction.\n"
 "Check that the archive contains {0}."
 msgstr ""
-"{0} nebyl nalezen po extrakci.\n"
-"Zkontrolujte, zda archiv obsahuje {0}."
+"Po rozbalení nebyl nalezen {0}.\n"
+"Zkontrolujte, že archiv obsahuje {0}."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Extracted {0} file(s)."
-msgstr "Extrahovaný soubor (soubory) {0}."
+msgstr "Rozbalené soubory: {0}."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 4: Deploy Modlist"
-msgstr "Krok 4: Nasazení seznamu modulů"
+msgstr "Krok 4: Nasazení seznamu modů"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4634,6 +4634,10 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
+"Před nasazením smažte výstup z předchozího spuštění\n"
+"{0} (mod „{1}“ ve vašem seznamu modů).\n"
+"\n"
+"Pak klikněte na „Nasazení“."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4648,12 +4652,12 @@ msgstr "Nasazení"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploy is unavailable here."
-msgstr "Funkce „Deploy“ zde není k dispozici."
+msgstr "Nasazení zde není k dispozici."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploying…"
-msgstr "Probíhá nasazení…"
+msgstr "Nasazování…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4663,12 +4667,12 @@ msgstr "Nasazení dokončeno."
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "Nasazení selhalo — viz protokol."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "Nasazení se nepodařilo spustit — viz protokol."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4677,17 +4681,17 @@ msgid ""
 "Please restart the wizard and install {1} first."
 msgstr ""
 "{0} nebyl nalezen.\n"
-"Spusťte prosím průvodce znovu a nejprve nainstalujte soubor {1}."
+"Spusťte průvodce znovu a nejdřív nainstalujte {1}."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 5: Choose Proton Version"
-msgstr "Krok 5: Vyberte Proton verzi"
+msgstr "Krok 5: Výběr verze Protonu"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 6: Run {0}"
-msgstr "Krok 6: Spusťte příkaz „{0}“"
+msgstr "Krok 6: Spuštění {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4697,22 +4701,22 @@ msgstr "Hotovo"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} was not found."
-msgstr "{0} nebylo nalezeno."
+msgstr "{0} nebyl nalezen."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Launching {0}…"
-msgstr "Spouštím stránku {0}…"
+msgstr "Spouští se {0}…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Game path not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4730,11 +4734,13 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Searching Downloads folder…"
-msgstr "Prohledávám složku „Downloads“…"
+msgstr "Prohledává se složka Stažené…"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -14225,7 +14231,7 @@ msgstr "Prefix se nepodařilo smazat: {0}"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair PAK files — {0}"
-msgstr ""
+msgstr "Oprava souborů PAK — {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14235,17 +14241,17 @@ msgstr "✕ Zavřít"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Game path is not set or invalid."
-msgstr "Cesta ke hře není nastavena nebo je neplatná."
+msgstr "Cesta ke hře není nastavená nebo je neplatná."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "If the game won't load (black screen) after removing mods, the PAK archives may still have invalidated entries. This restores the original PAK data from the failsafe manifest in the game root."
-msgstr "Pokud se hra po odstranění modů nenačte (černá obrazovka), je možné, že archivy PAK stále obsahují neplatné položky. Tímto způsobem se obnoví původní data PAK z nouzového manifestu v kořenovém adresáři hry."
+msgstr "Pokud se hra po odebrání modů nenačte (černá obrazovka), mohou archivy PAK stále obsahovat zneplatněné záznamy. Tato akce obnoví původní data PAK ze záložního manifestu v kořeni hry."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Game root: {0}"
-msgstr "Kořenový adresář hry: {0}"
+msgstr "Kořen hry: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14254,36 +14260,39 @@ msgid ""
 "\n"
 "If the game is still broken, verify the game files via Steam."
 msgstr ""
+"V kořeni hry nebyl nalezen žádný manifest pro obnovení ({0}). Není co opravovat — buď nebyly nasazeny žádné mody upravující PAK, nebo už manifest spotřebovalo čisté obnovení.\n"
+"\n"
+"Pokud je hra stále rozbitá, ověřte soubory hry přes Steam."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} PAK file"
-msgstr "{0} soubor PAK"
+msgstr "soubory PAK: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} PAK files"
-msgstr "{0} Soubory PAK"
+msgstr "soubory PAK: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} invalidated entry"
-msgstr "{0} neplatný záznam"
+msgstr "zneplatněné záznamy: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} invalidated entries"
-msgstr "{0} neplatné záznamy"
+msgstr "zneplatněné záznamy: {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Found a restore manifest covering {0} and {1}."
-msgstr "Našel jsem manifest pro obnovení, který zahrnuje stránky {0} a {1}."
+msgstr "Nalezen manifest pro obnovení ({0}; {1})."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair PAK files"
-msgstr "Oprava souborů PAK"
+msgstr "Opravit soubory PAK"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14293,22 +14302,22 @@ msgstr "Protokol:"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repairing PAK files from game-root manifest …"
-msgstr "Oprava souborů PAK z manifestu Gameroot.."
+msgstr "Opravují se soubory PAK podle manifestu v kořeni hry…"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair complete — restored {0} entry to vanilla."
-msgstr ""
+msgstr "Oprava dokončena — záznamy obnovené do původního stavu: {0}."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair complete — restored {0} entries to vanilla."
-msgstr ""
+msgstr "Oprava dokončena — záznamy obnovené do původního stavu: {0}."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Nothing to repair — the PAK entries are already vanilla (or no manifest was found)."
-msgstr ""
+msgstr "Není co opravovat — záznamy PAK už jsou v původním stavu (nebo nebyl nalezen žádný manifest)."
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14318,7 +14327,7 @@ msgstr "Chyba: {0}"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install ReShade — {0}"
-msgstr ""
+msgstr "Instalace ReShade — {0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14328,32 +14337,32 @@ msgstr "✕ Zavřít"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Step 1: Rendering API & Architecture"
-msgstr "Krok 1: API pro vykreslování a architektura"
+msgstr "Krok 1: Vykreslovací API a architektura"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Choose the graphics API this game uses and its executable architecture. If you're not sure, dxgi.dll / 64-bit works for most modern games."
-msgstr "Vyberte grafické rozhraní (API), které tato hra používá, a architekturu jejího spustitelného souboru. Pokud si nejste jisti, pro většinu moderních her je vhodná volba „dxgi.dll / 64-bit“."
+msgstr "Zvolte grafické API, které hra používá, a architekturu jejího spustitelného souboru. Pokud si nejste jistí, u většiny moderních her funguje dxgi.dll / 64bitová."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Rendering API (DLL)"
-msgstr "API pro vykreslování (DLL)"
+msgstr "Vykreslovací API (DLL)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Executable architecture"
-msgstr "Architektura spustitelných souborů"
+msgstr "Architektura spustitelného souboru"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "64-bit"
-msgstr "64- bit"
+msgstr "64bitová"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "32-bit"
-msgstr "32bitový"
+msgstr "32bitová"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14368,17 +14377,17 @@ msgstr "Krok 2: Výběr balíčků shaderů"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "The official ReShade shaders are always included. Select any additional packs to download:"
-msgstr "Oficiální shadery ReShade jsou vždy součástí balíčku. Vyberte si libovolné další balíčky ke stažení:"
+msgstr "Oficiální shadery ReShade jsou vždy zahrnuty. Vyberte další balíčky ke stažení:"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install from a preset (optional)"
-msgstr "Instalace z předvolby (volitelné)"
+msgstr "Instalovat podle předvolby (volitelné)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Pick a ReShade preset (.ini) to install only the effects it uses. All packs are downloaded then trimmed to the preset."
-msgstr "Vyberte předvolbu ReShade (.ini), abyste nainstalovali pouze efekty, které tato předvolba používá. Všechny balíčky se nejprve stáhnou a poté se oříznou podle dané předvolby."
+msgstr "Vyberte předvolbu ReShade (.ini) a nainstalují se jen efekty, které používá. Stáhnou se všechny balíčky a pak se zúží podle předvolby."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14403,17 +14412,17 @@ msgstr "← Zpět"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Select a ReShade preset (.ini)"
-msgstr "Vyberte reShade preset (.ini)"
+msgstr "Vyberte předvolbu ReShade (.ini)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "{0} (no effects found — using pack selection)"
-msgstr ""
+msgstr "{0} (nenalezeny žádné efekty — použije se výběr balíčků)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "A preset is loaded — all packs will be downloaded and trimmed to it, so individual selection is disabled."
-msgstr ""
+msgstr "Je načtena předvolba — stáhnou se všechny balíčky a zúží se podle ní, proto je jednotlivý výběr vypnutý."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14423,42 +14432,42 @@ msgstr "Krok 3: Stažení ReShade"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Fetching latest ReShade version…"
-msgstr "Načítání nejnovější verze ReShade…"
+msgstr "Načítá se nejnovější verze ReShade…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Downloading ReShade and shaders…"
-msgstr "Stahování ReShade a shaderů.."
+msgstr "Stahuje se ReShade a shadery…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Downloaded ReShade and shaders successfully."
-msgstr "ReShade stahoval úspěšně."
+msgstr "ReShade a shadery byly úspěšně staženy."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Trimming shaders to preset…"
-msgstr "Svítidla na přípravu.."
+msgstr "Shadery se zužují podle předvolby…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Installed {0} of {1} preset effects."
-msgstr "Nainstaloval {0} přednastavených efektů {1}."
+msgstr "Nainstalováno {0} z {1} efektů předvolby."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Missing (not in any pack): {0}"
-msgstr ""
+msgstr "Chybí (není v žádném balíčku): {0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Skipped (renamed/removed upstream): {0}"
-msgstr "Přeskočil (přejmenován / odstraněn proti proudu): {0}"
+msgstr "Přeskočeno (u autora přejmenováno/odebráno): {0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Trimmed shaders to {0} preset effect(s)."
-msgstr "Zmenšené stínidla na {0} přednastavený efekt (y)."
+msgstr "Shadery zúženy podle předvolby (efekty: {0})."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14468,7 +14477,7 @@ msgid ""
 "\n"
 "Check your internet connection and try again."
 msgstr ""
-"Stáhnout selhalo:\n"
+"Stažení selhalo:\n"
 "{0}\n"
 "\n"
 "Zkontrolujte připojení k internetu a zkuste to znovu."
@@ -14481,7 +14490,7 @@ msgstr "Zkusit znovu ↺"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Step 4: Install d3dcompiler_47"
-msgstr "Krok 4: Nainstalujte d3dcompiler_47"
+msgstr "Krok 4: Instalace d3dcompiler_47"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14491,7 +14500,7 @@ msgstr "Přeskočit"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install d3dcompiler_47"
-msgstr "Nainstalujte d3dcompiler_47"
+msgstr "Nainstalovat d3dcompiler_47"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14499,13 +14508,13 @@ msgid ""
 "d3dcompiler_47 is already installed in this prefix.\n"
 "You can skip this step."
 msgstr ""
-"d3dcompiler_47 je v tomto prefixu již nainstalován.\n"
+"d3dcompiler_47 už je v tomto prefixu nainstalován.\n"
 "Tento krok můžete přeskočit."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "No Proton prefix or Steam ID is configured for this game — d3dcompiler_47 cannot be installed automatically. Install it manually via winecfg before running the game with ReShade."
-msgstr ""
+msgstr "Pro tuto hru není nastaven prefix Protonu ani Steam ID — d3dcompiler_47 nelze nainstalovat automaticky. Před spuštěním hry s ReShade ho nainstalujte ručně přes winecfg."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14514,14 +14523,14 @@ msgid ""
 "\n"
 "This may take up to a minute."
 msgstr ""
-"d3dcompiler_47 bude nainstalován do předpony Proton pro tuto hru (prostřednictvím protontricks, pokud jsou k dispozici, jinak prostřednictvím balíčku winetricks).\n"
+"d3dcompiler_47 se nainstaluje do prefixu Protonu této hry (přes protontricks, pokud je k dispozici, jinak přes přibalený winetricks).\n"
 "\n"
-"To může trvat až jednu minutu."
+"Může to trvat až minutu."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Installing…"
-msgstr "Instalace probíhá…"
+msgstr "Instalace…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14534,13 +14543,13 @@ msgid ""
 "d3dcompiler_47 installed successfully.\n"
 "Click Next to continue."
 msgstr ""
-"d3dkompiler _ 47 nainstalován úspěšně.\n"
-"Klikněte na Další pokračovat."
+"d3dcompiler_47 byl úspěšně nainstalován.\n"
+"Pokračujte kliknutím na „Další“."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install failed — you can Skip and install it manually."
-msgstr ""
+msgstr "Instalace selhala — tento krok můžete přeskočit a nainstalovat ho ručně."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14550,32 +14559,32 @@ msgstr "Zkusit znovu"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Step 5: Install ReShade"
-msgstr "Krok 5: Nainstalujte ReShade"
+msgstr "Krok 5: Instalace ReShade"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install destination"
-msgstr "Cílová instalace"
+msgstr "Cíl instalace"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Game folder"
-msgstr "Složka s hrou"
+msgstr "Složka hry"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Root_Folder (staging)"
-msgstr "Root _ Složka (staging)"
+msgstr "Root_Folder (staging)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "As a managed mod (root-flagged)"
-msgstr "Jako řízená mod (root- označená)"
+msgstr "Jako spravovaný mod (označený jako root)"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Mod name"
-msgstr "Název modifikace"
+msgstr "Název modu"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14594,11 +14603,13 @@ msgid ""
 "and the Wine DLL override  {1}=native,builtin\n"
 "will be written to the Proton prefix."
 msgstr ""
+"ReShade se nainstaluje jako  {0}\n"
+"a do prefixu Protonu se zapíše přepsání DLL ve Wine  {1}=native,builtin."
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "{0} - ReShade"
-msgstr "{0} - Shade"
+msgstr "{0} - ReShade"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -15108,12 +15119,12 @@ msgstr "Chyba: {0}"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Run Script Merger — {0}"
-msgstr ""
+msgstr "Spuštění Script Merger — {0}"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 1: Deploy Modlist"
-msgstr "Krok 1: Nasazení Modlistu"
+msgstr "Krok 1: Nasazení seznamu modů"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15123,7 +15134,7 @@ msgstr "Přeskočit"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 2: Download Script Merger"
-msgstr "Krok 2: Stáhnout sloučení skriptů"
+msgstr "Krok 2: Stažení Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15133,35 +15144,35 @@ msgid ""
 "\n"
 "Once downloaded, click Next."
 msgstr ""
-"Kliknutím na tlačítko níže otevřete stránku pro stahování skriptu Sloučení\n"
-"na Nexus Mods, pak stáhnout archiv.\n"
+"Kliknutím na tlačítko níže otevřete stránku stažení Script Mergeru\n"
+"na Nexus Mods a stáhněte archiv.\n"
 "\n"
-"Po stažení klepněte na tlačítko Další."
+"Po stažení klikněte na „Další“."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 3: Locate the Archive"
-msgstr "Krok 3: Najít archiv"
+msgstr "Krok 3: Vyhledání archivu"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 4: Extract Script Merger"
-msgstr "Krok 4: Extract Script Merger"
+msgstr "Krok 4: Rozbalení Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 6: Install .NET 8"
-msgstr "Krok 6: Nainstalujte .NET 8"
+msgstr "Krok 6: Instalace .NET 8"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 7: Run Script Merger"
-msgstr "Krok 7: Spustit sloučení skriptů"
+msgstr "Krok 7: Spuštění Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Select the Script Merger archive"
-msgstr "Vybrat archiv Skript Merger"
+msgstr "Vyberte archiv Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15170,14 +15181,14 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"Skript Archiv sloučení nenalezen ve stažení.\n"
-"Ujistěte se, že jste si to stáhli, pak stiskněte tlačítko Zkuste to znovu,\n"
-"nebo použít Procházet pro výběr ručně."
+"Archiv Script Merger nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste ho stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně tlačítkem „Procházet…“."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 5: Choose Proton Version"
-msgstr "Krok 5: Vyberte Proton verzi"
+msgstr "Krok 5: Výběr verze Protonu"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15186,17 +15197,17 @@ msgid ""
 "Please restart the wizard and install Script Merger first."
 msgstr ""
 "{0} nebyl nalezen.\n"
-"Restartujte prosím průvodce a nejprve nainstalujte Script Merger."
+"Spusťte průvodce znovu a nejdřív nainstalujte Script Merger."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Checking .NET 8…"
-msgstr "Kontrola .NET 8…"
+msgstr "Kontroluje se .NET 8…"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Script Merger Update Available"
-msgstr ""
+msgstr "K dispozici je aktualizace Script Mergeru"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15205,41 +15216,44 @@ msgid ""
 "\n"
 "Update now, or keep the currently installed copy?"
 msgstr ""
+"Na Nexusu je k dispozici novější Script Merger a není potvrzeno, že tato instalace je právě ta verze (nebo vznikla dřív, než Mosaic začal sledovat, ze kterého souboru pochází).\n"
+"\n"
+"Aktualizovat teď, nebo ponechat aktuálně nainstalovanou kopii?"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Keep Current"
-msgstr ""
+msgstr "Ponechat současnou"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Update Now"
-msgstr ""
+msgstr "Aktualizovat teď"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Preparing Script Merger's Wine prefix…"
-msgstr "Příprava Script Merger 's Wine prefix.."
+msgstr "Připravuje se prefix Wine pro Script Merger…"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu, a otevřete tohoto průvodce znovu."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 already installed — skipping."
-msgstr ""
+msgstr ".NET 8 už je nainstalován — přeskakuje se."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 install failed (see log)."
-msgstr ".NET 8 instalace selhala (viz záznam)."
+msgstr "Instalace .NET 8 selhala (viz protokol)."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 ready."
-msgstr ".NET 8 připraven."
+msgstr ".NET 8 je připraven."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15249,7 +15263,7 @@ msgstr "Chyba: {0}"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Existing Merges Use Missing Mods"
-msgstr "Stávající sloučení využívají chybějící mody"
+msgstr "Stávající sloučení používají chybějící mody"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15262,35 +15276,33 @@ msgid ""
 "\n"
 "Cancel and re-enable the listed mods to keep the merges, or delete the existing merges (removes the Merged_Mods mod) and re-create them in this run from the mods that are enabled."
 msgstr ""
-"{0}\n"
-"\n"
-"Stávající sloučení využívají mody, které nejsou v současné době nasazeny (jsou deaktivovány nebo odstraněny):\n"
+"Stávající sloučení, která používají mody, jež teď nejsou nasazené (vypnuté nebo odebrané): {0}\n"
 "\n"
 "{1}\n"
 "\n"
-"Skript Merger nemůže v tomto stavu bezpečně běžet.\n"
+"Script Merger v tomto stavu nemůže bezpečně běžet.\n"
 "\n"
-"Zrušte operaci a znovu povolte uvedené mody, chcete-li sloučení zachovat, nebo stávající sloučení odstraňte (tím se odstraní mod Merged_Mods) a v tomto běhu je znovu vytvořte z povolených modů."
+"Zrušte to a znovu zapněte uvedené mody, pokud chcete sloučení zachovat, nebo stávající sloučení smažte (odebere se mod Merged_Mods) a vytvořte je v tomto běhu znovu ze zapnutých modů."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Delete Merges"
-msgstr "Odstranit sloučení"
+msgstr "Smazat sloučení"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Launching WitcherScriptMerger…"
-msgstr "Spouštím WitcherScriptMerger…"
+msgstr "Spouští se WitcherScriptMerger…"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Launch cancelled — re-enable the merges' source mods, then reopen this wizard."
-msgstr ""
+msgstr "Spuštění zrušeno — znovu zapněte zdrojové mody sloučení a pak otevřete tohoto průvodce znovu."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15298,11 +15310,13 @@ msgid ""
 "WitcherScriptMerger is running.\n"
 "Merge your conflicts, then close it — this window closes by itself."
 msgstr ""
+"WitcherScriptMerger běží.\n"
+"Slučte konflikty a pak ho zavřete — toto okno se zavře samo."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "WitcherScriptMerger closed."
-msgstr "WitcherScript Merger je zavřený."
+msgstr "WitcherScriptMerger byl zavřen."
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15312,7 +15326,7 @@ msgstr "Chyba spuštění: {0}"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Restoring game files (rescuing merges)…"
-msgstr ""
+msgstr "Obnovují se soubory hry (zachraňují se sloučení)…"
 
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
@@ -16387,7 +16401,7 @@ msgstr ""
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Install SMAPI — {0}"
-msgstr ""
+msgstr "Instalace SMAPI — {0}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16397,7 +16411,7 @@ msgstr "Krok 1: Stažení SMAPI"
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Checking for the latest SMAPI release…"
-msgstr "Zjišťuji, zda je k dispozici nejnovější verze SMAPI…"
+msgstr "Hledá se nejnovější vydání SMAPI…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16405,6 +16419,8 @@ msgid ""
 "A terminal window will open to run the installer.\n"
 "Follow its prompts, then press a key to close it."
 msgstr ""
+"Otevře se okno terminálu s instalátorem.\n"
+"Postupujte podle jeho pokynů a pak ho zavřete stisknutím klávesy."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16419,17 +16435,17 @@ msgstr "Další →"
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Fetching latest SMAPI release from GitHub…"
-msgstr "Získávám nejnovější SMAPI vydání z GitHub.."
+msgstr "Načítá se nejnovější vydání SMAPI z GitHubu…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Downloading SMAPI {0}…"
-msgstr "Stahuji SMAPI {0}.."
+msgstr "Stahuje se SMAPI {0}…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Downloaded SMAPI {0}: {1}"
-msgstr ""
+msgstr "SMAPI {0} staženo: {1}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16438,24 +16454,24 @@ msgid ""
 "\n"
 "Use Browse to select a manually downloaded archive."
 msgstr ""
-"Stahování selhalo: {0}\n"
+"Stažení selhalo: {0}\n"
 "\n"
-"Pomocí Procházení vyberte ručně stažený archiv."
+"Tlačítkem „Procházet…“ vyberte ručně stažený archiv."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Select the SMAPI archive"
-msgstr "Vybrat archiv SMAPI"
+msgstr "Vyberte archiv SMAPI"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Selected: {0}"
-msgstr "Vybrané: {0}"
+msgstr "Vybráno: {0}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Step 2: Install SMAPI"
-msgstr "Krok 2: Nainstalujte SMAPI"
+msgstr "Krok 2: Instalace SMAPI"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16465,7 +16481,7 @@ msgstr "Hotovo"
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Extracting SMAPI archive…"
-msgstr ""
+msgstr "Rozbaluje se archiv SMAPI…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16474,6 +16490,9 @@ msgid ""
 "\n"
 "Follow the on-screen prompts, then press a key to close the terminal and click Done here."
 msgstr ""
+"Instalátor SMAPI se spouští v terminálu.\n"
+"\n"
+"Postupujte podle pokynů na obrazovce, pak stisknutím klávesy zavřete terminál a zde klikněte na „Hotovo“."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16483,6 +16502,10 @@ msgid ""
 "If it completed successfully, SMAPI is now installed.\n"
 "Click Done to close."
 msgstr ""
+"Instalátor SMAPI skončil.\n"
+"\n"
+"Pokud proběhl úspěšně, SMAPI je nyní nainstalováno.\n"
+"Zavřete kliknutím na „Hotovo“."
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"

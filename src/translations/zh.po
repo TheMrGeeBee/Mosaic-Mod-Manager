@@ -4483,7 +4483,7 @@ msgstr ""
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4493,7 +4493,7 @@ msgstr "✕ 关闭"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 1: Download DynDOLOD"
-msgstr "步骤 1：下载 DynDOLOD"
+msgstr "第 1 步：下载 DynDOLOD"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4502,9 +4502,9 @@ msgid ""
 "\n"
 "Download the archive manually (do NOT use the Mod Manager download button), then click Next."
 msgstr ""
-"点击下方的按钮，在 Nexus Mods 上打开 DynDOLOD 页面。\n"
+"点击下方按钮，在 Nexus Mods 上打开 DynDOLOD 的页面。\n"
 "\n"
-"手动下载压缩包（请勿使用 Mod Manager 中的下载按钮），然后点击“下一步”。"
+"请手动下载压缩包（不要使用“Mod Manager Download”按钮），然后点击“下一步”。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4514,17 +4514,17 @@ msgstr "打开下载页面"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 1: Download {0}"
-msgstr "步骤 1：下载 {0}"
+msgstr "第 1 步：下载 {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Fetching latest release from GitHub…"
-msgstr "正在从 GitHub 获取最新版本……"
+msgstr "正在从 GitHub 获取最新版本…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4534,32 +4534,32 @@ msgstr "正在下载 {0}…"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Extracting…"
-msgstr "正在提取……"
+msgstr "正在解压…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} not found after extraction."
-msgstr "{0}在取出后未发现."
+msgstr "解压后未找到 {0}。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Downloaded and extracted {0}."
-msgstr "已下载并提取出{0}."
+msgstr "已下载并解压 {0}。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 2: Locate the Archive"
-msgstr "步骤 2：找到存档"
+msgstr "第 2 步：找到压缩包"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Browse…"
-msgstr "浏览……"
+msgstr "浏览…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4569,7 +4569,7 @@ msgstr "重试"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Found: {0}"
-msgstr "来源：{0}"
+msgstr "已找到：{0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4578,19 +4578,19 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"在“下载”文件夹中未找到 DynDOLOD 压缩包。\n"
-"请确认您已下载该文件，然后点击“重试”，\n"
-"或使用“浏览”手动选择该文件。"
+"在下载文件夹中未找到 DynDOLOD 的压缩包。\n"
+"请确认已下载，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Select the DynDOLOD archive"
-msgstr "选择 DynDOLOD 归档"
+msgstr "选择 DynDOLOD 的压缩包"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Selected: {0}"
-msgstr "已选中：{0}"
+msgstr "已选择：{0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4600,12 +4600,12 @@ msgstr "第 3 步：解压 DynDOLOD"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Archive not found."
-msgstr "未找到归档 ."
+msgstr "未找到压缩包。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Extracting {0}…"
-msgstr "正在提取 {0}.."
+msgstr "正在解压 {0}…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4613,13 +4613,13 @@ msgid ""
 "{0} not found after extraction.\n"
 "Check that the archive contains {0}."
 msgstr ""
-"{0}在取出后未发现.\n"
-"请检查access-date=中的日期值 (帮助) 档案中包含{0}."
+"解压后未找到 {0}。\n"
+"请检查压缩包中是否包含 {0}。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Extracted {0} file(s)."
-msgstr "已提取出 {0} 文件 ."
+msgstr "已解压 {0} 个文件。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4634,6 +4634,10 @@ msgid ""
 "\n"
 "Once you have done this, click Deploy."
 msgstr ""
+"部署前，请删除之前运行\n"
+"{0} 生成的输出（模组列表中的“{1}”模组）。\n"
+"\n"
+"完成后，点击“部署”。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4648,12 +4652,12 @@ msgstr "部署"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploy is unavailable here."
-msgstr "此处无法进行部署。"
+msgstr "此处无法部署。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploying…"
-msgstr "正在部署……"
+msgstr "正在部署…"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4663,12 +4667,12 @@ msgstr "部署完成。"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Deploy failed — see log."
-msgstr ""
+msgstr "部署失败——请查看日志。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Could not start deploy — see log."
-msgstr ""
+msgstr "无法开始部署——请查看日志。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4676,18 +4680,18 @@ msgid ""
 "{0} was not found.\n"
 "Please restart the wizard and install {1} first."
 msgstr ""
-"{0} 未找到。\n"
-"请重新启动向导，并先安装{1}。"
+"未找到 {0}。\n"
+"请重新启动向导，并先安装 {1}。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 5: Choose Proton Version"
-msgstr "第5步: 选择质子版本"
+msgstr "第 5 步：选择 Proton 版本"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Step 6: Run {0}"
-msgstr "第 6 步：运行{0}"
+msgstr "第 6 步：运行 {0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4697,7 +4701,7 @@ msgstr "完成"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} was not found."
-msgstr "{0} 未找到。"
+msgstr "未找到 {0}。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4707,22 +4711,22 @@ msgstr "正在启动 {0}…"
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Game path not configured."
-msgstr "未配置游戏路径 ."
+msgstr "未配置游戏路径。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "{0} finished."
-msgstr "{0}完成了."
+msgstr "{0} 已结束。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -4730,11 +4734,13 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
 msgid "Searching Downloads folder…"
-msgstr "正在搜索“下载”文件夹……"
+msgstr "正在搜索下载文件夹…"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -14225,7 +14231,7 @@ msgstr "无法删除前缀：{0}"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair PAK files — {0}"
-msgstr ""
+msgstr "修复 PAK 文件 — {0}"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14235,12 +14241,12 @@ msgstr "✕ 关闭"
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Game path is not set or invalid."
-msgstr "未设置游戏路径或路径无效。"
+msgstr "游戏路径未设置或无效。"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "If the game won't load (black screen) after removing mods, the PAK archives may still have invalidated entries. This restores the original PAK data from the failsafe manifest in the game root."
-msgstr "如果卸载模组后游戏仍无法加载（黑屏），可能是 PAK 压缩包中仍存在无效条目。此操作将从游戏根目录中的“安全模式清单”中恢复原始 PAK 数据。"
+msgstr "如果移除模组后游戏无法加载（黑屏），PAK 压缩包中可能仍有被作废的条目。此操作会根据游戏根目录中的安全清单恢复原始 PAK 数据。"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14254,31 +14260,34 @@ msgid ""
 "\n"
 "If the game is still broken, verify the game files via Steam."
 msgstr ""
+"游戏根目录中未找到恢复清单（{0}）。没有需要修复的内容——要么没有部署修改 PAK 的模组，要么清单已被一次干净的恢复用掉。\n"
+"\n"
+"如果游戏仍然损坏，请通过 Steam 验证游戏文件。"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} PAK file"
-msgstr "{0} PAK文件"
+msgstr "{0} 个 PAK 文件"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} PAK files"
-msgstr "{0} PAK 文件"
+msgstr "{0} 个 PAK 文件"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} invalidated entry"
-msgstr "{0} 无效条目"
+msgstr "{0} 个被作废的条目"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "{0} invalidated entries"
-msgstr "{0} 无效条目"
+msgstr "{0} 个被作废的条目"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Found a restore manifest covering {0} and {1}."
-msgstr "发现了一份涵盖 {0} 和 {1} 的恢复清单。"
+msgstr "找到了涵盖 {0}、{1}的恢复清单。"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
@@ -14293,32 +14302,32 @@ msgstr "日志："
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repairing PAK files from game-root manifest …"
-msgstr "从游戏底盘上修复 PAK 文件.."
+msgstr "正在根据游戏根目录中的清单修复 PAK 文件…"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair complete — restored {0} entry to vanilla."
-msgstr ""
+msgstr "修复完成——已将 {0} 个条目恢复为原版。"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Repair complete — restored {0} entries to vanilla."
-msgstr ""
+msgstr "修复完成——已将 {0} 个条目恢复为原版。"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Nothing to repair — the PAK entries are already vanilla (or no manifest was found)."
-msgstr ""
+msgstr "没有需要修复的内容——PAK 条目已是原版（或未找到清单）。"
 
 #: wizards_qt/re_pak_restore_view.py
 msgctxt "RePakRestoreView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install ReShade — {0}"
-msgstr ""
+msgstr "安装 ReShade — {0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14328,12 +14337,12 @@ msgstr "✕ 关闭"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Step 1: Rendering API & Architecture"
-msgstr "步骤 1：渲染 API 与架构"
+msgstr "第 1 步：渲染 API 与架构"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Choose the graphics API this game uses and its executable architecture. If you're not sure, dxgi.dll / 64-bit works for most modern games."
-msgstr "请选择该游戏使用的图形 API 及其可执行文件架构。如果不确定，大多数现代游戏都适用 dxgi.dll / 64 位。"
+msgstr "请选择此游戏使用的图形 API 及其可执行文件的架构。如果不确定，大多数现代游戏都适用 dxgi.dll / 64 位。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14343,42 +14352,42 @@ msgstr "渲染 API（DLL）"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Executable architecture"
-msgstr "可执行架构"
+msgstr "可执行文件架构"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "64-bit"
-msgstr "64 位数"
+msgstr "64 位"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "32-bit"
-msgstr "32 位数"
+msgstr "32 位"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Step 2: Select Shader Packs"
-msgstr "步骤 2：选择着色器包"
+msgstr "第 2 步：选择着色器包"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "The official ReShade shaders are always included. Select any additional packs to download:"
-msgstr "ReShade 的官方着色器始终包含在内。请选择要下载的任何其他包："
+msgstr "ReShade 官方着色器始终包含在内。请选择要下载的其他着色器包："
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install from a preset (optional)"
-msgstr "从预设中安装（可选）"
+msgstr "根据预设安装（可选）"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Pick a ReShade preset (.ini) to install only the effects it uses. All packs are downloaded then trimmed to the preset."
-msgstr "选择一个 ReShade 预设（.ini）文件，仅安装该预设所使用的特效。所有资源包都会先下载，然后根据预设进行筛选。"
+msgstr "选择一个 ReShade 预设（.ini），只安装其中用到的效果。会先下载所有着色器包，再按预设精简。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14393,7 +14402,7 @@ msgstr "清除"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Browse…"
-msgstr "浏览……"
+msgstr "浏览…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14403,17 +14412,17 @@ msgstr "← 返回"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Select a ReShade preset (.ini)"
-msgstr "选择一个 ReShade 预设 (.ini)"
+msgstr "选择 ReShade 预设（.ini）"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "{0} (no effects found — using pack selection)"
-msgstr ""
+msgstr "{0}（未找到效果——使用着色器包选择）"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "A preset is loaded — all packs will be downloaded and trimmed to it, so individual selection is disabled."
-msgstr ""
+msgstr "已加载预设——将下载所有着色器包并按预设精简，因此无法单独选择。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14423,42 +14432,42 @@ msgstr "第 3 步：下载 ReShade"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Fetching latest ReShade version…"
-msgstr "正在获取最新版本的 ReShade……"
+msgstr "正在获取最新版本的 ReShade…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Downloading ReShade and shaders…"
-msgstr "正在下载 ReShade 和阴影.."
+msgstr "正在下载 ReShade 和着色器…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Downloaded ReShade and shaders successfully."
-msgstr "已成功下载了 ReShade 和阴影 ."
+msgstr "已成功下载 ReShade 和着色器。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Trimming shaders to preset…"
-msgstr "正在调整阴影以预设.."
+msgstr "正在按预设精简着色器…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Installed {0} of {1} preset effects."
-msgstr "安装了{1}预设效果的{0}."
+msgstr "已安装预设中 {1} 个效果里的 {0} 个。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Missing (not in any pack): {0}"
-msgstr ""
+msgstr "缺失（不在任何着色器包中）：{0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Skipped (renamed/removed upstream): {0}"
-msgstr "跳过( 改名/ 上移): {0}"
+msgstr "已跳过（上游已重命名/移除）：{0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Trimmed shaders to {0} preset effect(s)."
-msgstr "{0}预设效果的三角荫道."
+msgstr "已将着色器精简为 {0} 个预设效果。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14468,10 +14477,10 @@ msgid ""
 "\n"
 "Check your internet connection and try again."
 msgstr ""
-"下载失败 :\n"
-"第{0}号\n"
+"下载失败：\n"
+"{0}\n"
 "\n"
-"检查一下你的网络连接 再试一次."
+"请检查网络连接后重试。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14499,13 +14508,13 @@ msgid ""
 "d3dcompiler_47 is already installed in this prefix.\n"
 "You can skip this step."
 msgstr ""
-"d3dcompiler_47 已安装在此前缀下。\n"
-"您可以跳过此步骤。"
+"d3dcompiler_47 已安装在此前缀中。\n"
+"你可以跳过此步骤。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "No Proton prefix or Steam ID is configured for this game — d3dcompiler_47 cannot be installed automatically. Install it manually via winecfg before running the game with ReShade."
-msgstr ""
+msgstr "此游戏未配置 Proton 前缀或 Steam ID——无法自动安装 d3dcompiler_47。请在使用 ReShade 运行游戏前通过 winecfg 手动安装。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14514,19 +14523,19 @@ msgid ""
 "\n"
 "This may take up to a minute."
 msgstr ""
-"d3dcompiler_47 将安装到该游戏的 Proton 前缀目录中（如果可用，则通过 protontricks 安装；否则使用捆绑的 winetricks）。\n"
+"d3dcompiler_47 将安装到此游戏的 Proton 前缀中（有 protontricks 时使用它，否则使用自带的 winetricks）。\n"
 "\n"
-"此过程可能需要长达一分钟。"
+"最多可能需要一分钟。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Installing…"
-msgstr "正在安装……"
+msgstr "正在安装…"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install error: {0}"
-msgstr "安装错误: {0}"
+msgstr "安装错误：{0}"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14534,13 +14543,13 @@ msgid ""
 "d3dcompiler_47 installed successfully.\n"
 "Click Next to continue."
 msgstr ""
-"d3d编译器 47成功安装.\n"
-"点击下一个继续 ."
+"d3dcompiler_47 安装成功。\n"
+"点击“下一步”继续。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install failed — you can Skip and install it manually."
-msgstr ""
+msgstr "安装失败——你可以点击“跳过”，然后手动安装。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14555,7 +14564,7 @@ msgstr "第 5 步：安装 ReShade"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Install destination"
-msgstr "安装目标位置"
+msgstr "安装位置"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14565,12 +14574,12 @@ msgstr "游戏文件夹"
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Root_Folder (staging)"
-msgstr "Root folder (竖起)"
+msgstr "Root_Folder（暂存）"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "As a managed mod (root-flagged)"
-msgstr "作为管理模式( root- fllag)"
+msgstr "作为受管理的模组（标记为 root）"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
@@ -14594,16 +14603,19 @@ msgid ""
 "and the Wine DLL override  {1}=native,builtin\n"
 "will be written to the Proton prefix."
 msgstr ""
+"ReShade 将安装为  {0}\n"
+"并将 Wine DLL 覆盖  {1}=native,builtin\n"
+"写入 Proton 前缀。"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "{0} - ReShade"
-msgstr "{0} -ReShade"
+msgstr "{0} - ReShade"
 
 #: wizards_qt/reshade_view.py
 msgctxt "ReShadeView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
@@ -15108,12 +15120,12 @@ msgstr "错误: {0}"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Run Script Merger — {0}"
-msgstr ""
+msgstr "运行 Script Merger — {0}"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 1: Deploy Modlist"
-msgstr "步骤 1：部署 Modlist"
+msgstr "第 1 步：部署模组列表"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15123,7 +15135,7 @@ msgstr "跳过"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 2: Download Script Merger"
-msgstr "第2步:下载脚本合并"
+msgstr "第 2 步：下载 Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15133,20 +15145,20 @@ msgid ""
 "\n"
 "Once downloaded, click Next."
 msgstr ""
-"点击下面的按钮打开脚本合并下载页面\n"
-"然后下载归档 。\n"
+"点击下方按钮，在 Nexus Mods 上打开 Script Merger 的\n"
+"下载页面，然后下载压缩包。\n"
 "\n"
-"一旦下载,请点击 Next."
+"下载完成后，点击“下一步”。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 3: Locate the Archive"
-msgstr "步骤3:定位归档"
+msgstr "第 3 步：找到压缩包"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 4: Extract Script Merger"
-msgstr "第4步:提取脚本合并"
+msgstr "第 4 步：解压 Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15156,12 +15168,12 @@ msgstr "第 6 步：安装 .NET 8"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 7: Run Script Merger"
-msgstr "第7步:运行脚本合并"
+msgstr "第 7 步：运行 Script Merger"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Select the Script Merger archive"
-msgstr "选择脚本合并归档"
+msgstr "选择 Script Merger 的压缩包"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15170,14 +15182,14 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"下载中找不到脚本合并归档 。\n"
-"确保下载,然后按\"再试\",\n"
-"或使用浏览来手工选择."
+"在下载文件夹中未找到 Script Merger 的压缩包。\n"
+"请确认已下载，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Step 5: Choose Proton Version"
-msgstr "第5步: 选择质子版本"
+msgstr "第 5 步：选择 Proton 版本"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15185,7 +15197,7 @@ msgid ""
 "{0} was not found.\n"
 "Please restart the wizard and install Script Merger first."
 msgstr ""
-"{0} 未找到。\n"
+"未找到 {0}。\n"
 "请重新启动向导，并先安装 Script Merger。"
 
 #: wizards_qt/script_merger_view.py
@@ -15196,7 +15208,7 @@ msgstr "正在检查 .NET 8…"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Script Merger Update Available"
-msgstr ""
+msgstr "Script Merger 有可用更新"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15205,46 +15217,49 @@ msgid ""
 "\n"
 "Update now, or keep the currently installed copy?"
 msgstr ""
+"Nexus 上有更新的 Script Merger，而无法确认此安装就是该版本（或者它早于 Mosaic 开始记录其来源文件）。\n"
+"\n"
+"要立即更新，还是保留当前安装的版本？"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Keep Current"
-msgstr ""
+msgstr "保留当前版本"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Update Now"
-msgstr ""
+msgstr "立即更新"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Preparing Script Merger's Wine prefix…"
-msgstr "准备脚本兼并的葡萄酒前缀.."
+msgstr "正在准备 Script Merger 的 Wine 前缀…"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam, then reopen this wizard."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装，然后重新打开此向导。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 already installed — skipping."
-msgstr ""
+msgstr ".NET 8 已安装——跳过。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 install failed (see log)."
-msgstr ".NET 8 安装失败(参见日志)."
+msgstr ".NET 8 安装失败（请查看日志）。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid ".NET 8 ready."
-msgstr ".NET 8已经准备好了."
+msgstr ".NET 8 已就绪。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15262,15 +15277,13 @@ msgid ""
 "\n"
 "Cancel and re-enable the listed mods to keep the merges, or delete the existing merges (removes the Merged_Mods mod) and re-create them in this run from the mods that are enabled."
 msgstr ""
-"{0}\n"
-"\n"
-"现有合并使用了当前未部署（已禁用或已删除）的模组：\n"
+"{0} 个现有合并使用了当前未部署（已禁用或已移除）的模组：\n"
 "\n"
 "{1}\n"
 "\n"
-"脚本合并器在此状态下无法安全运行。\n"
+"在此状态下 Script Merger 无法安全运行。\n"
 "\n"
-"请取消合并并重新启用所列模组以保留现有合并，或者删除现有合并（这将移除 Merged_Mods 模组），然后在本运行中根据已启用的模组重新创建合并。"
+"要保留这些合并，请取消并重新启用列出的模组；或者删除现有合并（会移除 Merged_Mods 模组），并在本次运行中根据已启用的模组重新创建。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15285,12 +15298,12 @@ msgstr "正在启动 WitcherScriptMerger…"
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Launch cancelled — re-enable the merges' source mods, then reopen this wizard."
-msgstr ""
+msgstr "已取消启动——请重新启用合并的来源模组，然后重新打开此向导。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
@@ -15298,21 +15311,23 @@ msgid ""
 "WitcherScriptMerger is running.\n"
 "Merge your conflicts, then close it — this window closes by itself."
 msgstr ""
+"WitcherScriptMerger 正在运行。\n"
+"合并冲突后关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "WitcherScriptMerger closed."
-msgstr "巫师ScriptMerger关闭."
+msgstr "WitcherScriptMerger 已关闭。"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
 msgid "Restoring game files (rescuing merges)…"
-msgstr ""
+msgstr "正在恢复游戏文件（保全合并）…"
 
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
@@ -16387,17 +16402,17 @@ msgstr ""
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Install SMAPI — {0}"
-msgstr ""
+msgstr "安装 SMAPI — {0}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Step 1: Download SMAPI"
-msgstr "步骤 1：下载 SMAPI"
+msgstr "第 1 步：下载 SMAPI"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Checking for the latest SMAPI release…"
-msgstr "正在检查最新的 SMAPI 版本……"
+msgstr "正在检查最新的 SMAPI 版本…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16405,31 +16420,33 @@ msgid ""
 "A terminal window will open to run the installer.\n"
 "Follow its prompts, then press a key to close it."
 msgstr ""
+"将打开一个终端窗口来运行安装程序。\n"
+"按照提示操作，然后按任意键关闭它。"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Browse…"
-msgstr "浏览……"
+msgstr "浏览…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Fetching latest SMAPI release from GitHub…"
-msgstr "从 GitHub 获取最新发布的 SMAPI.."
+msgstr "正在从 GitHub 获取最新的 SMAPI 版本…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Downloading SMAPI {0}…"
-msgstr "正在下载 SMAPI {0}.."
+msgstr "正在下载 SMAPI {0}…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Downloaded SMAPI {0}: {1}"
-msgstr ""
+msgstr "已下载 SMAPI {0}：{1}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16438,24 +16455,24 @@ msgid ""
 "\n"
 "Use Browse to select a manually downloaded archive."
 msgstr ""
-"下载失败: {0}\n"
+"下载失败：{0}\n"
 "\n"
-"使用浏览来选择手动下载的归档 ."
+"请使用“浏览…”选择手动下载的压缩包。"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Select the SMAPI archive"
-msgstr "选择 SMAPI 归档"
+msgstr "选择 SMAPI 的压缩包"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Selected: {0}"
-msgstr "已选中：{0}"
+msgstr "已选择：{0}"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Step 2: Install SMAPI"
-msgstr "步骤 2：安装 SMAPI"
+msgstr "第 2 步：安装 SMAPI"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16465,7 +16482,7 @@ msgstr "完成"
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Extracting SMAPI archive…"
-msgstr ""
+msgstr "正在解压 SMAPI 压缩包…"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16474,6 +16491,9 @@ msgid ""
 "\n"
 "Follow the on-screen prompts, then press a key to close the terminal and click Done here."
 msgstr ""
+"正在终端中启动 SMAPI 安装程序。\n"
+"\n"
+"请按照屏幕提示操作，然后按任意键关闭终端，并在此处点击“完成”。"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
@@ -16483,11 +16503,15 @@ msgid ""
 "If it completed successfully, SMAPI is now installed.\n"
 "Click Done to close."
 msgstr ""
+"SMAPI 安装程序已结束。\n"
+"\n"
+"如果安装成功，SMAPI 现已安装。\n"
+"点击“完成”关闭。"
 
 #: wizards_qt/smapi_view.py
 msgctxt "SmapiView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
