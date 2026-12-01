@@ -10416,7 +10416,7 @@ msgstr ""
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Missing requirements — {0}"
-msgstr ""
+msgstr "Chybějící požadavky — {0}"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -10426,7 +10426,7 @@ msgstr "Ignorovat požadavky"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Stop flagging the selected mod(s) for missing requirements."
-msgstr "Přestaňte označovat vybrané mody jako nesplňující požadavky."
+msgstr "Přestane u vybraných modů hlásit chybějící požadavky."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -10456,37 +10456,37 @@ msgstr "Nepodařilo se načíst požadavky: {0}"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "No missing requirements found."
-msgstr "Nebyly nalezeny žádné nesplněné požadavky."
+msgstr "Nebyly nalezeny žádné chybějící požadavky."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Off-site"
-msgstr ""
+msgstr "Mimo Nexus"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Soft requirement"
-msgstr ""
+msgstr "Volitelný požadavek"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Select none"
-msgstr ""
+msgstr "Zrušit výběr"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Selects the requirements only — optional extras the author listed off-site stay unticked; tick those individually."
-msgstr ""
+msgstr "Vybere jen požadavky — volitelné doplňky, které autor uvedl mimo Nexus, zůstanou nezaškrtnuté; ty zaškrtněte jednotlivě."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Install selected ({0})"
-msgstr ""
+msgstr "Instalovat vybrané ({0})"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Stop after this file ({0} queued)"
-msgstr ""
+msgstr "Zastavit po tomto souboru (ve frontě: {0})"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -14715,12 +14715,12 @@ msgstr "Ne"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Register Game Path — {0}"
-msgstr ""
+msgstr "Registrace cesty ke hře — {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "not configured"
-msgstr "není nakonfigurováno"
+msgstr "nenastaveno"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14729,9 +14729,9 @@ msgid ""
 "Game path:     {1}\n"
 "Proton prefix: {2}"
 msgstr ""
-"Klíč registru:  HKLM\\Software\\Bethesda Softworks\\{0}\n"
-"Cesta ke hře:     {1}\n"
-"Předpona Protonu: {2}"
+"Klíč registru: HKLM\\Software\\Bethesda Softworks\\{0}\n"
+"Cesta ke hře: {1}\n"
+"Prefix Protonu: {2}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14741,22 +14741,22 @@ msgstr "Zapsat klíče registru"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Game path is not configured — set it first."
-msgstr ""
+msgstr "Cesta ke hře není nastavená — nejdřív ji nastavte."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Proton prefix not found — launch the game once via Steam first."
-msgstr ""
+msgstr "Prefix Protonu nebyl nalezen — nejdřív hru jednou spusťte přes Steam."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Writing …"
-msgstr "Psaní …"
+msgstr "Zapisování…"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Done — Write Again"
-msgstr ""
+msgstr "Hotovo — zapsat znovu"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14766,17 +14766,17 @@ msgstr "Zkusit znovu"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "This game has no Bethesda registry name; nothing to do."
-msgstr ""
+msgstr "Tato hra nemá název v registru Bethesdy; není co dělat."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Game path or Proton prefix not available."
-msgstr ""
+msgstr "Cesta ke hře nebo prefix Protonu není k dispozici."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Prefix: {0}"
-msgstr "Předpona: {0}"
+msgstr "Prefix: {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14786,17 +14786,17 @@ msgstr "Proton: {0}"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry write raised: {0}"
-msgstr "Vyzvednutý zápis registru: {0}"
+msgstr "Zápis do registru selhal s chybou: {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry keys written (64-bit + Wow6432Node views)."
-msgstr ""
+msgstr "Klíče registru zapsány (64bitové zobrazení + Wow6432Node)."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry write finished with errors — see log above."
-msgstr ""
+msgstr "Zápis do registru skončil s chybami — viz protokol výše."
 
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"

@@ -10415,17 +10415,17 @@ msgstr ""
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Missing requirements — {0}"
-msgstr ""
+msgstr "Brakujące wymagania — {0}"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Ignore requirements"
-msgstr "Zignoruj wymagania"
+msgstr "Ignoruj wymagania"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Stop flagging the selected mod(s) for missing requirements."
-msgstr "Proszę przestać zgłaszać wybrane modyfikacje jako niezgodne z wymaganiami."
+msgstr "Przestaje oznaczać wybrane mody z powodu brakujących wymagań."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -10435,7 +10435,7 @@ msgstr "Zaznacz wszystko"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Install selected"
-msgstr "Zainstaluj wybrane"
+msgstr "Zainstaluj zaznaczone"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -10445,47 +10445,47 @@ msgstr "Zatrzymaj po tym pliku"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Loading requirements…"
-msgstr "Ładowanie wymagań…"
+msgstr "Wczytywanie wymagań…"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Could not load requirements: {0}"
-msgstr "Nie udało się załadować wymagań: {0}"
+msgstr "Nie udało się wczytać wymagań: {0}"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "No missing requirements found."
-msgstr "Nie znaleziono żadnych brakujących wymagań."
+msgstr "Nie znaleziono brakujących wymagań."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Off-site"
-msgstr ""
+msgstr "Poza Nexusem"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Soft requirement"
-msgstr ""
+msgstr "Wymaganie opcjonalne"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Select none"
-msgstr ""
+msgstr "Odznacz wszystko"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Selects the requirements only — optional extras the author listed off-site stay unticked; tick those individually."
-msgstr ""
+msgstr "Zaznacza tylko wymagania — opcjonalne dodatki, które autor wymienił poza Nexusem, pozostają niezaznaczone; zaznacz je pojedynczo."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Install selected ({0})"
-msgstr ""
+msgstr "Zainstaluj zaznaczone ({0})"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Stop after this file ({0} queued)"
-msgstr ""
+msgstr "Zatrzymaj po tym pliku (w kolejce: {0})"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -14713,7 +14713,7 @@ msgstr "Nie"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Register Game Path — {0}"
-msgstr ""
+msgstr "Rejestracja ścieżki gry — {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14727,34 +14727,34 @@ msgid ""
 "Game path:     {1}\n"
 "Proton prefix: {2}"
 msgstr ""
-"Klucz rejestru:  HKLM\\Software\\Bethesda Softworks\\{0}\n"
-"Ścieżka do gry:     {1}\n"
-"Prefiks Proton: {2}"
+"Klucz rejestru: HKLM\\Software\\Bethesda Softworks\\{0}\n"
+"Ścieżka gry: {1}\n"
+"Prefiks Protona: {2}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Write Registry Keys"
-msgstr "Zapisywanie kluczy rejestru"
+msgstr "Zapisz klucze rejestru"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Game path is not configured — set it first."
-msgstr ""
+msgstr "Ścieżka gry nie jest skonfigurowana — najpierw ją ustaw."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Proton prefix not found — launch the game once via Steam first."
-msgstr ""
+msgstr "Nie znaleziono prefiksu Protona — najpierw uruchom grę raz przez Steam."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Writing …"
-msgstr "Piszę…"
+msgstr "Zapisywanie…"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Done — Write Again"
-msgstr ""
+msgstr "Gotowe — zapisz ponownie"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14764,12 +14764,12 @@ msgstr "Spróbuj ponownie"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "This game has no Bethesda registry name; nothing to do."
-msgstr ""
+msgstr "Ta gra nie ma nazwy w rejestrze Bethesdy; nie ma nic do zrobienia."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Game path or Proton prefix not available."
-msgstr ""
+msgstr "Ścieżka gry lub prefiks Protona jest niedostępny."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14784,17 +14784,17 @@ msgstr "Proton: {0}"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry write raised: {0}"
-msgstr "Podniesiony zapis rejestru: {0}"
+msgstr "Błąd podczas zapisu do rejestru: {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry keys written (64-bit + Wow6432Node views)."
-msgstr ""
+msgstr "Zapisano klucze rejestru (widoki 64-bitowy i Wow6432Node)."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry write finished with errors — see log above."
-msgstr ""
+msgstr "Zapis do rejestru zakończył się błędami — zobacz dziennik powyżej."
 
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"

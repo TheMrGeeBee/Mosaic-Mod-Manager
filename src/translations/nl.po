@@ -10416,7 +10416,7 @@ msgstr ""
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Missing requirements — {0}"
-msgstr ""
+msgstr "Ontbrekende vereisten — {0}"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -10426,7 +10426,7 @@ msgstr "Vereisten negeren"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Stop flagging the selected mod(s) for missing requirements."
-msgstr "Markeer de geselecteerde mod(s) niet langer als ‘ontbrekende vereisten’."
+msgstr "Markeert de geselecteerde mods niet langer vanwege ontbrekende vereisten."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -10436,57 +10436,57 @@ msgstr "Alles selecteren"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Install selected"
-msgstr "Geselecteerde installeren"
+msgstr "Selectie installeren"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Stop after this file"
-msgstr "Stop na dit bestand"
+msgstr "Stoppen na dit bestand"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Loading requirements…"
-msgstr "Vereisten worden geladen…"
+msgstr "Vereisten laden…"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Could not load requirements: {0}"
-msgstr "De vereisten konden niet worden geladen: {0}"
+msgstr "Kan de vereisten niet laden: {0}"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "No missing requirements found."
-msgstr "Er zijn geen ontbrekende vereisten gevonden."
+msgstr "Geen ontbrekende vereisten gevonden."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Off-site"
-msgstr ""
+msgstr "Buiten Nexus"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Soft requirement"
-msgstr ""
+msgstr "Optionele vereiste"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Select none"
-msgstr ""
+msgstr "Niets selecteren"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Selects the requirements only — optional extras the author listed off-site stay unticked; tick those individually."
-msgstr ""
+msgstr "Selecteert alleen de vereisten — optionele extra's die de maker buiten Nexus vermeldt, blijven uitgevinkt; vink die afzonderlijk aan."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Install selected ({0})"
-msgstr ""
+msgstr "Selectie installeren ({0})"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
 msgid "Stop after this file ({0} queued)"
-msgstr ""
+msgstr "Stoppen na dit bestand ({0} in wachtrij)"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -14716,12 +14716,12 @@ msgstr "Nee"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Register Game Path — {0}"
-msgstr ""
+msgstr "Pad van de game registreren — {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "not configured"
-msgstr "niet geconfigureerd"
+msgstr "niet ingesteld"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14730,9 +14730,9 @@ msgid ""
 "Game path:     {1}\n"
 "Proton prefix: {2}"
 msgstr ""
-"Registersleutel:  HKLM\\Software\\Bethesda Softworks\\{0}\n"
-"Pad naar het spel:     {1}\n"
-"Proton-voorvoegsel: {2}"
+"Registersleutel: HKLM\\Software\\Bethesda Softworks\\{0}\n"
+"Pad van de game: {1}\n"
+"Proton-prefix: {2}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14742,22 +14742,22 @@ msgstr "Registersleutels schrijven"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Game path is not configured — set it first."
-msgstr ""
+msgstr "Het pad van de game is niet ingesteld — stel het eerst in."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Proton prefix not found — launch the game once via Steam first."
-msgstr ""
+msgstr "Proton-prefix niet gevonden — start de game eerst één keer via Steam."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Writing …"
-msgstr "Schrijven …"
+msgstr "Schrijven…"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Done — Write Again"
-msgstr ""
+msgstr "Klaar — opnieuw schrijven"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14767,17 +14767,17 @@ msgstr "Opnieuw proberen"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "This game has no Bethesda registry name; nothing to do."
-msgstr ""
+msgstr "Deze game heeft geen Bethesda-registernaam; er is niets te doen."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Game path or Proton prefix not available."
-msgstr ""
+msgstr "Pad van de game of Proton-prefix niet beschikbaar."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Prefix: {0}"
-msgstr "Voorvoegsel: {0}"
+msgstr "Prefix: {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
@@ -14787,17 +14787,17 @@ msgstr "Proton: {0}"
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry write raised: {0}"
-msgstr "Register schrijven verhoogd: {0}"
+msgstr "Fout bij het schrijven naar het register: {0}"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry keys written (64-bit + Wow6432Node views)."
-msgstr ""
+msgstr "Registersleutels geschreven (64-bits- en Wow6432Node-weergave)."
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"
 msgid "Registry write finished with errors — see log above."
-msgstr ""
+msgstr "Schrijven naar het register is met fouten beëindigd — zie het logboek hierboven."
 
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
