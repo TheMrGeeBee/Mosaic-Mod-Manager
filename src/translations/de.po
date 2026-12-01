@@ -6944,22 +6944,22 @@ msgstr "Gruppe:"
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Scrollen zum Zoom · Ziehen zum Schwenken · Doppelklicken zum Passen"
+msgstr "Scrollen zum Zoomen · Ziehen zum Verschieben · Doppelklick zum Einpassen"
 
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "Compare"
-msgstr ""
+msgstr "Vergleichen"
 
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "Show two mods' copies of this file side by side (zoom and pan stay in sync)"
-msgstr ""
+msgstr "Zeigt die Kopien dieser Datei aus zwei Mods nebeneinander (Zoom und Verschieben bleiben synchron)"
 
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "  (wins)"
-msgstr ""
+msgstr "  (gewinnt)"
 
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
@@ -10497,7 +10497,7 @@ msgstr "Nach dieser Datei anhalten ({0} in der Warteschlange)"
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "Same Nexus Mod Page, Different File"
-msgstr ""
+msgstr "Gleiche Nexus-Modseite, andere Datei"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10511,6 +10511,9 @@ msgid ""
 "\n"
 "Replace '{1}' with it, or keep them as two separate mods?"
 msgstr ""
+"„{0}“ stammt von derselben Nexus-Modseite wie das bereits installierte „{1}“, ist aber eine andere Datei.\n"
+"\n"
+"„{1}“ damit ersetzen oder beide als getrennte Mods behalten?"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10518,8 +10521,8 @@ msgid ""
 "'{0}' is also already installed.\n"
 "Pick a different name, or choose another option."
 msgstr ""
-"'{0}' ist ebenfalls bereits installiert.\n"
-"Wählen Sie einen anderen Namen oder wählen Sie eine andere Option."
+"„{0}“ ist ebenfalls bereits installiert.\n"
+"Wähle einen anderen Namen oder eine andere Option."
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10527,8 +10530,8 @@ msgid ""
 "'{0}' is already installed.\n"
 "How would you like to handle the existing mod?"
 msgstr ""
-"'{0}' ist bereits installiert.\n"
-"Wie möchten Sie mit dem bestehenden Mod umgehen?"
+"„{0}“ ist bereits installiert.\n"
+"Wie möchtest du mit dem vorhandenen Mod verfahren?"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10538,7 +10541,7 @@ msgstr "Neuer Mod-Name…"
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10548,7 +10551,7 @@ msgstr "Abbrechen"
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "Keep Separate…"
-msgstr ""
+msgstr "Getrennt behalten…"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10558,7 +10561,7 @@ msgstr "Umbenennen…"
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "Replace All"
-msgstr "Alle ersetzen"
+msgstr "Alles ersetzen"
 
 #: gui_qt/mod_files/mod_files_model.py
 msgctxt "ModFilesModel"
@@ -13017,12 +13020,12 @@ msgstr "Überspringen"
 #: gui_qt/views/openmw_settings_dialog.py
 msgctxt "OpenMWSettingsDialog"
 msgid "OpenMW settings"
-msgstr ""
+msgstr "OpenMW-Einstellungen"
 
 #: gui_qt/views/openmw_settings_dialog.py
 msgctxt "OpenMWSettingsDialog"
 msgid "Edits {0}. Only the settings below are changed; everything else in the file stays as it is. A backup is made before the first change."
-msgstr ""
+msgstr "Bearbeitet {0}. Nur die Einstellungen unten werden geändert; alles andere in der Datei bleibt, wie es ist. Vor der ersten Änderung wird eine Sicherung angelegt."
 
 #: gui_qt/views/openmw_settings_dialog.py
 msgctxt "OpenMWSettingsDialog"
@@ -13030,6 +13033,8 @@ msgid ""
 "Could not write {0}:\n"
 "{1}"
 msgstr ""
+"{0} konnte nicht geschrieben werden:\n"
+"{1}"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13623,7 +13628,7 @@ msgstr "Schließen"
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Plugins in cycle"
-msgstr "Plugins in Cycle"
+msgstr "Plugins im Zyklus"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
@@ -13633,12 +13638,12 @@ msgstr "Regeln zwischen diesen Plugins"
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Userlist rules (1 plugin) — anchor: {0}"
-msgstr ""
+msgstr "Userlist-Regeln (1 Plugin) — Ausgangspunkt: {0}"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Userlist rules ({0} plugins) — anchor: {1}"
-msgstr ""
+msgstr "Userlist-Regeln ({0} Plugins) — Ausgangspunkt: {1}"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
@@ -13648,12 +13653,12 @@ msgstr "Zwischen diesen Plugins gibt es keine Regeln."
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Flip rule"
-msgstr "Flip-Regel"
+msgstr "Regel umkehren"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "(group rule — edit via Groups overlay)"
-msgstr ""
+msgstr "(Gruppenregel — im Fenster „Gruppen“ bearbeiten)"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -14851,7 +14856,7 @@ msgstr "Benötigt"
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Required by"
-msgstr "Erforderlich durch"
+msgstr "Benötigt von"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
@@ -14861,17 +14866,17 @@ msgstr "Fehlende Anforderungen anzeigen"
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Requirements — {0}"
-msgstr ""
+msgstr "Anforderungen — {0}"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Requirements — {0} mods"
-msgstr ""
+msgstr "Anforderungen — {0} Mods"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Select one or more mods."
-msgstr "Wählen Sie einen oder mehrere Mods."
+msgstr "Wähle einen oder mehrere Mods aus."
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
@@ -14881,17 +14886,17 @@ msgstr "Keine Nexus-Daten für die ausgewählten Mods."
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "No missing requirements for the selected mod(s)."
-msgstr "Keine fehlenden Anforderungen für die ausgewählten Mods."
+msgstr "Den ausgewählten Mods fehlen keine Anforderungen."
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "{0}  (provided by the game setup)"
-msgstr ""
+msgstr "{0}  (vom Spiel-Setup bereitgestellt)"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "{0}  (not installed)"
-msgstr "{0} (nicht installiert)"
+msgstr "{0}  (nicht installiert)"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
@@ -14901,7 +14906,7 @@ msgstr "(keine)"
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Run Check Updates for this data."
-msgstr "Führen Sie Check Updates für diese Daten aus."
+msgstr "Führe „Nach Updates suchen“ aus, um diese Daten zu erhalten."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"

@@ -6944,22 +6944,22 @@ msgstr "组："
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "滚动到缩放 ^ 拖放到平板 ^ 双击以适应"
+msgstr "滚动缩放 · 拖动平移 · 双击适应窗口"
 
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "Compare"
-msgstr ""
+msgstr "对比"
 
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "Show two mods' copies of this file side by side (zoom and pan stay in sync)"
-msgstr ""
+msgstr "并排显示两个模组中此文件的副本（缩放和平移保持同步）"
 
 #: gui_qt/image_preview.py
 msgctxt "ImagePreview"
 msgid "  (wins)"
-msgstr ""
+msgstr "  （胜出）"
 
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
@@ -10497,12 +10497,12 @@ msgstr "此文件完成后停止（{0} 个排队中）"
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "Same Nexus Mod Page, Different File"
-msgstr ""
+msgstr "同一 Nexus 模组页面，不同文件"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "Mod Already Exists"
-msgstr "该模组已存在"
+msgstr "模组已存在"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10511,6 +10511,9 @@ msgid ""
 "\n"
 "Replace '{1}' with it, or keep them as two separate mods?"
 msgstr ""
+"“{0}”与已安装的“{1}”来自同一 Nexus 模组页面，但是不同的文件。\n"
+"\n"
+"要用它替换“{1}”，还是保留为两个独立的模组？"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10518,8 +10521,8 @@ msgid ""
 "'{0}' is also already installed.\n"
 "Pick a different name, or choose another option."
 msgstr ""
-"'{0}'也已经安装了.\n"
-"选择不同的名称, 或者选择另一个选项 ."
+"“{0}”也已安装。\n"
+"请选择其他名称或其他选项。"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10527,18 +10530,18 @@ msgid ""
 "'{0}' is already installed.\n"
 "How would you like to handle the existing mod?"
 msgstr ""
-"'{0}'已经安装了.\n"
-"你想怎么处理现有的模式?"
+"“{0}”已安装。\n"
+"要如何处理现有模组？"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "New mod name…"
-msgstr "新模组名称……"
+msgstr "新模组名称…"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "OK"
-msgstr "好的"
+msgstr "确定"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -10548,12 +10551,12 @@ msgstr "取消"
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "Keep Separate…"
-msgstr ""
+msgstr "分开保留…"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
 msgid "Rename…"
-msgstr "重命名……"
+msgstr "重命名…"
 
 #: gui_qt/overlays/mod_exists_overlay.py
 msgctxt "ModExistsOverlay"
@@ -13017,12 +13020,12 @@ msgstr "跳过"
 #: gui_qt/views/openmw_settings_dialog.py
 msgctxt "OpenMWSettingsDialog"
 msgid "OpenMW settings"
-msgstr ""
+msgstr "OpenMW 设置"
 
 #: gui_qt/views/openmw_settings_dialog.py
 msgctxt "OpenMWSettingsDialog"
 msgid "Edits {0}. Only the settings below are changed; everything else in the file stays as it is. A backup is made before the first change."
-msgstr ""
+msgstr "编辑 {0}。只会更改下面的设置，文件中的其他内容保持不变。首次更改前会先创建备份。"
 
 #: gui_qt/views/openmw_settings_dialog.py
 msgctxt "OpenMWSettingsDialog"
@@ -13030,6 +13033,8 @@ msgid ""
 "Could not write {0}:\n"
 "{1}"
 msgstr ""
+"无法写入 {0}：\n"
+"{1}"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13623,7 +13628,7 @@ msgstr "关闭"
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Plugins in cycle"
-msgstr "Cycle 中的插件"
+msgstr "循环中的插件"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
@@ -13633,12 +13638,12 @@ msgstr "这些插件之间的规则"
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Userlist rules (1 plugin) — anchor: {0}"
-msgstr ""
+msgstr "用户列表规则（1 个插件）— 起点：{0}"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Userlist rules ({0} plugins) — anchor: {1}"
-msgstr ""
+msgstr "用户列表规则（{0} 个插件）— 起点：{1}"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
@@ -13648,12 +13653,12 @@ msgstr "这些插件之间没有规则。"
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "Flip rule"
-msgstr "翻转规则"
+msgstr "反转规则"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
 msgid "(group rule — edit via Groups overlay)"
-msgstr ""
+msgstr "（组规则——请在“组”窗口中编辑）"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -14841,17 +14846,17 @@ msgstr "删除"
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Requirements"
-msgstr "所需资源"
+msgstr "要求"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Requires"
-msgstr "要求数"
+msgstr "需要"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Required by"
-msgstr "要求为:"
+msgstr "被以下需要"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
@@ -14861,47 +14866,47 @@ msgstr "查看缺失的要求"
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Requirements — {0}"
-msgstr ""
+msgstr "要求 — {0}"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Requirements — {0} mods"
-msgstr ""
+msgstr "要求 — {0} 个模组"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Select one or more mods."
-msgstr "选择一个或多个模式."
+msgstr "请选择一个或多个模组。"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "No Nexus data for the selected mod(s)."
-msgstr "没有选定模式的 Nexus 数据 ."
+msgstr "所选模组没有 Nexus 数据。"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "No missing requirements for the selected mod(s)."
-msgstr "选定模式没有缺少要求."
+msgstr "所选模组没有缺失的要求。"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "{0}  (provided by the game setup)"
-msgstr ""
+msgstr "{0}  （由游戏设置提供）"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "{0}  (not installed)"
-msgstr "{0}(未安装)"
+msgstr "{0}  （未安装）"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "(none)"
-msgstr "(无)"
+msgstr "（无）"
 
 #: gui_qt/views/requirements_view.py
 msgctxt "RequirementsView"
 msgid "Run Check Updates for this data."
-msgstr "运行此数据的更新 ."
+msgstr "运行“检查更新”以获取这些数据。"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
