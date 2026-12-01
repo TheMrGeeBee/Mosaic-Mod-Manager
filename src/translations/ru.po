@@ -7907,7 +7907,7 @@ msgstr "Восстановление не удалось — см. журнал.
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Expand all"
-msgstr "Развернуть всё"
+msgstr "Развернуть все"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -7932,7 +7932,7 @@ msgstr "Обновить список модов"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search mods… (try !update, !fomod, !.dds)"
-msgstr "Поиск модов... (попробуйте !update, !fomod, !.dds)"
+msgstr "Поиск модов… (попробуйте !update, !fomod, !.dds)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7972,12 +7972,12 @@ msgstr "Переместить выбранные"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove Selected"
-msgstr "Удалить выделенное"
+msgstr "Удалить выбранные"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Locations"
-msgstr "Места"
+msgstr "Расположения"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7992,7 +7992,7 @@ msgstr "{0} ({1})"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Removed {0} archive(s)"
-msgstr "Удалены архивы {0}"
+msgstr "Удалено архивов: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8012,27 +8012,27 @@ msgstr "Удалить"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Cannot use that folder: {0}"
-msgstr "Не удаётся использовать эту папку: {0}"
+msgstr "Нельзя использовать эту папку: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Moved {0} archive(s)"
-msgstr "Перемещены архивы {0}"
+msgstr "Перемещено архивов: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Overwrite archives"
-msgstr "Перезаписывать архивы"
+msgstr "Перезаписать архивы"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "{0} file(s) already exist in that folder and will be overwritten:\n\n"
-msgstr "Файл(ы) {0} уже существуют в этой папке и будут перезаписаны:\n\n"
+msgstr "Эти файлы уже есть в папке и будут перезаписаны (всего: {0}):\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Overwrite"
-msgstr "Перезаписывать"
+msgstr "Перезаписать"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8087,12 +8087,12 @@ msgstr "Восстановить"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Proton"
-msgstr "Протон"
+msgstr "Proton"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winecfg"
-msgstr "Запустите winecfg"
+msgstr "Запустить winecfg"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8102,32 +8102,32 @@ msgstr "Запустить winetricks"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run an .exe in this prefix…"
-msgstr "Запустить файл .exe в этом префиксе…"
+msgstr "Запустить .exe в этом префиксе…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open wine registry"
-msgstr "Открытый реестр вин"
+msgstr "Открыть реестр Wine"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Wine DLL overrides"
-msgstr "Переопределения в Wine DLL"
+msgstr "Переопределения DLL в Wine"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install VC++ Redistributable"
-msgstr "Установить пакет VC++ Redistributable"
+msgstr "Установить VC++ Redistributable"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install d3dcompiler_47"
-msgstr "Установите d3dcompiler_47"
+msgstr "Установить d3dcompiler_47"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install XACT audio (XAudio2)"
-msgstr "Установка аудио XACT (XAudio2)"
+msgstr "Установить звук XACT (XAudio2)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8177,12 +8177,12 @@ msgstr "Удалить учётные данные"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse collections…"
-msgstr "Просмотреть коллекции…"
+msgstr "Обзор коллекций…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open current collection"
-msgstr "Открыть список текущих сборов"
+msgstr "Открыть текущую коллекцию"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8212,7 +8212,7 @@ msgstr "Аккаунт…"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Wabbajack"
-msgstr "Ваббаджак"
+msgstr "Wabbajack"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8272,7 +8272,7 @@ msgstr "Изменить пользовательскую игру…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Force update handler"
-msgstr "Обработчик Force Update"
+msgstr "Принудительно обновить обработчик"
 
 #: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -8282,62 +8282,57 @@ msgstr "Открыть"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Game folder"
-msgstr "Папка с игрой"
+msgstr "Папка игры"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
-msgstr "Папка с префиксом"
+msgstr "Папка префикса"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "My Games folder"
-msgstr "Папка «Мои игры»"
+msgstr "Папка My Games"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "AppData folder"
-msgstr "Папка «AppData»"
+msgstr "Папка AppData"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Staging folder"
-msgstr "Папка для подготовки"
+msgstr "Папка staging"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Profile folder"
-msgstr "Папка «Профиль»"
+msgstr "Папка профиля"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid ".config folder"
-msgstr "папка .config"
+msgstr "Папка .config"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
-msgstr "устанавливать"
+msgid "Install queued — {0} will install after the current deploy finishes."
+msgstr "Установка в очереди — {0} будет установлен после завершения текущего развёртывания."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr "развертывание"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr "Установка в очереди — {0} будет установлен после завершения {1}."
+msgid "Install queued — {0} will install after the current install finishes."
+msgstr "Установка в очереди — {0} будет установлен после завершения текущей установки."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "No active profile."
-msgstr "Активного профиля нет."
+msgstr "Нет активного профиля."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0} mod(s)…"
-msgstr "Установка модификаций «{0}»…"
+msgstr "Установка модов (всего: {0})…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8347,7 +8342,7 @@ msgstr "Установка {0}…"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Cyber Engine Tweaks requires Hardlink mode"
-msgstr "Для работы Cyber Engine Tweaks требуется режим Hardlink"
+msgstr "Cyber Engine Tweaks требует режима «Жёсткая ссылка»"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8360,13 +8355,13 @@ msgid ""
 "\n"
 "Deploy anyway?"
 msgstr ""
-"Cyber Engine Tweaks включен, но Cyber engine tweaks.asi будет symlinked.\n"
+"Cyber Engine Tweaks включён, но cyber_engine_tweaks.asi будет развёрнут как символическая ссылка.\n"
 "\n"
-"CET не будет загружаться из symlinked asi. Это происходит, когда режим развертывания Symlink, или когда это Hardlink, но папка игры и папка постановки модов находятся на разных дисках (hardlinks возвращаются к симлинкам на дисках).\n"
+"CET не загружается из asi, развёрнутого символической ссылкой. Так бывает, когда метод развёртывания — «Символическая ссылка», или когда он «Жёсткая ссылка», но папка игры и папка staging модов находятся на разных дисках (между дисками жёсткие ссылки заменяются символическими).\n"
 "\n"
-"Используйте режим Hardlink с обеими папками на одном диске для работы CET.\n"
+"Чтобы CET работал, используйте «Жёсткая ссылка» и держите обе папки на одном диске.\n"
 "\n"
-"Все равно развернуть?"
+"Всё равно развернуть?"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8381,7 +8376,7 @@ msgstr "Установка отменена: {0}"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0}"
-msgstr "Установлено{0}"
+msgstr "Установлено: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8396,12 +8391,12 @@ msgstr "Переименовать"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Replace failed: {0}"
-msgstr "Ошибка при замене: {0}"
+msgstr "Не удалось заменить: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Rename failed: {0}"
-msgstr "Ошибка при переименовании: {0}"
+msgstr "Не удалось переименовать: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8411,7 +8406,7 @@ msgstr "Переименовано в «{0}»."
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} mods"
-msgstr "Установленные модификации для игры «{0}»"
+msgstr "Установлено модов: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"

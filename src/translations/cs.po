@@ -3487,7 +3487,7 @@ msgid ""
 msgstr ""
 "Tento průvodce stáhne připravený profil „{0}“ a otevře import profilů, který seznam modů nainstaluje do NOVÉHO profilu.\n"
 "\n"
-"Mody se stahují z Nexus Mods — pokud jste se ještě nepřihlásili, přihlaste se nejdřív (Nexus ▸ Přihlásit se do Nexusu)."
+"Mody se stahují z Nexus Mods — pokud jste se ještě nepřihlásili, přihlaste se nejdřív (Nexus ▸ Přihlásit se k Nexusu)."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -7365,7 +7365,7 @@ msgstr "„{0}“ nemá stránku na Nexus Mods."
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus ▸ Login via SSO."
-msgstr "Nejdřív se přihlaste: Nexus ▸ Přihlásit se do Nexusu ▸ Přihlásit se přes SSO."
+msgstr "Nejdřív se přihlaste: Nexus ▸ Přihlásit se k Nexusu ▸ Přihlásit se přes SSO."
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7627,7 +7627,7 @@ msgstr "Instalace se dokončuje — zkuste kolekci znovu za chvíli."
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus."
-msgstr "Nejdřív se přihlaste: Nexus ▸ Přihlásit se do Nexusu."
+msgstr "Nejdřív se přihlaste: Nexus ▸ Přihlásit se k Nexusu."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7912,7 +7912,7 @@ msgstr "Rozbalit vše"
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Enable all"
-msgstr "Povolit vše"
+msgstr "Zapnout vše"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -7932,7 +7932,7 @@ msgstr "Obnovit seznam modů"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search mods… (try !update, !fomod, !.dds)"
-msgstr "Vyhledávání mods... (zkuste! update,! fomod,! .dds)"
+msgstr "Hledat mody… (zkuste !update, !fomod, !.dds)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7977,7 +7977,7 @@ msgstr "Odebrat vybrané"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Locations"
-msgstr "Místa"
+msgstr "Umístění"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7992,12 +7992,12 @@ msgstr "{0} ({1})"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Removed {0} archive(s)"
-msgstr "Odstraněny archivy {0}"
+msgstr "Odebrané archivy: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove archives"
-msgstr "Odstranit archivy"
+msgstr "Odebrat archivy"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8007,7 +8007,7 @@ msgstr "Trvale smazat archivy z disku ({0})?\n\n"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Delete"
-msgstr "Odstranit"
+msgstr "Smazat"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8017,7 +8017,7 @@ msgstr "Tuto složku nelze použít: {0}"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Moved {0} archive(s)"
-msgstr "Přesunuto{0} archiv(ů)"
+msgstr "Přesunuté archivy: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8027,7 +8027,7 @@ msgstr "Přepsat archivy"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "{0} file(s) already exist in that folder and will be overwritten:\n\n"
-msgstr "{0} soubor (y) již v této složce existuje a bude přepsán:\n\n"
+msgstr "Tyto soubory už ve složce existují a budou přepsány (počet: {0}):\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8077,7 +8077,7 @@ msgstr "Nainstalovat mod"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Deploy"
-msgstr "Nasazení"
+msgstr "Nasadit"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8092,47 +8092,47 @@ msgstr "Proton"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winecfg"
-msgstr "Spusťte winecfg"
+msgstr "Spustit winecfg"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winetricks"
-msgstr "Spusťte winetricks"
+msgstr "Spustit winetricks"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run an .exe in this prefix…"
-msgstr "Spustit soubor .exe v tomto předponě…"
+msgstr "Spustit .exe v tomto prefixu…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open wine registry"
-msgstr "Otevřít evidenci vína"
+msgstr "Otevřít registr Wine"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Wine DLL overrides"
-msgstr "Přepsání knihovny Wine DLL"
+msgstr "Přepsání DLL ve Wine"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install VC++ Redistributable"
-msgstr "Nainstalujte distribuční balíček VC++"
+msgstr "Nainstalovat VC++ Redistributable"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install d3dcompiler_47"
-msgstr "Nainstalujte d3dcompiler_47"
+msgstr "Nainstalovat d3dcompiler_47"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install XACT audio (XAudio2)"
-msgstr "Nainstalujte XACT audio (XAudio2)"
+msgstr "Nainstalovat zvuk XACT (XAudio2)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid ".NET runtime"
-msgstr "Runtime .NET"
+msgstr "Běhové prostředí .NET"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8152,12 +8152,12 @@ msgstr "Otevřít Nexus Mods"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open game on nexus"
-msgstr "Spustit hru na Nexusu"
+msgstr "Otevřít hru na Nexusu"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Login to Nexus"
-msgstr "Přihlásit se do Nexusu"
+msgstr "Přihlásit se k Nexusu"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8177,12 +8177,12 @@ msgstr "Vymazat přihlašovací údaje"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse collections…"
-msgstr "Prohlédněte si kolekce…"
+msgstr "Procházet kolekce…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open current collection"
-msgstr "Otevřít sbírku „Current“"
+msgstr "Otevřít aktuální kolekci"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8272,7 +8272,7 @@ msgstr "Upravit vlastní hru…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Force update handler"
-msgstr "Zprostředkovatel aktualizace sil"
+msgstr "Vynutit aktualizaci obslužného modulu"
 
 #: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -8282,17 +8282,17 @@ msgstr "Otevřít"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Game folder"
-msgstr "Složka s hrou"
+msgstr "Složka hry"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
-msgstr "Složka s předponami"
+msgstr "Složka prefixu"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "My Games folder"
-msgstr "Složka „Moje hry“"
+msgstr "Složka My Games"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8302,7 +8302,7 @@ msgstr "Složka AppData"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Staging folder"
-msgstr "Složka pro přípravu"
+msgstr "Složka modů (staging)"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8312,22 +8312,17 @@ msgstr "Složka profilu"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid ".config folder"
-msgstr "složka .config"
+msgstr "Složka .config"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
-msgstr "nainstalovat"
+msgid "Install queued — {0} will install after the current deploy finishes."
+msgstr "Instalace zařazena do fronty — {0} se nainstaluje po dokončení probíhajícího nasazení."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr "nasadit"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr "Instalace zařazena do fronty — {0} se nainstaluje po dokončení {1}."
+msgid "Install queued — {0} will install after the current install finishes."
+msgstr "Instalace zařazena do fronty — {0} se nainstaluje po dokončení probíhající instalace."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8337,17 +8332,17 @@ msgstr "Žádný aktivní profil."
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0} mod(s)…"
-msgstr "Instalace modů pro hru „{0}“…"
+msgstr "Instalace modů (počet: {0})…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0}…"
-msgstr "Probíhá instalace {0}…"
+msgstr "Instalace {0}…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Cyber Engine Tweaks requires Hardlink mode"
-msgstr "Aplikace Cyber Engine Tweaks vyžaduje režim Hardlink"
+msgstr "Cyber Engine Tweaks vyžaduje režim „Hardlink“"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8360,28 +8355,28 @@ msgid ""
 "\n"
 "Deploy anyway?"
 msgstr ""
-"Cyber Engine Tweaks je zapnutý, ale kyber _ engine _ tweaks.asi bude symployováno.\n"
+"Cyber Engine Tweaks je zapnutý, ale soubor cyber_engine_tweaks.asi bude nasazen jako symbolický odkaz.\n"
 "\n"
-"CET nebude nabíjet ze symployovaného asi. To se stává, když je režim nasazení Symlink, nebo když je to Hardlink, ale herní složka a složka mod staging jsou na různých diskech (pevné odkazy spadají zpět do symlinků přes disky).\n"
+"CET se ze symbolického odkazu nenačte. Stává se to, když je způsob nasazení „Symlink“, nebo když je „Hardlink“, ale složka hry a složka modů jsou na různých discích (mezi disky se pevné odkazy nahrazují symbolickými).\n"
 "\n"
-"Použijte Hardlink režim s oběma složkami na stejném disku pro CET pracovat.\n"
+"Aby CET fungoval, použijte „Hardlink“ a mějte obě složky na stejném disku.\n"
 "\n"
-"Rozmístit?"
+"Přesto nasadit?"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Deploy anyway"
-msgstr "Nasadit i tak"
+msgstr "Přesto nasadit"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Install cancelled: {0}"
-msgstr "Instalace byla zrušena: {0}"
+msgstr "Instalace zrušena: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0}"
-msgstr "Nainstalováno{0}"
+msgstr "Nainstalováno: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8411,7 +8406,7 @@ msgstr "Přejmenováno na „{0}“."
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} mods"
-msgstr "Nainstalované mody pro hru „{0}“"
+msgstr "Nainstalované mody: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8436,7 +8431,7 @@ msgstr "● Chyby"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "● Warnings"
-msgstr "● Upozornění"
+msgstr "● Varování"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8876,7 +8871,7 @@ msgstr "Pro tento mod nejsou k dispozici žádné soubory ke stažení."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Your Nexus session expired — please log in again (Nexus ▸ Login to Nexus)."
-msgstr "Vaše relace Nexusu vypršela — přihlaste se prosím znovu (Nexus ▸ Přihlásit se do Nexusu)."
+msgstr "Vaše relace Nexusu vypršela — přihlaste se prosím znovu (Nexus ▸ Přihlásit se k Nexusu)."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"

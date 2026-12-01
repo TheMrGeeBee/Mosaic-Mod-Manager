@@ -7907,7 +7907,7 @@ msgstr "恢复失败——请查看日志。"
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Expand all"
-msgstr "展开全部"
+msgstr "全部展开"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -7922,7 +7922,7 @@ msgstr "检查更新"
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Filters"
-msgstr "筛选条件"
+msgstr "筛选"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7932,7 +7932,7 @@ msgstr "刷新模组列表"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search mods… (try !update, !fomod, !.dds)"
-msgstr "搜索模式... (Try!update,!fomod,!.dds) 搜索模式.."
+msgstr "搜索模组…（试试 !update、!fomod、!.dds）"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7972,12 +7972,12 @@ msgstr "移动所选"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove Selected"
-msgstr "取消选中"
+msgstr "移除所选"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Locations"
-msgstr "地点"
+msgstr "位置"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7992,12 +7992,12 @@ msgstr "{0} ({1})"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Removed {0} archive(s)"
-msgstr "已删除 {0} 存档"
+msgstr "已删除的压缩包：{0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove archives"
-msgstr "删除归档"
+msgstr "删除压缩包"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8017,17 +8017,17 @@ msgstr "无法使用该文件夹：{0}"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Moved {0} archive(s)"
-msgstr "已移动 {0} 存档"
+msgstr "已移动的压缩包：{0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Overwrite archives"
-msgstr "覆盖归档"
+msgstr "覆盖压缩包"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "{0} file(s) already exist in that folder and will be overwritten:\n\n"
-msgstr "{0} 文件已经存在该文件夹, 将被覆盖 :\n\n"
+msgstr "以下文件已存在于该文件夹中，将被覆盖（共 {0} 个）：\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8067,7 +8067,7 @@ msgstr "清除内容搜索"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Profile: "
-msgstr "配置： "
+msgstr "个人资料："
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8087,7 +8087,7 @@ msgstr "恢复"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Proton"
-msgstr "质子"
+msgstr "Proton"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8102,12 +8102,12 @@ msgstr "运行 winetricks"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run an .exe in this prefix…"
-msgstr "在此前缀下运行一个 .exe 文件……"
+msgstr "在此前缀中运行 .exe…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open wine registry"
-msgstr "打开葡萄酒登记册"
+msgstr "打开 Wine 注册表"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -8117,7 +8117,7 @@ msgstr "Wine DLL 覆盖"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install VC++ Redistributable"
-msgstr "安装 VC++ 再分发包"
+msgstr "安装 VC++ 运行库"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8127,7 +8127,7 @@ msgstr "安装 d3dcompiler_47"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install XACT audio (XAudio2)"
-msgstr "安装 XACT 音频( XAudio2)"
+msgstr "安装 XACT 音频（XAudio2）"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8152,7 +8152,7 @@ msgstr "打开 Nexus Mods"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open game on nexus"
-msgstr "在Nexus上开启游戏"
+msgstr "在 Nexus 上打开游戏页面"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8177,12 +8177,12 @@ msgstr "清除凭据"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse collections…"
-msgstr "浏览系列…"
+msgstr "浏览合集…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open current collection"
-msgstr "打开当前收藏"
+msgstr "打开当前合集"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8212,7 +8212,7 @@ msgstr "账户…"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Wabbajack"
-msgstr "瓦巴杰克"
+msgstr "Wabbajack"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8252,7 +8252,7 @@ msgstr "设置"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Add game…"
-msgstr "添加游戏……"
+msgstr "添加游戏…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8272,7 +8272,7 @@ msgstr "编辑自定义游戏…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Force update handler"
-msgstr "强制更新处理器"
+msgstr "强制更新处理程序"
 
 #: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -8292,7 +8292,7 @@ msgstr "前缀文件夹"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "My Games folder"
-msgstr "“我的游戏”文件夹"
+msgstr "My Games 文件夹"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8316,38 +8316,33 @@ msgstr ".config 文件夹"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
-msgstr "安装"
+msgid "Install queued — {0} will install after the current deploy finishes."
+msgstr "安装已排队——当前部署完成后将安装 {0}。"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr "部署"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr "安装已排队——{0} 将在当前的{1}完成后安装。"
+msgid "Install queued — {0} will install after the current install finishes."
+msgstr "安装已排队——当前安装完成后将安装 {0}。"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "No active profile."
-msgstr "没有活跃的个人资料。"
+msgstr "没有活动的个人资料。"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0} mod(s)…"
-msgstr "正在安装{0}模组……"
+msgstr "正在安装模组（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0}…"
-msgstr "正在安装{0}……"
+msgstr "正在安装 {0}…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Cyber Engine Tweaks requires Hardlink mode"
-msgstr "“Cyber Engine Tweaks” 需要启用硬链接模式"
+msgstr "Cyber Engine Tweaks 需要“硬链接”模式"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8360,18 +8355,18 @@ msgid ""
 "\n"
 "Deploy anyway?"
 msgstr ""
-"网络引擎Tweaks启用,但网络 engine tweaks.asi将会被连通.\n"
+"Cyber Engine Tweaks 已启用，但 cyber_engine_tweaks.asi 将以符号链接方式部署。\n"
 "\n"
-"CET 将不会从一个连在一起的同位素加载 。 当部署模式是Symlink时,或者当它是Hardlink时,但游戏文件夹和mod中转文件夹在不同的驱动器上(hardlinks倒回到跨越驱动器的同位链接上)会发生这种情况.\n"
+"CET 无法从符号链接的 asi 加载。当部署方式为“符号链接”时，或为“硬链接”但游戏文件夹与模组暂存文件夹位于不同驱动器时（跨驱动器时硬链接会退回为符号链接），就会出现这种情况。\n"
 "\n"
-"在同一驱动器上使用两个文件夹的硬链接模式供CET工作.\n"
+"要让 CET 正常工作，请使用“硬链接”并将两个文件夹放在同一驱动器上。\n"
 "\n"
-"无论如何,部署?"
+"仍要部署吗？"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Deploy anyway"
-msgstr "无论如何都要部署"
+msgstr "仍然部署"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8411,7 +8406,7 @@ msgstr "已重命名为“{0}”。"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} mods"
-msgstr "已安装的{0}模组"
+msgstr "已安装的模组：{0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"

@@ -3487,7 +3487,7 @@ msgid ""
 msgstr ""
 "このウィザードは厳選プロフィール「{0}」をダウンロードし、プロフィールのインポート画面を開きます。MOD リストは新しいプロフィールにインストールされます。\n"
 "\n"
-"MOD は Nexus Mods からダウンロードされます。まだの場合は先にログインしてください（Nexus ▸ Nexusにログインする）。"
+"MOD は Nexus Mods からダウンロードされます。まだの場合は先にログインしてください（Nexus ▸ Nexus にログイン）。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -7365,7 +7365,7 @@ msgstr "「{0}」には Nexus Mods のページがありません。"
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus ▸ Login via SSO."
-msgstr "先にログインしてください: Nexus ▸ Nexusにログインする ▸ SSO でログイン。"
+msgstr "先にログインしてください: Nexus ▸ Nexus にログイン ▸ SSO でログイン。"
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7627,7 +7627,7 @@ msgstr "インストールの完了処理中です。少ししてからもう一
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus."
-msgstr "先にログインしてください: Nexus ▸ Nexusにログインする。"
+msgstr "先にログインしてください: Nexus ▸ Nexus にログイン。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7912,7 +7912,7 @@ msgstr "すべて展開"
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Enable all"
-msgstr "すべて有効にする"
+msgstr "すべて有効化"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -7927,12 +7927,12 @@ msgstr "フィルター"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Refresh Modlist"
-msgstr "モッドリストを更新"
+msgstr "MOD リストを再読み込み"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search mods… (try !update, !fomod, !.dds)"
-msgstr "検索する mods... ( !update, !fomod, !.dds)"
+msgstr "MOD を検索…（例: !update, !fomod, !.dds）"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7972,12 +7972,12 @@ msgstr "選択項目を移動"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove Selected"
-msgstr "選択した項目を削除"
+msgstr "選択項目を削除"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Locations"
-msgstr "場所"
+msgstr "保存場所"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7992,7 +7992,7 @@ msgstr "{0} ({1})"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Removed {0} archive(s)"
-msgstr "{0} のアーカイブを削除しました"
+msgstr "削除したアーカイブ: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8012,27 +8012,27 @@ msgstr "削除"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Cannot use that folder: {0}"
-msgstr "そのフォルダは使用できません：{0}"
+msgstr "このフォルダーは使用できません: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Moved {0} archive(s)"
-msgstr "{0}のアーカイブを移動しました"
+msgstr "移動したアーカイブ: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Overwrite archives"
-msgstr "アーカイブを上書きする"
+msgstr "アーカイブを上書き"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "{0} file(s) already exist in that folder and will be overwritten:\n\n"
-msgstr "そのフォルダに{0}ファイル(s)が既に存在し、上書きされる:\n\n"
+msgstr "次のファイルはすでにフォルダーにあり、上書きされます（{0} 件）:\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Overwrite"
-msgstr "オーバーライト"
+msgstr "上書き"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8067,12 +8067,12 @@ msgstr "内容検索をクリア"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Profile: "
-msgstr "プロフィール： "
+msgstr "プロフィール: "
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install Mod"
-msgstr "MODをインストールする"
+msgstr "MOD をインストール"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8087,47 +8087,47 @@ msgstr "復元"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Proton"
-msgstr "プロトン"
+msgstr "Proton"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winecfg"
-msgstr "winecfg を実行する"
+msgstr "winecfg を実行"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winetricks"
-msgstr "winetricks を実行する"
+msgstr "winetricks を実行"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run an .exe in this prefix…"
-msgstr "このプレフィックスで .exe ファイルを実行する…"
+msgstr "このプレフィックスで .exe を実行…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open wine registry"
-msgstr "ワイン登録簿を開く"
+msgstr "Wine のレジストリを開く"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Wine DLL overrides"
-msgstr "Wine DLL のオーバーライド"
+msgstr "Wine の DLL オーバーライド"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install VC++ Redistributable"
-msgstr "VC++ 再配布可能パッケージをインストールする"
+msgstr "VC++ 再頒布可能パッケージをインストール"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install d3dcompiler_47"
-msgstr "d3dcompiler_47 をインストールする"
+msgstr "d3dcompiler_47 をインストール"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install XACT audio (XAudio2)"
-msgstr "XACTオーディオ(XAudio2)をインストールする"
+msgstr "XACT オーディオをインストール（XAudio2）"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8147,17 +8147,17 @@ msgstr "ウィザード"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open Nexus Mods"
-msgstr "Nexus Modsを開く"
+msgstr "Nexus Mods を開く"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open game on nexus"
-msgstr "Nexusでのオープンゲーム"
+msgstr "Nexus でゲームのページを開く"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Login to Nexus"
-msgstr "Nexusにログインする"
+msgstr "Nexus にログイン"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8187,7 +8187,7 @@ msgstr "現在のコレクションを開く"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Reset load order"
-msgstr "読み込み順序をリセット"
+msgstr "ロード順をリセット"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8272,7 +8272,7 @@ msgstr "カスタムゲームを編集…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Force update handler"
-msgstr "強制更新ハンドラ"
+msgstr "ハンドラーを強制的に更新"
 
 #: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -8282,52 +8282,47 @@ msgstr "開く"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Game folder"
-msgstr "ゲームフォルダ"
+msgstr "ゲームフォルダー"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
-msgstr "プレフィックスフォルダ"
+msgstr "プレフィックスフォルダー"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "My Games folder"
-msgstr "「My Games」フォルダ"
+msgstr "My Games フォルダー"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "AppData folder"
-msgstr "AppData フォルダ"
+msgstr "AppData フォルダー"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Staging folder"
-msgstr "ステージングフォルダ"
+msgstr "ステージングフォルダー"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Profile folder"
-msgstr "プロフィールフォルダ"
+msgstr "プロフィールフォルダー"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid ".config folder"
-msgstr ".config フォルダ"
+msgstr ".config フォルダー"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
-msgstr "インストール"
+msgid "Install queued — {0} will install after the current deploy finishes."
+msgstr "インストールを予約しました。実行中のデプロイが終わると {0} をインストールします。"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr "リソース"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr "インストールを予約しました。現在の {1} が完了した後に {0} をインストールします。"
+msgid "Install queued — {0} will install after the current install finishes."
+msgstr "インストールを予約しました。実行中のインストールが終わると {0} をインストールします。"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8337,17 +8332,17 @@ msgstr "有効なプロフィールがありません。"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0} mod(s)…"
-msgstr "{0}のMODをインストール中…"
+msgstr "MOD をインストール中（{0} 件）…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0}…"
-msgstr "{0}のインストール中…"
+msgstr "{0} をインストール中…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Cyber Engine Tweaks requires Hardlink mode"
-msgstr "「Cyber Engine Tweaks」にはハードリンクモードが必要です"
+msgstr "Cyber Engine Tweaks には「ハードリンク」モードが必要です"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8360,23 +8355,23 @@ msgid ""
 "\n"
 "Deploy anyway?"
 msgstr ""
-"サイバーエンジンのTweaksが有効になっていますが、Cyber engine tweaks.asiは連携します。\n"
+"Cyber Engine Tweaks が有効ですが、cyber_engine_tweaks.asi はシンボリックリンクとしてデプロイされます。\n"
 "\n"
-"CETは、symlinked asiから読み込まれません。 これは、展開モードがSymlinkであるとき、またはそれがHardlinkであるときが、ゲームフォルダとMODのステージングフォルダは、異なるドライブ上にあります(ハードリンクは、ドライブを渡るリンクに落ちます)。\n"
+"CET はシンボリックリンクの asi からは読み込まれません。これはデプロイ方法が「シンボリックリンク」の場合か、「ハードリンク」でもゲームフォルダーと MOD のステージングフォルダーが別のドライブにある場合に起こります（ドライブをまたぐとハードリンクはシンボリックリンクに置き換わります）。\n"
 "\n"
-"同じドライブ上の両方のフォルダで Hardlink モードを使用して、CET を動作させます。\n"
+"CET を動かすには「ハードリンク」を使い、両方のフォルダーを同じドライブに置いてください。\n"
 "\n"
-"とにかくデプロイ?"
+"それでもデプロイしますか？"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Deploy anyway"
-msgstr "とにかくデプロイする"
+msgstr "それでもデプロイ"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Install cancelled: {0}"
-msgstr "インストールがキャンセルされました：{0}"
+msgstr "インストールを取り消しました: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8396,22 +8391,22 @@ msgstr "名前を変更"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Replace failed: {0}"
-msgstr "置換に失敗しました：{0}"
+msgstr "置き換えに失敗しました: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Rename failed: {0}"
-msgstr "名前の変更に失敗しました：{0}"
+msgstr "名前の変更に失敗しました: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Renamed to '{0}'."
-msgstr "「{0}」に名称を変更しました。"
+msgstr "「{0}」に名前を変更しました。"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} mods"
-msgstr "{0}のMODをインストールしました"
+msgstr "インストールした MOD: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8876,7 +8871,7 @@ msgstr "そのMODにはダウンロード可能なファイルがありません
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Your Nexus session expired — please log in again (Nexus ▸ Login to Nexus)."
-msgstr "Nexus のセッションが期限切れです。もう一度ログインしてください（Nexus ▸ Nexusにログインする）。"
+msgstr "Nexus のセッションが期限切れです。もう一度ログインしてください（Nexus ▸ Nexus にログイン）。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"

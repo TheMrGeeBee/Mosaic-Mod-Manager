@@ -3487,7 +3487,7 @@ msgid ""
 msgstr ""
 "Este assistente baixa o perfil preparado \"{0}\" e abre o importador de perfis, que instala a lista de mods em um NOVO perfil.\n"
 "\n"
-"Os mods são baixados do Nexus Mods — faça login primeiro (Nexus ▸ Faça login no Nexus), se ainda não fez."
+"Os mods são baixados do Nexus Mods — faça login primeiro (Nexus ▸ Entrar no Nexus), se ainda não fez."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -7365,7 +7365,7 @@ msgstr "\"{0}\" não tem página no Nexus Mods."
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus ▸ Login via SSO."
-msgstr "Faça login primeiro: Nexus ▸ Faça login no Nexus ▸ Entrar via SSO."
+msgstr "Faça login primeiro: Nexus ▸ Entrar no Nexus ▸ Entrar via SSO."
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7627,7 +7627,7 @@ msgstr "Uma instalação está terminando — tente a coleção de novo em insta
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus."
-msgstr "Faça login primeiro: Nexus ▸ Faça login no Nexus."
+msgstr "Faça login primeiro: Nexus ▸ Entrar no Nexus."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7927,12 +7927,12 @@ msgstr "Filtros"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Refresh Modlist"
-msgstr "Atualizar lista de mods"
+msgstr "Atualizar a lista de mods"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search mods… (try !update, !fomod, !.dds)"
-msgstr "Pesquisar mods… (tente !update, !fomod, !.dds)"
+msgstr "Pesquisar mods… (experimente !update, !fomod, !.dds)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7972,12 +7972,12 @@ msgstr "Mover selecionados"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove Selected"
-msgstr "Remover os itens selecionados"
+msgstr "Remover selecionados"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Locations"
-msgstr "Alocações"
+msgstr "Locais"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7992,7 +7992,7 @@ msgstr "{0} ({1})"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Removed {0} archive(s)"
-msgstr "{0} arquivo(s) removido(s)"
+msgstr "Arquivos removidos: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8017,22 +8017,22 @@ msgstr "Não é possível usar essa pasta: {0}"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Moved {0} archive(s)"
-msgstr "{0} arquivo(s) movido(s)"
+msgstr "Arquivos movidos: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Overwrite archives"
-msgstr "Sobrescrever arquivos"
+msgstr "Substituir arquivos"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "{0} file(s) already exist in that folder and will be overwritten:\n\n"
-msgstr "{0} arquivo(s) já existem nessa pasta e serão sobrescritos:\n\n"
+msgstr "Estes arquivos já existem nessa pasta e serão substituídos (total: {0}):\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Overwrite"
-msgstr "Sobrescrever"
+msgstr "Substituir"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8072,7 +8072,7 @@ msgstr "Perfil: "
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install Mod"
-msgstr "Instalar o mod"
+msgstr "Instalar mod"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8092,22 +8092,22 @@ msgstr "Proton"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winecfg"
-msgstr "Executar winecfg"
+msgstr "Executar o winecfg"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winetricks"
-msgstr "Executar winetricks"
+msgstr "Executar o winetricks"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run an .exe in this prefix…"
-msgstr "Execute um .exe neste prefixo…"
+msgstr "Executar um .exe neste prefixo…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open wine registry"
-msgstr "Abrir registro do Wine"
+msgstr "Abrir o registro do Wine"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -8117,22 +8117,22 @@ msgstr "Substituições de DLL do Wine"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install VC++ Redistributable"
-msgstr "Instalar VC++ Redistribuível"
+msgstr "Instalar o VC++ Redistributable"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install d3dcompiler_47"
-msgstr "Instalar d3dcompiler_47"
+msgstr "Instalar o d3dcompiler_47"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install XACT audio (XAudio2)"
-msgstr "Instalar áudio XACT (XAudio2)"
+msgstr "Instalar o áudio XACT (XAudio2)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid ".NET runtime"
-msgstr "Ambiente de execução .NET"
+msgstr "Runtime .NET"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8152,12 +8152,12 @@ msgstr "Abrir o Nexus Mods"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open game on nexus"
-msgstr "Abrir jogo no Nexus"
+msgstr "Abrir o jogo no Nexus"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Login to Nexus"
-msgstr "Faça login no Nexus"
+msgstr "Entrar no Nexus"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8182,7 +8182,7 @@ msgstr "Explorar coleções…"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open current collection"
-msgstr "Abrir coleção atual"
+msgstr "Abrir a coleção atual"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8212,7 +8212,7 @@ msgstr "Conta…"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Wabbajack"
-msgstr "Bajack"
+msgstr "Wabbajack"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8272,7 +8272,7 @@ msgstr "Editar jogo personalizado…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Force update handler"
-msgstr "Forçar atualização do manipulador"
+msgstr "Forçar a atualização do handler"
 
 #: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -8307,7 +8307,7 @@ msgstr "Pasta de staging"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Profile folder"
-msgstr "Pasta de perfil"
+msgstr "Pasta do perfil"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8316,28 +8316,23 @@ msgstr "Pasta .config"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
-msgstr "instalar"
+msgid "Install queued — {0} will install after the current deploy finishes."
+msgstr "Instalação na fila — {0} será instalado quando a implantação atual terminar."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr "fazer deploy"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr "Instalação na fila — {0} será instalado quando {1} terminar."
+msgid "Install queued — {0} will install after the current install finishes."
+msgstr "Instalação na fila — {0} será instalado quando a instalação atual terminar."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "No active profile."
-msgstr "Não há perfil ativo."
+msgstr "Nenhum perfil ativo."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0} mod(s)…"
-msgstr "Instalando {0} mod(s)…"
+msgstr "Instalando mods (total: {0})…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8347,7 +8342,7 @@ msgstr "Instalando {0}…"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Cyber Engine Tweaks requires Hardlink mode"
-msgstr "O Cyber Engine Tweaks requer o modo Hardlink"
+msgstr "O Cyber Engine Tweaks requer o modo \"Hard link\""
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8360,18 +8355,18 @@ msgid ""
 "\n"
 "Deploy anyway?"
 msgstr ""
-"Cyber Engine Tweaks está ativado, mas cyber_engine_tweaks.asi será vinculado por symlink.\n"
+"O Cyber Engine Tweaks está ativado, mas o cyber_engine_tweaks.asi será implantado como link simbólico.\n"
 "\n"
-"O CET não carregará a partir de um .asi vinculado por symlink. Isso ocorre quando o modo de deploy é Symlink ou quando é Hardlink, mas a pasta do jogo e a pasta de staging dos mods estão em unidades diferentes (hardlinks recorrem a symlinks entre unidades).\n"
+"O CET não carrega a partir de um asi com link simbólico. Isso acontece quando o método de implantação é \"Link simbólico\", ou quando é \"Hard link\" mas a pasta do jogo e a pasta de staging dos mods estão em unidades diferentes (entre unidades, os hard links são substituídos por links simbólicos).\n"
 "\n"
-"Use o modo Hardlink com ambas as pastas na mesma unidade para o CET funcionar.\n"
+"Para o CET funcionar, use \"Hard link\" com as duas pastas na mesma unidade.\n"
 "\n"
-"Fazer deploy mesmo assim?"
+"Implantar mesmo assim?"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Deploy anyway"
-msgstr "Fazer deploy mesmo assim"
+msgstr "Implantar mesmo assim"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8396,7 +8391,7 @@ msgstr "Renomear"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Replace failed: {0}"
-msgstr "Falha na substituição: {0}"
+msgstr "Falha ao substituir: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8411,7 +8406,7 @@ msgstr "Renomeado para \"{0}\"."
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} mods"
-msgstr "{0} mods instalados"
+msgstr "Mods instalados: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8426,7 +8421,7 @@ msgstr "A instalação falhou — veja o log."
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Log"
-msgstr "Registro"
+msgstr "Log"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8876,7 +8871,7 @@ msgstr "Não há arquivos baixáveis para esse mod."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Your Nexus session expired — please log in again (Nexus ▸ Login to Nexus)."
-msgstr "Sua sessão do Nexus expirou — faça login de novo (Nexus ▸ Faça login no Nexus)."
+msgstr "Sua sessão do Nexus expirou — faça login de novo (Nexus ▸ Entrar no Nexus)."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"

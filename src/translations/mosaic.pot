@@ -8074,17 +8074,12 @@ msgstr ""
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
+msgid "Install queued — {0} will install after the current deploy finishes."
 msgstr ""
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr ""
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
+msgid "Install queued — {0} will install after the current install finishes."
 msgstr ""
 
 #: gui_qt/app_parts/app_install.py

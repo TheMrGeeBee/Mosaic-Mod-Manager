@@ -7907,7 +7907,7 @@ msgstr "Wiederherstellen fehlgeschlagen — siehe Protokoll."
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Expand all"
-msgstr "Alle anzeigen"
+msgstr "Alle ausklappen"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -7927,12 +7927,12 @@ msgstr "Filter"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Refresh Modlist"
-msgstr "Modliste aktualisieren"
+msgstr "Modliste neu laden"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search mods… (try !update, !fomod, !.dds)"
-msgstr "Such-Mods... (versuchen Sie !update, !fomod, !.dds)"
+msgstr "Mods suchen… (z. B. !update, !fomod, !.dds)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7972,12 +7972,12 @@ msgstr "Auswahl verschieben"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove Selected"
-msgstr "Auswahl aufheben"
+msgstr "Auswahl entfernen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Locations"
-msgstr "Standorte"
+msgstr "Speicherorte"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7992,12 +7992,12 @@ msgstr "{0} ({1})"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Removed {0} archive(s)"
-msgstr "{0}-Archiv(e) entfernt"
+msgstr "Entfernte Archive: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove archives"
-msgstr "Archiv entfernen"
+msgstr "Archive entfernen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8017,7 +8017,7 @@ msgstr "Dieser Ordner kann nicht verwendet werden: {0}"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Moved {0} archive(s)"
-msgstr "{0}-Archiv(e) verschoben"
+msgstr "Verschobene Archive: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8027,7 +8027,7 @@ msgstr "Archive überschreiben"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "{0} file(s) already exist in that folder and will be overwritten:\n\n"
-msgstr "{0}-Datei(en) existieren bereits in diesem Ordner und werden überschrieben:\n\n"
+msgstr "Diese Dateien sind im Ordner bereits vorhanden und werden überschrieben (Anzahl: {0}):\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8047,7 +8047,7 @@ msgstr "Suchtext…"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search"
-msgstr "Suche"
+msgstr "Suchen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8087,37 +8087,37 @@ msgstr "Wiederherstellen"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Proton"
-msgstr "Nelson"
+msgstr "Proton"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winecfg"
-msgstr "Führen Sie „winecfg“ aus"
+msgstr "winecfg ausführen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winetricks"
-msgstr "Winetricks ausführen"
+msgstr "winetricks ausführen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run an .exe in this prefix…"
-msgstr "Führe eine .exe-Datei unter diesem Präfix aus…"
+msgstr "Eine .exe in diesem Präfix ausführen…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open wine registry"
-msgstr "Weinregister öffnen"
+msgstr "Wine-Registry öffnen"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Wine DLL overrides"
-msgstr "Überschreibungen der Wine-DLL"
+msgstr "Wine-DLL-Überschreibungen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install VC++ Redistributable"
-msgstr "VC++-Redistributable installieren"
+msgstr "VC++ Redistributable installieren"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8127,17 +8127,17 @@ msgstr "d3dcompiler_47 installieren"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install XACT audio (XAudio2)"
-msgstr "XACT Audio installieren (XAudio2)"
+msgstr "XACT-Audio installieren (XAudio2)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid ".NET runtime"
-msgstr ".NET-Laufzeitumgebung"
+msgstr ".NET-Laufzeit"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid ".NET {0}"
-msgstr ".NET-{0}"
+msgstr ".NET {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8177,12 +8177,12 @@ msgstr "Zugangsdaten löschen"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse collections…"
-msgstr "Kollektionen durchstöbern…"
+msgstr "Sammlungen durchsuchen…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open current collection"
-msgstr "Stromabgriff öffnen"
+msgstr "Aktuelle Sammlung öffnen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8272,7 +8272,7 @@ msgstr "Benutzerdefiniertes Spiel bearbeiten…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Force update handler"
-msgstr "Aktualisieren der Kraft"
+msgstr "Handler-Update erzwingen"
 
 #: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -8287,12 +8287,12 @@ msgstr "Spielordner"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
-msgstr "Vorgängermappe"
+msgstr "Präfix-Ordner"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "My Games folder"
-msgstr "Mein Ordner „Spiele“"
+msgstr "Ordner „My Games“"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8316,18 +8316,13 @@ msgstr "Ordner „.config“"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
-msgstr "einbau"
+msgid "Install queued — {0} will install after the current deploy finishes."
+msgstr "Installation eingereiht — {0} wird installiert, sobald die laufende Bereitstellung fertig ist."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr "einsatz"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr "Installation eingereiht — {0} wird nach Abschluss von {1} installiert."
+msgid "Install queued — {0} will install after the current install finishes."
+msgstr "Installation eingereiht — {0} wird installiert, sobald die laufende Installation fertig ist."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8337,7 +8332,7 @@ msgstr "Kein aktives Profil."
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0} mod(s)…"
-msgstr "{0}-Mod(s) werden installiert…"
+msgstr "Mods werden installiert (Anzahl: {0})…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8347,7 +8342,7 @@ msgstr "{0} wird installiert…"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Cyber Engine Tweaks requires Hardlink mode"
-msgstr "Für „Cyber Engine Tweaks“ ist der Hardlink-Modus erforderlich"
+msgstr "Cyber Engine Tweaks benötigt den Modus „Hardlink“"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8360,13 +8355,13 @@ msgid ""
 "\n"
 "Deploy anyway?"
 msgstr ""
-"Cyber Engine Tweaks ist aktiviert, aber cyber engine tweaks.asi wird symlinked.\n"
+"Cyber Engine Tweaks ist aktiviert, aber cyber_engine_tweaks.asi wird als symbolische Verknüpfung bereitgestellt.\n"
 "\n"
-"CET wird nicht von einem symlinked asi geladen. Dies geschieht, wenn der Bereitstellungsmodus Symlink ist, oder wenn es Hardlink ist, aber der Spielordner und der Mod-Staging-Ordner sich auf verschiedenen Laufwerken befinden (Hardlinks fallen auf Symlinks zwischen Laufwerken zurück).\n"
+"CET lädt nicht aus einer symbolisch verknüpften asi. Das passiert, wenn die Bereitstellungsmethode „Symlink“ ist, oder bei „Hardlink“, wenn Spielordner und Mod-Staging-Ordner auf verschiedenen Laufwerken liegen (über Laufwerke hinweg werden harte Verknüpfungen durch symbolische ersetzt).\n"
 "\n"
-"Verwenden Sie den Hardlink-Modus mit beiden Ordnern auf demselben Laufwerk, damit CET funktioniert.\n"
+"Damit CET funktioniert, verwende „Hardlink“ und lege beide Ordner auf dasselbe Laufwerk.\n"
 "\n"
-"Wie auch immer?"
+"Trotzdem bereitstellen?"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8401,17 +8396,17 @@ msgstr "Ersetzen fehlgeschlagen: {0}"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Rename failed: {0}"
-msgstr "Umbenennung fehlgeschlagen: {0}"
+msgstr "Umbenennen fehlgeschlagen: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Renamed to '{0}'."
-msgstr "In „{0}“ umbenannt."
+msgstr "Umbenannt in „{0}“."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} mods"
-msgstr "{0}-Mods installiert"
+msgstr "Installierte Mods: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8436,7 +8431,7 @@ msgstr "● Fehler"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "● Warnings"
-msgstr "● Warnhinweise"
+msgstr "● Warnungen"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"

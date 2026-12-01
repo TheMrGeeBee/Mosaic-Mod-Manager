@@ -3487,7 +3487,7 @@ msgid ""
 msgstr ""
 "Deze wizard downloadt het samengestelde profiel '{0}' en opent de profielimport, die de modlijst in een NIEUW profiel installeert.\n"
 "\n"
-"De mods worden van Nexus Mods gedownload — log eerst in (Nexus ▸ Log in op Nexus) als je dat nog niet hebt gedaan."
+"De mods worden van Nexus Mods gedownload — log eerst in (Nexus ▸ Inloggen bij Nexus) als je dat nog niet hebt gedaan."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -7365,7 +7365,7 @@ msgstr "'{0}' heeft geen pagina op Nexus Mods."
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus ▸ Login via SSO."
-msgstr "Log eerst in: Nexus ▸ Log in op Nexus ▸ Inloggen via SSO."
+msgstr "Log eerst in: Nexus ▸ Inloggen bij Nexus ▸ Inloggen via SSO."
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7627,7 +7627,7 @@ msgstr "Er wordt een installatie afgerond — probeer de collectie zo opnieuw."
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus."
-msgstr "Log eerst in: Nexus ▸ Log in op Nexus."
+msgstr "Log eerst in: Nexus ▸ Inloggen bij Nexus."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7932,7 +7932,7 @@ msgstr "Modlijst vernieuwen"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Search mods… (try !update, !fomod, !.dds)"
-msgstr "Zoek mods... (probeer !update, !fomod, ..dds)"
+msgstr "Mods zoeken… (probeer !update, !fomod, !.dds)"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7972,7 +7972,7 @@ msgstr "Selectie verplaatsen"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Remove Selected"
-msgstr "Geselecteerde items verwijderen"
+msgstr "Selectie verwijderen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7992,7 +7992,7 @@ msgstr "{0} ({1})"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Removed {0} archive(s)"
-msgstr "{0}-archief(en) verwijderd"
+msgstr "Verwijderde archieven: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8017,7 +8017,7 @@ msgstr "Die map kan niet worden gebruikt: {0}"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Moved {0} archive(s)"
-msgstr "{0}-archief(en) verplaatst"
+msgstr "Verplaatste archieven: {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8027,7 +8027,7 @@ msgstr "Archieven overschrijven"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "{0} file(s) already exist in that folder and will be overwritten:\n\n"
-msgstr "{0} bestand(s) bestaat al in die map en zal worden overschreven:\n\n"
+msgstr "Deze bestanden staan al in die map en worden overschreven (aantal: {0}):\n\n"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8082,7 +8082,7 @@ msgstr "Implementeren"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Restore"
-msgstr "Herstellen"
+msgstr "Terugzetten"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8092,37 +8092,37 @@ msgstr "Proton"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winecfg"
-msgstr "Voer winecfg uit"
+msgstr "winecfg uitvoeren"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run winetricks"
-msgstr "Winetricks uitvoeren"
+msgstr "winetricks uitvoeren"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Run an .exe in this prefix…"
-msgstr "Voer een .exe-bestand uit in dit voorvoegsel…"
+msgstr "Een .exe in deze prefix uitvoeren…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open wine registry"
-msgstr "Open wijnregister"
+msgstr "Wine-register openen"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Wine DLL overrides"
-msgstr "Overschrijvingen van de Wine-DLL"
+msgstr "Wine-DLL-overrides"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install VC++ Redistributable"
-msgstr "Installeer VC++ Redistributable"
+msgstr "VC++ Redistributable installeren"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Install d3dcompiler_47"
-msgstr "Installeer d3dcompiler_47"
+msgstr "d3dcompiler_47 installeren"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8137,7 +8137,7 @@ msgstr ".NET-runtime"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid ".NET {0}"
-msgstr ".NET-{0}"
+msgstr ".NET {0}"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8147,17 +8147,17 @@ msgstr "Wizards"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open Nexus Mods"
-msgstr "Open Nexus Mods"
+msgstr "Nexus Mods openen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open game on nexus"
-msgstr "Spel openen op Nexus"
+msgstr "Game openen op Nexus"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Login to Nexus"
-msgstr "Log in op Nexus"
+msgstr "Inloggen bij Nexus"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -8177,17 +8177,17 @@ msgstr "Inloggegevens wissen"
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Browse collections…"
-msgstr "Bekijk de collecties…"
+msgstr "Collecties bekijken…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Open current collection"
-msgstr "Openstaande vorderingen"
+msgstr "Huidige collectie openen"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Reset load order"
-msgstr "Laadvolgorde opnieuw instellen"
+msgstr "Laadvolgorde herstellen"
 
 #: gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8252,7 +8252,7 @@ msgstr "Instellingen"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Add game…"
-msgstr "Spel toevoegen…"
+msgstr "Game toevoegen…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8272,7 +8272,7 @@ msgstr "Aangepaste game bewerken…"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Force update handler"
-msgstr "Updateafhandeling forceren"
+msgstr "Handler-update afdwingen"
 
 #: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -8282,17 +8282,17 @@ msgstr "Openen"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Game folder"
-msgstr "Spelmap"
+msgstr "Gamemap"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
-msgstr "Map met voorvoegsel"
+msgstr "Prefixmap"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "My Games folder"
-msgstr "Mijn map ‘Games’"
+msgstr "Map My Games"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8302,7 +8302,7 @@ msgstr "Map AppData"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid "Staging folder"
-msgstr "Tussenmap"
+msgstr "Stagingmap"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
@@ -8312,22 +8312,17 @@ msgstr "Profielmap"
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"
 msgid ".config folder"
-msgstr "map .config"
+msgstr "Map .config"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "install"
-msgstr "installeren"
+msgid "Install queued — {0} will install after the current deploy finishes."
+msgstr "Installatie in de wachtrij — {0} wordt geïnstalleerd zodra de huidige implementatie klaar is."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "deploy"
-msgstr "implementeren"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
-msgid "Install queued — {0} will install after the current {1} finishes."
-msgstr "Installatie in de wachtrij — {0} wordt geïnstalleerd zodra {1} klaar is."
+msgid "Install queued — {0} will install after the current install finishes."
+msgstr "Installatie in de wachtrij — {0} wordt geïnstalleerd zodra de huidige installatie klaar is."
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8337,17 +8332,17 @@ msgstr "Geen actief profiel."
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0} mod(s)…"
-msgstr "{0}-mod(s) installeren…"
+msgstr "Mods installeren (aantal: {0})…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installing {0}…"
-msgstr "{0} wordt geïnstalleerd…"
+msgstr "{0} installeren…"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Cyber Engine Tweaks requires Hardlink mode"
-msgstr "Voor Cyber Engine Tweaks is de Hardlink-modus vereist"
+msgstr "Cyber Engine Tweaks vereist de modus 'Hardlink'"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8360,18 +8355,18 @@ msgid ""
 "\n"
 "Deploy anyway?"
 msgstr ""
-"Cyber Engine Tweaks is ingeschakeld, maar cyber engine tweaks.asi wordt symlinked.\n"
+"Cyber Engine Tweaks is ingeschakeld, maar cyber_engine_tweaks.asi wordt als symbolische koppeling geïmplementeerd.\n"
 "\n"
-"CET zal niet worden geladen vanaf een symlinked asi. Dit gebeurt wanneer de deploy mode Symlink is, of wanneer het Hardlink is, maar de game map en mod staging map zijn op verschillende schijven (hardlinks vallen terug naar symbolische koppelingen over schijven).\n"
+"CET laadt niet vanuit een symbolisch gekoppelde asi. Dat gebeurt als de implementatiemethode 'Symlink' is, of als die 'Hardlink' is maar de gamemap en de stagingmap voor mods op verschillende schijven staan (tussen schijven worden harde koppelingen vervangen door symbolische).\n"
 "\n"
-"Gebruik de Hardlink-modus met beide mappen op dezelfde schijf voor CET om te werken.\n"
+"Gebruik 'Hardlink' met beide mappen op dezelfde schijf om CET te laten werken.\n"
 "\n"
-"Toch inzetten?"
+"Toch implementeren?"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Deploy anyway"
-msgstr "Toch doorzetten"
+msgstr "Toch implementeren"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8391,12 +8386,12 @@ msgstr "Naam ophalen van Nexus"
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Rename"
-msgstr "Naam wijzigen"
+msgstr "Hernoemen"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Replace failed: {0}"
-msgstr "Vervanging mislukt: {0}"
+msgstr "Vervangen mislukt: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8411,7 +8406,7 @@ msgstr "Hernoemd naar '{0}'."
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
 msgid "Installed {0} mods"
-msgstr "{0}-mods geïnstalleerd"
+msgstr "Geïnstalleerde mods: {0}"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -8876,7 +8871,7 @@ msgstr "Er zijn geen bestanden beschikbaar om te downloaden voor die mod."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Your Nexus session expired — please log in again (Nexus ▸ Login to Nexus)."
-msgstr "Je Nexus-sessie is verlopen — log opnieuw in (Nexus ▸ Log in op Nexus)."
+msgstr "Je Nexus-sessie is verlopen — log opnieuw in (Nexus ▸ Inloggen bij Nexus)."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"

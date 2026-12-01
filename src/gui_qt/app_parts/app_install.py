@@ -65,12 +65,14 @@ class MainWindow:
                 "preferred_names": preferred_names,
                 "on_all_done": on_all_done,
                 "clear_archives": clear_archives})
-            _busy = self.tr("install") if getattr(self, "_install_running", False) \
-                else (self.tr("deploy") if getattr(self, "_deploy_running", False)
-                      else self.tr("install"))
-            self._notify(
-                self.tr("Install queued — {0} will install after the current "
-                        "{1} finishes.").format(Path(paths[0]).name, _busy), "info")
+            if getattr(self, "_deploy_running", False) \
+                    and not getattr(self, "_install_running", False):
+                _queued = self.tr("Install queued — {0} will install after the "
+                                  "current deploy finishes.")
+            else:
+                _queued = self.tr("Install queued — {0} will install after the "
+                                  "current install finishes.")
+            self._notify(_queued.format(Path(paths[0]).name), "info")
             return
         # A just-finished background worker (deploy/restore/collection install)
         # may have left the game's _active_profile_dir out of sync with the
