@@ -191,3 +191,32 @@ def test_a_placeholder_keeps_its_format_spec():
     ok = t.Entry("C", "Copy {0:.1f} GB", msgstr=["{0:.1f} GB kopieren"])
     bare = t.Entry("C", "Copy {0:.1f} GB", msgstr=["{0} GB kopieren"])
     assert t.placeholders_ok(ok) and not t.placeholders_ok(bare)
+
+
+def test_deploy_warnings_use_the_active_translation(app):
+    from Utils.deploy.deploy_warning import DeployWarning
+    from gui_qt.app_parts.app_deploy import MainWindow
+
+    class Window:
+        def tr(self, source):
+            return QCoreApplication.translate("MainWindow", source)
+
+    window = Window()
+    translator = QTranslator()
+    assert translator.load("mosaic_nl", str(t.TRANSLATIONS))
+    assert app.installTranslator(translator)
+    try:
+        prefix_warning = MainWindow._format_deploy_warning(
+            window, DeployWarning("steam_prefix_mismatch", ("Skyrim",))
+        )
+        assert prefix_warning.startswith("Skyrim: Het opgeslagen Proton-prefix")
+        assert "‘Spel instellen…’" in prefix_warning
+        assert MainWindow._format_deploy_warning(
+            window, DeployWarning("missing_requirement", ("Mod A", "Mod B"))
+        ) == "Vereiste mods ontbreken voor Mod A: Mod B"
+        assert MainWindow._format_deploy_warning(
+            window, DeployWarning("missing_requirements", (2, "Mod A, Mod B"))
+        ) == "Mods met ontbrekende vereisten (2): Mod A, Mod B"
+        assert MainWindow._format_deploy_warning(window, "Legacy warning") == "Legacy warning"
+    finally:
+        app.removeTranslator(translator)

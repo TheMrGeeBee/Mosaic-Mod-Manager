@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from Nexus.nexus_meta import NexusModMeta, write_meta
 from Utils.deploy.deploy_pipeline import _warn_missing_requirements
+from Utils.deploy.deploy_warning import DeployWarning
 from Utils.mods.modlist import ModEntry, write_modlist
 from Utils.profile.profile_state import write_ignored_missing_requirements
 
@@ -30,7 +31,7 @@ class _FakeGame:
         self._game_root = game_root
         self.frameworks = frameworks or {}
         self.externally_managed_frameworks = externally_managed_frameworks or []
-        self.warnings: list[str] = []
+        self.warnings: list[DeployWarning] = []
 
     def get_effective_mod_staging_path(self):
         return self._staging_dir
@@ -38,7 +39,7 @@ class _FakeGame:
     def get_game_path(self):
         return self._game_root
 
-    def add_deploy_warning(self, message: str) -> None:
+    def add_deploy_warning(self, message: DeployWarning) -> None:
         self.warnings.append(message)
 
 
@@ -66,8 +67,9 @@ def test_warns_for_enabled_mod_with_missing_requirement(tmp_path):
     _warn_missing_requirements(game, profile_dir, log_fn=lambda _m: None)
 
     assert len(game.warnings) == 1
-    assert "Lune's Idle Expressions - BG3SX Addon" in game.warnings[0]
-    assert "BG3SX" in game.warnings[0]
+    assert game.warnings[0] == DeployWarning(
+        "missing_requirement", ("Lune's Idle Expressions - BG3SX Addon", "BG3SX")
+    )
 
 
 def test_disabled_mod_is_not_warned_about(tmp_path):
@@ -200,7 +202,7 @@ def test_native_framework_requirement_genuinely_missing_still_warns(tmp_path):
     _warn_missing_requirements(game, profile_dir, log_fn=lambda _m: None)
 
     assert len(game.warnings) == 1
-    assert "BG3SE" in game.warnings[0]
+    assert "BG3SE" in game.warnings[0].args[1]
 
 
 def test_externally_managed_framework_requirement_is_not_warned_about(tmp_path):
@@ -244,7 +246,7 @@ def test_multiple_affected_mods_combine_into_one_warning(tmp_path):
     # One toast, not a flood — the log (not asserted here) still gets a
     # per-mod WARNING line for each.
     assert len(game.warnings) == 1
-    assert "Mod A" in game.warnings[0] and "Mod B" in game.warnings[0]
+    assert game.warnings[0] == DeployWarning("missing_requirements", (2, "Mod A, Mod B"))
 
 
 def _install_with_ignored(staging_root, folder_name, missing, ignored):
@@ -279,5 +281,4 @@ def test_other_requirements_still_warned_when_one_is_ignored(tmp_path):
                   [ModEntry(name="Auto Wares", enabled=True, locked=False)])
     game = _FakeGame(staging)
     _warn_missing_requirements(game, tmp_path, log_fn=lambda _m: None)
-    assert game.warnings and "Something Else" in game.warnings[0]
-    assert "Auto Loot Seller" not in game.warnings[0]
+    assert game.warnings == [DeployWarning("missing_requirement", ("Auto Wares", "Something Else"))]

@@ -79,3 +79,81 @@ def test_a_symlinked_library_path_still_matches(libs, tmp_path):
 def test_no_prefix_anywhere(libs):
     assert sf.find_prefix(APP, libs[1] / "steamapps" / "common" / "Skyrim Special Edition") is None
     assert sf.find_prefix("") is None
+
+
+def _configured_game(tmp_path, game_path, prefix):
+    import json
+
+    from Games.base_game import BaseGame
+
+    class TestGame(BaseGame):
+        name = "Skyrim Special Edition"
+        game_id = "test_prefix_game"
+        exe_name = "SkyrimSE.exe"
+        steam_id = APP
+
+        @property
+        def _paths_file(self):
+            return tmp_path / "paths.json"
+
+        def get_mod_data_path(self):
+            return None
+
+    (tmp_path / "paths.json").write_text(
+        json.dumps({"game_path": str(game_path), "prefix_path": str(prefix)}),
+        encoding="utf-8",
+    )
+    return TestGame()
+
+
+@pytest.mark.parametrize("configured", ["stale", "correct", "symlink", "non-steam",
+                                        "game-copy", "no-local-prefix", "deleted"])
+def test_deploy_warns_only_for_stale_saved_steam_prefix(configured, libs, tmp_path):
+    import json
+
+    from Utils.deploy.deploy_pipeline import _warn_steam_prefix_mismatch
+    from Utils.deploy.deploy_warning import DeployWarning
+    from Utils.profile.profile_state import merge_profile_settings
+
+    default, custom = libs
+    install = custom / "steamapps" / "common" / "Skyrim Special Edition"
+    stale = default / "steamapps" / "compatdata" / APP / "pfx"
+    if configured != "deleted":
+        _prefix(default)
+    expected = None if configured == "no-local-prefix" else _prefix(custom)
+    saved = stale
+    if configured == "correct":
+        saved = expected
+    elif configured == "symlink":
+        stale.rmdir()
+        stale.symlink_to(expected, target_is_directory=True)
+    elif configured == "non-steam":
+        saved = tmp_path / "wine-prefix"
+        saved.mkdir()
+
+    game = _configured_game(tmp_path, install, saved)
+    if configured == "game-copy":
+        copy = tmp_path / "Stock Game"
+        copy.mkdir()
+        profile = tmp_path / "profiles" / "Modded"
+        profile.mkdir(parents=True)
+        merge_profile_settings(profile, {"game_path": str(copy)})
+        game.set_active_profile_dir(profile)
+        assert game.load_paths()
+        assert game.get_game_path() == copy
+
+    if configured == "deleted":
+        assert game.get_prefix_path() == expected
+        assert json.loads(game._paths_file.read_text())["prefix_path"] == str(stale)
+
+    log = []
+    _warn_steam_prefix_mismatch(game, log_fn=log.append)
+    if configured in {"stale", "game-copy", "deleted"}:
+        assert game.pop_deploy_warnings() == [
+            DeployWarning("steam_prefix_mismatch", (game.name,))
+        ]
+        assert any(str(saved) in line for line in log)
+        assert any(str(expected) in line for line in log)
+    else:
+        assert game.pop_deploy_warnings() == []
+        assert log == []

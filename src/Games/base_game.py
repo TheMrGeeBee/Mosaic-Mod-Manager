@@ -33,6 +33,8 @@ _PROFILES_DIR = get_profiles_dir()
 if TYPE_CHECKING:
     from typing import Callable
 
+    from Utils.deploy.deploy_warning import DeployWarning
+
 
 # Shared auto_install_deps preset for modern DirectX/x64-runtime games (modern
 # Bethesda Creation Engine titles, Cyberpunk 2077, etc.): their script/SE/ENB
@@ -760,13 +762,13 @@ class BaseGame(ABC):
         """
         return {}
 
-    def add_deploy_warning(self, message: str) -> None:
+    def add_deploy_warning(self, message: str | DeployWarning) -> None:
         """Queue a user-facing warning for the GUI to toast after deploy."""
         if not hasattr(self, "_deploy_user_warnings"):
-            self._deploy_user_warnings: list[str] = []
+            self._deploy_user_warnings: list[str | DeployWarning] = []
         self._deploy_user_warnings.append(message)
 
-    def pop_deploy_warnings(self) -> list[str]:
+    def pop_deploy_warnings(self) -> list[str | DeployWarning]:
         """Return and clear queued deploy warnings."""
         out = getattr(self, "_deploy_user_warnings", [])
         self._deploy_user_warnings = []
@@ -889,6 +891,40 @@ class BaseGame(ABC):
     def get_prefix_path(self) -> Path | None:
         """Return the saved Proton prefix path (the pfx/ directory), or None."""
         return self._prefix_path
+
+    def steam_prefix_mismatch(self) -> tuple[Path, Path] | None:
+        """Return the configured and expected paths for a stale Steam prefix."""
+        from Utils.wine_proton.steam_finder import find_prefix_in_game_library
+
+        # load_paths() may have selected an existing fallback for this session.
+        # Compare the configured path before that fallback replaced it.
+        prefix = self._configured_prefix_path
+        if prefix is None:
+            return None
+
+        compatdata = prefix.parent if prefix.name == "pfx" else prefix
+        steam_id = compatdata.name
+        # Standalone Wine and launcher-managed prefixes are intentional choices.
+        if (steam_id not in (self.steam_id, *self.alt_steam_ids)
+                or compatdata.parent.name.lower() != "compatdata"
+                or compatdata.parent.parent.name.lower() != "steamapps"):
+            return None
+
+        try:
+            expected = find_prefix_in_game_library(steam_id, self.get_steam_install_path())
+            if expected is None:
+                return None
+            expected_compatdata = expected.parent if expected.name == "pfx" else expected
+            if (compatdata.resolve() == expected_compatdata.resolve()
+                    or prefix.resolve() == expected.resolve()):
+                return None
+            if (compatdata.exists() and compatdata.samefile(expected_compatdata)
+                    or prefix.exists() and prefix.samefile(expected)):
+                return None
+        except (OSError, RuntimeError):
+            # One of the libraries may be unavailable.
+            return None
+        return prefix, expected
 
     def set_prefix_path(self, path: "Path | str | None") -> None:
         """Save the Proton prefix path and persist it to paths.json."""
@@ -1906,6 +1942,7 @@ class BaseGame(ABC):
         Subclasses customise this via :meth:`_load_paths_extra` and
         :meth:`_find_prefix_for_load` rather than overriding this method.
         """
+        self._configured_prefix_path: Path | None = None
         self._migrate_old_config()
         if not self._paths_file.exists():
             self._game_path = None
@@ -1914,6 +1951,7 @@ class BaseGame(ABC):
             # A non-default profile may still carry overrides even with no global
             # paths.json yet, so apply them before giving up.
             self._apply_profile_path_overrides()
+            self._configured_prefix_path = self._prefix_path
             return bool(self._game_path)
         try:
             data = json.loads(self._paths_file.read_text(encoding="utf-8"))
@@ -1921,8 +1959,7 @@ class BaseGame(ABC):
             if raw:
                 self._game_path = Path(raw)
             raw_pfx = data.get("prefix_path", "")
-            if raw_pfx:
-                self._prefix_path = Path(raw_pfx)
+            self._prefix_path = Path(raw_pfx) if raw_pfx else None
             raw_mode = data.get("deploy_mode", "hardlink")
             self._deploy_mode = self._deploy_mode_from_str(raw_mode)
             raw_staging = data.get("staging_path", "")
@@ -1934,8 +1971,8 @@ class BaseGame(ABC):
             # before the prefix-autolocate check, so a profile-specific prefix is
             # respected and never overwritten by the default's auto-detection.
             self._apply_profile_path_overrides(data)
+            self._configured_prefix_path = self._prefix_path
             if not self._prefix_path or not self._prefix_path.is_dir():
-                configured = self._prefix_path
                 found = self._find_prefix_for_load()
                 if found:
                     self._prefix_path = found
@@ -1945,7 +1982,7 @@ class BaseGame(ABC):
                     # But never overwrite a prefix the user configured that is only
                     # *momentarily* missing (drive not mounted yet, ...): use the
                     # fallback for this session and keep their setting on disk.
-                    if not configured:
+                    if self._configured_prefix_path is None:
                         self._save_global_prefix(found)
             _ensure_lutris_prefix_compat(self._prefix_path)
             return bool(self._game_path)
@@ -1953,6 +1990,7 @@ class BaseGame(ABC):
             pass
         self._game_path = None
         self._prefix_path = None
+        self._configured_prefix_path = None
         return False
 
     def _save_global_prefix(self, prefix: Path) -> None:

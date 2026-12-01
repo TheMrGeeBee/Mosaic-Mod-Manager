@@ -45,6 +45,7 @@ from Utils.deploy.deploy import (
     restore_custom_rules,
     restore_data_core,
 )
+from Utils.deploy.deploy_warning import DeployWarning
 from Utils.file_hash import file_digest
 from Utils.mods.modlist import read_modlist
 
@@ -666,7 +667,7 @@ class VampireBloodlines(BaseGame):
                 "the Unofficial Patch (it bundles the Loader) or the standalone Loader."
             )
 
-    def pop_deploy_warnings(self) -> list[str]:
+    def pop_deploy_warnings(self) -> list[str | DeployWarning]:
         if self._game_path is not None:
             self._queue_exe_warnings()
         return super().pop_deploy_warnings()

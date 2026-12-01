@@ -8017,6 +8017,26 @@ msgstr "{0} を復元中…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
+msgid "{0}: The saved Proton prefix points to another Steam library. Steam may miss files such as plugins.txt. See both paths in the deploy log and update the prefix under “{1}”."
+msgstr "{0}: 保存済みの Proton プレフィックスは別の Steam ライブラリを指しています。Steam が plugins.txt などのファイルを見つけられない場合があります。デプロイログで両方のパスを確認し、「{1}」でプレフィックスを変更してください。"
+
+#: gui_qt/app_parts/app_deploy.py gui_qt/app_parts/app_game_switch.py
+msgctxt "MainWindow"
+msgid "Configure game…"
+msgstr "ゲームの設定…"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Required mods missing for {0}: {1}"
+msgstr "{0} に必要な MOD が不足しています: {1}"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Mods with missing requirements ({0}): {1}"
+msgstr "前提条件を満たしていない MOD（{0} 件）: {1}"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
 msgid "Game"
 msgstr "ゲーム"
 
@@ -8389,11 +8409,6 @@ msgstr "設定"
 msgctxt "MainWindow"
 msgid "Add game…"
 msgstr "ゲームを追加…"
-
-#: gui_qt/app_parts/app_game_switch.py
-msgctxt "MainWindow"
-msgid "Configure game…"
-msgstr "ゲームの設定…"
 
 #: gui_qt/app_parts/app_game_switch.py
 msgctxt "MainWindow"

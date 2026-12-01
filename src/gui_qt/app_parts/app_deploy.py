@@ -10,6 +10,8 @@ import threading
 
 from PySide6.QtCore import QTimer
 
+from Utils.deploy.deploy_warning import DeployWarning
+
 
 class MainWindow:
 
@@ -286,6 +288,22 @@ class MainWindow:
             title = getattr(self, "_op_title", "Working")
             self._progress_popup.set_progress(done, total, phase, title=title)
 
+    def _format_deploy_warning(self, warning: str | DeployWarning) -> str:
+        if isinstance(warning, str):
+            return warning
+        if warning.kind == "steam_prefix_mismatch":
+            text = self.tr(
+                "{0}: The saved Proton prefix points to another Steam library. "
+                "Steam may miss files such as plugins.txt. See both paths in the deploy log "
+                "and update the prefix under “{1}”."
+            )
+            return text.format(*warning.args, self.tr("Configure game…"))
+        if warning.kind == "missing_requirement":
+            text = self.tr("Required mods missing for {0}: {1}")
+        else:
+            text = self.tr("Mods with missing requirements ({0}): {1}")
+        return text.format(*warning.args)
+
     def _on_op_done(self, kind: str, success: bool, warnings):
         self._deploy_running = False
         self._op_silent = False
@@ -317,8 +335,8 @@ class MainWindow:
         else:
             self._notify(self.tr("Deploy failed — see log.") if kind == "deploy"
                          else self.tr("Restore failed — see log."), "error")
-        for w in (warnings or []):
-            self._notify(w, "warning")
+        for warning in warnings or []:
+            self._notify(self._format_deploy_warning(warning), "warning")
         # Drain any install batch that was queued behind this deploy/restore
         # (see _install_paths). Deferred so it starts after this handler +
         # the coalesced re-deploy check below settle. Skipped if a coalesced

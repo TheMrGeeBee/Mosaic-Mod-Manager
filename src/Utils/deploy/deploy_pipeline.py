@@ -25,6 +25,7 @@ from Utils.deploy.deploy import (
     restore_root_folder,
 )
 from Utils.deploy.deploy_shared import _FILEMAP_SNAPSHOT_NAME
+from Utils.deploy.deploy_warning import DeployWarning
 from Utils.filemap import build_filemap
 from Utils.profile.profile_backup import create_backup
 from Utils.profile.profile_state import read_excluded_mod_files
@@ -125,6 +126,20 @@ def _missing_req_pairs(raw: str) -> "list[tuple[int, str]]":
         except ValueError:
             pass
     return pairs
+
+
+def _warn_steam_prefix_mismatch(game, *, log_fn: LogFn) -> None:
+    check_prefix = getattr(game, "steam_prefix_mismatch", None)
+    if check_prefix is None:
+        return
+    mismatch = check_prefix()
+    if mismatch is None:
+        return
+    configured, expected = mismatch
+    log_fn(f"  WARNING: {game.name}'s saved Proton prefix points to another Steam library.")
+    log_fn(f"  Configured prefix: {configured}")
+    log_fn(f"  Prefix in the game's Steam library: {expected}")
+    game.add_deploy_warning(DeployWarning("steam_prefix_mismatch", (game.name,)))
 
 
 def _warn_missing_requirements(game, profile_dir: Path, *, log_fn: LogFn) -> None:
@@ -262,12 +277,11 @@ def _warn_missing_requirements(game, profile_dir: Path, *, log_fn: LogFn) -> Non
                f"{', '.join(names)}")
     if len(affected) == 1:
         name, names = affected[0]
-        game.add_deploy_warning(
-            f"{name} is missing required mod(s): {', '.join(names)}")
+        game.add_deploy_warning(DeployWarning("missing_requirement", (name, ", ".join(names))))
     elif affected:
-        game.add_deploy_warning(
-            f"{len(affected)} mod(s) have missing requirements: "
-            f"{', '.join(name for name, _ in affected)}")
+        game.add_deploy_warning(DeployWarning(
+            "missing_requirements", (len(affected), ", ".join(name for name, _ in affected))
+        ))
 
 
 def _log_deploy_context(game, profile: str, profile_dir: Path,
@@ -688,6 +702,8 @@ def run_deploy_pipeline(
         # Reload so the deploy uses the target profile's path overrides.
         game.load_paths()
         game_root = game.get_game_path()
+
+        _warn_steam_prefix_mismatch(game, log_fn=log_fn)
 
         _warn_missing_requirements(
             game, game.get_profile_root() / "profiles" / profile,

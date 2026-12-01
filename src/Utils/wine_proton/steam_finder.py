@@ -536,6 +536,25 @@ def library_steamapps_for(game_path: "str | Path | None") -> Path | None:
     return None
 
 
+def _prefix_in_compatdata(compatdata: Path) -> Path | None:
+    pfx = compatdata / "pfx"
+    if pfx.is_dir():
+        return pfx
+    if (compatdata / "drive_c").is_dir():
+        return compatdata
+    return None
+
+
+def find_prefix_in_game_library(
+    steam_id: str, game_path: str | Path | None,
+) -> Path | None:
+    """Find an existing prefix in the game's own Steam library only."""
+    steamapps = library_steamapps_for(game_path)
+    if steamapps is None or not steam_id:
+        return None
+    return _prefix_in_compatdata(steamapps / "compatdata" / steam_id)
+
+
 def find_prefix(steam_id: str, game_path: "str | Path | None" = None) -> Path | None:
     """
     Locate the Steam compatibility prefix directory for a given App ID.
@@ -559,25 +578,13 @@ def find_prefix(steam_id: str, game_path: "str | Path | None" = None) -> Path | 
     if not steam_id:
         return None
 
-    def _check_compatdata(compatdata: Path) -> Path | None:
-        """Return the prefix dir for a compatdata/<id> folder, or None."""
-        pfx = compatdata / "pfx"
-        if pfx.is_dir():
-            return pfx
-        if (compatdata / "drive_c").is_dir():
-            return compatdata
-        return None
-
-    # First choice: the library the game itself is installed in.
-    own_library = library_steamapps_for(game_path)
-    if own_library is not None:
-        result = _check_compatdata(own_library / "compatdata" / steam_id)
-        if result:
-            return result
+    own_prefix = find_prefix_in_game_library(steam_id, game_path)
+    if own_prefix is not None:
+        return own_prefix
 
     # Primary: check known Steam root candidates
     for steam_root in _STEAM_CANDIDATES:
-        result = _check_compatdata(steam_root / "steamapps" / "compatdata" / steam_id)
+        result = _prefix_in_compatdata(steam_root / "steamapps" / "compatdata" / steam_id)
         if result:
             return result
 
@@ -594,7 +601,7 @@ def find_prefix(steam_id: str, game_path: "str | Path | None" = None) -> Path | 
             if resolved in seen:
                 continue
             seen.add(resolved)
-            result = _check_compatdata(steamapps / "compatdata" / steam_id)
+            result = _prefix_in_compatdata(steamapps / "compatdata" / steam_id)
             if result:
                 return result
 
