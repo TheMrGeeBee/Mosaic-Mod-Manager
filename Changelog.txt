@@ -4,6 +4,29 @@ reset to v1.0.0; they keep Amethyst Mod Manager's original numbering, which
 overlaps the numbers above, and the prefix is what keeps the two apart (and
 keeps release tooling from matching the wrong section).
 
+- v1.17.0
+  ### Additions
+  - Mosaic is now translated into 12 languages: Czech, German, Spanish, French, Italian, Japanese, Dutch, Polish, Portuguese, Brazilian Portuguese, Russian and Chinese. Every screen is covered, including the wizards, the Wizard menu's tools, notifications and deploy warnings. The translations are Mosaic's own: the machine translations inherited from Amethyst were checked line by line and rewritten where they were wrong (a Russian "Handler updated" that read "the boss was updated", a "Load" button that became "cargo"), and messages are written as whole sentences in each language instead of being pieced together from words. Mosaic no longer downloads Amethyst's language files at startup, and the "Sync language files" buttons are gone.
+  - Deploy warns when a game's saved Proton prefix sits in another Steam library than the game itself. Such a prefix, saved before Mosaic preferred the game's own library or picked by hand from the default Steam folder, stayed in use without a word, so plugins.txt, INI links and DLL overrides went into a prefix the game never opens (a Skyrim that started with zero plugins). The deploy log shows both paths, and Mosaic offers "Switch and redeploy": it saves the prefix from the game's Steam library where the old one was set (the profile's own setting, or the game's) and deploys again.
+  - Check Updates covers Wabbajack lists. A list installed from Nexus Collections reports a newer revision on Nexus ("revision N is on Nexus, you have M"), and its collection page offers "Install Revision N". A list installed from the Wabbajack gallery reports a newer version in the gallery. No Nexus login is needed for gallery lists.
+  - Nexus: when a mod offers several main files, tick more than one to install each as its own mod.
+
+  ### Changes
+  - Wabbajack lists listed among Nexus Collections install with the Wabbajack installer, using the list's own choices. Before, Mosaic installed their mods one by one and every BAIN package asked its questions again.
+  - An archive that mixes the game's root folders with data folders (a Bloodlines mod with bin/loader next to materials/) installs as "<mod>" plus "<mod> - Root", the way Wabbajack lists do, both for single installs and in collections. Before, its root files went into the data folder, where the game never reads them. Updating such a mod puts each part in its own folder, and a mod installed whole before gets its "- Root" folder on its next update.
+  - The Wabbajack import page shows what is really left to download: archives already in the download cache, still to download, and copied from the game's own files. It used to count every entry in the list, including game files and installers the install never reads.
+  - A Wabbajack install uses an archive already in the download cache under another name (Mosaic's own Nexus downloads carry the mod id and date in the name) instead of downloading it again.
+  - After a Wabbajack install, the list's manual archives are moved from the Downloads folder into the download cache, and Mosaic no longer leaves its hash file in Downloads.
+  - Large archives are unpacked on disk when /tmp is in RAM, so they no longer fill memory.
+
+  ### Bug Fixes
+  - Updating a mod and pressing Cancel (for example in the "no recognised top-level folders" dialog) no longer deletes the mod. The new files are staged next to the old folder, which is only replaced once staging succeeds.
+  - Updating a mod from a Wabbajack list warns before it drops files the new archive doesn't contain. List authors build some mods from several archives, so a single Nexus archive can be missing part of the mod; you can keep those files, replace the mod with the new archive only, or cancel.
+  - Updating a Bloodlines mod from an archive rooted in bin/ replaces the files in its "- Root" folder instead of tripping the top-level check and leaving the old .vtm active.
+  - Reinstalling a Wabbajack list no longer asks again for manual archives it already moved into the download cache, or for installers the install never reads (Fashionista - Steam asked for all 83).
+
+---
+
 - v1.16.0
   ### Additions
   - Game copies (Stock Game). A profile can now run on its own copy of the game, like MO2's Stock Game, so Steam updates and other profiles' game versions never affect it. Configure Game has a new "Game Copy (Stock Game)" section for every profile except the default one: Make a game copy… (pick the folder and the game version from Mosaic's build store), Use the Steam install, and Delete this copy…. On btrfs and XFS a copy is a reflink clone, so it is made instantly and takes no extra space. Mosaic never writes to Steam's install, never deletes a copy it didn't make, and won't delete one while another profile uses it or mods are deployed in it. A copy is started directly with Proton, with the launch options you set in Steam. Skyrim Special Edition for now.
