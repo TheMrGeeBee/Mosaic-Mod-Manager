@@ -6014,12 +6014,12 @@ msgstr "Per conflitto"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By location"
-msgstr "Per località"
+msgstr "Per posizione"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By source"
-msgstr "Per fonte"
+msgstr "Per origine"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6029,12 +6029,12 @@ msgstr "Filtri"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Disabled mods"
-msgstr "Mod disabilitate"
+msgstr "Mod disattivate"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Enabled mods"
-msgstr "Mod abilitate"
+msgstr "Mod attive"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6044,22 +6044,22 @@ msgstr "Nascondi i separatori"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning conflicts"
-msgstr "Superare i conflitti"
+msgstr "Vince conflitti"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Losing conflicts"
-msgstr "Conflitti persi"
+msgstr "Perde conflitti"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning & losing conflicts"
-msgstr "Conflitti: vincere e perdere"
+msgstr "Vince e perde conflitti"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Fully conflicted mods"
-msgstr "Mod con conflitti completi"
+msgstr "Mod completamente sovrascritte"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6069,7 +6069,7 @@ msgstr "Requisiti mancanti"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with disabled plugins"
-msgstr "Mod con plugin disabilitati"
+msgstr "Mod con plugin disattivati"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6079,7 +6079,7 @@ msgstr "Mod con plugin"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods modified in Mod Files tab"
-msgstr "Mod modificate nella scheda \"Mod Files\""
+msgstr "Mod modificate nella scheda \"File della mod\""
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6094,12 +6094,12 @@ msgstr "Mod con note"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "FOMOD mods"
-msgstr "Mod di FOMOD"
+msgstr "Mod FOMOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BAIN mods"
-msgstr "Modifiche BAIN"
+msgstr "Mod BAIN"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6114,17 +6114,17 @@ msgstr "Mod con archivi BA2"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "PGPatcher mods"
-msgstr "Modifiche PGPatcher"
+msgstr "Mod di PGPatcher"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Enabled plugins"
-msgstr "Plugin abilitati"
+msgstr "Plugin attivi"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Disabled plugins"
-msgstr "Plugin disabilitati"
+msgstr "Plugin disattivati"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6134,7 +6134,7 @@ msgstr "Con flag ESL (leggero)"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Not ESL-flagged"
-msgstr "Non contrassegnato come ESL"
+msgstr "Senza flag ESL"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6154,7 +6154,7 @@ msgstr "Estensione .esp"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Missing masters"
-msgstr "Maestri scomparsi"
+msgstr "Master mancanti"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6164,37 +6164,37 @@ msgstr "Sporco (da pulire)"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Managed by userlist"
-msgstr "Gestito tramite elenco utenti"
+msgstr "Gestito dalla userlist"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Bash-tagged"
-msgstr "Bash-tagged"
+msgstr "Con Bash Tags"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-safe (eligible for ESL flag)"
-msgstr "ESL-safe (eleggibile per la bandiera ESL)"
+msgstr "Sicuro come ESL (idoneo al flag ESL)"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-unsafe (too many records)"
-msgstr "ESL-unsafe (troppo molti record)"
+msgstr "Non sicuro come ESL (troppi record)"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS/SP-patched"
-msgstr "BOS/SP-patched"
+msgstr "Patchato da BOS/SP"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS-patched"
-msgstr "BOS-patched"
+msgstr "Patchato da BOS"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "SkyPatcher-patched"
-msgstr "SkyPatcher-patched"
+msgstr "Patchato da SkyPatcher"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -11304,7 +11304,7 @@ msgstr "Nota"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Click here to open bundle settings"
-msgstr "Clicca qui per aprire le impostazioni del bundle"
+msgstr "Fai clic per aprire le impostazioni del bundle"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11334,7 +11334,7 @@ msgstr "Aggiornamento disponibile su Modhold"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Endorsed"
-msgstr "Parere"
+msgstr "Approvato"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11344,12 +11344,12 @@ msgstr "Mi piace su mod.io"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Pre-RTX mod"
-msgstr "Pre-RTX mod"
+msgstr "Mod pre-RTX"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is a collection bundled mod"
-msgstr "Questo mod è una collezione in bundle mod"
+msgstr "Questa mod è inclusa nella collezione"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11359,7 +11359,7 @@ msgstr "L'installazione della collezione ha applicato patch diff a questa mod"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Modified in Mod Files tab"
-msgstr "Modificato nella scheda File Mod"
+msgstr "Modificata nella scheda \"File della mod\""
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11369,52 +11369,52 @@ msgstr "Contiene un plugin modificato in xEdit"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is sent to the root folder"
-msgstr "Questa modifica viene inviata alla cartella radice"
+msgstr "Questa mod viene implementata nella cartella radice del gioco"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod contains files that route to the game root"
-msgstr "Questa modifica contiene file che si indirizzano alla radice del gioco"
+msgstr "Questa mod contiene file indirizzati alla cartella radice del gioco"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod's priority is set by your Collection's load order — dragging it may conflict with that order (see Load Order Insights)"
-msgstr "La priorità di questa mod è stabilita dall'ordine di caricamento della tua collezione: trascinarla può andare in conflitto con quell'ordine (vedi Analisi dell'ordine di caricamento)"
+msgstr "La priorità di questa mod è stabilita dall'ordine di caricamento della tua collezione: trascinarla può contraddire quell'ordine (vedi \"Analisi dell'ordine di caricamento\")"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Winning"
-msgstr "Loose file conflitto - Vincere"
+msgstr "Conflitto di file sciolti — vince"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Losing"
-msgstr "Loose file conflitto - Perdere"
+msgstr "Conflitto di file sciolti — perde"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Partial"
-msgstr "Loose file conflitto - Partial"
+msgstr "Conflitto di file sciolti — parziale"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Full"
-msgstr "Loose file conflitto - Full"
+msgstr "Conflitto di file sciolti — completamente sovrascritto"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Winning"
-msgstr "Archivio conflitto - Vincere"
+msgstr "Conflitto di archivi — vince"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Losing"
-msgstr "Archivio conflitto - Perdita"
+msgstr "Conflitto di archivi — perde"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Partial"
-msgstr "Archivio conflitto - Partial"
+msgstr "Conflitto di archivi — parziale"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"

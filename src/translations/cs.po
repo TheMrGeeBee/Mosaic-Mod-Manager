@@ -5999,7 +5999,7 @@ msgstr "Podle kategorie"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By author"
-msgstr "Autor"
+msgstr "Podle autora"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6009,12 +6009,12 @@ msgstr "Podle typu souboru"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By conflict"
-msgstr "Podle konfliktu"
+msgstr "Podle konfliktů"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By location"
-msgstr "Podle místa"
+msgstr "Podle umístění"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6029,12 +6029,12 @@ msgstr "Filtry"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Disabled mods"
-msgstr "Deaktivované mody"
+msgstr "Vypnuté mody"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Enabled mods"
-msgstr "Povolené mody"
+msgstr "Zapnuté mody"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6044,22 +6044,22 @@ msgstr "Skrýt oddělovače"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning conflicts"
-msgstr "Jak vyhrávat spory"
+msgstr "Vyhrává v konfliktech"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Losing conflicts"
-msgstr "Prohrané konflikty"
+msgstr "Prohrává v konfliktech"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning & losing conflicts"
-msgstr "Konflikty spojené s vítězstvím a prohrou"
+msgstr "Vyhrává i prohrává v konfliktech"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Fully conflicted mods"
-msgstr "Moduly s úplným konfliktem"
+msgstr "Zcela přepsané mody"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6069,62 +6069,62 @@ msgstr "Chybějící požadavky"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with disabled plugins"
-msgstr "Moduly s deaktivovanými pluginy"
+msgstr "Mody s vypnutými pluginy"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with plugins"
-msgstr "Modifikace s pluginy"
+msgstr "Mody s pluginy"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods modified in Mod Files tab"
-msgstr "Modifikace upravené na záložce „Mod Files“"
+msgstr "Mody upravené na kartě „Soubory modu“"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with updates"
-msgstr "Modifikace s aktualizacemi"
+msgstr "Mody s aktualizacemi"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with notes"
-msgstr "Modifikace s poznámkami"
+msgstr "Mody s poznámkami"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "FOMOD mods"
-msgstr "Modifikace pro FOMOD"
+msgstr "Mody FOMOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BAIN mods"
-msgstr "Úpravy BAIN"
+msgstr "Mody BAIN"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with BSA archives"
-msgstr "Moduly s archivy BSA"
+msgstr "Mody s archivy BSA"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with BA2 archives"
-msgstr "Modifikace s archivy BA2"
+msgstr "Mody s archivy BA2"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "PGPatcher mods"
-msgstr "Modifikace PGPatcheru"
+msgstr "Mody PGPatcheru"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Enabled plugins"
-msgstr "Povolené pluginy"
+msgstr "Zapnuté pluginy"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Disabled plugins"
-msgstr "Deaktivované pluginy"
+msgstr "Vypnuté pluginy"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6134,7 +6134,7 @@ msgstr "S příznakem ESL (light)"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Not ESL-flagged"
-msgstr "Není označeno jako ESL"
+msgstr "Bez příznaku ESL"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6154,67 +6154,67 @@ msgstr "Přípona .esp"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Missing masters"
-msgstr "Chybějící mistři"
+msgstr "Chybějící mastery"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Dirty (needs cleaning)"
-msgstr "Špinavé (je třeba vyčistit)"
+msgstr "Znečištěný (potřebuje vyčistit)"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Managed by userlist"
-msgstr "Spravováno podle seznamu uživatelů"
+msgstr "Spravováno userlistem"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Bash-tagged"
-msgstr "Bash- tagged"
+msgstr "S Bash tagy"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-safe (eligible for ESL flag)"
-msgstr "ESL- safe (způsobilé pro označení ESL)"
+msgstr "Bezpečné pro ESL (lze přidat příznak ESL)"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-unsafe (too many records)"
-msgstr "ESL- nebezpečné (příliš mnoho záznamů)"
+msgstr "Nebezpečné pro ESL (příliš mnoho záznamů)"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS/SP-patched"
-msgstr "BOS / SP-patch"
+msgstr "Opraveno přes BOS/SP"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS-patched"
-msgstr "BOS-patched"
+msgstr "Opraveno přes BOS"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "SkyPatcher-patched"
-msgstr "Name"
+msgstr "Opraveno přes SkyPatcher"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Show only installed"
-msgstr "Zobrazit pouze nainstalované"
+msgstr "Zobrazit jen nainstalované"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Show only not installed"
-msgstr "Zobrazit pouze ty, které nejsou nainstalovány"
+msgstr "Zobrazit jen nenainstalované"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Clear all"
-msgstr "Vymazat vše"
+msgstr "Zrušit vše"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Not available for this game / not yet wired"
-msgstr "Pro tuto hru není k dispozici / ještě není připojeno"
+msgstr "Pro tuto hru není k dispozici / zatím nepropojeno"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -11304,7 +11304,7 @@ msgstr "Poznámka"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Click here to open bundle settings"
-msgstr "Klikněte zde pro otevření nastavení balíku"
+msgstr "Kliknutím otevřete nastavení balíčku"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11334,7 +11334,7 @@ msgstr "Aktualizace k dispozici na Modhold"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Endorsed"
-msgstr "Ukončené"
+msgstr "Doporučeno"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11344,12 +11344,12 @@ msgstr "Označeno To se mi líbí na mod.io"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Pre-RTX mod"
-msgstr "Pre- RTX mod"
+msgstr "Mod pre-RTX"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is a collection bundled mod"
-msgstr "Toto mod je kolekce svázané mod"
+msgstr "Tento mod je přibalen ke kolekci"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11359,62 +11359,62 @@ msgstr "Na tento mod použila instalace kolekce rozdílové patche"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Modified in Mod Files tab"
-msgstr "Upraveno v záložce Mod soubory"
+msgstr "Upraveno na kartě „Soubory modu“"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Contains a plugin modified in xEdit"
-msgstr "Obsahuje plugin modifikovaný v xEdit"
+msgstr "Obsahuje plugin upravený v xEditu"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is sent to the root folder"
-msgstr "Tento mod je odeslán do kořenové složky"
+msgstr "Tento mod se nasazuje do kořenové složky hry"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod contains files that route to the game root"
-msgstr "Tento mod obsahuje soubory, které vedou ke kořenu hry"
+msgstr "Tento mod obsahuje soubory, které míří do kořenové složky hry"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod's priority is set by your Collection's load order — dragging it may conflict with that order (see Load Order Insights)"
-msgstr "Prioritu tohoto modu určuje pořadí načítání vaší kolekce — jeho přetažení může být s tímto pořadím v rozporu (viz Přehled pořadí načítání)"
+msgstr "Prioritu tohoto modu určuje pořadí načítání vaší kolekce — přetažení mu může odporovat (viz „Přehled pořadí načítání“)"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Winning"
-msgstr "Uvolněný soubor konflikt - Vítězství"
+msgstr "Konflikt volných souborů — vyhrává"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Losing"
-msgstr "Konflikt s volným souborem - Prohra"
+msgstr "Konflikt volných souborů — prohrává"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Partial"
-msgstr "Rozhraní souboru - Částečný"
+msgstr "Konflikt volných souborů — částečně"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Full"
-msgstr "Uvolněný soubor konflikt - Full"
+msgstr "Konflikt volných souborů — zcela přepsáno"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Winning"
-msgstr "Archivní konflikt - Vítězství"
+msgstr "Konflikt archivů — vyhrává"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Losing"
-msgstr "Archivní konflikt - Prohra"
+msgstr "Konflikt archivů — prohrává"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Partial"
-msgstr "Archivní konflikt - Částečný"
+msgstr "Konflikt archivů — částečně"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"

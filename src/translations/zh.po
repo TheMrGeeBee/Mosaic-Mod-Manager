@@ -5999,7 +5999,7 @@ msgstr "按类别"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By author"
-msgstr "作者"
+msgstr "按作者"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6009,12 +6009,12 @@ msgstr "按文件类型"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By conflict"
-msgstr "按冲突分类"
+msgstr "按冲突"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By location"
-msgstr "按地点"
+msgstr "按位置"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6024,7 +6024,7 @@ msgstr "按来源"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Filters"
-msgstr "筛选条件"
+msgstr "筛选"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6044,22 +6044,22 @@ msgstr "隐藏分隔符"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning conflicts"
-msgstr "化解冲突"
+msgstr "在冲突中胜出"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Losing conflicts"
-msgstr "冲突中的失败"
+msgstr "在冲突中落败"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning & losing conflicts"
-msgstr "胜负之争"
+msgstr "在冲突中既有胜出也有落败"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Fully conflicted mods"
-msgstr "存在严重冲突的模组"
+msgstr "被完全覆盖的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6069,27 +6069,27 @@ msgstr "缺失的要求"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with disabled plugins"
-msgstr "已禁用插件的模组"
+msgstr "含已禁用插件的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with plugins"
-msgstr "带插件的模组"
+msgstr "含插件的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods modified in Mod Files tab"
-msgstr "在“模组文件”选项卡中修改的模组"
+msgstr "在“模组文件”标签页中修改过的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with updates"
-msgstr "包含更新的模组"
+msgstr "有更新的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with notes"
-msgstr "附有注释的模组"
+msgstr "有备注的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6104,12 +6104,12 @@ msgstr "BAIN 模组"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with BSA archives"
-msgstr "包含BSA存档的模组"
+msgstr "含 BSA 归档的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with BA2 archives"
-msgstr "包含 BA2 存档的模组"
+msgstr "含 BA2 归档的模组"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6134,7 +6134,7 @@ msgstr "带 ESL 标记（轻量）"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Not ESL-flagged"
-msgstr "未标记为ESL"
+msgstr "无 ESL 标记"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6154,12 +6154,12 @@ msgstr "扩展名 .esp"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Missing masters"
-msgstr "失踪的大师们"
+msgstr "缺少的主文件"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Dirty (needs cleaning)"
-msgstr "脏（需要清洗）"
+msgstr "脏（需要清理）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6169,32 +6169,32 @@ msgstr "由用户列表管理"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Bash-tagged"
-msgstr "标有标签"
+msgstr "带 Bash 标签"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-safe (eligible for ESL flag)"
-msgstr "ESL-安全(适合ESL旗)"
+msgstr "适合 ESL（可添加 ESL 标记）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-unsafe (too many records)"
-msgstr "ESL-不安全(过多的记录)"
+msgstr "不适合 ESL（记录过多）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS/SP-patched"
-msgstr "BOS/SP 标注"
+msgstr "已由 BOS/SP 修补"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS-patched"
-msgstr "喷嘴"
+msgstr "已由 BOS 修补"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "SkyPatcher-patched"
-msgstr "SkyPatcher 标注"
+msgstr "已由 SkyPatcher 修补"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6209,17 +6209,17 @@ msgstr "仅显示未安装的"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Clear all"
-msgstr "清除全部"
+msgstr "全部清除"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Not available for this game / not yet wired"
-msgstr "此游戏不支持该功能 / 尚未连接"
+msgstr "此游戏不可用 / 尚未接入"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "(none)"
-msgstr "(无)"
+msgstr "（无）"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -11299,12 +11299,12 @@ msgstr ""
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Note"
-msgstr "说明"
+msgstr "备注"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Click here to open bundle settings"
-msgstr "点击这里打开捆绑设置"
+msgstr "点击打开捆绑包设置"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11334,7 +11334,7 @@ msgstr "Modhold 上有更新"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Endorsed"
-msgstr "核可"
+msgstr "已推荐"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11344,12 +11344,12 @@ msgstr "已在 mod.io 上点赞"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Pre-RTX mod"
-msgstr "预RTX 模式"
+msgstr "Pre-RTX 模组"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is a collection bundled mod"
-msgstr "这个mod是收藏捆绑的mod"
+msgstr "此模组随合集一起打包"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11359,62 +11359,62 @@ msgstr "合集安装时已对此模组应用了差异补丁"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Modified in Mod Files tab"
-msgstr "在 Mod 文件标签中修改"
+msgstr "已在“模组文件”标签页中修改"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Contains a plugin modified in xEdit"
-msgstr "在 xEdit 中包含一个已修改的插件"
+msgstr "包含在 xEdit 中修改过的插件"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is sent to the root folder"
-msgstr "此模式已发送到根文件夹"
+msgstr "此模组会部署到游戏根文件夹"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod contains files that route to the game root"
-msgstr "此模式包含通往游戏根的文件"
+msgstr "此模组包含会被路由到游戏根目录的文件"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod's priority is set by your Collection's load order — dragging it may conflict with that order (see Load Order Insights)"
-msgstr "此模组的优先级由你的合集加载顺序决定——拖动它可能与该顺序冲突（参见“加载顺序分析”）"
+msgstr "此模组的优先级由合集的加载顺序决定——拖动它可能与该顺序冲突（参见“加载顺序分析”）"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Winning"
-msgstr "启动文件冲突 - 胜利"
+msgstr "散装文件冲突 — 胜出"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Losing"
-msgstr "启动文件冲突 - 丢失"
+msgstr "散装文件冲突 — 落败"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Partial"
-msgstr "启动文件冲突 - 部分"
+msgstr "散装文件冲突 — 部分"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Full"
-msgstr "启动文件冲突 - 完整"
+msgstr "散装文件冲突 — 完全被覆盖"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Winning"
-msgstr "归档冲突 - 胜利"
+msgstr "归档冲突 — 胜出"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Losing"
-msgstr "归档冲突 - 丢失"
+msgstr "归档冲突 — 落败"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Partial"
-msgstr "归档冲突 - 部分"
+msgstr "归档冲突 — 部分"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"

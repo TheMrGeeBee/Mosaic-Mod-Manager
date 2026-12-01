@@ -5989,17 +5989,17 @@ msgstr "残す"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By status"
-msgstr "ステータス別"
+msgstr "状態別"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By category"
-msgstr "カテゴリー別"
+msgstr "カテゴリ別"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By author"
-msgstr "著者による"
+msgstr "作者別"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6009,7 +6009,7 @@ msgstr "ファイルの種類別"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By conflict"
-msgstr "「葛藤」により"
+msgstr "競合別"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6019,7 +6019,7 @@ msgstr "場所別"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "By source"
-msgstr "出典別"
+msgstr "入手元別"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6029,37 +6029,37 @@ msgstr "フィルター"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Disabled mods"
-msgstr "無効化されたMOD"
+msgstr "無効な MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Enabled mods"
-msgstr "有効になっているMOD"
+msgstr "有効な MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Hide separators"
-msgstr "区切り記号を非表示にする"
+msgstr "セパレーターを隠す"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning conflicts"
-msgstr "対立を乗り越える"
+msgstr "競合で優先"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Losing conflicts"
-msgstr "紛争での敗北"
+msgstr "競合で負けている"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Winning & losing conflicts"
-msgstr "対立における勝敗"
+msgstr "競合で優先も負けもある"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Fully conflicted mods"
-msgstr "完全に競合するMOD"
+msgstr "完全に上書きされた MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6069,62 +6069,62 @@ msgstr "要件の欠落"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with disabled plugins"
-msgstr "プラグインが無効化されているMOD"
+msgstr "無効なプラグインを含む MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with plugins"
-msgstr "プラグインを使用したMOD"
+msgstr "プラグインを含む MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods modified in Mod Files tab"
-msgstr "「Mod Files」タブで変更されたMod"
+msgstr "「MOD のファイル」タブで変更した MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with updates"
-msgstr "更新されたMOD"
+msgstr "更新がある MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with notes"
-msgstr "注釈付きのMOD"
+msgstr "メモがある MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "FOMOD mods"
-msgstr "FOMODのMOD"
+msgstr "FOMOD の MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BAIN mods"
-msgstr "BAINの改造"
+msgstr "BAIN の MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with BSA archives"
-msgstr "BSAアーカイブを含むMOD"
+msgstr "BSA アーカイブを含む MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Mods with BA2 archives"
-msgstr "BA2アーカイブを含むMOD"
+msgstr "BA2 アーカイブを含む MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "PGPatcher mods"
-msgstr "PGPatcherのMOD"
+msgstr "PGPatcher の MOD"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Enabled plugins"
-msgstr "有効化されているプラグイン"
+msgstr "有効なプラグイン"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Disabled plugins"
-msgstr "無効化されたプラグイン"
+msgstr "無効なプラグイン"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6134,7 +6134,7 @@ msgstr "ESL フラグ付き（ライト）"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Not ESL-flagged"
-msgstr "ESLフラグが設定されていない"
+msgstr "ESL フラグなし"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6154,72 +6154,72 @@ msgstr "拡張子 .esp"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Missing masters"
-msgstr "行方不明の巨匠たち"
+msgstr "見つからないマスター"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Dirty (needs cleaning)"
-msgstr "汚れている（掃除が必要）"
+msgstr "ダーティ（クリーニングが必要）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Managed by userlist"
-msgstr "ユーザーリストによる管理"
+msgstr "ユーザーリストで管理"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Bash-tagged"
-msgstr "バッシュタグ"
+msgstr "Bash タグ付き"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-safe (eligible for ESL flag)"
-msgstr "ESL-safe(ESLフラグに必須)"
+msgstr "ESL として安全（ESL フラグを付けられる）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-unsafe (too many records)"
-msgstr "ESL-unsafe (あまりにも多くのレコード)"
+msgstr "ESL として安全でない（レコードが多すぎる）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS/SP-patched"
-msgstr "BOS/SP-パッチ"
+msgstr "BOS/SP でパッチ済み"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "BOS-patched"
-msgstr "BOS パッチ"
+msgstr "BOS でパッチ済み"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "SkyPatcher-patched"
-msgstr "SkyPatcher パッチ"
+msgstr "SkyPatcher でパッチ済み"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Show only installed"
-msgstr "インストール済みのもののみを表示"
+msgstr "インストール済みのみ表示"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Show only not installed"
-msgstr "「インストールされていないもののみ表示」"
+msgstr "未インストールのみ表示"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Clear all"
-msgstr "すべてクリア"
+msgstr "すべて解除"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "Not available for this game / not yet wired"
-msgstr "このゲームでは利用不可／まだ接続されていません"
+msgstr "このゲームでは使用できません / まだ未対応"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "(none)"
-msgstr "(なし)"
+msgstr "（なし）"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -11299,12 +11299,12 @@ msgstr ""
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Note"
-msgstr "お問い合わせ"
+msgstr "メモ"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Click here to open bundle settings"
-msgstr "バンドル設定を開くにはここをクリック"
+msgstr "クリックするとバンドルの設定を開きます"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11334,7 +11334,7 @@ msgstr "Modhold にアップデートあり"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Endorsed"
-msgstr "終了"
+msgstr "推奨済み"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11344,12 +11344,12 @@ msgstr "mod.io で「いいね」済み"
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Pre-RTX mod"
-msgstr "プリRTX MOD"
+msgstr "Pre-RTX の MOD"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is a collection bundled mod"
-msgstr "このMODはコレクションのバンドルされたMODです"
+msgstr "この MOD はコレクションに同梱された MOD です"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
@@ -11359,62 +11359,62 @@ msgstr "この MOD にはコレクションのインストールで差分パッ�
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Modified in Mod Files tab"
-msgstr "Mod ファイルのタブで変更"
+msgstr "「MOD のファイル」タブで変更済み"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Contains a plugin modified in xEdit"
-msgstr "XEditで変更されたプラグインが含まれています"
+msgstr "xEdit で変更したプラグインを含みます"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod is sent to the root folder"
-msgstr "このmod は root フォルダーに送信されます"
+msgstr "この MOD はゲームのルートフォルダーにデプロイされます"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod contains files that route to the game root"
-msgstr "このmod には、ゲームルートにルートするファイルが含まれています"
+msgstr "この MOD には、ゲームのルートフォルダーに振り分けられるファイルが含まれます"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "This mod's priority is set by your Collection's load order — dragging it may conflict with that order (see Load Order Insights)"
-msgstr "この MOD の優先度はコレクションのロード順で決まっています。ドラッグするとその順序と矛盾することがあります（ロード順の分析を参照）"
+msgstr "この MOD の優先順位はコレクションのロード順で決まっています。ドラッグするとその順序と矛盾することがあります（「ロード順の分析」を参照）"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Winning"
-msgstr "ファイルの競合を緩める - 勝つ"
+msgstr "ルーズファイルの競合 — 優先"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Losing"
-msgstr "ルーズファイル対立 - 喪失"
+msgstr "ルーズファイルの競合 — 負け"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Partial"
-msgstr "ファイルの競合を緩める - 部分"
+msgstr "ルーズファイルの競合 — 一部"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Loose file conflict - Full"
-msgstr "ファイルの競合を緩める - 完全"
+msgstr "ルーズファイルの競合 — 完全に上書き"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Winning"
-msgstr "アーカイブの競合 - ウィンニング"
+msgstr "アーカイブの競合 — 優先"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Losing"
-msgstr "アーカイブ紛争 - 喪失"
+msgstr "アーカイブの競合 — 負け"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
 msgid "Archive conflict - Partial"
-msgstr "アーカイブの競合 - 部分"
+msgstr "アーカイブの競合 — 一部"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
