@@ -1307,17 +1307,17 @@ msgstr "Chyba spuštění: {0}"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 3: Run {0}"
-msgstr "Krok 3: Spustit {0}"
+msgstr "Krok 3: Spuštění {0}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 1: Deploy Modlist"
-msgstr "Krok 1: Nasazení Modlistu"
+msgstr "Krok 1: Nasazení seznamu modů"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1326,14 +1326,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} musí být spuštěno ze složky „Data“, do které byl mod nasazen.\n"
+"{0} se musí spouštět z nasazené složky Data.\n"
 "\n"
-"Nejprve nasad'te svůj seznam modů a poté klikněte na „Spustit“."
+"Nejdřív nasaďte seznam modů, pak klikněte na „Spustit“."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Output mod name:"
-msgstr ""
+msgstr "Název výstupního modu:"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1348,7 +1348,7 @@ msgstr "Nasazení"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Krok 2: Vyberte verzi programu Proton"
+msgstr "Krok 2: Výběr verze Protonu"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1357,14 +1357,14 @@ msgid ""
 "\n"
 "Install {0} as a mod, then reopen this wizard."
 msgstr ""
-"{0} nebyl nalezen ve složce s modelem.\n"
+"{0} nebyl nalezen ve složce staging modů.\n"
 "\n"
-"Nainstalujte {0} jako mod, pak znovu otevřete tohoto čaroděje."
+"Nainstalujte {0} jako mod a pak tohoto průvodce otevřete znovu."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Launching {0}…"
-msgstr "Spouštím stránku {0}…"
+msgstr "Spouští se {0}…"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1373,14 +1373,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then reopen this wizard."
 msgstr ""
-"{0} nebyl nalezen ve složce „Data“ v nasazené verzi.\n"
+"{0} nebyl nalezen v nasazené složce Data.\n"
 "\n"
-"Nejprve nasad' svůj seznam modů a poté tento průvodce znovu otevři."
+"Nejdřív nasaďte seznam modů a pak tohoto průvodce otevřete znovu."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1388,6 +1388,8 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -3276,12 +3278,12 @@ msgstr "Kolekce selhala: {0}"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Run Creation Kit — {0}"
-msgstr ""
+msgstr "Spuštění Creation Kit — {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Deploy Modlist"
-msgstr "Krok 3: Nasazení seznamu modulů"
+msgstr "Krok 3: Nasazení seznamu modů"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3291,7 +3293,7 @@ msgstr "Přeskočit"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 1: Locate Creation Kit"
-msgstr "Krok 1: Najděte Creation Kit"
+msgstr "Krok 1: Vyhledání Creation Kit"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3303,17 +3305,17 @@ msgid ""
 "\n"
 "Install it, then reopen this wizard."
 msgstr ""
-"{0} nebyl nalezen ve složce s hrou.\n"
+"Soubor {0} nebyl ve složce hry nalezen.\n"
 "\n"
 "Creation Kit se instaluje přes Steam:\n"
 "Skyrim Special Edition → ⚙ → Spravovat → Creation Kit.\n"
 "\n"
-"Nainstalujte jej a poté znovu spusťte tohoto průvodce."
+"Nainstalujte ho a pak tohoto průvodce otevřete znovu."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Found {0} in the game folder."
-msgstr "Ve složce s hrou jsem našel soubor „{0}“."
+msgstr "Soubor {0} byl nalezen ve složce hry."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3323,40 +3325,37 @@ msgstr "Další →"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 2: Creation Kit Platform Extended"
-msgstr "Krok 2: Rozšířená platforma Creation Kit"
+msgstr "Krok 2: Creation Kit Platform Extended"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit Platform Extended (CKPE) patches the Creation Kit so it runs correctly. It is downloaded from GitHub and installed as a mod with the root flag enabled, so it deploys into the game folder next to CreationKit.exe.\n\n"
-msgstr ""
-"Vytváření Kit Platform Extended (CKPE) vloží Kit Creation tak, aby fungoval správně. Je stažen z GitHubu a nainstalován jako mod se zapnutou kořenovou vlajkou, takže se zasune do herní složky vedle CreationKit.exe.\n"
-"\n"
-"."
+msgstr "Creation Kit Platform Extended (CKPE) upraví Creation Kit tak, aby fungoval správně. Stáhne se z GitHubu a nainstaluje jako mod se zapnutým příznakem root, takže se nasadí do složky hry vedle CreationKit.exe.\n\n"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE already appears to be installed. You can update it or skip."
-msgstr "Zdá se, že CKPE již bylo nainstalováno. Můžete to aktualizovat nebo přeskočit."
+msgstr "Zdá se, že CKPE už je nainstalován. Můžete ho aktualizovat, nebo krok přeskočit."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Click Install to download and add the latest CKPE (SSE build)."
-msgstr "Kliknutím na Install stáhnete a přidáte nejnovější CKPE (SSE build)."
+msgstr "Kliknutím na „Nainstalovat CKPE“ stáhnete a přidáte nejnovější CKPE (sestavení pro SSE)."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Update CKPE"
-msgstr "Aktualizace CKPE"
+msgstr "Aktualizovat CKPE"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Install CKPE"
-msgstr "Nainstalujte CKPE"
+msgstr "Nainstalovat CKPE"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 4: Run Creation Kit"
-msgstr "Krok 4: Spusťte Creation Kit"
+msgstr "Krok 4: Spuštění Creation Kit"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3365,6 +3364,9 @@ msgid ""
 "\n"
 "The Creation Kit can also occasionally crash on startup under Proton (a known Wine timing issue). If it closes immediately, just relaunch."
 msgstr ""
+"Poznámka: v úplně novém prefixu může první spuštění otevřít obyčejný Creation Kit bez Creation Kit Platform Extended (CKPE). Pokud CKPE potřebujete, zavřete Creation Kit a spusťte průvodce znovu — po inicializaci prefixu se CKPE načte při druhém spuštění.\n"
+"\n"
+"Creation Kit také může pod Protonem občas spadnout při startu (známý problém s časováním ve Wine). Pokud se hned zavře, prostě ho spusťte znovu."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3374,7 +3376,7 @@ msgstr "Hotovo"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Choose Proton Version"
-msgstr "Krok 3: Vyberte Proton verzi"
+msgstr "Krok 3: Výběr verze Protonu"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3382,53 +3384,53 @@ msgid ""
 "{0} was not found in the game folder.\n"
 "Install the Creation Kit from Steam, then reopen this wizard."
 msgstr ""
-"{0} nebyl nalezen ve složce hry.\n"
-"Nainstalujte sadu stvoření ze služby Steam a poté znovu otevřete tento průvodce."
+"Soubor {0} nebyl ve složce hry nalezen.\n"
+"Nainstalujte Creation Kit ze Steamu a pak tohoto průvodce otevřete znovu."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Contacting GitHub…"
-msgstr "Navazování spojení s GitHubem…"
+msgstr "Připojování ke GitHubu…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE {0} installed as a mod (root flag enabled)."
-msgstr "CKPE {0} instalován jako mod (root flag povolen)."
+msgstr "CKPE {0} byl nainstalován jako mod (příznak root zapnutý)."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE install error: {0}"
-msgstr "Chyba v instalaci CKPE: {0}"
+msgstr "Chyba instalace CKPE: {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "{0} was not found."
-msgstr "{0} nebylo nalezeno."
+msgstr "{0} nebyl nalezen."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Launching Creation Kit…"
-msgstr "Spouštím Creation Kit…"
+msgstr "Spouští se Creation Kit…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Game path not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing d3dcompiler_47…"
-msgstr "Instalace d3dkompiler _ 47.."
+msgstr "Instaluje se d3dcompiler_47…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing VC++ Redistributable (first run only)…"
-msgstr "Instalace VC + + Rozdělitelné (pouze první běh).."
+msgstr "Instaluje se VC++ Redistributable (jen při prvním spuštění)…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3436,11 +3438,13 @@ msgid ""
 "Creation Kit is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Creation Kit běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit finished."
-msgstr "Stvoření Kit dokončeno."
+msgstr "Creation Kit skončil."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -4756,12 +4760,12 @@ msgstr "Prohledává se složka Stažené…"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Run ESLifier — {0}"
-msgstr ""
+msgstr "Spuštění ESLifier — {0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 1: Install ESLifier"
-msgstr "Krok 1: Nainstalujte ESLifier"
+msgstr "Krok 1: Instalace ESLifier"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4771,10 +4775,10 @@ msgid ""
 "\n"
 "Click Install to begin."
 msgstr ""
-"Program ESLifier se stáhne z GitHubu a nainstaluje do složky\n"
-"„Applications“ této hry.\n"
+"ESLifier se stáhne z GitHubu a nainstaluje do složky Applications\n"
+"této hry.\n"
 "\n"
-"Kliknutím na tlačítko „Install“ spusťte instalaci."
+"Začněte kliknutím na „Nainstalovat“."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4784,7 +4788,7 @@ msgstr "Nainstalovat"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 3: Run ESLifier"
-msgstr "Krok 3: Spusťte ESLifier"
+msgstr "Krok 3: Spuštění ESLifier"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4795,11 +4799,11 @@ msgid ""
 "When ESLifier finishes, it writes its output as the\n"
 "'{0}' mod, which will appear in your mod list."
 msgstr ""
-"ESLifier běží v režimu MO2 a načítá pořadí načítání přímo ze\n"
-"složky pro přípravu modů, takže není nutné provádět nasazení.\n"
+"ESLifier běží v režimu MO2 a čte pořadí načítání přímo ze\n"
+"složky staging modů, takže nasazení není potřeba.\n"
 "\n"
-"Po dokončení ESLifier uloží svůj výstup jako\n"
-"mod „{0}“, který se objeví ve vašem seznamu modů."
+"Po dokončení ESLifier zapíše svůj výstup jako mod\n"
+"„{0}“, který se objeví v seznamu modů."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4809,7 +4813,7 @@ msgstr "Hotovo"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Krok 2: Vyberte verzi programu Proton"
+msgstr "Krok 2: Výběr verze Protonu"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4818,27 +4822,27 @@ msgid ""
 "Please restart the wizard and let it install ESLifier first."
 msgstr ""
 "{0} nebyl nalezen.\n"
-"Prosím, restartujte průvodce a nechte ho nejprve nainstalovat ESLifier."
+"Spusťte průvodce znovu a nejdřív nainstalujte ESLifier."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Launching ESLifier…"
-msgstr "Spouštím ESLifier…"
+msgstr "Spouští se ESLifier…"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "{0} was not found."
-msgstr "{0} nebylo nalezeno."
+msgstr "{0} nebyl nalezen."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not write settings: {0}"
-msgstr "Nelze zapisovat nastavení: {0}"
+msgstr "Nastavení se nepodařilo zapsat: {0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4846,11 +4850,13 @@ msgid ""
 "ESLifier is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"ESLifier běží.\n"
+"Až budete hotovi, zavřete ho — toto okno se zavře samo."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "ESLifier finished."
-msgstr ""
+msgstr "ESLifier skončil."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"

@@ -1307,7 +1307,7 @@ msgstr "Fout bij starten: {0}"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1317,7 +1317,7 @@ msgstr "Stap 3: {0} uitvoeren"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 1: Deploy Modlist"
-msgstr "Stap 1: Modlist implementeren"
+msgstr "Stap 1: Modlijst implementeren"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1326,14 +1326,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} moet worden uitgevoerd vanuit de geïmplementeerde map „Data“.\n"
+"{0} moet vanuit de geïmplementeerde Data-map worden gestart.\n"
 "\n"
-"Implementeer eerst je modlijst en klik vervolgens op „Uitvoeren“."
+"Implementeer eerst je modlijst en klik daarna op 'Uitvoeren'."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Output mod name:"
-msgstr ""
+msgstr "Naam van de uitvoermod:"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1348,7 +1348,7 @@ msgstr "Implementeren"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Stap 2: Kies de Proton-versie"
+msgstr "Stap 2: Proton-versie kiezen"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1357,14 +1357,14 @@ msgid ""
 "\n"
 "Install {0} as a mod, then reopen this wizard."
 msgstr ""
-"{0} is niet gevonden in uw mod ensceneringsmap.\n"
+"{0} niet gevonden in de stagingmap voor mods.\n"
 "\n"
-"Installeer {0} als een mod en heropen deze wizard."
+"Installeer {0} als mod en open deze wizard daarna opnieuw."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Launching {0}…"
-msgstr "{0} wordt gelanceerd…"
+msgstr "{0} starten…"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1373,14 +1373,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then reopen this wizard."
 msgstr ""
-"{0} werd niet aangetroffen in de map ‘Data’ waarin de mod is geïnstalleerd.\n"
+"{0} niet gevonden in de geïmplementeerde map Data.\n"
 "\n"
-"Installeer eerst je modlijst en open deze wizard daarna opnieuw."
+"Implementeer eerst je modlijst en open deze wizard daarna opnieuw."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton '{0}' niet gevonden — controleer of het in Steam is geïnstalleerd."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1388,16 +1388,18 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} draait.\n"
+"Sluit het als je klaar bent — dit venster sluit vanzelf."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "{0} finished."
-msgstr "{0} klaar."
+msgstr "{0} is afgesloten."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Launch error: {0}"
-msgstr "Startfout: {0}"
+msgstr "Fout bij starten: {0}"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
@@ -3276,12 +3278,12 @@ msgstr "Collectie mislukt: {0}"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Run Creation Kit — {0}"
-msgstr ""
+msgstr "Creation Kit uitvoeren — {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Deploy Modlist"
-msgstr "Stap 3: Modlist implementeren"
+msgstr "Stap 3: Modlijst implementeren"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3291,7 +3293,7 @@ msgstr "Overslaan"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 1: Locate Creation Kit"
-msgstr "Stap 1: Zoek Creation Kit"
+msgstr "Stap 1: Creation Kit zoeken"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3303,17 +3305,17 @@ msgid ""
 "\n"
 "Install it, then reopen this wizard."
 msgstr ""
-"{0} werd niet aangetroffen in de gamemap.\n"
+"{0} niet gevonden in de gamemap.\n"
 "\n"
 "De Creation Kit wordt via Steam geïnstalleerd:\n"
 "Skyrim Special Edition → ⚙ → Beheren → Creation Kit.\n"
 "\n"
-"Installeer het en open deze wizard vervolgens opnieuw."
+"Installeer hem en open deze wizard daarna opnieuw."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Found {0} in the game folder."
-msgstr "Ik heb het bestand `{0}` in de gamemap gevonden."
+msgstr "{0} gevonden in de gamemap."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3328,10 +3330,7 @@ msgstr "Stap 2: Creation Kit Platform Extended"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit Platform Extended (CKPE) patches the Creation Kit so it runs correctly. It is downloaded from GitHub and installed as a mod with the root flag enabled, so it deploys into the game folder next to CreationKit.exe.\n\n"
-msgstr ""
-"Creation Kit Platform Extended (CKPE) patches de Creation Kit zodat het correct draait. Het wordt gedownload van GitHub en geïnstalleerd als een mod met de root vlag ingeschakeld, dus het zet in de game map naast CreationKit.exe.\n"
-"\n"
-"."
+msgstr "Creation Kit Platform Extended (CKPE) patcht de Creation Kit zodat hij goed werkt. Het wordt van GitHub gedownload en als mod met de root-vlag geïnstalleerd, zodat het in de gamemap naast CreationKit.exe wordt geïmplementeerd.\n\n"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3341,7 +3340,7 @@ msgstr "CKPE lijkt al geïnstalleerd te zijn. Je kunt het bijwerken of overslaan
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Click Install to download and add the latest CKPE (SSE build)."
-msgstr "Klik op installeren om te downloaden en voeg de nieuwste CKPE (SSE build) toe."
+msgstr "Klik op 'CKPE installeren' om de nieuwste CKPE (SSE-build) te downloaden en toe te voegen."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3356,7 +3355,7 @@ msgstr "CKPE installeren"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 4: Run Creation Kit"
-msgstr "Stap 4: Start Creation Kit"
+msgstr "Stap 4: Creation Kit uitvoeren"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3365,6 +3364,9 @@ msgid ""
 "\n"
 "The Creation Kit can also occasionally crash on startup under Proton (a known Wine timing issue). If it closes immediately, just relaunch."
 msgstr ""
+"Let op: in een gloednieuwe prefix kan de eerste start de gewone Creation Kit openen zonder Creation Kit Platform Extended (CKPE). Heb je CKPE nodig, sluit dan de Creation Kit en voer de wizard opnieuw uit — CKPE laadt bij de tweede start, zodra de prefix is geïnitialiseerd.\n"
+"\n"
+"Onder Proton kan de Creation Kit ook af en toe crashen bij het opstarten (een bekend timingprobleem van Wine). Sluit hij meteen, start hem dan gewoon opnieuw."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3374,7 +3376,7 @@ msgstr "Klaar"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Choose Proton Version"
-msgstr "Stap 3: Kies Proton versie"
+msgstr "Stap 3: Proton-versie kiezen"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3382,8 +3384,8 @@ msgid ""
 "{0} was not found in the game folder.\n"
 "Install the Creation Kit from Steam, then reopen this wizard."
 msgstr ""
-"{0} is niet gevonden in de gamemap.\n"
-"Installeer de Creation Kit van Steam en heropen deze wizard."
+"{0} niet gevonden in de gamemap.\n"
+"Installeer de Creation Kit via Steam en open deze wizard daarna opnieuw."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3393,12 +3395,12 @@ msgstr "Verbinding maken met GitHub…"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE {0} installed as a mod (root flag enabled)."
-msgstr "CKPE {0} geïnstalleerd als een mod (root vlag ingeschakeld)."
+msgstr "CKPE {0} geïnstalleerd als mod (root-vlag ingeschakeld)."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE install error: {0}"
-msgstr "CKPE installatiefout: {0}"
+msgstr "Fout bij het installeren van CKPE: {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3408,27 +3410,27 @@ msgstr "{0} is niet gevonden."
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Launching Creation Kit…"
-msgstr "Creation Kit wordt gestart…"
+msgstr "Creation Kit starten…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton '{0}' niet gevonden — controleer of het in Steam is geïnstalleerd."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Game path not configured."
-msgstr "Spelpad is niet ingesteld."
+msgstr "Het pad van de game is niet ingesteld."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing d3dcompiler_47…"
-msgstr "D3dcompiler 47 installeren.."
+msgstr "d3dcompiler_47 installeren…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing VC++ Redistributable (first run only)…"
-msgstr "VC++ installeren Herverdeelbaar (alleen eerste run).."
+msgstr "VC++ Redistributable installeren (alleen de eerste keer)…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3436,16 +3438,18 @@ msgid ""
 "Creation Kit is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Creation Kit draait.\n"
+"Sluit het als je klaar bent — dit venster sluit vanzelf."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit finished."
-msgstr "Creation Kit klaar."
+msgstr "Creation Kit is afgesloten."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Launch error: {0}"
-msgstr "Startfout: {0}"
+msgstr "Fout bij starten: {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -4756,7 +4760,7 @@ msgstr "Map Downloads doorzoeken…"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Run ESLifier — {0}"
-msgstr ""
+msgstr "ESLifier uitvoeren — {0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4771,10 +4775,10 @@ msgid ""
 "\n"
 "Click Install to begin."
 msgstr ""
-"ESLifier wordt gedownload van GitHub en geïnstalleerd in de\n"
-"map ‘Applications’ van dit spel.\n"
+"ESLifier wordt van GitHub gedownload en in de map Applications\n"
+"van deze game geïnstalleerd.\n"
 "\n"
-"Klik op ‘Installeren’ om te beginnen."
+"Klik op 'Installeren' om te beginnen."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4795,11 +4799,11 @@ msgid ""
 "When ESLifier finishes, it writes its output as the\n"
 "'{0}' mod, which will appear in your mod list."
 msgstr ""
-"ESLifier draait in de MO2-modus en leest je laadvolgorde rechtstreeks uit\n"
-"de mod-stagingmap, dus er is geen deploy nodig.\n"
+"ESLifier draait in MO2-modus en leest je laadvolgorde rechtstreeks uit\n"
+"de stagingmap voor mods, dus implementeren is niet nodig.\n"
 "\n"
-"Zodra ESLifier klaar is, slaat het de uitvoer op als de\n"
-"mod ‘{0}’, die in je mod-lijst zal verschijnen."
+"Als ESLifier klaar is, schrijft het zijn uitvoer als de\n"
+"mod '{0}', die in je modlijst verschijnt."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4809,7 +4813,7 @@ msgstr "Klaar"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Stap 2: Kies de Proton-versie"
+msgstr "Stap 2: Proton-versie kiezen"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4818,12 +4822,12 @@ msgid ""
 "Please restart the wizard and let it install ESLifier first."
 msgstr ""
 "{0} is niet gevonden.\n"
-"Herstart de wizard en laat het eerst ESLifier installeren."
+"Start de wizard opnieuw en installeer eerst ESLifier."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Launching ESLifier…"
-msgstr "ESLifier wordt gestart…"
+msgstr "ESLifier starten…"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4833,12 +4837,12 @@ msgstr "{0} is niet gevonden."
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton '{0}' niet gevonden — controleer of het in Steam is geïnstalleerd."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not write settings: {0}"
-msgstr "Kon instellingen niet schrijven: {0}"
+msgstr "Kan de instellingen niet schrijven: {0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4846,16 +4850,18 @@ msgid ""
 "ESLifier is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"ESLifier draait.\n"
+"Sluit het als je klaar bent — dit venster sluit vanzelf."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "ESLifier finished."
-msgstr ""
+msgstr "ESLifier is afgesloten."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Launch error: {0}"
-msgstr "Startfout: {0}"
+msgstr "Fout bij starten: {0}"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"

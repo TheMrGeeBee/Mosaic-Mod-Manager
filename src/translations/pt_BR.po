@@ -1307,17 +1307,17 @@ msgstr "Erro ao iniciar: {0}"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 3: Run {0}"
-msgstr "Passo 3: Executar {0}"
+msgstr "Passo 3: Executar o {0}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 1: Deploy Modlist"
-msgstr "Passo 1: Deploy da lista de mods"
+msgstr "Passo 1: Implantar a lista de mods"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1326,14 +1326,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} deve ser executado a partir da pasta Data com deploy feito.\n"
+"O {0} precisa ser executado a partir da pasta Data implantada.\n"
 "\n"
-"Faça o deploy da lista de mods primeiro e, em seguida, clique em Executar."
+"Implante primeiro sua lista de mods e depois clique em \"Executar\"."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Output mod name:"
-msgstr ""
+msgstr "Nome do mod de saída:"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1348,7 +1348,7 @@ msgstr "Implantar"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Passo 2: Escolha a versão do Proton"
+msgstr "Passo 2: Escolher a versão do Proton"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1357,9 +1357,9 @@ msgid ""
 "\n"
 "Install {0} as a mod, then reopen this wizard."
 msgstr ""
-"{0} não foi encontrado na sua pasta de staging de mods.\n"
+"O {0} não foi encontrado na pasta de staging dos mods.\n"
 "\n"
-"Instale {0} como mod e reabra este wizard."
+"Instale o {0} como mod e abra este assistente de novo."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1373,14 +1373,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then reopen this wizard."
 msgstr ""
-"{0} não foi encontrado na pasta Data com deploy feito.\n"
+"O {0} não foi encontrado na pasta Data implantada.\n"
 "\n"
-"Faça o deploy da lista de mods primeiro e, em seguida, reabra este wizard."
+"Implante primeiro sua lista de mods e abra este assistente de novo."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton \"{0}\" não encontrado — verifique se ele está instalado na Steam."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1388,11 +1388,13 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} está em execução.\n"
+"Feche-o quando terminar — esta janela fecha sozinha."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "{0} finished."
-msgstr "{0} terminado."
+msgstr "{0} terminou."
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -3276,12 +3278,12 @@ msgstr "A coleção falhou: {0}"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Run Creation Kit — {0}"
-msgstr ""
+msgstr "Executar o Creation Kit — {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Deploy Modlist"
-msgstr "Passo 3: Deploy da lista de mods"
+msgstr "Passo 3: Implantar a lista de mods"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3291,7 +3293,7 @@ msgstr "Pular"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 1: Locate Creation Kit"
-msgstr "Passo 1: Localize o Creation Kit"
+msgstr "Passo 1: Localizar o Creation Kit"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3303,17 +3305,17 @@ msgid ""
 "\n"
 "Install it, then reopen this wizard."
 msgstr ""
-"{0} não foi encontrado na pasta do jogo.\n"
+"O {0} não foi encontrado na pasta do jogo.\n"
 "\n"
 "O Creation Kit é instalado pelo Steam:\n"
 "Skyrim Special Edition → ⚙ → Gerenciar → Creation Kit.\n"
 "\n"
-"Instale-o e, em seguida, reabra este wizard."
+"Instale-o e abra este assistente de novo."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Found {0} in the game folder."
-msgstr "Encontrado {0} na pasta do jogo."
+msgstr "O {0} foi encontrado na pasta do jogo."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3328,27 +3330,27 @@ msgstr "Passo 2: Creation Kit Platform Extended"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit Platform Extended (CKPE) patches the Creation Kit so it runs correctly. It is downloaded from GitHub and installed as a mod with the root flag enabled, so it deploys into the game folder next to CreationKit.exe.\n\n"
-msgstr "Creation Kit Platform Extended (CKPE) aplica patch no Creation Kit para que funcione corretamente. É baixado do GitHub e instalado como um mod com a root flag ativada, então faz deploy na pasta do jogo ao lado de CreationKit.exe.\n\n"
+msgstr "O Creation Kit Platform Extended (CKPE) corrige o Creation Kit para que funcione corretamente. Ele é baixado do GitHub e instalado como mod com a flag root ativada, então é implantado na pasta do jogo ao lado do CreationKit.exe.\n\n"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE already appears to be installed. You can update it or skip."
-msgstr "CKPE já parece estar instalado. Pode atualizar ou pular."
+msgstr "O CKPE parece já estar instalado. Você pode atualizá-lo ou pular esta etapa."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Click Install to download and add the latest CKPE (SSE build)."
-msgstr "Clique em Instalar para baixar e adicionar o CKPE mais recente (SSE build)."
+msgstr "Clique em \"Instalar o CKPE\" para baixar e adicionar o CKPE mais recente (versão SSE)."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Update CKPE"
-msgstr "Atualizar CKPE"
+msgstr "Atualizar o CKPE"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Install CKPE"
-msgstr "Instalar CKPE"
+msgstr "Instalar o CKPE"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3362,6 +3364,9 @@ msgid ""
 "\n"
 "The Creation Kit can also occasionally crash on startup under Proton (a known Wine timing issue). If it closes immediately, just relaunch."
 msgstr ""
+"Observação: em um prefixo novo, a primeira execução pode abrir o Creation Kit simples, sem o Creation Kit Platform Extended (CKPE). Se você precisar do CKPE, feche o Creation Kit e execute o assistente de novo — o CKPE carrega na segunda execução, depois que o prefixo é inicializado.\n"
+"\n"
+"No Proton, o Creation Kit também pode travar ocasionalmente ao iniciar (um problema de sincronização conhecido do Wine). Se ele fechar na hora, é só iniciar de novo."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3371,7 +3376,7 @@ msgstr "Concluído"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Choose Proton Version"
-msgstr "Passo 3: Escolha a versão Proton"
+msgstr "Passo 3: Escolher a versão do Proton"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3379,23 +3384,23 @@ msgid ""
 "{0} was not found in the game folder.\n"
 "Install the Creation Kit from Steam, then reopen this wizard."
 msgstr ""
-"{0} não foi encontrado na pasta do jogo.\n"
-"Instale o Creation Kit pelo Steam e, em seguida, reabra este wizard."
+"O {0} não foi encontrado na pasta do jogo.\n"
+"Instale o Creation Kit pelo Steam e abra este assistente de novo."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Contacting GitHub…"
-msgstr "Contatando o GitHub…"
+msgstr "Conectando ao GitHub…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE {0} installed as a mod (root flag enabled)."
-msgstr "CKPE {0} instalado como um mod (root flag ativada)."
+msgstr "CKPE {0} instalado como mod (flag root ativada)."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE install error: {0}"
-msgstr "Erro de instalação do CKPE: {0}"
+msgstr "Erro ao instalar o CKPE: {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3410,22 +3415,22 @@ msgstr "Iniciando o Creation Kit…"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton \"{0}\" não encontrado — verifique se ele está instalado na Steam."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Game path not configured."
-msgstr "Caminho do jogo não configurado."
+msgstr "O caminho do jogo não está configurado."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing d3dcompiler_47…"
-msgstr "Instalando d3dcompiler_47…"
+msgstr "Instalando o d3dcompiler_47…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing VC++ Redistributable (first run only)…"
-msgstr "Instalando VC++ Redistribuível (apenas na primeira execução)…"
+msgstr "Instalando o VC++ Redistributable (só na primeira execução)…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3433,11 +3438,13 @@ msgid ""
 "Creation Kit is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Creation Kit está em execução.\n"
+"Feche-o quando terminar — esta janela fecha sozinha."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit finished."
-msgstr "Creation Kit concluído."
+msgstr "O Creation Kit terminou."
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -4753,7 +4760,7 @@ msgstr "Procurando na pasta Downloads…"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Run ESLifier — {0}"
-msgstr ""
+msgstr "Executar o ESLifier — {0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4768,9 +4775,10 @@ msgid ""
 "\n"
 "Click Install to begin."
 msgstr ""
-"O ESLifier será baixado do GitHub e instalado na pasta de Aplicações deste jogo.\n"
+"O ESLifier será baixado do GitHub e instalado na pasta Applications\n"
+"deste jogo.\n"
 "\n"
-"Clique em Instalar para começar."
+"Clique em \"Instalar\" para começar."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4791,9 +4799,11 @@ msgid ""
 "When ESLifier finishes, it writes its output as the\n"
 "'{0}' mod, which will appear in your mod list."
 msgstr ""
-"O ESLifier é executado no modo MO2, lendo sua ordem de carregamento diretamente da pasta de staging de mods, portanto não é necessário fazer deploy.\n"
+"O ESLifier roda no modo MO2 e lê a ordem de carregamento diretamente da\n"
+"pasta de staging dos mods, então não é preciso implantar.\n"
 "\n"
-"Quando o ESLifier termina, ele grava sua saída como o mod '{0}', que aparecerá na sua lista de mods."
+"Quando o ESLifier terminar, ele grava o resultado como o\n"
+"mod \"{0}\", que aparecerá na sua lista de mods."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4803,7 +4813,7 @@ msgstr "Concluído"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 2: Choose Proton Version"
-msgstr "Passo 2: Escolha a versão do Proton"
+msgstr "Passo 2: Escolher a versão do Proton"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4812,7 +4822,7 @@ msgid ""
 "Please restart the wizard and let it install ESLifier first."
 msgstr ""
 "{0} não foi encontrado.\n"
-"Por favor, reinicie o wizard e deixe-o instalar o ESLifier primeiro."
+"Reinicie o assistente e instale primeiro o ESLifier."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4827,12 +4837,12 @@ msgstr "{0} não foi encontrado."
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton \"{0}\" não encontrado — verifique se ele está instalado na Steam."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not write settings: {0}"
-msgstr "Não foi possível escrever as configurações: {0}"
+msgstr "Não foi possível gravar as configurações: {0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4840,11 +4850,13 @@ msgid ""
 "ESLifier is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"ESLifier está em execução.\n"
+"Feche-o quando terminar — esta janela fecha sozinha."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "ESLifier finished."
-msgstr ""
+msgstr "O ESLifier terminou."
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"

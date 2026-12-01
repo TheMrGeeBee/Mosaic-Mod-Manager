@@ -1307,17 +1307,17 @@ msgstr "启动错误：{0}"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 3: Run {0}"
-msgstr "第3步:运行 {0}"
+msgstr "第 3 步：运行 {0}"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 1: Deploy Modlist"
-msgstr "步骤 1：部署模组列表"
+msgstr "第 1 步：部署模组列表"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1326,14 +1326,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} 必须从已部署的“Data”文件夹中运行。\n"
+"{0} 必须从已部署的 Data 文件夹运行。\n"
 "\n"
-"请先部署您的模组列表，然后点击“运行”。"
+"请先部署模组列表，然后点击“运行”。"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Output mod name:"
-msgstr ""
+msgstr "输出模组名称："
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1348,7 +1348,7 @@ msgstr "部署"
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Step 2: Choose Proton Version"
-msgstr "步骤 2：选择 Proton 版本"
+msgstr "第 2 步：选择 Proton 版本"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1357,9 +1357,9 @@ msgid ""
 "\n"
 "Install {0} as a mod, then reopen this wizard."
 msgstr ""
-"{0}在您的 Mod中转文件夹中找不到 。\n"
+"在模组暂存文件夹中找不到 {0}。\n"
 "\n"
-"将 {0} 安装为mod, 然后重新打开此向导 ."
+"请将 {0} 作为模组安装，然后重新打开此向导。"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1373,14 +1373,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then reopen this wizard."
 msgstr ""
-"{0} 在已部署的“Data”文件夹中未找到该文件。\n"
+"在已部署的 Data 文件夹中找不到 {0}。\n"
 "\n"
-"请先部署您的模组列表，然后重新打开此向导。"
+"请先部署模组列表，然后重新打开此向导。"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
@@ -1388,16 +1388,18 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"{0} 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "{0} finished."
-msgstr "{0}完成了."
+msgstr "{0} 已结束。"
 
 #: wizards_qt/bodyslide_view.py
 msgctxt "BodySlideView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
@@ -3276,12 +3278,12 @@ msgstr "合集失败：{0}"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Run Creation Kit — {0}"
-msgstr ""
+msgstr "运行 Creation Kit — {0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Deploy Modlist"
-msgstr "第 3 步：部署 模组列表"
+msgstr "第 3 步：部署模组列表"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3291,7 +3293,7 @@ msgstr "跳过"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 1: Locate Creation Kit"
-msgstr "步骤 1：找到 Creation Kit"
+msgstr "第 1 步：查找 Creation Kit"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3303,45 +3305,42 @@ msgid ""
 "\n"
 "Install it, then reopen this wizard."
 msgstr ""
-"{0} 在游戏文件夹中未找到该文件。\n"
+"在游戏文件夹中找不到 {0}。\n"
 "\n"
-"Creation Kit 需通过 Steam 安装：\n"
-"《上古卷轴5：天际 特别版》→ ⚙ → 管理 → Creation Kit。\n"
+"Creation Kit 通过 Steam 安装：\n"
+"Skyrim Special Edition → ⚙ → 管理 → Creation Kit。\n"
 "\n"
-"安装完成后，请重新打开此向导。"
+"安装后请重新打开此向导。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Found {0} in the game folder."
-msgstr "在游戏文件夹中找到了{0}文件。"
+msgstr "已在游戏文件夹中找到 {0}。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 2: Creation Kit Platform Extended"
-msgstr "第 2 步：Creation Kit 平台扩展版"
+msgstr "第 2 步：Creation Kit Platform Extended"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit Platform Extended (CKPE) patches the Creation Kit so it runs correctly. It is downloaded from GitHub and installed as a mod with the root flag enabled, so it deploys into the game folder next to CreationKit.exe.\n\n"
-msgstr ""
-"Creative Kit 平台扩展( CKPE) 给 Creative Kit 补丁, 使其运行正确 。 它被从 GitHub 下载, 并安装在启用根旗的mod 上, 因此它部署在 CreateKit. exe 旁边的游戏文件夹中 。\n"
-"\n"
-"."
+msgstr "Creation Kit Platform Extended（CKPE）会修补 Creation Kit 使其正常运行。它从 GitHub 下载，并作为启用了 root 标记的模组安装，因此会部署到游戏文件夹中 CreationKit.exe 的旁边。\n\n"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE already appears to be installed. You can update it or skip."
-msgstr "CKPE 似乎已经安装了 。 你可以更新或跳过."
+msgstr "CKPE 似乎已经安装。你可以更新它或跳过。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Click Install to download and add the latest CKPE (SSE build)."
-msgstr "点击安装下载并添加最新的 CKPE (SSE 构建) ."
+msgstr "点击“安装 CKPE”下载并添加最新的 CKPE（SSE 版本）。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3365,6 +3364,9 @@ msgid ""
 "\n"
 "The Creation Kit can also occasionally crash on startup under Proton (a known Wine timing issue). If it closes immediately, just relaunch."
 msgstr ""
+"注意：在全新的前缀中，首次启动可能会打开不带 Creation Kit Platform Extended（CKPE）的普通 Creation Kit。如果需要 CKPE，请关闭 Creation Kit 并再次运行向导——前缀初始化后，CKPE 会在第二次启动时加载。\n"
+"\n"
+"在 Proton 下，Creation Kit 偶尔也会在启动时崩溃（Wine 的已知时序问题）。如果它立即关闭，重新启动即可。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3374,7 +3376,7 @@ msgstr "完成"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Step 3: Choose Proton Version"
-msgstr "第3步: 选择质子版本"
+msgstr "第 3 步：选择 Proton 版本"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3382,28 +3384,28 @@ msgid ""
 "{0} was not found in the game folder.\n"
 "Install the Creation Kit from Steam, then reopen this wizard."
 msgstr ""
-"{0} 在游戏文件夹中找不到.\n"
-"从 Steam 安装创建 Kit, 然后重新打开此向导 ."
+"在游戏文件夹中找不到 {0}。\n"
+"请通过 Steam 安装 Creation Kit，然后重新打开此向导。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Contacting GitHub…"
-msgstr "正在联系 GitHub……"
+msgstr "正在连接 GitHub…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE {0} installed as a mod (root flag enabled)."
-msgstr "CKPE {0}被安装为mod (root旗启用)."
+msgstr "已将 CKPE {0} 安装为模组（已启用 root 标记）。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "CKPE install error: {0}"
-msgstr "CKPE 安装错误: {0}"
+msgstr "CKPE 安装出错：{0}"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "{0} was not found."
-msgstr "{0} 未找到。"
+msgstr "未找到 {0}。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3413,22 +3415,22 @@ msgstr "正在启动 Creation Kit…"
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Game path not configured."
-msgstr "未配置游戏路径 ."
+msgstr "未配置游戏路径。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing d3dcompiler_47…"
-msgstr "正在安装 d3d 编译器  47.."
+msgstr "正在安装 d3dcompiler_47…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Installing VC++ Redistributable (first run only)…"
-msgstr "安装 VC++ 可再分配(仅限首跑).."
+msgstr "正在安装 VC++ 可再发行组件（仅首次运行）…"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
@@ -3436,16 +3438,18 @@ msgid ""
 "Creation Kit is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"Creation Kit 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Creation Kit finished."
-msgstr "创建 Kit 完成 ."
+msgstr "Creation Kit 已结束。"
 
 #: wizards_qt/creationkit_view.py
 msgctxt "CreationKitView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -4756,12 +4760,12 @@ msgstr "正在搜索下载文件夹…"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Run ESLifier — {0}"
-msgstr ""
+msgstr "运行 ESLifier — {0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 1: Install ESLifier"
-msgstr "步骤 1：安装 ESLifier"
+msgstr "第 1 步：安装 ESLifier"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4771,8 +4775,8 @@ msgid ""
 "\n"
 "Click Install to begin."
 msgstr ""
-"ESLifier 将从 GitHub 下载并安装到该\n"
-"游戏的“应用程序”文件夹中。\n"
+"ESLifier 将从 GitHub 下载，\n"
+"并安装到此游戏的 Applications 文件夹中。\n"
 "\n"
 "点击“安装”开始。"
 
@@ -4784,7 +4788,7 @@ msgstr "安装"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 3: Run ESLifier"
-msgstr "步骤 3：运行 ESLifier"
+msgstr "第 3 步：运行 ESLifier"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4795,11 +4799,11 @@ msgid ""
 "When ESLifier finishes, it writes its output as the\n"
 "'{0}' mod, which will appear in your mod list."
 msgstr ""
-"ESLifier 以 MO2 模式运行，会直接从\n"
-"模组暂存文件夹中读取您的加载顺序，因此无需部署。\n"
+"ESLifier 以 MO2 模式运行，直接从\n"
+"模组暂存文件夹读取加载顺序，因此无需部署。\n"
 "\n"
-"当 ESLifier 处理完成后，它会将处理结果保存为\n"
-"“{0}”模组，该模组将显示在您的模组列表中。"
+"ESLifier 完成后，会将输出写入\n"
+"模组“{0}”，它会出现在你的模组列表中。"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4809,7 +4813,7 @@ msgstr "完成"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Step 2: Choose Proton Version"
-msgstr "步骤 2：选择 Proton 版本"
+msgstr "第 2 步：选择 Proton 版本"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4817,8 +4821,8 @@ msgid ""
 "{0} was not found.\n"
 "Please restart the wizard and let it install ESLifier first."
 msgstr ""
-"找不到 {0} 。\n"
-"请重新启动向导并让它先安装 ESLIER ."
+"未找到 {0}。\n"
+"请重新启动向导，并先安装 ESLifier。"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4828,17 +4832,17 @@ msgstr "正在启动 ESLifier…"
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "{0} was not found."
-msgstr "{0} 未找到。"
+msgstr "未找到 {0}。"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Could not write settings: {0}"
-msgstr "无法写入设置: {0}"
+msgstr "无法写入设置：{0}"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
@@ -4846,16 +4850,18 @@ msgid ""
 "ESLifier is running.\n"
 "Close it when you are done — this window closes by itself."
 msgstr ""
+"ESLifier 正在运行。\n"
+"完成后请关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "ESLifier finished."
-msgstr ""
+msgstr "ESLifier 已结束。"
 
 #: wizards_qt/eslifier_view.py
 msgctxt "ESLifierView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/esm_fixes_view.py
 msgctxt "ESMFixesView"
