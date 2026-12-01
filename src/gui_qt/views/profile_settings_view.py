@@ -427,49 +427,52 @@ class ProfileSettingsView(QWidget):
                 # only its own settings -- saying otherwise would scare the
                 # user off a safe action.
                 if shared:
-                    whose = (
-                        "the other profiles from the same Wabbajack modlist"
-                        if read_shared_mods(profile_dir) else "another profile")
-                    body = (
-                        f"The '{profile}' profile shares its installed mods with "
-                        f"{whose}.\n\n"
-                        "Removing it deletes this profile's modlist and settings. The "
-                        "shared mods stay until the last of those profiles is removed. "
-                        "Continue?"
-                    )
+                    if read_shared_mods(profile_dir):
+                        body = self.tr(
+                            "The '{0}' profile shares its installed mods with the "
+                            "other profiles from the same Wabbajack modlist.\n\n"
+                            "Removing it deletes this profile's modlist and settings. "
+                            "The shared mods stay until the last of those profiles is "
+                            "removed. Continue?").format(profile)
+                    else:
+                        body = self.tr(
+                            "The '{0}' profile shares its installed mods with another "
+                            "profile.\n\n"
+                            "Removing it deletes this profile's modlist and settings. "
+                            "The shared mods stay until the last of those profiles is "
+                            "removed. Continue?").format(profile)
                 elif borrowers:
                     # Duplicates of this profile are using its mods folder; it
                     # moves to the first of them instead of being deleted.
-                    names = ", ".join(f"'{d.name}'" for d in borrowers)
-                    body = (
-                        f"The '{profile}' profile's installed mods are also used by "
-                        f"{names}.\n\n"
-                        f"Removing it deletes this profile's modlist and settings, and "
-                        f"hands the mods to '{borrowers[0].name}' so those profiles keep "
-                        "working. Continue?"
-                    )
+                    names = ", ".join(d.name for d in borrowers)
+                    body = self.tr(
+                        "The '{0}' profile's installed mods are also used by these "
+                        "profiles: {1}.\n\n"
+                        "Removing it deletes this profile's modlist and settings, and "
+                        "hands the mods to '{2}' so those profiles keep working. "
+                        "Continue?").format(profile, names, borrowers[0].name)
                 else:
-                    body = (
-                        f"The '{profile}' profile has profile-specific mods.\n\n"
+                    body = self.tr(
+                        "The '{0}' profile has profile-specific mods.\n\n"
                         "Removing it will permanently delete its installed mods and "
-                        "modlist. Continue?"
-                    )
+                        "modlist. Continue?").format(profile)
                 ConfirmOverlay.show_over(
-                    self._overlay_host(), "Remove Profile", body,
+                    self._overlay_host(), self.tr("Remove Profile"), body,
                     on_done=lambda ok2: proceed() if ok2 else None,
                     confirm_label=self.tr("Remove"))
             else:
                 proceed()
 
         ConfirmOverlay.show_over(
-            self._overlay_host(), "Remove Profile",
-            f"Are you sure you want to remove the '{profile}' profile?\n\n"
-            "This permanently deletes:\n"
-            "• Profile settings (ini, load order, plugin list)\n"
-            "• Optional-mod selections for any installed Collection\n"
-            "• This profile's remembered FOMOD/BAIN wizard choices\n\n"
-            "If this is the currently deployed profile, its files are removed "
-            "from the game folder first.",
+            self._overlay_host(), self.tr("Remove Profile"),
+            self.tr(
+                "Are you sure you want to remove the '{0}' profile?\n\n"
+                "This permanently deletes:\n"
+                "• Profile settings (ini, load order, plugin list)\n"
+                "• Optional-mod selections for any installed Collection\n"
+                "• This profile's remembered FOMOD/BAIN wizard choices\n\n"
+                "If this is the currently deployed profile, its files are removed "
+                "from the game folder first.").format(profile),
             on_done=after_first, confirm_label=self.tr("Remove"), card_h=360)
 
     def _start_remove_worker(self, profile: str, is_deployed: bool):

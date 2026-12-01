@@ -30,7 +30,14 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import QEvent, QItemSelection, QItemSelectionModel, QObject, Qt
+from PySide6.QtCore import (
+    QCoreApplication,
+    QEvent,
+    QItemSelection,
+    QItemSelectionModel,
+    QObject,
+    Qt,
+)
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractSpinBox,
@@ -225,8 +232,12 @@ def _delete_selected(win):
     m = view.model()
     names = [m.entry(r).name for r in rows]
     n = len(names)
-    prompt = (f"Remove '{m.entry(rows[0]).display_name}'?" if n == 1
-              else f"Remove {n} mods?")
+    # Same strings as the modlist context menu's remove confirmations
+    # (registered for lupdate in modlist_menu._TR_MARKERS).
+    _t = lambda s: QCoreApplication.translate("ModListMenu", s)  # noqa: E731
+    title = _t("Remove mod") if n == 1 else _t("Remove mods")
+    prompt = (_t("Remove '{0}'?\n\nThis deletes the mod folder and cannot be undone.").format(m.entry(rows[0]).display_name) if n == 1
+              else _t("Remove {0} mod(s)?\n\nThis deletes their folders and cannot be undone.").format(n))
 
     def _confirmed(ok):
         if not ok:
@@ -250,9 +261,7 @@ def _delete_selected(win):
 
     from gui_qt.overlays.confirm_overlay import ConfirmOverlay
     ConfirmOverlay.show_over(
-        view, "Remove mod" if n == 1 else "Remove mods",
-        prompt + "\n\nThis deletes the mod folder(s) and cannot be undone.",
-        _confirmed)
+        view, title, prompt, _confirmed)
 
 
 def _scroll_top(win):

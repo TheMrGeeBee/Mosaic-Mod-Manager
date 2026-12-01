@@ -417,8 +417,8 @@ class MainWindow:
 
         from gui_qt.overlays.text_input_overlay import TextInputOverlay
         TextInputOverlay.show_over(
-            self, "Paste Nexus login code",
-            "Paste the code from the Nexus 'Having issues?' page:", _pasted,
+            self, self.tr("Paste Nexus login code"),
+            self.tr("Paste the code from the Nexus 'Having issues?' page:"), _pasted,
             ok_label=self.tr("Submit"))
 
     def _nexus_clear_credentials(self):

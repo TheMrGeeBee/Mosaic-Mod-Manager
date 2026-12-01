@@ -1627,9 +1627,8 @@ def _remove(view, model, row):
         _notify_mods_removed(view)
 
     ConfirmOverlay.show_over(
-        view, "Remove mod",
-        f"Remove '{e.display_name}'?\n\nThis deletes the mod folder and "
-        "cannot be undone.", _confirmed)
+        view, _mt("Remove mod"),
+        _mtf("Remove '{0}'?\n\nThis deletes the mod folder and cannot be undone.", e.display_name), _confirmed)
 
 
 def _open_sep_settings(view, model, row):
@@ -1689,8 +1688,8 @@ def _remove_separator(view, model, row):
         if callable(cb) and removed:
             cb(removed)
 
-    ConfirmOverlay.show_over(view, "Remove separator",
-                             f"Remove separator '{e.display_name}'?",
+    ConfirmOverlay.show_over(view, _mt("Remove separator"),
+                             _mtf("Remove separator '{0}'?", e.display_name),
                              _confirmed)
 
 
@@ -1706,8 +1705,8 @@ def _remove_separators_multi(view, model, sep_rows):
         if callable(cb) and removed:
             cb(removed)
 
-    ConfirmOverlay.show_over(view, "Remove separators",
-                             f"Remove {len(sep_rows)} separator(s)?",
+    ConfirmOverlay.show_over(view, _mt("Remove separators"),
+                             _mtf("Remove {0} separator(s)?", len(sep_rows)),
                              _confirmed)
 
 
@@ -1769,15 +1768,22 @@ def _remove_mods_multi(view, model, mod_rows):
         _notify_mods_removed(view)
 
     ConfirmOverlay.show_over(
-        view, "Remove mods",
-        f"Remove {len(names)} mod(s)?\n\nThis deletes their folders and "
-        "cannot be undone.", _confirmed)
+        view, _mt("Remove mods"),
+        _mtf("Remove {0} mod(s)?\n\nThis deletes their folders and cannot be undone.", len(names)), _confirmed)
 
 
 # lupdate extraction anchors: every _mt/_mtf label above is translated at
 # runtime via QCoreApplication.translate("ModListMenu", …), which lupdate
 # cannot see through — so each literal is registered here explicitly.
 _TR_MARKERS = (
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove mod"),
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove mods"),
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove '{0}'?\n\nThis deletes the mod folder and cannot be undone."),
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove {0} mod(s)?\n\nThis deletes their folders and cannot be undone."),
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove separator"),
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove separators"),
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove separator '{0}'?"),
+    QT_TRANSLATE_NOOP("ModListMenu", "Remove {0} separator(s)?"),
     QT_TRANSLATE_NOOP("ModListMenu", "Abstain from Endorsement"),
     QT_TRANSLATE_NOOP("ModListMenu", "Abstain selected ({0})"),
     QT_TRANSLATE_NOOP("ModListMenu", "Add custom URL…"),

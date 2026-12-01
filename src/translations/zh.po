@@ -2881,6 +2881,33 @@ msgstr "正在检查现有的暂存文件…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid ""
+"The staging location for {0} has changed.\n"
+"\n"
+"Move {1} of mods, profiles and overwrite files from\n"
+"{2}\n"
+"to\n"
+"{3}?\n"
+"\n"
+"Existing items at the destination are kept; only items not already present at the new location are moved."
+msgstr ""
+"{0} 的暂存位置已更改。\n"
+"\n"
+"要将模组、个人资料和 overwrite 文件（{1}）从\n"
+"{2}\n"
+"移动到\n"
+"{3}\n"
+"吗？\n"
+"\n"
+"目标位置已有的项目会保留；只移动尚未存在于新位置的项目。"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Move Mod Staging Files?"
+msgstr "要移动模组暂存文件吗？"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Move"
 msgstr "移动"
 
@@ -8400,6 +8427,16 @@ msgstr "从 Nexus 获取名称"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
+msgid "Rename mod"
+msgstr "重命名模组"
+
+#: gui_qt/app_parts/app_install.py
+msgctxt "MainWindow"
+msgid "New name for the installed mod:"
+msgstr "已安装模组的新名称："
+
+#: gui_qt/app_parts/app_install.py
+msgctxt "MainWindow"
 msgid "Rename"
 msgstr "重命名"
 
@@ -8962,6 +8999,16 @@ msgstr "请先启动“通过 SSO 登录”，然后粘贴代码。"
 msgctxt "MainWindow"
 msgid "The login session has ended — start 'Login via SSO' again."
 msgstr "登录会话已结束——请重新启动“通过 SSO 登录”。"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Paste Nexus login code"
+msgstr "粘贴 Nexus 登录代码"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Paste the code from the Nexus 'Having issues?' page:"
+msgstr "粘贴 Nexus“Having issues?”页面上的代码："
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -10173,6 +10220,11 @@ msgstr "快速更新：没有可更新的内容。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
+msgid "Quick Update: couldn't update {0} mod(s) — no name-matched file: {1}, download or install failed: {2}. See the log; use Change Version manually."
+msgstr "快速更新：未能更新的模组：{0} — 没有名称匹配的文件：{1}，下载或安装失败：{2}。请查看日志，并手动使用“更改版本”。"
+
+#: gui_qt/app_parts/app_updates.py
+msgctxt "MainWindow"
 msgid "A mod.io Quick Update is already running."
 msgstr "mod.io 快速更新已在运行。"
 
@@ -10205,6 +10257,11 @@ msgstr "快速更新 (mod.io)：已更新 {0} 个模组"
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io): nothing to update."
 msgstr "快速更新 (mod.io)：没有可更新的内容。"
+
+#: gui_qt/app_parts/app_updates.py
+msgctxt "MainWindow"
+msgid "Quick Update (mod.io): couldn't update {0} mod(s) — see the log."
+msgstr "快速更新（mod.io）：未能更新的模组：{0}——请查看日志。"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10610,6 +10667,58 @@ msgstr "（未选择模组）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
+msgid "Remove mod"
+msgstr "移除模组"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove mods"
+msgstr "删除模组"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid ""
+"Remove '{0}'?\n"
+"\n"
+"This deletes the mod folder and cannot be undone."
+msgstr ""
+"要删除“{0}”吗？\n"
+"\n"
+"这会删除该模组的文件夹，且无法撤销。"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid ""
+"Remove {0} mod(s)?\n"
+"\n"
+"This deletes their folders and cannot be undone."
+msgstr ""
+"要删除模组（共 {0} 个）吗？\n"
+"\n"
+"这会删除它们的文件夹，且无法撤销。"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separator"
+msgstr "移除分隔符"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separators"
+msgstr "删除分隔符"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separator '{0}'?"
+msgstr "要删除分隔符“{0}”吗？"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove {0} separator(s)?"
+msgstr "要删除分隔符（共 {0} 个）吗？"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
 msgstr "放弃推荐"
 
@@ -10994,11 +11103,6 @@ msgstr "重新安装模组"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
-msgid "Remove mod"
-msgstr "移除模组"
-
-#: gui_qt/modlist/modlist_menu.py
-msgctxt "ModListMenu"
 msgid "Remove mod ({0})"
 msgstr "移除模组（{0}）"
 
@@ -11006,11 +11110,6 @@ msgstr "移除模组（{0}）"
 msgctxt "ModListMenu"
 msgid "Remove note ({0})"
 msgstr "删除备注（{0}）"
-
-#: gui_qt/modlist/modlist_menu.py
-msgctxt "ModListMenu"
-msgid "Remove separator"
-msgstr "移除分隔符"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -12478,6 +12577,11 @@ msgstr "清除"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Show: "
+msgstr "显示："
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "◂ Prev"
 msgstr "◂ 上一页"
 
@@ -13830,6 +13934,16 @@ msgstr "添加规则："
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
+msgid "after"
+msgstr "之后"
+
+#: gui_qt/plugin/plugin_groups_view.py
+msgctxt "PluginGroupsView"
+msgid "before"
+msgstr "之前"
+
+#: gui_qt/plugin/plugin_groups_view.py
+msgctxt "PluginGroupsView"
 msgid "Add Rule"
 msgstr "添加规则"
 
@@ -14123,6 +14237,38 @@ msgstr "找到 {0} 个前缀。"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
+msgid "Delete all prefixes?"
+msgstr "要删除所有前缀吗？"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid "Delete selected prefixes?"
+msgstr "要删除所选前缀吗？"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid ""
+"Delete {0} tool prefix(es) (~{1})?\n"
+"\n"
+"Prefixes are recreated automatically the next time each tool runs; installed dependencies (e.g. .NET) will re-install then."
+msgstr ""
+"要删除工具前缀（共 {0} 个，约 {1}）吗？\n"
+"\n"
+"下次运行各工具时会自动重新创建前缀；已安装的依赖项（如 .NET）届时会重新安装。"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid ""
+"Delete {0} tool prefix(es)?\n"
+"\n"
+"Prefixes are recreated automatically the next time each tool runs; installed dependencies (e.g. .NET) will re-install then."
+msgstr ""
+"要删除工具前缀（共 {0} 个）吗？\n"
+"\n"
+"下次运行各工具时会自动重新创建前缀；已安装的依赖项（如 .NET）届时会重新安装。"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
 msgid "Delete"
 msgstr "删除"
 
@@ -14205,6 +14351,76 @@ msgstr "确定"
 msgctxt "ProfileSettingsView"
 msgid "Cancel"
 msgstr "取消"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile shares its installed mods with the other profiles from the same Wabbajack modlist.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings. The shared mods stay until the last of those profiles is removed. Continue?"
+msgstr ""
+"个人资料“{0}”与同一 Wabbajack 列表中的其他个人资料共享已安装的模组。\n"
+"\n"
+"删除后将清除此个人资料的模组列表和设置。共享的模组会保留，直到这些个人资料中的最后一个被删除。要继续吗？"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile shares its installed mods with another profile.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings. The shared mods stay until the last of those profiles is removed. Continue?"
+msgstr ""
+"个人资料“{0}”与另一个个人资料共享已安装的模组。\n"
+"\n"
+"删除后将清除此个人资料的模组列表和设置。共享的模组会保留，直到这些个人资料中的最后一个被删除。要继续吗？"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile's installed mods are also used by these profiles: {1}.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings, and hands the mods to '{2}' so those profiles keep working. Continue?"
+msgstr ""
+"个人资料“{0}”的已安装模组也被以下个人资料使用：{1}。\n"
+"\n"
+"删除后将清除此个人资料的模组列表和设置，并把模组交给“{2}”，让这些个人资料继续正常使用。要继续吗？"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile has profile-specific mods.\n"
+"\n"
+"Removing it will permanently delete its installed mods and modlist. Continue?"
+msgstr ""
+"个人资料“{0}”有专属模组。\n"
+"\n"
+"删除后将永久删除其已安装的模组和模组列表。要继续吗？"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid "Remove Profile"
+msgstr "删除个人资料"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"Are you sure you want to remove the '{0}' profile?\n"
+"\n"
+"This permanently deletes:\n"
+"• Profile settings (ini, load order, plugin list)\n"
+"• Optional-mod selections for any installed Collection\n"
+"• This profile's remembered FOMOD/BAIN wizard choices\n"
+"\n"
+"If this is the currently deployed profile, its files are removed from the game folder first."
+msgstr ""
+"确定要删除个人资料“{0}”吗？\n"
+"\n"
+"这将永久删除：\n"
+"• 个人资料设置（ini、加载顺序、插件列表）\n"
+"• 已安装合集的可选模组选择\n"
+"• 此个人资料记住的 FOMOD/BAIN 向导选项\n"
+"\n"
+"如果这是当前已部署的个人资料，会先从游戏文件夹中移除其文件。"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -15619,6 +15835,11 @@ msgstr "取消"
 msgctxt "SeparatorSettingsView"
 msgid "Save"
 msgstr "保存"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Separator colour"
+msgstr "分隔符颜色"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"

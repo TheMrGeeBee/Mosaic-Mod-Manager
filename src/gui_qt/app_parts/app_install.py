@@ -1004,7 +1004,7 @@ class MainWindow:
             extra_kw["extra_label"] = self.tr("Fetch name from Nexus")
             extra_kw["on_extra"] = _do_fetch
         overlay = TextInputOverlay.show_over(
-            self, "Rename mod", "New name for the installed mod:", _named,
+            self, self.tr("Rename mod"), self.tr("New name for the installed mod:"), _named,
             initial=name, ok_label=self.tr("Rename"), **extra_kw)
         overlay_holder.append(overlay)
 

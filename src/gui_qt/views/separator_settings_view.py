@@ -269,7 +269,7 @@ class SeparatorSettingsView(QWidget):
                 self._sync_colour_ui()
 
         from gui_qt.overlays.color_picker_overlay import ColorPickerOverlay
-        ColorPickerOverlay.show_over(self, "Separator colour", initial,
+        ColorPickerOverlay.show_over(self, self.tr("Separator colour"), initial,
                                      _picked)
 
     def _on_reset_colour(self):

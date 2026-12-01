@@ -2881,6 +2881,32 @@ msgstr "Kontrolují se stávající soubory staging…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid ""
+"The staging location for {0} has changed.\n"
+"\n"
+"Move {1} of mods, profiles and overwrite files from\n"
+"{2}\n"
+"to\n"
+"{3}?\n"
+"\n"
+"Existing items at the destination are kept; only items not already present at the new location are moved."
+msgstr ""
+"Umístění složky modů (staging) pro {0} se změnilo.\n"
+"\n"
+"Přesunout mody, profily a soubory overwrite ({1}) z\n"
+"{2}\n"
+"do\n"
+"{3}?\n"
+"\n"
+"Položky, které v cíli už jsou, zůstanou zachovány; přesunou se jen ty, které tam ještě nejsou."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Move Mod Staging Files?"
+msgstr "Přesunout soubory modů?"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Move"
 msgstr "Přesunout"
 
@@ -8400,6 +8426,16 @@ msgstr "Načíst název z Nexusu"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
+msgid "Rename mod"
+msgstr "Přejmenovat mod"
+
+#: gui_qt/app_parts/app_install.py
+msgctxt "MainWindow"
+msgid "New name for the installed mod:"
+msgstr "Nový název nainstalovaného modu:"
+
+#: gui_qt/app_parts/app_install.py
+msgctxt "MainWindow"
 msgid "Rename"
 msgstr "Přejmenovat"
 
@@ -8962,6 +8998,16 @@ msgstr "Nejdřív spusťte „Přihlásit se přes SSO“ a pak vložte kód."
 msgctxt "MainWindow"
 msgid "The login session has ended — start 'Login via SSO' again."
 msgstr "Přihlašovací relace skončila — spusťte znovu „Přihlásit se přes SSO“."
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Paste Nexus login code"
+msgstr "Vložit přihlašovací kód Nexusu"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Paste the code from the Nexus 'Having issues?' page:"
+msgstr "Vložte kód ze stránky Nexusu „Having issues?“:"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -10173,6 +10219,11 @@ msgstr "Rychlá aktualizace: není co aktualizovat."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
+msgid "Quick Update: couldn't update {0} mod(s) — no name-matched file: {1}, download or install failed: {2}. See the log; use Change Version manually."
+msgstr "Rychlá aktualizace: mody, které se nepodařilo aktualizovat: {0} — bez souboru se shodným názvem: {1}, selhalo stažení nebo instalace: {2}. Podrobnosti v protokolu; použijte ručně „Změnit verzi“."
+
+#: gui_qt/app_parts/app_updates.py
+msgctxt "MainWindow"
 msgid "A mod.io Quick Update is already running."
 msgstr "Rychlá aktualizace z mod.io už probíhá."
 
@@ -10205,6 +10256,11 @@ msgstr "Rychlá aktualizace (mod.io): aktualizováno modů: {0}"
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io): nothing to update."
 msgstr "Rychlá aktualizace (mod.io): není co aktualizovat."
+
+#: gui_qt/app_parts/app_updates.py
+msgctxt "MainWindow"
+msgid "Quick Update (mod.io): couldn't update {0} mod(s) — see the log."
+msgstr "Rychlá aktualizace (mod.io): mody, které se nepodařilo aktualizovat: {0} — viz protokol."
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10610,6 +10666,58 @@ msgstr "(není vybrán žádný mod)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
+msgid "Remove mod"
+msgstr "Odebrat mod"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove mods"
+msgstr "Odebrat mody"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid ""
+"Remove '{0}'?\n"
+"\n"
+"This deletes the mod folder and cannot be undone."
+msgstr ""
+"Odebrat „{0}“?\n"
+"\n"
+"Tím se smaže složka modu a nelze to vrátit zpět."
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid ""
+"Remove {0} mod(s)?\n"
+"\n"
+"This deletes their folders and cannot be undone."
+msgstr ""
+"Odebrat mody (počet: {0})?\n"
+"\n"
+"Tím se smažou jejich složky a nelze to vrátit zpět."
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separator"
+msgstr "Odebrat oddělovač"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separators"
+msgstr "Odebrat oddělovače"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separator '{0}'?"
+msgstr "Odebrat oddělovač „{0}“?"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove {0} separator(s)?"
+msgstr "Odebrat oddělovače (počet: {0})?"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
 msgstr "Zdržet se doporučení"
 
@@ -10994,11 +11102,6 @@ msgstr "Přeinstalovat mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
-msgid "Remove mod"
-msgstr "Odebrat mod"
-
-#: gui_qt/modlist/modlist_menu.py
-msgctxt "ModListMenu"
 msgid "Remove mod ({0})"
 msgstr "Odebrat mod ({0})"
 
@@ -11006,11 +11109,6 @@ msgstr "Odebrat mod ({0})"
 msgctxt "ModListMenu"
 msgid "Remove note ({0})"
 msgstr "Odstranit poznámku ({0})"
-
-#: gui_qt/modlist/modlist_menu.py
-msgctxt "ModListMenu"
-msgid "Remove separator"
-msgstr "Odebrat oddělovač"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -12478,6 +12576,11 @@ msgstr "Vymazat"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Show: "
+msgstr "Zobrazit: "
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "◂ Prev"
 msgstr "◂ Předchozí"
 
@@ -13830,6 +13933,16 @@ msgstr "Přidat pravidlo:"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
+msgid "after"
+msgstr "po"
+
+#: gui_qt/plugin/plugin_groups_view.py
+msgctxt "PluginGroupsView"
+msgid "before"
+msgstr "před"
+
+#: gui_qt/plugin/plugin_groups_view.py
+msgctxt "PluginGroupsView"
 msgid "Add Rule"
 msgstr "Přidat pravidlo"
 
@@ -14123,6 +14236,38 @@ msgstr "Nalezené prefixy: {0}."
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
+msgid "Delete all prefixes?"
+msgstr "Smazat všechny prefixy?"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid "Delete selected prefixes?"
+msgstr "Smazat vybrané prefixy?"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid ""
+"Delete {0} tool prefix(es) (~{1})?\n"
+"\n"
+"Prefixes are recreated automatically the next time each tool runs; installed dependencies (e.g. .NET) will re-install then."
+msgstr ""
+"Smazat prefixy nástrojů (počet: {0}, ~{1})?\n"
+"\n"
+"Prefixy se při dalším spuštění každého nástroje automaticky vytvoří znovu; nainstalované závislosti (např. .NET) se pak nainstalují znovu."
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid ""
+"Delete {0} tool prefix(es)?\n"
+"\n"
+"Prefixes are recreated automatically the next time each tool runs; installed dependencies (e.g. .NET) will re-install then."
+msgstr ""
+"Smazat prefixy nástrojů (počet: {0})?\n"
+"\n"
+"Prefixy se při dalším spuštění každého nástroje automaticky vytvoří znovu; nainstalované závislosti (např. .NET) se pak nainstalují znovu."
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
 msgid "Delete"
 msgstr "Smazat"
 
@@ -14205,6 +14350,76 @@ msgstr "OK"
 msgctxt "ProfileSettingsView"
 msgid "Cancel"
 msgstr "Zrušit"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile shares its installed mods with the other profiles from the same Wabbajack modlist.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings. The shared mods stay until the last of those profiles is removed. Continue?"
+msgstr ""
+"Profil „{0}“ sdílí své nainstalované mody s ostatními profily ze stejného seznamu Wabbajack.\n"
+"\n"
+"Odebráním se smaže seznam modů a nastavení tohoto profilu. Sdílené mody zůstanou, dokud se neodebere poslední z těchto profilů. Pokračovat?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile shares its installed mods with another profile.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings. The shared mods stay until the last of those profiles is removed. Continue?"
+msgstr ""
+"Profil „{0}“ sdílí své nainstalované mody s jiným profilem.\n"
+"\n"
+"Odebráním se smaže seznam modů a nastavení tohoto profilu. Sdílené mody zůstanou, dokud se neodebere poslední z těchto profilů. Pokračovat?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile's installed mods are also used by these profiles: {1}.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings, and hands the mods to '{2}' so those profiles keep working. Continue?"
+msgstr ""
+"Nainstalované mody profilu „{0}“ používají i tyto profily: {1}.\n"
+"\n"
+"Odebráním se smaže seznam modů a nastavení tohoto profilu a mody se předají profilu „{2}“, aby tyto profily dál fungovaly. Pokračovat?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile has profile-specific mods.\n"
+"\n"
+"Removing it will permanently delete its installed mods and modlist. Continue?"
+msgstr ""
+"Profil „{0}“ má vlastní mody.\n"
+"\n"
+"Odebráním se trvale smažou jeho nainstalované mody i seznam modů. Pokračovat?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid "Remove Profile"
+msgstr "Odebrat profil"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"Are you sure you want to remove the '{0}' profile?\n"
+"\n"
+"This permanently deletes:\n"
+"• Profile settings (ini, load order, plugin list)\n"
+"• Optional-mod selections for any installed Collection\n"
+"• This profile's remembered FOMOD/BAIN wizard choices\n"
+"\n"
+"If this is the currently deployed profile, its files are removed from the game folder first."
+msgstr ""
+"Opravdu chcete odebrat profil „{0}“?\n"
+"\n"
+"Trvale se smaže:\n"
+"• nastavení profilu (ini, pořadí načítání, seznam pluginů)\n"
+"• výběr volitelných modů pro nainstalované kolekce\n"
+"• zapamatované volby průvodců FOMOD/BAIN tohoto profilu\n"
+"\n"
+"Pokud je tento profil právě nasazený, jeho soubory se nejdřív odstraní ze složky hry."
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -15618,6 +15833,11 @@ msgstr "Zrušit"
 msgctxt "SeparatorSettingsView"
 msgid "Save"
 msgstr "Uložit"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Separator colour"
+msgstr "Barva oddělovače"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"

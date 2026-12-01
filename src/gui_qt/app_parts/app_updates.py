@@ -1066,14 +1066,11 @@ class MainWindow:
             if not updated:
                 self._notify(self.tr("Quick Update: nothing to update."), "info")
             return
-        parts = []
-        if skipped:
-            parts.append(f"{len(skipped)} had no name-matched file")
-        if failed:
-            parts.append(f"{len(failed)} failed to download or install")
         self._notify(
-            f"Quick Update: {problems} mod(s) couldn't be updated — "
-            + " and ".join(parts) + ". See the log; use Change Version manually.",
+            self.tr("Quick Update: couldn't update {0} mod(s) — no name-matched "
+                    "file: {1}, download or install failed: {2}. See the log; "
+                    "use Change Version manually.").format(
+                problems, len(skipped), len(failed)),
             "warning")
 
     def _quick_update_modio_mods(self, mod_names):
@@ -1358,5 +1355,5 @@ class MainWindow:
                 self._notify(self.tr("Quick Update (mod.io): nothing to update."), "info")
             return
         self._notify(
-            f"Quick Update (mod.io): {problems} mod(s) couldn't be updated — "
-            "see the log.", "warning")
+            self.tr("Quick Update (mod.io): couldn't update {0} mod(s) — see "
+                    "the log.").format(problems), "warning")

@@ -480,7 +480,7 @@ class NexusBrowserView(QWidget):
         self._perpage_sel = SelectorButton(
             items=[str(n) for n in PAGE_SIZE_CHOICES],
             current=str(self._page_size_choice),
-            prefix="Show: ", min_width=110,
+            prefix=self.tr("Show: "), min_width=110,
             on_select=self._on_page_size_changed)
         ft.addWidget(self._perpage_sel)
 

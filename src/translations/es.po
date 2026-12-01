@@ -2881,6 +2881,32 @@ msgstr "Comprobando los archivos de preparación existentes…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid ""
+"The staging location for {0} has changed.\n"
+"\n"
+"Move {1} of mods, profiles and overwrite files from\n"
+"{2}\n"
+"to\n"
+"{3}?\n"
+"\n"
+"Existing items at the destination are kept; only items not already present at the new location are moved."
+msgstr ""
+"La ubicación de staging de {0} ha cambiado.\n"
+"\n"
+"¿Mover mods, perfiles y archivos de overwrite ({1}) de\n"
+"{2}\n"
+"a\n"
+"{3}?\n"
+"\n"
+"Se conservan los elementos que ya existen en el destino; solo se mueven los que aún no están allí."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Move Mod Staging Files?"
+msgstr "¿Mover los archivos de staging de mods?"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Move"
 msgstr "Mover"
 
@@ -8400,6 +8426,16 @@ msgstr "Obtener el nombre de Nexus"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
+msgid "Rename mod"
+msgstr "Cambiar el nombre del mod"
+
+#: gui_qt/app_parts/app_install.py
+msgctxt "MainWindow"
+msgid "New name for the installed mod:"
+msgstr "Nuevo nombre del mod instalado:"
+
+#: gui_qt/app_parts/app_install.py
+msgctxt "MainWindow"
 msgid "Rename"
 msgstr "Cambiar nombre"
 
@@ -8962,6 +8998,16 @@ msgstr "Inicia primero «Iniciar sesión con SSO» y luego pega el código."
 msgctxt "MainWindow"
 msgid "The login session has ended — start 'Login via SSO' again."
 msgstr "La sesión de inicio ha terminado; vuelve a iniciar «Iniciar sesión con SSO»."
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Paste Nexus login code"
+msgstr "Pegar el código de inicio de sesión de Nexus"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Paste the code from the Nexus 'Having issues?' page:"
+msgstr "Pega el código de la página «Having issues?» de Nexus:"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -10173,6 +10219,11 @@ msgstr "Actualización rápida: no hay nada que actualizar."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
+msgid "Quick Update: couldn't update {0} mod(s) — no name-matched file: {1}, download or install failed: {2}. See the log; use Change Version manually."
+msgstr "Actualización rápida: mods no actualizados: {0} — sin archivo con nombre coincidente: {1}, descarga o instalación fallida: {2}. Consulta el log; usa «Cambiar versión» manualmente."
+
+#: gui_qt/app_parts/app_updates.py
+msgctxt "MainWindow"
 msgid "A mod.io Quick Update is already running."
 msgstr "Ya hay una actualización rápida de mod.io en curso."
 
@@ -10205,6 +10256,11 @@ msgstr "Actualización rápida (mod.io): {0} mod(s) actualizado(s)"
 msgctxt "MainWindow"
 msgid "Quick Update (mod.io): nothing to update."
 msgstr "Actualización rápida (mod.io): no hay nada que actualizar."
+
+#: gui_qt/app_parts/app_updates.py
+msgctxt "MainWindow"
+msgid "Quick Update (mod.io): couldn't update {0} mod(s) — see the log."
+msgstr "Actualización rápida (mod.io): mods no actualizados: {0}; consulta el log."
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10610,6 +10666,58 @@ msgstr "(no hay ningún mod seleccionado)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
+msgid "Remove mod"
+msgstr "Quitar el mod"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove mods"
+msgstr "Eliminar mods"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid ""
+"Remove '{0}'?\n"
+"\n"
+"This deletes the mod folder and cannot be undone."
+msgstr ""
+"¿Eliminar «{0}»?\n"
+"\n"
+"Se borrará la carpeta del mod y no se puede deshacer."
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid ""
+"Remove {0} mod(s)?\n"
+"\n"
+"This deletes their folders and cannot be undone."
+msgstr ""
+"¿Eliminar mods (total: {0})?\n"
+"\n"
+"Se borrarán sus carpetas y no se puede deshacer."
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separator"
+msgstr "Quitar el separador"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separators"
+msgstr "Eliminar separadores"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove separator '{0}'?"
+msgstr "¿Eliminar el separador «{0}»?"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
+msgid "Remove {0} separator(s)?"
+msgstr "¿Eliminar separadores (total: {0})?"
+
+#: gui_qt/modlist/modlist_menu.py
+msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
 msgstr "Abstenerse de respaldar"
 
@@ -10994,11 +11102,6 @@ msgstr "Reinstalar el mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
-msgid "Remove mod"
-msgstr "Quitar el mod"
-
-#: gui_qt/modlist/modlist_menu.py
-msgctxt "ModListMenu"
 msgid "Remove mod ({0})"
 msgstr "Quitar el mod ({0})"
 
@@ -11006,11 +11109,6 @@ msgstr "Quitar el mod ({0})"
 msgctxt "ModListMenu"
 msgid "Remove note ({0})"
 msgstr "Quitar la nota ({0})"
-
-#: gui_qt/modlist/modlist_menu.py
-msgctxt "ModListMenu"
-msgid "Remove separator"
-msgstr "Quitar el separador"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -12478,6 +12576,11 @@ msgstr "Borrar"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Show: "
+msgstr "Mostrar: "
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "◂ Prev"
 msgstr "◂ Anterior"
 
@@ -13830,6 +13933,16 @@ msgstr "Añadir regla:"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
+msgid "after"
+msgstr "después de"
+
+#: gui_qt/plugin/plugin_groups_view.py
+msgctxt "PluginGroupsView"
+msgid "before"
+msgstr "antes de"
+
+#: gui_qt/plugin/plugin_groups_view.py
+msgctxt "PluginGroupsView"
 msgid "Add Rule"
 msgstr "Añadir regla"
 
@@ -14123,6 +14236,38 @@ msgstr "Se encontraron {0} prefijos."
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
+msgid "Delete all prefixes?"
+msgstr "¿Eliminar todos los prefijos?"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid "Delete selected prefixes?"
+msgstr "¿Eliminar los prefijos seleccionados?"
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid ""
+"Delete {0} tool prefix(es) (~{1})?\n"
+"\n"
+"Prefixes are recreated automatically the next time each tool runs; installed dependencies (e.g. .NET) will re-install then."
+msgstr ""
+"¿Eliminar prefijos de herramientas (total: {0}, ~{1})?\n"
+"\n"
+"Los prefijos se vuelven a crear automáticamente la próxima vez que se ejecuta cada herramienta; las dependencias instaladas (p. ej., .NET) se reinstalarán entonces."
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
+msgid ""
+"Delete {0} tool prefix(es)?\n"
+"\n"
+"Prefixes are recreated automatically the next time each tool runs; installed dependencies (e.g. .NET) will re-install then."
+msgstr ""
+"¿Eliminar prefijos de herramientas (total: {0})?\n"
+"\n"
+"Los prefijos se vuelven a crear automáticamente la próxima vez que se ejecuta cada herramienta; las dependencias instaladas (p. ej., .NET) se reinstalarán entonces."
+
+#: gui_qt/views/prefix_manager_view.py
+msgctxt "PrefixManagerView"
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -14205,6 +14350,76 @@ msgstr "Aceptar"
 msgctxt "ProfileSettingsView"
 msgid "Cancel"
 msgstr "Cancelar"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile shares its installed mods with the other profiles from the same Wabbajack modlist.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings. The shared mods stay until the last of those profiles is removed. Continue?"
+msgstr ""
+"El perfil «{0}» comparte sus mods instalados con los demás perfiles de la misma lista de Wabbajack.\n"
+"\n"
+"Al eliminarlo se borran la lista de mods y los ajustes de este perfil. Los mods compartidos se conservan hasta que se elimine el último de esos perfiles. ¿Continuar?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile shares its installed mods with another profile.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings. The shared mods stay until the last of those profiles is removed. Continue?"
+msgstr ""
+"El perfil «{0}» comparte sus mods instalados con otro perfil.\n"
+"\n"
+"Al eliminarlo se borran la lista de mods y los ajustes de este perfil. Los mods compartidos se conservan hasta que se elimine el último de esos perfiles. ¿Continuar?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile's installed mods are also used by these profiles: {1}.\n"
+"\n"
+"Removing it deletes this profile's modlist and settings, and hands the mods to '{2}' so those profiles keep working. Continue?"
+msgstr ""
+"Los mods instalados del perfil «{0}» también los usan estos perfiles: {1}.\n"
+"\n"
+"Al eliminarlo se borran la lista de mods y los ajustes de este perfil, y los mods pasan a «{2}» para que esos perfiles sigan funcionando. ¿Continuar?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"The '{0}' profile has profile-specific mods.\n"
+"\n"
+"Removing it will permanently delete its installed mods and modlist. Continue?"
+msgstr ""
+"El perfil «{0}» tiene mods propios.\n"
+"\n"
+"Al eliminarlo se borrarán para siempre sus mods instalados y su lista de mods. ¿Continuar?"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid "Remove Profile"
+msgstr "Eliminar perfil"
+
+#: gui_qt/views/profile_settings_view.py
+msgctxt "ProfileSettingsView"
+msgid ""
+"Are you sure you want to remove the '{0}' profile?\n"
+"\n"
+"This permanently deletes:\n"
+"• Profile settings (ini, load order, plugin list)\n"
+"• Optional-mod selections for any installed Collection\n"
+"• This profile's remembered FOMOD/BAIN wizard choices\n"
+"\n"
+"If this is the currently deployed profile, its files are removed from the game folder first."
+msgstr ""
+"¿Seguro que quieres eliminar el perfil «{0}»?\n"
+"\n"
+"Se borrará para siempre:\n"
+"• Los ajustes del perfil (ini, orden de carga, lista de plugins)\n"
+"• Las selecciones de mods opcionales de las colecciones instaladas\n"
+"• Las opciones recordadas de los asistentes FOMOD/BAIN de este perfil\n"
+"\n"
+"Si es el perfil implementado ahora, sus archivos se quitan antes de la carpeta del juego."
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -15619,6 +15834,11 @@ msgstr "Cancelar"
 msgctxt "SeparatorSettingsView"
 msgid "Save"
 msgstr "Guardar"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Separator colour"
+msgstr "Color del separador"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"

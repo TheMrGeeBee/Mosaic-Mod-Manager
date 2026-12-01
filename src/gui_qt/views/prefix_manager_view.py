@@ -269,19 +269,28 @@ class PrefixManagerView(QWidget):
             return
         n = len(entries)
         size = sum(self._sizes.get(e.key, 0) for e in entries)
-        size_txt = f" (~{fmt_size(size)})" if size else ""
         from gui_qt.overlays.confirm_overlay import ConfirmOverlay
 
         def _done(ok: bool, ents=entries):
             if ok:
                 self._run_delete(ents)
 
+        title = (self.tr("Delete all prefixes?") if what == "all"
+                 else self.tr("Delete selected prefixes?"))
+        if size:
+            body = self.tr(
+                "Delete {0} tool prefix(es) (~{1})?\n\n"
+                "Prefixes are recreated automatically the next time each tool "
+                "runs; installed dependencies (e.g. .NET) will re-install then."
+            ).format(n, fmt_size(size))
+        else:
+            body = self.tr(
+                "Delete {0} tool prefix(es)?\n\n"
+                "Prefixes are recreated automatically the next time each tool "
+                "runs; installed dependencies (e.g. .NET) will re-install then."
+            ).format(n)
         ConfirmOverlay.show_over(
-            self.window(),
-            f"Delete {what} prefixes?",
-            f"Delete {n} tool prefix{'' if n == 1 else 'es'}{size_txt}?\n\n"
-            "Prefixes are recreated automatically the next time each tool "
-            "runs; installed dependencies (e.g. .NET) will re-install then.",
+            self.window(), title, body,
             _done, confirm_label=self.tr("Delete"))
 
     def _run_delete(self, entries: list[PrefixEntry]):

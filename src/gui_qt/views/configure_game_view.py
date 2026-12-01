@@ -1518,13 +1518,14 @@ class ConfigureGameView(QWidget):
             return
         from gui_qt.overlays.confirm_overlay import ConfirmOverlay
         from Utils.wine_proton.prefix_manager import fmt_size
-        body = (f"The staging location for {self._game.name} has changed.\n\n"
-                f"Move {fmt_size(size)} of mods, profiles and overwrite "
-                f"files from\n{old_root}\nto\n{new_root}?\n\n"
-                "Existing items at the destination are kept; only items not "
-                "already present at the new location are moved.")
+        body = self.tr(
+            "The staging location for {0} has changed.\n\n"
+            "Move {1} of mods, profiles and overwrite files from\n{2}\nto\n{3}?\n\n"
+            "Existing items at the destination are kept; only items not "
+            "already present at the new location are moved."
+        ).format(self._game.name, fmt_size(size), old_root, new_root)
         ConfirmOverlay.show_over(
-            self, "Move Mod Staging Files?", body,
+            self, self.tr("Move Mod Staging Files?"), body,
             lambda ok: (self._run_staging_move(old_root, new_root, files)
                         if ok else self._finalize_save()),
             confirm_label=self.tr("Move"), cancel_label=self.tr("Skip"),

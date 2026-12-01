@@ -219,7 +219,9 @@ class PluginGroupsView(QWidget):
         self._rule_a_combo = QComboBox()
         rule_row.addWidget(self._rule_a_combo, 1)
         self._rule_rel_combo = QComboBox()
-        self._rule_rel_combo.addItems(["after", "before"])
+        # Item data holds the userlist keyword; the shown text is translated.
+        self._rule_rel_combo.addItem(self.tr("after"), "after")
+        self._rule_rel_combo.addItem(self.tr("before"), "before")
         self._rule_rel_combo.setFixedWidth(90)
         rule_row.addWidget(self._rule_rel_combo)
         self._rule_b_combo = QComboBox()
@@ -352,7 +354,7 @@ class PluginGroupsView(QWidget):
 
     def _add_rule(self):
         a = self._rule_a_combo.currentText().strip()
-        rel = self._rule_rel_combo.currentText().strip()
+        rel = self._rule_rel_combo.currentData() or "after"
         b = self._rule_b_combo.currentText().strip()
         if not a or not b or a == b:
             return
