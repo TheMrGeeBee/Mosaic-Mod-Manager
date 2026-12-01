@@ -2133,12 +2133,12 @@ msgstr "Подготовка…"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Downloading"
-msgstr "Загрузка"
+msgstr "Скачивание"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Installing / Extracting"
-msgstr "Установка / Распаковка"
+msgstr "Установка / распаковка"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2148,17 +2148,17 @@ msgstr "Ограничение скорости:"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid " MB/s"
-msgstr "MB/s"
+msgstr " МБ/с"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Unlimited"
-msgstr "Неограниченный"
+msgstr "Без ограничений"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Cap the combined download speed of this install. 0 = use the full connection. Applies immediately."
-msgstr "Сократите общую скорость загрузки этой установки. 0 = полное соединение. Применяется немедленно."
+msgstr "Ограничивает общую скорость загрузки этой установки. 0 — использовать всё соединение. Действует сразу."
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2168,27 +2168,27 @@ msgstr "Пауза"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pausing…"
-msgstr "Пауза…"
+msgstr "Приостановка…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Downloading…"
-msgstr "Загрузка…"
+msgstr "Скачивание…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "All {0} mod(s) found in the download cache — nothing to download"
-msgstr ""
+msgstr "Все моды найдены в кэше загрузок ({0}) — скачивать нечего"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
-msgstr "+ {0} продолжается загрузка…"
+msgstr "+ ещё {0} скачивается…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -4283,7 +4283,7 @@ msgstr "Отпустите, чтобы вернуть на место"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Wine DLL Overrides — {0}"
-msgstr ""
+msgstr "Переопределения DLL Wine — {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4298,7 +4298,7 @@ msgstr "+ Добавить"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "New DLLs default to native,builtin"
-msgstr "По умолчанию новые DLL имеют тип «native,builtin»"
+msgstr "Новые DLL по умолчанию получают native,builtin"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4308,7 +4308,7 @@ msgstr "Сохранить и применить"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "No DLL overrides configured."
-msgstr "Переопределения DLL не настроены."
+msgstr "Переопределения DLL не заданы."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4318,7 +4318,7 @@ msgstr "Удалить «{0}»"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Invalid DLL name."
-msgstr "Неверное имя DLL."
+msgstr "Недопустимое имя DLL."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4333,17 +4333,17 @@ msgstr "Не удалось сохранить переопределения: {
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Overrides saved (no prefix to apply to)."
-msgstr "Переопределения сохранены (префикс, к которому их нужно применить, отсутствует)."
+msgstr "Переопределения сохранены (нет префикса, к которому их применить)."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Applied {0} override(s) to the prefix."
-msgstr "К префиксу были применены переопределения из файла {0}."
+msgstr "Переопределений применено к префиксу: {0}."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to apply overrides to the prefix."
-msgstr ""
+msgstr "Не удалось применить переопределения к префиксу."
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -5204,12 +5204,12 @@ msgstr "Готово! «{0}» добавлен в ваш список модов
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Engine Fixes — {0}"
-msgstr ""
+msgstr "Engine Fixes — {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Редактирование значений из файла «{0}». При сохранении записывается управляемый мод «{1}»."
+msgstr "Изменение значений из {0}. Сохранение записывает управляемый мод «{1}»."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5219,7 +5219,7 @@ msgstr "Закрыть"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Reset to defaults"
-msgstr "Сброс настроек до значений по умолчанию"
+msgstr "Сбросить по умолчанию"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5234,27 +5234,27 @@ msgstr "[{0}]"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "true"
-msgstr "истина"
+msgstr "true"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "false"
-msgstr "ложь"
+msgstr "false"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Настройки формы сброшены до встроенных значений по умолчанию (еще не сохранены)."
+msgstr "Форма сброшена к встроенным значениям (ещё не сохранено)."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Save failed: {0}"
-msgstr "Ошибка при сохранении: {0}"
+msgstr "Не удалось сохранить: {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Saved to {0}/{1}."
-msgstr "Сохранено по адресу {0} / {1}."
+msgstr "Сохранено в {0}/{1}."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -6974,12 +6974,12 @@ msgstr "Scroll to zoom · drag to pan · Double-click to fit"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Install-name rules"
-msgstr "Правила именования установок"
+msgstr "Правила имён установки"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Rules are applied in order to a downloaded archive's filename (without extension) to work out the mod name. The built-in rules for the known Nexus / mod.io download formats are shown below and can be edited or reset to their defaults; add your own to adapt to a new format without waiting for an update. Each rule runs a regular-expression search/replace; use \\1, \\2 … to keep captured groups."
-msgstr "Правила применяются по порядку к имени файла загруженного архива (без расширения) для определения названия мода. Встроенные правила для известных форматов загрузки с Nexus и mod.io приведены ниже; их можно редактировать или сбросить до значений по умолчанию; добавьте свои собственные правила, чтобы адаптироваться к новому формату, не дожидаясь обновления. Каждое правило выполняет поиск и замену с помощью регулярных выражений; используйте \\1, \\2 … для сохранения захваченных групп."
+msgstr "Правила по порядку применяются к имени скачанного архива (без расширения), чтобы получить имя мода. Встроенные правила для известных форматов загрузки Nexus / mod.io показаны ниже — их можно изменить или вернуть к значениям по умолчанию; добавьте свои, чтобы поддержать новый формат, не дожидаясь обновления. Каждое правило выполняет поиск и замену по регулярному выражению; чтобы сохранить захваченные группы, используйте \\1, \\2 …."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -6994,12 +6994,12 @@ msgstr "Встроенные правила"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Custom rules"
-msgstr "Пользовательские правила"
+msgstr "Свои правила"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "No rules yet — add one below."
-msgstr ""
+msgstr "Правил пока нет — добавьте ниже."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7009,22 +7009,22 @@ msgstr "Добавить правило"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Restore defaults"
-msgstr "Восстановить настройки по умолчанию"
+msgstr "Восстановить по умолчанию"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Reset the built-in rules to their defaults and re-add any that were removed. Your own custom rules are kept."
-msgstr "Сбросьте настройки встроенных правил до значений по умолчанию и заново добавьте те из них, которые были удалены. Ваши собственные настраиваемые правила сохранятся."
+msgstr "Возвращает встроенным правилам значения по умолчанию и снова добавляет удалённые. Ваши собственные правила сохраняются."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Test"
-msgstr "Тест"
+msgstr "Проверка"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Paste a downloaded filename to see the resulting mod name."
-msgstr "Вставьте имя загруженного файла, чтобы увидеть название получающегося мода."
+msgstr "Вставьте имя скачанного файла, чтобы увидеть получившееся имя мода."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7034,7 +7034,7 @@ msgstr "Не удалось сохранить правила: {0}"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}   (a rule has an invalid regex — skipped)"
-msgstr ""
+msgstr "Результат: {0}   (у правила недопустимое регулярное выражение — пропущено)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -14914,12 +14914,12 @@ msgstr "Чтобы получить эти данные, выполните «П
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "SSE Display Tweaks — {0}"
-msgstr ""
+msgstr "SSE Display Tweaks — {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Редактирование значений из файла «{0}». При сохранении записывается управляемый мод «{1}»."
+msgstr "Изменение значений из {0}. Сохранение записывает управляемый мод «{1}»."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14929,7 +14929,7 @@ msgstr "Закрыть"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Reset to defaults"
-msgstr "Сброс настроек до значений по умолчанию"
+msgstr "Сбросить по умолчанию"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14944,27 +14944,27 @@ msgstr "[{0}]"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "true"
-msgstr "истина"
+msgstr "true"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "false"
-msgstr "ложь"
+msgstr "false"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Настройки формы сброшены до встроенных значений по умолчанию (еще не сохранены)."
+msgstr "Форма сброшена к встроенным значениям (ещё не сохранено)."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Save failed: {0}"
-msgstr "Ошибка при сохранении: {0}"
+msgstr "Не удалось сохранить: {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Saved to {0}/{1}."
-msgstr "Сохранено по адресу {0} / {1}."
+msgstr "Сохранено в {0}/{1}."
 
 #: wizards_qt/srml_view.py
 msgctxt "SRMLView"

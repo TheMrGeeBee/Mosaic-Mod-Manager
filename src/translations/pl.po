@@ -2138,32 +2138,32 @@ msgstr "Pobieranie"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Installing / Extracting"
-msgstr "Instalowanie / Rozpakowywanie"
+msgstr "Instalacja / rozpakowywanie"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Speed limit:"
-msgstr "Ograniczenie prędkości:"
+msgstr "Limit prędkości:"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid " MB/s"
-msgstr "MB / s"
+msgstr " MB/s"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Unlimited"
-msgstr "Nieograniczony"
+msgstr "Bez limitu"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Cap the combined download speed of this install. 0 = use the full connection. Applies immediately."
-msgstr "Cap połączona prędkość pobierania tej instalacji. 0 = użyj pełnego połączenia. Ma zastosowanie natychmiast."
+msgstr "Ogranicza łączną prędkość pobierania tej instalacji. 0 = pełna prędkość łącza. Działa od razu."
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pause"
-msgstr "Pauza"
+msgstr "Wstrzymaj"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2173,7 +2173,7 @@ msgstr "Anuluj"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pausing…"
-msgstr "Zatrzymuję się…"
+msgstr "Wstrzymywanie…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2183,12 +2183,12 @@ msgstr "Pobieranie…"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "All {0} mod(s) found in the download cache — nothing to download"
-msgstr ""
+msgstr "Wszystkie mody są w pamięci podręcznej pobierania ({0}) — nie ma nic do pobrania"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
-msgstr "+ {0} trwa pobieranie…"
+msgstr "+ pobieranie kolejnych: {0}…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -4283,12 +4283,12 @@ msgstr "Upuść, aby ponownie zadokować"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Wine DLL Overrides — {0}"
-msgstr ""
+msgstr "Nadpisania DLL Wine — {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "DLL name (e.g. winhttp)"
-msgstr "Nazwa pliku DLL (np. winhttp)"
+msgstr "Nazwa DLL (np. winhttp)"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4298,7 +4298,7 @@ msgstr "+ Dodaj"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "New DLLs default to native,builtin"
-msgstr "Nowe biblioteki DLL są domyślnie natywne i wbudowane"
+msgstr "Nowe DLL domyślnie dostają native,builtin"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4308,7 +4308,7 @@ msgstr "Zapisz i zastosuj"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "No DLL overrides configured."
-msgstr "Nie skonfigurowano żadnych nadpisywania plików DLL."
+msgstr "Nie skonfigurowano nadpisań DLL."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4318,32 +4318,32 @@ msgstr "Usuń „{0}”"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Invalid DLL name."
-msgstr "Nieprawidłowa nazwa pliku DLL."
+msgstr "Nieprawidłowa nazwa DLL."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "'{0}' is already in the list."
-msgstr "„{0}” już znajduje się na liście."
+msgstr "„{0}” jest już na liście."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to save overrides: {0}"
-msgstr "Nie udało się zapisać nadpisanych ustawień: {0}"
+msgstr "Nie udało się zapisać nadpisań: {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Overrides saved (no prefix to apply to)."
-msgstr "Zmiany zostały zapisane (nie ma prefiksu, do którego można by je zastosować)."
+msgstr "Zapisano nadpisania (brak prefiksu, do którego można je zastosować)."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Applied {0} override(s) to the prefix."
-msgstr "Zastosowano nadpisania typu „{0}” dla tego prefiksu."
+msgstr "Nadpisania zastosowane do prefiksu: {0}."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to apply overrides to the prefix."
-msgstr ""
+msgstr "Nie udało się zastosować nadpisań do prefiksu."
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -5204,12 +5204,12 @@ msgstr "Gotowe! „{0}” dodano do Twojej listy modów. Włącz go i wykonaj wd
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Engine Fixes — {0}"
-msgstr ""
+msgstr "Engine Fixes — {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Edytowanie wartości z pliku {0}. Zapisanie powoduje zapisanie modu „{1}” w systemie zarządzania modami."
+msgstr "Edytowanie wartości z {0}. Zapisanie zapisuje zarządzany mod „{1}”."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5219,7 +5219,7 @@ msgstr "Zamknij"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Reset to defaults"
-msgstr "Przywróć ustawienia domyślne"
+msgstr "Przywróć domyślne"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5234,27 +5234,27 @@ msgstr "[{0}]"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "true"
-msgstr "prawda"
+msgstr "true"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "false"
-msgstr "fałszywy"
+msgstr "false"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Formularz został zresetowany do domyślnych ustawień (nie został jeszcze zapisany)."
+msgstr "Formularz przywrócono do wbudowanych wartości domyślnych (jeszcze niezapisany)."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Save failed: {0}"
-msgstr "Nie udało się zapisać: {0}"
+msgstr "Zapis nie powiódł się: {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Saved to {0}/{1}."
-msgstr "Zapisano na stronie {0} / {1}."
+msgstr "Zapisano w {0}/{1}."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -6974,17 +6974,17 @@ msgstr "Przewiń, aby zoom · przeciągnij do Pan · podwójne kliknięcie, aby 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Install-name rules"
-msgstr "Zasady dotyczące nazw instalacji"
+msgstr "Reguły nazw instalacji"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Rules are applied in order to a downloaded archive's filename (without extension) to work out the mod name. The built-in rules for the known Nexus / mod.io download formats are shown below and can be edited or reset to their defaults; add your own to adapt to a new format without waiting for an update. Each rule runs a regular-expression search/replace; use \\1, \\2 … to keep captured groups."
-msgstr "Aby ustalić nazwę modyfikacji, do nazwy pliku pobranego archiwum (bez rozszerzenia) stosowane są reguły w określonej kolejności. Wbudowane reguły dla znanych formatów pobierania z serwisów Nexus i mod.io przedstawiono poniżej; można je edytować lub przywrócić do ustawień domyślnych; dodaj własne reguły, aby dostosować się do nowego formatu bez czekania na aktualizację. Każda reguła wykonuje operację wyszukiwania i zamiany przy użyciu wyrażeń regularnych; użyj \\1, \\2 …, aby zachować przechwycone grupy."
+msgstr "Reguły są stosowane kolejno do nazwy pobranego archiwum (bez rozszerzenia), aby ustalić nazwę moda. Wbudowane reguły dla znanych formatów pobierania z Nexusa / mod.io są pokazane poniżej i można je edytować lub przywrócić do domyślnych; dodaj własne, aby obsłużyć nowy format bez czekania na aktualizację. Każda reguła wykonuje wyszukiwanie i zamianę wyrażeniem regularnym; użyj \\1, \\2 …, aby zachować przechwycone grupy."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Rules"
-msgstr "Zasady"
+msgstr "Reguły"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -6994,12 +6994,12 @@ msgstr "Wbudowane reguły"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Custom rules"
-msgstr "Reguły niestandardowe"
+msgstr "Własne reguły"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "No rules yet — add one below."
-msgstr ""
+msgstr "Brak reguł — dodaj jedną poniżej."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7009,22 +7009,22 @@ msgstr "Dodaj regułę"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Restore defaults"
-msgstr "Przywróć ustawienia domyślne"
+msgstr "Przywróć domyślne"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Reset the built-in rules to their defaults and re-add any that were removed. Your own custom rules are kept."
-msgstr "Przywróć domyślne ustawienia wbudowanych reguł i ponownie dodaj te, które zostały usunięte. Twoje własne reguły zostaną zachowane."
+msgstr "Przywraca wbudowane reguły do wartości domyślnych i ponownie dodaje usunięte. Twoje własne reguły zostają zachowane."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Test"
-msgstr "Badanie"
+msgstr "Test"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Paste a downloaded filename to see the resulting mod name."
-msgstr "Wklej nazwę pobranego pliku, aby wyświetlić nazwę powstałego modu."
+msgstr "Wklej nazwę pobranego pliku, aby zobaczyć wynikową nazwę moda."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7034,7 +7034,7 @@ msgstr "Nie udało się zapisać reguł: {0}"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}   (a rule has an invalid regex — skipped)"
-msgstr ""
+msgstr "Wynik: {0}   (reguła ma nieprawidłowe wyrażenie regularne — pominięto)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -14914,12 +14914,12 @@ msgstr "Uruchom „Sprawdź aktualizacje”, aby pobrać te dane."
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "SSE Display Tweaks — {0}"
-msgstr ""
+msgstr "SSE Display Tweaks — {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Edytowanie wartości z pliku {0}. Zapisanie powoduje zapisanie modu „{1}” w systemie zarządzania modami."
+msgstr "Edytowanie wartości z {0}. Zapisanie zapisuje zarządzany mod „{1}”."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14929,7 +14929,7 @@ msgstr "Zamknij"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Reset to defaults"
-msgstr "Przywróć ustawienia domyślne"
+msgstr "Przywróć domyślne"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14944,27 +14944,27 @@ msgstr "[{0}]"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "true"
-msgstr "prawda"
+msgstr "true"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "false"
-msgstr "fałszywy"
+msgstr "false"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Formularz został zresetowany do domyślnych ustawień (nie został jeszcze zapisany)."
+msgstr "Formularz przywrócono do wbudowanych wartości domyślnych (jeszcze niezapisany)."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Save failed: {0}"
-msgstr "Nie udało się zapisać: {0}"
+msgstr "Zapis nie powiódł się: {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Saved to {0}/{1}."
-msgstr "Zapisano na stronie {0} / {1}."
+msgstr "Zapisano w {0}/{1}."
 
 #: wizards_qt/srml_view.py
 msgctxt "SRMLView"

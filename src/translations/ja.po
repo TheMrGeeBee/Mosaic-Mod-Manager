@@ -2133,22 +2133,22 @@ msgstr "準備中…"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Downloading"
-msgstr "ダウンロード中"
+msgstr "ダウンロード"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Installing / Extracting"
-msgstr "インストール／解凍"
+msgstr "インストール / 展開"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Speed limit:"
-msgstr "速度の限界:"
+msgstr "速度制限:"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid " MB/s"
-msgstr "MB/秒"
+msgstr " MB/秒"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2158,7 +2158,7 @@ msgstr "無制限"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Cap the combined download speed of this install. 0 = use the full connection. Applies immediately."
-msgstr "このインストールの結合されたダウンロード速度をキャップします。 0 = フル接続を使用します。 すぐに適用して下さい."
+msgstr "このインストールのダウンロード速度の合計に上限を設けます。0 = 回線をすべて使用。すぐに反映されます。"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2183,12 +2183,12 @@ msgstr "ダウンロード中…"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "All {0} mod(s) found in the download cache — nothing to download"
-msgstr ""
+msgstr "すべての MOD がダウンロードキャッシュにあります（{0}）— ダウンロードするものはありません"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
-msgstr "+ {0} ダウンロード中…"
+msgstr "+ ほか {0} 件をダウンロード中…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -4283,12 +4283,12 @@ msgstr "ドロップしてドッキングし直す"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Wine DLL Overrides — {0}"
-msgstr ""
+msgstr "Wine の DLL オーバーライド — {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "DLL name (e.g. winhttp)"
-msgstr "DLL名（例：winhttp）"
+msgstr "DLL 名（例: winhttp）"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4298,7 +4298,7 @@ msgstr "+ 追加"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "New DLLs default to native,builtin"
-msgstr "新しいDLLは、デフォルトでネイティブ、組み込みとなります"
+msgstr "新しい DLL は既定で native,builtin になります"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4308,42 +4308,42 @@ msgstr "保存して適用"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "No DLL overrides configured."
-msgstr "DLLのオーバーライドは設定されていません。"
+msgstr "DLL オーバーライドは設定されていません。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Remove '{0}'"
-msgstr "「{0}」を削除する"
+msgstr "「{0}」を削除"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Invalid DLL name."
-msgstr "無効なDLL名です。"
+msgstr "DLL 名が無効です。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "'{0}' is already in the list."
-msgstr "「{0}」はすでにリストに含まれています。"
+msgstr "「{0}」はすでに一覧にあります。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to save overrides: {0}"
-msgstr "オーバーライドの保存に失敗しました：{0}"
+msgstr "オーバーライドを保存できませんでした: {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Overrides saved (no prefix to apply to)."
-msgstr "オーバーライドが保存されました（適用するプレフィックスはありません）。"
+msgstr "オーバーライドを保存しました（適用先のプレフィックスがありません）。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Applied {0} override(s) to the prefix."
-msgstr "プレフィックスに対して、{0}のオーバーライドを適用しました。"
+msgstr "プレフィックスに適用したオーバーライド: {0}。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to apply overrides to the prefix."
-msgstr ""
+msgstr "プレフィックスにオーバーライドを適用できませんでした。"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -5204,12 +5204,12 @@ msgstr "完了！「{0}」を MOD リストに追加しました。有効にし�
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Engine Fixes — {0}"
-msgstr ""
+msgstr "Engine Fixes — {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "{0} の値を編集します。保存すると、管理対象の MOD「{1}」が書き込まれます。"
+msgstr "{0} の値を編集しています。保存すると、管理対象の MOD「{1}」に書き込まれます。"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5219,7 +5219,7 @@ msgstr "閉じる"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Reset to defaults"
-msgstr "デフォルト設定に戻す"
+msgstr "既定値に戻す"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5244,17 +5244,17 @@ msgstr "false"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "フォームが組み込みのデフォルト設定にリセットされました（まだ保存されていません）。"
+msgstr "フォームを組み込みの既定値に戻しました（まだ保存されていません）。"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Save failed: {0}"
-msgstr "保存に失敗しました：{0}"
+msgstr "保存に失敗しました: {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Saved to {0}/{1}."
-msgstr "{0} / {1} に保存されました。"
+msgstr "{0}/{1} に保存しました。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -6979,7 +6979,7 @@ msgstr "インストール名のルール"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Rules are applied in order to a downloaded archive's filename (without extension) to work out the mod name. The built-in rules for the known Nexus / mod.io download formats are shown below and can be edited or reset to their defaults; add your own to adapt to a new format without waiting for an update. Each rule runs a regular-expression search/replace; use \\1, \\2 … to keep captured groups."
-msgstr "ダウンロードしたアーカイブのファイル名（拡張子を除く）に対して、モッド名を特定するためにルールが順に適用されます。Nexus や mod.io の既知のダウンロード形式に対する組み込みルールは以下に示されています。これらのルールは編集したり、デフォルト設定にリセットしたりできます。また、更新を待たずに新しい形式に対応させるために、独自のルールを追加することも可能です。 各ルールでは、正規表現による検索・置換が実行されます。キャプチャされたグループを保持するには、\\1、\\2 … を使用してください。"
+msgstr "ダウンロードしたアーカイブのファイル名（拡張子なし）にルールを順に適用して、MOD 名を決めます。既知の Nexus / mod.io のダウンロード形式向けの組み込みルールが下に表示され、編集したり既定値に戻したりできます。更新を待たずに新しい形式に対応するには、独自のルールを追加してください。各ルールは正規表現による検索・置換を行います。キャプチャしたグループを残すには \\1、\\2 … を使います。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -6999,7 +6999,7 @@ msgstr "カスタムルール"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "No rules yet — add one below."
-msgstr ""
+msgstr "ルールはまだありません。下で追加してください。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7009,12 +7009,12 @@ msgstr "ルールを追加"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Restore defaults"
-msgstr "デフォルト設定に戻す"
+msgstr "既定値に戻す"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Reset the built-in rules to their defaults and re-add any that were removed. Your own custom rules are kept."
-msgstr "組み込みルールをデフォルト設定にリセットし、削除されたルールがあれば再度追加してください。ユーザー独自のカスタムルールは保持されます。"
+msgstr "組み込みルールを既定値に戻し、削除されたものを追加し直します。独自のカスタムルールは残ります。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7024,22 +7024,22 @@ msgstr "テスト"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Paste a downloaded filename to see the resulting mod name."
-msgstr "ダウンロードしたファイル名を貼り付けると、その結果として生成されるMOD名が表示されます。"
+msgstr "ダウンロードしたファイル名を貼り付けると、結果の MOD 名が表示されます。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Failed to save rules: {0}"
-msgstr "ルールの保存に失敗しました：{0}"
+msgstr "ルールを保存できませんでした: {0}"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}   (a rule has an invalid regex — skipped)"
-msgstr ""
+msgstr "結果: {0}   （無効な正規表現のルールがあったためスキップしました）"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}"
-msgstr "結果：{0}"
+msgstr "結果: {0}"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -14914,12 +14914,12 @@ msgstr "このデータを取得するには「更新情報を確認する」を
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "SSE Display Tweaks — {0}"
-msgstr ""
+msgstr "SSE Display Tweaks — {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "{0} の値を編集します。保存すると、管理対象の MOD「{1}」が書き込まれます。"
+msgstr "{0} の値を編集しています。保存すると、管理対象の MOD「{1}」に書き込まれます。"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14929,7 +14929,7 @@ msgstr "閉じる"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Reset to defaults"
-msgstr "デフォルト設定に戻す"
+msgstr "既定値に戻す"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14954,17 +14954,17 @@ msgstr "false"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "フォームが組み込みのデフォルト設定にリセットされました（まだ保存されていません）。"
+msgstr "フォームを組み込みの既定値に戻しました（まだ保存されていません）。"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Save failed: {0}"
-msgstr "保存に失敗しました：{0}"
+msgstr "保存に失敗しました: {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Saved to {0}/{1}."
-msgstr "{0} / {1} に保存されました。"
+msgstr "{0}/{1} に保存しました。"
 
 #: wizards_qt/srml_view.py
 msgctxt "SRMLView"

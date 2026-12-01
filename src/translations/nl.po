@@ -2128,7 +2128,7 @@ msgstr "Mosaic downloadt en installeert dit zelf"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Preparing…"
-msgstr "Bezig met voorbereiden…"
+msgstr "Voorbereiden…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2138,7 +2138,7 @@ msgstr "Downloaden"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Installing / Extracting"
-msgstr "Installeren / Verwijderen"
+msgstr "Installeren / uitpakken"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2148,7 +2148,7 @@ msgstr "Snelheidslimiet:"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid " MB/s"
-msgstr "MB/s"
+msgstr " MB/s"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2158,12 +2158,12 @@ msgstr "Onbeperkt"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Cap the combined download speed of this install. 0 = use the full connection. Applies immediately."
-msgstr "Sluit de gecombineerde downloadsnelheid van deze installatie aan. 0 = gebruik de volledige verbinding. Geldt onmiddellijk."
+msgstr "Begrenst de totale downloadsnelheid van deze installatie. 0 = de volledige verbinding gebruiken. Geldt meteen."
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pause"
-msgstr "Pauze"
+msgstr "Pauzeren"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2173,22 +2173,22 @@ msgstr "Annuleren"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pausing…"
-msgstr "Even pauzeren…"
+msgstr "Pauzeren…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Downloading…"
-msgstr "Bezig met downloaden…"
+msgstr "Downloaden…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "All {0} mod(s) found in the download cache — nothing to download"
-msgstr ""
+msgstr "Alle mods gevonden in de downloadcache ({0}) — niets te downloaden"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
-msgstr "+ {0} nog meer aan het downloaden…"
+msgstr "+ nog {0} aan het downloaden…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -4283,7 +4283,7 @@ msgstr "Loslaten om opnieuw te koppelen"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Wine DLL Overrides — {0}"
-msgstr ""
+msgstr "Wine-DLL-overrides — {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4298,7 +4298,7 @@ msgstr "+ Toevoegen"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "New DLLs default to native,builtin"
-msgstr "Nieuwe DLL’s worden standaard ingesteld op ‘native,builtin’"
+msgstr "Nieuwe DLL's krijgen standaard native,builtin"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4308,7 +4308,7 @@ msgstr "Opslaan en toepassen"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "No DLL overrides configured."
-msgstr "Er zijn geen DLL-overschrijvingen geconfigureerd."
+msgstr "Geen DLL-overrides ingesteld."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4328,22 +4328,22 @@ msgstr "'{0}' staat al in de lijst."
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to save overrides: {0}"
-msgstr "Het opslaan van de overschrijvingen is mislukt: {0}"
+msgstr "Kan de overrides niet opslaan: {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Overrides saved (no prefix to apply to)."
-msgstr "Overschrijvingen opgeslagen (er is geen voorvoegsel om toe te passen)."
+msgstr "Overrides opgeslagen (geen prefix om ze op toe te passen)."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Applied {0} override(s) to the prefix."
-msgstr "Er zijn (een of meer) override(s) van de Applied{0} toegepast op het voorvoegsel."
+msgstr "Overrides toegepast op de prefix: {0}."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to apply overrides to the prefix."
-msgstr ""
+msgstr "Kan de overrides niet op de prefix toepassen."
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -5204,12 +5204,12 @@ msgstr "Klaar! '{0}' is aan je modlijst toegevoegd. Schakel hem in en implemente
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Engine Fixes — {0}"
-msgstr ""
+msgstr "Engine Fixes — {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Waarden bewerken vanuit {0}. Bij het opslaan wordt de beheerde mod ‘{1}’ geschreven."
+msgstr "Waarden uit {0} bewerken. Opslaan schrijft de beheerde mod '{1}'."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5219,7 +5219,7 @@ msgstr "Sluiten"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Reset to defaults"
-msgstr "Terugzetten naar standaardinstellingen"
+msgstr "Standaardwaarden herstellen"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5234,17 +5234,17 @@ msgstr "[{0}]"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "true"
-msgstr "waar"
+msgstr "true"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "false"
-msgstr "Onjuist"
+msgstr "false"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Het formulier is teruggezet naar de standaardinstellingen (nog niet opgeslagen)."
+msgstr "Formulier teruggezet naar de ingebouwde standaardwaarden (nog niet opgeslagen)."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5254,7 +5254,7 @@ msgstr "Opslaan mislukt: {0}"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Saved to {0}/{1}."
-msgstr "Opgeslagen op {0} / {1}."
+msgstr "Opgeslagen in {0}/{1}."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -6974,12 +6974,12 @@ msgstr "Scroll naar zoom · slepen naar pan · dubbelklik om te passen"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Install-name rules"
-msgstr "Naamregels installeren"
+msgstr "Regels voor installatienamen"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Rules are applied in order to a downloaded archive's filename (without extension) to work out the mod name. The built-in rules for the known Nexus / mod.io download formats are shown below and can be edited or reset to their defaults; add your own to adapt to a new format without waiting for an update. Each rule runs a regular-expression search/replace; use \\1, \\2 … to keep captured groups."
-msgstr "Regels worden toegepast om de bestandsnaam van een gedownload archief (zonder extensie) uit te werken. De ingebouwde regels voor de bekende Nexus / mod.io download formaten worden hieronder weergegeven en kunnen worden bewerkt of opnieuw ingesteld op hun standaards; voeg uw eigen om aan te passen aan een nieuw formaat zonder te wachten op een update. Elke regel voert een reguliere expressie zoek/vervang; gebruik \\1, \\2 ... om gevangen groepen te houden."
+msgstr "Regels worden op volgorde toegepast op de bestandsnaam van een gedownload archief (zonder extensie) om de modnaam te bepalen. De ingebouwde regels voor de bekende downloadformaten van Nexus / mod.io staan hieronder en kunnen worden bewerkt of teruggezet; voeg je eigen regels toe om een nieuw formaat te ondersteunen zonder op een update te wachten. Elke regel voert een zoek-en-vervang met een reguliere expressie uit; gebruik \\1, \\2 … om vastgelegde groepen te behouden."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -6994,12 +6994,12 @@ msgstr "Ingebouwde regels"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Custom rules"
-msgstr "Aangepaste regels"
+msgstr "Eigen regels"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "No rules yet — add one below."
-msgstr ""
+msgstr "Nog geen regels — voeg er hieronder een toe."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7009,12 +7009,12 @@ msgstr "Regel toevoegen"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Restore defaults"
-msgstr "Standaardinstellingen herstellen"
+msgstr "Standaardwaarden herstellen"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Reset the built-in rules to their defaults and re-add any that were removed. Your own custom rules are kept."
-msgstr "Reset de ingebouwde regels op hun standaardinstellingen en voeg alle verwijderde regels opnieuw toe. Je eigen aangepaste regels worden nageleefd."
+msgstr "Zet de ingebouwde regels terug naar de standaardwaarden en voegt verwijderde regels opnieuw toe. Je eigen regels blijven behouden."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7029,12 +7029,12 @@ msgstr "Plak een gedownloade bestandsnaam om de resulterende modnaam te zien."
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Failed to save rules: {0}"
-msgstr "Opslaan van regels is mislukt: {0}"
+msgstr "Kan de regels niet opslaan: {0}"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}   (a rule has an invalid regex — skipped)"
-msgstr ""
+msgstr "Resultaat: {0}   (een regel heeft een ongeldige reguliere expressie — overgeslagen)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -14914,12 +14914,12 @@ msgstr "Voer 'Controleer op updates' uit om deze gegevens op te halen."
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "SSE Display Tweaks — {0}"
-msgstr ""
+msgstr "SSE Display Tweaks — {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Waarden bewerken vanuit {0}. Bij het opslaan wordt de beheerde mod ‘{1}’ geschreven."
+msgstr "Waarden uit {0} bewerken. Opslaan schrijft de beheerde mod '{1}'."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14929,7 +14929,7 @@ msgstr "Sluiten"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Reset to defaults"
-msgstr "Terugzetten naar standaardinstellingen"
+msgstr "Standaardwaarden herstellen"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14944,17 +14944,17 @@ msgstr "[{0}]"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "true"
-msgstr "waar"
+msgstr "true"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "false"
-msgstr "Onjuist"
+msgstr "false"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Het formulier is teruggezet naar de standaardinstellingen (nog niet opgeslagen)."
+msgstr "Formulier teruggezet naar de ingebouwde standaardwaarden (nog niet opgeslagen)."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14964,7 +14964,7 @@ msgstr "Opslaan mislukt: {0}"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Saved to {0}/{1}."
-msgstr "Opgeslagen op {0} / {1}."
+msgstr "Opgeslagen in {0}/{1}."
 
 #: wizards_qt/srml_view.py
 msgctxt "SRMLView"

@@ -2128,37 +2128,37 @@ msgstr "Mosaic 会自动下载并安装"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Preparing…"
-msgstr "正在准备……"
+msgstr "正在准备…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Downloading"
-msgstr "正在下载"
+msgstr "下载"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Installing / Extracting"
-msgstr "安装/解压"
+msgstr "安装 / 解压"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Speed limit:"
-msgstr "速度限制 :"
+msgstr "速度限制："
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid " MB/s"
-msgstr "甲基溴"
+msgstr " MB/秒"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Unlimited"
-msgstr "无限制"
+msgstr "不限"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Cap the combined download speed of this install. 0 = use the full connection. Applies immediately."
-msgstr "控制此安装的综合下载速度 。 0=使用全线连接. 立即应用."
+msgstr "限制此次安装的总下载速度。0 = 使用全部带宽。立即生效。"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2173,22 +2173,22 @@ msgstr "取消"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pausing…"
-msgstr "暂停……"
+msgstr "正在暂停…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Downloading…"
-msgstr "正在下载……"
+msgstr "正在下载…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "All {0} mod(s) found in the download cache — nothing to download"
-msgstr ""
+msgstr "所有模组（{0}）都已在下载缓存中——无需下载"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
-msgstr "+ {0} 正在下载更多内容……"
+msgstr "+ 另有 {0} 个正在下载…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -4283,7 +4283,7 @@ msgstr "放下以重新停靠"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Wine DLL Overrides — {0}"
-msgstr ""
+msgstr "Wine DLL 覆盖 — {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4298,7 +4298,7 @@ msgstr "+ 添加"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "New DLLs default to native,builtin"
-msgstr "新 DLL 默认采用“native,builtin”模式"
+msgstr "新 DLL 默认为 native,builtin"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4308,12 +4308,12 @@ msgstr "保存并应用"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "No DLL overrides configured."
-msgstr "未配置任何 DLL 覆盖。"
+msgstr "未配置 DLL 覆盖。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Remove '{0}'"
-msgstr "删除“{0}”"
+msgstr "移除“{0}”"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4323,27 +4323,27 @@ msgstr "DLL 名称无效。"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "'{0}' is already in the list."
-msgstr "“{0}” 已经列入列表。"
+msgstr "“{0}”已在列表中。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to save overrides: {0}"
-msgstr "无法保存覆盖设置：{0}"
+msgstr "无法保存覆盖：{0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Overrides saved (no prefix to apply to)."
-msgstr "已保存覆盖设置（无前缀可应用）。"
+msgstr "覆盖已保存（没有可应用的前缀）。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Applied {0} override(s) to the prefix."
-msgstr "已对该前缀应用了{0}的覆盖规则。"
+msgstr "已应用到前缀的覆盖：{0}。"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to apply overrides to the prefix."
-msgstr ""
+msgstr "无法将覆盖应用到前缀。"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -5204,12 +5204,12 @@ msgstr "完成！“{0}”已添加到你的模组列表。启用它，然后部
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Engine Fixes — {0}"
-msgstr ""
+msgstr "Engine Fixes — {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "编辑{0}中的值。保存时会写入托管模组“{1}”。"
+msgstr "正在编辑 {0} 中的值。保存会写入受管理的模组“{1}”。"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5219,7 +5219,7 @@ msgstr "关闭"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Reset to defaults"
-msgstr "恢复默认设置"
+msgstr "恢复默认"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5244,7 +5244,7 @@ msgstr "false"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "表单已重置为内置默认值（尚未保存）。"
+msgstr "表单已恢复为内置默认值（尚未保存）。"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5254,7 +5254,7 @@ msgstr "保存失败：{0}"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Saved to {0}/{1}."
-msgstr "已保存至 {0} / {1}。"
+msgstr "已保存到 {0}/{1}。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -6979,7 +6979,7 @@ msgstr "安装名称规则"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Rules are applied in order to a downloaded archive's filename (without extension) to work out the mod name. The built-in rules for the known Nexus / mod.io download formats are shown below and can be edited or reset to their defaults; add your own to adapt to a new format without waiting for an update. Each rule runs a regular-expression search/replace; use \\1, \\2 … to keep captured groups."
-msgstr "系统会按顺序将规则应用于下载的压缩包文件名（不带扩展名），以确定模组名称。以下列出了针对已知 Nexus / mod.io 下载格式的内置规则，这些规则可以编辑或重置为默认值；您还可以添加自定义规则，以便在不等待更新的情况下适应新格式。 每条规则都会执行正则表达式搜索/替换操作；请使用 \\1、\\2 … 来保留捕获组。"
+msgstr "规则会按顺序应用到下载的压缩包文件名（不含扩展名）上，以得出模组名称。下方列出了针对已知 Nexus / mod.io 下载格式的内置规则，可以编辑或恢复默认；你也可以添加自己的规则，无需等待更新就能适配新格式。每条规则执行一次正则表达式查找/替换；使用 \\1、\\2 … 保留捕获组。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -6999,7 +6999,7 @@ msgstr "自定义规则"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "No rules yet — add one below."
-msgstr ""
+msgstr "暂无规则——请在下方添加。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7009,12 +7009,12 @@ msgstr "添加规则"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Restore defaults"
-msgstr "恢复默认设置"
+msgstr "恢复默认"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Reset the built-in rules to their defaults and re-add any that were removed. Your own custom rules are kept."
-msgstr "将内置规则重置为默认值，并重新添加任何已被移除的规则。您自定义的规则将保留。"
+msgstr "将内置规则恢复为默认值，并重新添加已删除的规则。你的自定义规则会保留。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7024,17 +7024,17 @@ msgstr "测试"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Paste a downloaded filename to see the resulting mod name."
-msgstr "粘贴已下载的文件名，即可查看生成的模组名称。"
+msgstr "粘贴下载的文件名，即可查看得到的模组名称。"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Failed to save rules: {0}"
-msgstr "保存规则失败：{0}"
+msgstr "无法保存规则：{0}"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}   (a rule has an invalid regex — skipped)"
-msgstr ""
+msgstr "结果：{0}   （有规则的正则表达式无效——已跳过）"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -14914,12 +14914,12 @@ msgstr "运行“检查更新”以获取这些数据。"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "SSE Display Tweaks — {0}"
-msgstr ""
+msgstr "SSE Display Tweaks — {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "编辑{0}中的值。保存时会写入托管模组“{1}”。"
+msgstr "正在编辑 {0} 中的值。保存会写入受管理的模组“{1}”。"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14929,7 +14929,7 @@ msgstr "关闭"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Reset to defaults"
-msgstr "恢复默认设置"
+msgstr "恢复默认"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14954,7 +14954,7 @@ msgstr "false"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "表单已重置为内置默认值（尚未保存）。"
+msgstr "表单已恢复为内置默认值（尚未保存）。"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14964,7 +14964,7 @@ msgstr "保存失败：{0}"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Saved to {0}/{1}."
-msgstr "已保存至 {0} / {1}。"
+msgstr "已保存到 {0}/{1}。"
 
 #: wizards_qt/srml_view.py
 msgctxt "SRMLView"

@@ -2128,7 +2128,7 @@ msgstr "Mosaic ho stáhne a nainstaluje sám"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Preparing…"
-msgstr "Připravuje se…"
+msgstr "Příprava…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2138,7 +2138,7 @@ msgstr "Stahování"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Installing / Extracting"
-msgstr "Instalace / Rozbalení"
+msgstr "Instalace / rozbalování"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2148,7 +2148,7 @@ msgstr "Omezení rychlosti:"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid " MB/s"
-msgstr "MB / s"
+msgstr " MB/s"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2158,12 +2158,12 @@ msgstr "Bez omezení"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Cap the combined download speed of this install. 0 = use the full connection. Applies immediately."
-msgstr "Kryjte kombinovanou rychlost stahování této instalace. 0 = plné připojení. Platí okamžitě."
+msgstr "Omezí celkovou rychlost stahování této instalace. 0 = plná rychlost připojení. Platí okamžitě."
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pause"
-msgstr "Pauza"
+msgstr "Pozastavit"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2173,7 +2173,7 @@ msgstr "Zrušit"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "Pausing…"
-msgstr "Pauza…"
+msgstr "Pozastavuje se…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -2183,12 +2183,12 @@ msgstr "Stahování…"
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "All {0} mod(s) found in the download cache — nothing to download"
-msgstr ""
+msgstr "Všechny mody jsou v mezipaměti stahování ({0}) — není co stahovat"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
-msgstr "+ {0} stahování pokračuje…"
+msgstr "+ stahuje se dalších: {0}…"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
@@ -4283,12 +4283,12 @@ msgstr "Pusťte pro opětovné ukotvení"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Wine DLL Overrides — {0}"
-msgstr ""
+msgstr "Přepisy DLL ve Wine — {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "DLL name (e.g. winhttp)"
-msgstr "Název souboru DLL (např. winhttp)"
+msgstr "Název DLL (např. winhttp)"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4298,7 +4298,7 @@ msgstr "+ Přidat"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "New DLLs default to native,builtin"
-msgstr "Nové knihovny DLL jsou ve výchozím nastavení nativní a vestavěné"
+msgstr "Nové DLL mají výchozí hodnotu native,builtin"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -4308,42 +4308,42 @@ msgstr "Uložit a použít"
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "No DLL overrides configured."
-msgstr "Není nakonfigurováno žádné přepsání DLL."
+msgstr "Nejsou nastaveny žádné přepisy DLL."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Remove '{0}'"
-msgstr "Odstranit „{0}“"
+msgstr "Odebrat „{0}“"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Invalid DLL name."
-msgstr "Neplatný název souboru DLL."
+msgstr "Neplatný název DLL."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "'{0}' is already in the list."
-msgstr "„{0}“ už je na seznamu."
+msgstr "„{0}“ už v seznamu je."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to save overrides: {0}"
-msgstr "Nepodařilo se uložit přepsání: {0}"
+msgstr "Přepisy se nepodařilo uložit: {0}"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Overrides saved (no prefix to apply to)."
-msgstr "Přepsání uložena (není k čemu předponu použít)."
+msgstr "Přepisy uloženy (není prefix, na který je použít)."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Applied {0} override(s) to the prefix."
-msgstr "Na předponu byly použity následující přepsání z balíčku „{0}“."
+msgstr "Přepisy použité na prefix: {0}."
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
 msgid "Failed to apply overrides to the prefix."
-msgstr ""
+msgstr "Přepisy se nepodařilo použít na prefix."
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -5204,12 +5204,12 @@ msgstr "Hotovo! Mod „{0}“ byl přidán do vašeho seznamu modů. Povolte ho 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Engine Fixes — {0}"
-msgstr ""
+msgstr "Engine Fixes — {0}"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Úprava hodnot na stránce {0}. Po uložení se zapíše spravovaný mod „{1}“."
+msgstr "Upravují se hodnoty z {0}. Uložení zapíše spravovaný mod „{1}“."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5219,7 +5219,7 @@ msgstr "Zavřít"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Reset to defaults"
-msgstr "Obnovit výchozí nastavení"
+msgstr "Obnovit výchozí"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5234,17 +5234,17 @@ msgstr "[{0}]"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "true"
-msgstr "pravda"
+msgstr "true"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "false"
-msgstr "nepravda"
+msgstr "false"
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Formulář byl resetován na výchozí nastavení (zatím neuloženo)."
+msgstr "Formulář vrácen na vestavěné výchozí hodnoty (zatím neuloženo)."
 
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
@@ -5254,7 +5254,7 @@ msgstr "Uložení se nezdařilo: {0}"
 #: wizards_qt/engine_fixes_view.py
 msgctxt "EngineFixesView"
 msgid "Saved to {0}/{1}."
-msgstr "Uloženo na {0} / {1}."
+msgstr "Uloženo do {0}/{1}."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -6974,12 +6974,12 @@ msgstr "Posuňte na zoom · přetáhněte na pan · double- click pro uložení"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Install-name rules"
-msgstr "Pravidla týkající se názvu"
+msgstr "Pravidla pro názvy instalací"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Rules are applied in order to a downloaded archive's filename (without extension) to work out the mod name. The built-in rules for the known Nexus / mod.io download formats are shown below and can be edited or reset to their defaults; add your own to adapt to a new format without waiting for an update. Each rule runs a regular-expression search/replace; use \\1, \\2 … to keep captured groups."
-msgstr "Pravidla se uplatňují pro název souboru staženého archivu (bez rozšíření), aby bylo možné zjistit název modu. Built- in pravidla pro známé formáty pro stahování Nexus / mod.io jsou uvedeny níže a mohou být editovány nebo resetovat na jejich selhání; přidat vlastní přizpůsobit do nového formátu bez čekání na aktualizaci. Každé pravidlo běží regulér- výraz vyhledávání / nahradit; použijte\\ 1,\\ 2... k udržení zachycené skupiny."
+msgstr "Pravidla se postupně použijí na název staženého archivu (bez přípony) a z něj se určí název modu. Vestavěná pravidla pro známé formáty stahování z Nexusu / mod.io jsou uvedena níže a lze je upravit nebo vrátit na výchozí; přidejte vlastní, abyste se přizpůsobili novému formátu bez čekání na aktualizaci. Každé pravidlo provede hledání a nahrazení regulárním výrazem; zachycené skupiny ponecháte pomocí \\1, \\2 …."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -6989,17 +6989,17 @@ msgstr "Pravidla"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Built-in rules"
-msgstr "Stavební pravidla"
+msgstr "Vestavěná pravidla"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Custom rules"
-msgstr "Celní pravidla"
+msgstr "Vlastní pravidla"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "No rules yet — add one below."
-msgstr ""
+msgstr "Zatím žádná pravidla — přidejte nějaké níže."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -7009,32 +7009,32 @@ msgstr "Přidat pravidlo"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Restore defaults"
-msgstr "Obnovit závady"
+msgstr "Obnovit výchozí"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Reset the built-in rules to their defaults and re-add any that were removed. Your own custom rules are kept."
-msgstr "Obnovit built- v pravidlech k jejich selhání a přidat všechny, které byly odstraněny. Vaše vlastní pravidla jsou dodržována."
+msgstr "Vrátí vestavěná pravidla na výchozí hodnoty a znovu přidá ta, která byla odebrána. Vaše vlastní pravidla zůstanou zachována."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Test"
-msgstr "Zkouška"
+msgstr "Test"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Paste a downloaded filename to see the resulting mod name."
-msgstr "Vložte stažené jméno souboru, abyste viděli výsledný název modu."
+msgstr "Vložte název staženého souboru a uvidíte výsledný název modu."
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Failed to save rules: {0}"
-msgstr "Nepodařilo se uložit pravidla: {0}"
+msgstr "Pravidla se nepodařilo uložit: {0}"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}   (a rule has an invalid regex — skipped)"
-msgstr ""
+msgstr "Výsledek: {0}   (pravidlo s neplatným regulárním výrazem bylo přeskočeno)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -14913,12 +14913,12 @@ msgstr "Tato data získáte příkazem „Zkontrolovat aktualizace“."
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "SSE Display Tweaks — {0}"
-msgstr ""
+msgstr "SSE Display Tweaks — {0}"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Editing values from {0}. Save writes the managed mod '{1}'."
-msgstr "Úprava hodnot na stránce {0}. Po uložení se zapíše spravovaný mod „{1}“."
+msgstr "Upravují se hodnoty z {0}. Uložení zapíše spravovaný mod „{1}“."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14928,7 +14928,7 @@ msgstr "Zavřít"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Reset to defaults"
-msgstr "Obnovit výchozí nastavení"
+msgstr "Obnovit výchozí"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14943,17 +14943,17 @@ msgstr "[{0}]"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "true"
-msgstr "pravda"
+msgstr "true"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "false"
-msgstr "nepravda"
+msgstr "false"
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Form reset to built-in defaults (not yet saved)."
-msgstr "Formulář byl resetován na výchozí nastavení (zatím neuloženo)."
+msgstr "Formulář vrácen na vestavěné výchozí hodnoty (zatím neuloženo)."
 
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
@@ -14963,7 +14963,7 @@ msgstr "Uložení se nezdařilo: {0}"
 #: wizards_qt/sdt_view.py
 msgctxt "SDTView"
 msgid "Saved to {0}/{1}."
-msgstr "Uloženo na {0} / {1}."
+msgstr "Uloženo do {0}/{1}."
 
 #: wizards_qt/srml_view.py
 msgctxt "SRMLView"
