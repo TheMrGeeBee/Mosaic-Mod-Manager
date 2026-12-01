@@ -8436,7 +8436,7 @@ msgstr "● Предупреждения"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open as tab"
-msgstr "Открыть в виде вкладки"
+msgstr "Открыть во вкладке"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8446,7 +8446,7 @@ msgstr "Очистить журнал"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open Log Folder"
-msgstr "Открыть папку с журналами"
+msgstr "Открыть папку журналов"
 
 #: gui_qt/app_parts/app_log.py gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -8481,7 +8481,7 @@ msgstr "Сначала подключите аккаунт Modhold (Modhold ▸ 
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod staging folder for this profile."
-msgstr "Для этого профиля папка промежуточного хранения модификаций отсутствует."
+msgstr "У этого профиля нет папки staging модов."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8526,7 +8526,7 @@ msgstr "Этот аккаунт не может скачать {0} (Pass, пок
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading {0}…"
-msgstr "Загрузка файла «{0}»…"
+msgstr "Скачивание {0}…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8586,7 +8586,7 @@ msgstr "Установка сборки: {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Pack {0}"
-msgstr "Набор «{0}»"
+msgstr "Упаковать в {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8596,27 +8596,27 @@ msgstr "Распаковать {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods enabled"
-msgstr "Все модификации включены"
+msgstr "Все моды включены"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods disabled"
-msgstr "Все модификации отключены"
+msgstr "Все моды отключены"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Collapse all"
-msgstr "Свернуть всё"
+msgstr "Свернуть все"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Disable all"
-msgstr "Отключить всё"
+msgstr "Отключить все"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Modlist refreshed"
-msgstr "Список модов обновлен"
+msgstr "Список модов обновлён"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8626,32 +8626,32 @@ msgstr "Обновления"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning conflicts"
-msgstr "Успешное разрешение конфликтов"
+msgstr "Побеждает в конфликтах"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Losing conflicts"
-msgstr "Проигрышные конфликты"
+msgstr "Проигрывает в конфликтах"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning & losing"
-msgstr "Победа и проигрыш"
+msgstr "Побеждает и проигрывает"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Fully conflicted"
-msgstr "Полностью конфликтный"
+msgstr "Полностью перекрыты"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "FOMOD installs"
-msgstr "FOMOD устанавливает"
+msgstr "Установлены через FOMOD"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "BAIN installs"
-msgstr "BAIN устанавливает"
+msgstr "Установлены через BAIN"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8661,17 +8661,17 @@ msgstr "Отсутствующие требования"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has notes"
-msgstr "Заметки есть"
+msgstr "С заметками"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has plugins"
-msgstr "Есть плагины"
+msgstr "С плагинами"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has BSA/BA2 archives"
-msgstr "Архивы BSA/BA2"
+msgstr "С архивами BSA/BA2"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8681,7 +8681,7 @@ msgstr "Текстуры PGPatcher"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Enabled / disabled"
-msgstr "Включено / отключено"
+msgstr "Включённые / отключённые"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8691,17 +8691,17 @@ msgstr "По типу файла"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "By category"
-msgstr "По категориям"
+msgstr "По категории"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Filter the modlist with search tags (combine them, and with text):"
-msgstr "Отфильтровать модуль с помощью тегов поиска (собрать их и с текстом):"
+msgstr "Фильтруйте список модов тегами поиска (их можно сочетать друг с другом и с текстом):"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BA2 archives"
-msgstr "Модификации с архивами BA2"
+msgstr "Моды с архивами BA2"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8711,12 +8711,12 @@ msgstr "Моды с архивами PAK"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BSA archives"
-msgstr "Модификации с архивами BSA"
+msgstr "Моды с архивами BSA"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} enabled of {1} mods"
-msgstr "{0} включены модификации «{1}»"
+msgstr "Включено модов: {0} из {1}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8731,7 +8731,7 @@ msgstr "Проверка перекрытий не удалась — см. жу
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0}: no record overlap with other plugins."
-msgstr "{0}: нет совпадений с другими плагинами."
+msgstr "{0}: нет записей, пересекающихся с другими плагинами."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8741,27 +8741,27 @@ msgstr "{0} перекрывается с плагинами ({1}) — выде�
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsing {0} mod(s)…"
-msgstr "Поддержка модификаций «{0}»…"
+msgstr "Одобрение модов (всего: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstaining from {0} mod(s)…"
-msgstr "Отказ от модификаций «{0}»…"
+msgstr "Воздержание для модов (всего: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsed {0} mod(s)."
-msgstr "Одобрено модификация(и) «{0}»."
+msgstr "Одобрено модов: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstained from {0} mod(s)."
-msgstr "Воздержался от голосования по модификации(ям) «{0}»."
+msgstr "Воздержались для модов: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were updated (already in that state or no Nexus id)."
-msgstr "Ни один из модов не был обновлен (либо они уже находились в таком состоянии, либо у них отсутствовал идентификатор Nexus)."
+msgstr "Ни один мод не изменён (уже в этом состоянии или нет ID Nexus)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8816,32 +8816,32 @@ msgstr "mod.io не обновил ни одного мода — точная �
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)…"
-msgstr "Отслеживание {0} mod(s)"
+msgstr "Включение отслеживания модов (всего: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)."
-msgstr "Отслеживание {0} mod(s)."
+msgstr "Отслеживается модов: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were tracked (no Nexus id)."
-msgstr "Моды не отслеживались (Nexus id)."
+msgstr "Ни один мод не отслеживается (нет ID Nexus)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Moved {0}/{1} mod(s) to '{2}'."
-msgstr "Переместил модификации {0} / {1} в раздел «{2}»."
+msgstr "Перемещено модов в «{2}»: {0} из {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Copied {0}/{1} mod(s) to '{2}'."
-msgstr "Скопировал модификации {0} / {1} в папку «{2}»."
+msgstr "Скопировано модов в «{2}»: {0} из {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading…"
-msgstr "Загрузка…"
+msgstr "Скачивание…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8856,17 +8856,17 @@ msgstr "Загрузка с Nexus"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus first."
-msgstr "Сначала войдите в систему Nexus."
+msgstr "Сначала войдите в Nexus."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "That requirement has no Nexus mod page."
-msgstr "У этого требования нет страницы модификации на Nexus."
+msgstr "У этого требования нет страницы мода на Nexus."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No downloadable files for that mod."
-msgstr "Для этого мода нет файлов для скачивания."
+msgstr "У этого мода нет файлов для скачивания."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8901,12 +8901,12 @@ msgstr "♥ Одобрить"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Received a malformed NXM link."
-msgstr "Получена ссылка NXM с ошибкой в формате."
+msgstr "Получена некорректная ссылка NXM."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Downloading mod from Nexus…"
-msgstr "Загрузка мода с Nexus…"
+msgstr "Скачивание мода с Nexus…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8921,12 +8921,12 @@ msgstr "Скачано — игра не выбрана; см. вкладку «
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "No configured game for Nexus domain '{0}'."
-msgstr "Для домена Nexus «{0}» не настроена ни одна игра."
+msgstr "Нет настроенной игры для домена Nexus «{0}»."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Collections aren't supported for '{0}'."
-msgstr "В «{0}» коллекции не поддерживаются."
+msgstr "Коллекции не поддерживаются для «{0}»."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8936,12 +8936,12 @@ msgstr "Вход в Nexus недоступен в этой сборке."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Opening browser to log in to Nexus Mods…"
-msgstr "Открытие браузера для входа на сайт Nexus Mods…"
+msgstr "Открытие браузера для входа в Nexus Mods…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Start 'Login via SSO' first, then paste the code."
-msgstr "Сначала запустите «Вход через SSO», а затем вставьте код."
+msgstr "Сначала запустите «Войти через SSO», затем вставьте код."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8951,17 +8951,17 @@ msgstr "Сеанс входа завершён — снова запустите
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Submit"
-msgstr "Представить"
+msgstr "Отправить"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
-msgstr "Учетные данные Nexus удалены."
+msgstr "Учётные данные Nexus удалены."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler unregistered."
-msgstr "Обработчик NXM не зарегистрирован."
+msgstr "Обработчик NXM отменён."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8981,12 +8981,12 @@ msgstr "Ошибка обработчика NXM: {0}"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus login failed: {0}"
-msgstr "Ошибка входа в систему Nexus: {0}"
+msgstr "Не удалось войти в Nexus: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Logged in to Nexus Mods."
-msgstr "Вошел в систему на Nexus Mods."
+msgstr "Вход в Nexus Mods выполнен."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9011,12 +9011,12 @@ msgstr "Не удалось добавить {0}: нет активного пр
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in staging."
-msgstr "Никаких исполняемых файлов не найдено."
+msgstr "В папке staging не найдено исполняемых файлов."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No game folder configured."
-msgstr "Ни одна папка игры не настроена."
+msgstr "Папка игры не настроена."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"

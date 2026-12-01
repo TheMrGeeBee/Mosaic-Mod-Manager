@@ -8436,12 +8436,12 @@ msgstr "● 警告"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open as tab"
-msgstr "作为标签页打开"
+msgstr "在标签页中打开"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Clear Log"
-msgstr "清除日志"
+msgstr "清空日志"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8481,7 +8481,7 @@ msgstr "请先连接你的 Modhold 账户（Modhold ▸ 账户…）。"
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod staging folder for this profile."
-msgstr "此配置文件没有模组暂存文件夹。"
+msgstr "此个人资料没有模组暂存文件夹。"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8586,7 +8586,7 @@ msgstr "正在安装配装：{0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Pack {0}"
-msgstr "{0} 包"
+msgstr "打包为 {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8601,47 +8601,47 @@ msgstr "已启用所有模组"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods disabled"
-msgstr "所有模组已禁用"
+msgstr "已禁用所有模组"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Collapse all"
-msgstr "折叠全部"
+msgstr "全部折叠"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Disable all"
-msgstr "禁用所有"
+msgstr "全部禁用"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Modlist refreshed"
-msgstr "模组列表已更新"
+msgstr "模组列表已刷新"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Updates"
-msgstr "更新"
+msgstr "有更新"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning conflicts"
-msgstr "化解冲突"
+msgstr "在冲突中胜出"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Losing conflicts"
-msgstr "冲突中的失败"
+msgstr "在冲突中落败"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning & losing"
-msgstr "输赢( L)"
+msgstr "有胜有负"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Fully conflicted"
-msgstr "完全冲突"
+msgstr "完全被覆盖"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8661,7 +8661,7 @@ msgstr "缺失的要求"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has notes"
-msgstr "有笔记"
+msgstr "有备注"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8671,7 +8671,7 @@ msgstr "有插件"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has BSA/BA2 archives"
-msgstr "有BSA/BA2档案"
+msgstr "有 BSA/BA2 归档"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8681,7 +8681,7 @@ msgstr "PGPatcher 纹理"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Enabled / disabled"
-msgstr "已启用/ 已禁用"
+msgstr "已启用 / 已禁用"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8696,27 +8696,27 @@ msgstr "按类别"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Filter the modlist with search tags (combine them, and with text):"
-msgstr "过滤带有搜索标记的调制解调器( 将其压缩, 并使用文本) :"
+msgstr "使用搜索标签筛选模组列表（可相互组合，也可与文本组合）："
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BA2 archives"
-msgstr "包含 BA2 存档的模组"
+msgstr "含 BA2 归档的模组"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with PAK archives"
-msgstr "带有巴基斯坦档案的模块"
+msgstr "含 PAK 归档的模组"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BSA archives"
-msgstr "包含BSA存档的模组"
+msgstr "含 BSA 归档的模组"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} enabled of {1} mods"
-msgstr "{0} 已启用{1}模组"
+msgstr "已启用的模组：{0} / {1}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8731,7 +8731,7 @@ msgstr "重叠检查失败——请查看日志。"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0}: no record overlap with other plugins."
-msgstr "{0}:与其他插件没有记录重叠."
+msgstr "{0}：与其他插件没有重叠的记录。"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8741,27 +8741,27 @@ msgstr "{0} 与 {1} 个插件重叠——已在列表中高亮"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsing {0} mod(s)…"
-msgstr "推荐 {0} 的模组……"
+msgstr "正在推荐模组（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstaining from {0} mod(s)…"
-msgstr "不采用{0}的模组……"
+msgstr "正在对模组放弃推荐（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsed {0} mod(s)."
-msgstr "已推荐 {0} 模组。"
+msgstr "已推荐的模组：{0} 个。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstained from {0} mod(s)."
-msgstr "{0}个模组未参与投票。"
+msgstr "已放弃推荐的模组：{0} 个。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were updated (already in that state or no Nexus id)."
-msgstr "没有模组被更新（要么已经处于该状态，要么没有 Nexus ID）。"
+msgstr "没有模组被更改（已处于该状态或没有 Nexus ID）。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8816,32 +8816,32 @@ msgstr "mod.io 没有更新任何模组——具体原因请查看日志（已�
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)…"
-msgstr "跟踪{0} mod(s).."
+msgstr "正在跟踪模组（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)."
-msgstr "跟踪{0} Mod (s)."
+msgstr "已跟踪的模组：{0} 个。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were tracked (no Nexus id)."
-msgstr "没有跟踪到mods(没有Nexus id)."
+msgstr "没有跟踪任何模组（没有 Nexus ID）。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Moved {0}/{1} mod(s) to '{2}'."
-msgstr "已将{0} / {1} 中的模组移至“{2}”。"
+msgstr "已移动到“{2}”的模组：{0} / {1}。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Copied {0}/{1} mod(s) to '{2}'."
-msgstr "已将 {0} / {1} 中的模组复制到 '{2}'。"
+msgstr "已复制到“{2}”的模组：{0} / {1}。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading…"
-msgstr "正在下载……"
+msgstr "正在下载…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8861,7 +8861,7 @@ msgstr "请先登录 Nexus。"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "That requirement has no Nexus mod page."
-msgstr "该需求没有Nexus模组页面。"
+msgstr "该前置要求在 Nexus 上没有模组页面。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8901,12 +8901,12 @@ msgstr "♥ 推荐"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Received a malformed NXM link."
-msgstr "收到一个格式错误的 NXM 链接。"
+msgstr "收到格式错误的 NXM 链接。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Downloading mod from Nexus…"
-msgstr "正在从Nexus下载模组……"
+msgstr "正在从 Nexus 下载模组…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8921,12 +8921,12 @@ msgstr "已下载——未选择游戏；请查看“下载”标签页。"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "No configured game for Nexus domain '{0}'."
-msgstr "Nexus 域“{0}”未配置任何游戏。"
+msgstr "没有为 Nexus 域“{0}”配置的游戏。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Collections aren't supported for '{0}'."
-msgstr "“{0}” 不支持集合。"
+msgstr "“{0}”不支持合集。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8936,7 +8936,7 @@ msgstr "此版本不支持 Nexus 登录。"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Opening browser to log in to Nexus Mods…"
-msgstr "正在打开浏览器以登录 Nexus Mods……"
+msgstr "正在打开浏览器以登录 Nexus Mods…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8956,12 +8956,12 @@ msgstr "提交"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
-msgstr "Nexus 凭证已清除。"
+msgstr "已清除 Nexus 凭据。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler unregistered."
-msgstr "NXM 处理程序未注册。"
+msgstr "已取消注册 NXM 处理程序。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -9011,12 +9011,12 @@ msgstr "无法添加 {0}：没有可保存到的活动个人资料。"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in staging."
-msgstr "在中转中找不到可执行文件 ."
+msgstr "暂存文件夹中未找到可执行文件。"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No game folder configured."
-msgstr "未配置游戏文件夹 ."
+msgstr "未配置游戏文件夹。"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"

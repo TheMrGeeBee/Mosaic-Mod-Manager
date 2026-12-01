@@ -8436,7 +8436,7 @@ msgstr "● Varování"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open as tab"
-msgstr "Otevřít jako záložku"
+msgstr "Otevřít jako kartu"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8446,7 +8446,7 @@ msgstr "Vymazat protokol"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open Log Folder"
-msgstr "Otevřít složku s protokoly"
+msgstr "Otevřít složku protokolů"
 
 #: gui_qt/app_parts/app_log.py gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -8481,7 +8481,7 @@ msgstr "Nejprve připojte svůj účet Modhold (Modhold ▸ Účet…)."
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod staging folder for this profile."
-msgstr "Pro tento profil neexistuje žádná dočasná složka pro modifikace."
+msgstr "Tento profil nemá složku modů (staging)."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8526,7 +8526,7 @@ msgstr "Tento účet nemůže stáhnout {0} (Pass, nákup nebo přístup k betě
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading {0}…"
-msgstr "Stahování souboru „{0}“…"
+msgstr "Stahování {0}…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8586,7 +8586,7 @@ msgstr "Instaluji loadout: {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Pack {0}"
-msgstr "Balení{0}"
+msgstr "Zabalit do {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8596,12 +8596,12 @@ msgstr "Rozbalit {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods enabled"
-msgstr "Všechny mody jsou povoleny"
+msgstr "Všechny mody zapnuty"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods disabled"
-msgstr "Všechny mody jsou deaktivovány"
+msgstr "Všechny mody vypnuty"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8616,7 +8616,7 @@ msgstr "Vypnout vše"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Modlist refreshed"
-msgstr "Seznam modulů byl aktualizován"
+msgstr "Seznam modů obnoven"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8626,32 +8626,32 @@ msgstr "Aktualizace"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning conflicts"
-msgstr "Jak vyhrávat spory"
+msgstr "Vyhrává v konfliktech"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Losing conflicts"
-msgstr "Prohrané konflikty"
+msgstr "Prohrává v konfliktech"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning & losing"
-msgstr "Vítězství a prohra"
+msgstr "Vyhrává i prohrává"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Fully conflicted"
-msgstr "Plně rozporuplné"
+msgstr "Zcela přepsané"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "FOMOD installs"
-msgstr "Instalátory FOMOD"
+msgstr "Instalace FOMOD"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "BAIN installs"
-msgstr "Instalátory BAIN"
+msgstr "Instalace BAIN"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8671,7 +8671,7 @@ msgstr "Má pluginy"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has BSA/BA2 archives"
-msgstr "Má archivy BSA / BA2"
+msgstr "Má archivy BSA/BA2"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8681,7 +8681,7 @@ msgstr "Textury PGPatcher"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Enabled / disabled"
-msgstr "Povoleno / zakázáno"
+msgstr "Zapnuté / vypnuté"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8696,27 +8696,27 @@ msgstr "Podle kategorie"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Filter the modlist with search tags (combine them, and with text):"
-msgstr "Filtrovat modlist pomocí vyhledávacích značek (kombinovat je a s textem):"
+msgstr "Filtrujte seznam modů pomocí vyhledávacích značek (lze je kombinovat mezi sebou i s textem):"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BA2 archives"
-msgstr "Modifikace s archivy BA2"
+msgstr "Mody s archivy BA2"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with PAK archives"
-msgstr "Modies with PAK archives"
+msgstr "Mody s archivy PAK"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BSA archives"
-msgstr "Moduly s archivy BSA"
+msgstr "Mody s archivy BSA"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} enabled of {1} mods"
-msgstr "{0} povoleno pro mody typu „{1}“"
+msgstr "Zapnuté mody: {0} z {1}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8731,7 +8731,7 @@ msgstr "Kontrola překryvů selhala — viz protokol."
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0}: no record overlap with other plugins."
-msgstr "{0}: žádný záznam překrývání s jinými pluginy."
+msgstr "{0}: žádné záznamy se nepřekrývají s jinými pluginy."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8741,27 +8741,27 @@ msgstr "{0} se překrývá s pluginy ({1}) — zvýrazněno v seznamu"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsing {0} mod(s)…"
-msgstr "Doporučuji mod(y) pro hru „{0}“…"
+msgstr "Doporučování modů (počet: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstaining from {0} mod(s)…"
-msgstr "Zdržuji se hlasování ohledně modifikací pro hru „{0}“…"
+msgstr "Zdržení se u modů (počet: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsed {0} mod(s)."
-msgstr "Schváleno: mod(y) „{0}“."
+msgstr "Doporučené mody: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstained from {0} mod(s)."
-msgstr "Zdržel se hlasování o modifikaci({0})."
+msgstr "Zdrženo se u modů: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were updated (already in that state or no Nexus id)."
-msgstr "Žádné mody nebyly aktualizovány (buď již byly v tomto stavu, nebo neměly ID Nexus)."
+msgstr "Žádné mody se nezměnily (už v tom stavu byly, nebo nemají Nexus ID)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8816,27 +8816,27 @@ msgstr "mod.io neaktualizoval žádný mod — přesný důvod najdete v protoko
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)…"
-msgstr "Sledování {0} mod (s).."
+msgstr "Zapínání sledování modů (počet: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)."
-msgstr "Sledování {0} mod (s)."
+msgstr "Sledované mody: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were tracked (no Nexus id)."
-msgstr "Žádný mods nebyl sledován (žádný Nexus id)."
+msgstr "Žádný mod se nezačal sledovat (chybí Nexus ID)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Moved {0}/{1} mod(s) to '{2}'."
-msgstr "Přesunul jsem mody z adres {0} / {1} do složky „{2}“."
+msgstr "Mody přesunuté do „{2}“: {0} z {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Copied {0}/{1} mod(s) to '{2}'."
-msgstr "Zkopíroval jsem mod(y) z adres {0} / {1} do adresáře „{2}“."
+msgstr "Mody zkopírované do „{2}“: {0} z {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8856,17 +8856,17 @@ msgstr "Stahování z Nexusu"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus first."
-msgstr "Nejprve se přihlaste do služby Nexus."
+msgstr "Nejdřív se přihlaste k Nexusu."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "That requirement has no Nexus mod page."
-msgstr "Tento požadavek nemá stránku v modifikátoru Nexus."
+msgstr "Tento požadavek nemá stránku modu na Nexusu."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No downloadable files for that mod."
-msgstr "Pro tento mod nejsou k dispozici žádné soubory ke stažení."
+msgstr "Tento mod nemá žádné soubory ke stažení."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8901,7 +8901,7 @@ msgstr "♥ Doporučit"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Received a malformed NXM link."
-msgstr "Byl přijat neplatný odkaz NXM."
+msgstr "Přijat poškozený odkaz NXM."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8921,12 +8921,12 @@ msgstr "Staženo — není vybrána žádná hra; viz karta Soubory ke stažení
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "No configured game for Nexus domain '{0}'."
-msgstr "Pro doménu Nexus „{0}“ není nakonfigurována žádná hra."
+msgstr "Pro doménu Nexusu „{0}“ není nastavená žádná hra."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Collections aren't supported for '{0}'."
-msgstr "U „{0}“ nejsou podporovány kolekce."
+msgstr "Kolekce nejsou pro „{0}“ podporovány."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8936,12 +8936,12 @@ msgstr "Přihlášení k Nexusu není v tomto sestavení k dispozici."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Opening browser to log in to Nexus Mods…"
-msgstr "Otevírá se prohlížeč pro přihlášení na Nexus Mods…"
+msgstr "Otevírá se prohlížeč pro přihlášení k Nexus Mods…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Start 'Login via SSO' first, then paste the code."
-msgstr "Nejprve spusťte možnost „Přihlášení přes SSO“ a poté vložte kód."
+msgstr "Nejdřív spusťte „Přihlásit se přes SSO“ a pak vložte kód."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8956,17 +8956,17 @@ msgstr "Odeslat"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
-msgstr "Přihlašovací údaje k Nexus byly vymazány."
+msgstr "Přihlašovací údaje Nexusu byly vymazány."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler unregistered."
-msgstr "Obslužná rutina NXM nebyla zaregistrována."
+msgstr "Obsluha odkazů NXM byla odregistrována."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler registered."
-msgstr "Zpracovatel NXM byl zaregistrován."
+msgstr "Obsluha odkazů NXM byla zaregistrována."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8976,17 +8976,17 @@ msgstr "Registrace selhala — chybí xdg-mime?"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler error: {0}"
-msgstr "Chyba obslužné rutiny NXM: {0}"
+msgstr "Chyba obsluhy odkazů NXM: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus login failed: {0}"
-msgstr "Přihlášení do systému Nexus se nezdařilo: {0}"
+msgstr "Přihlášení k Nexusu se nezdařilo: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Logged in to Nexus Mods."
-msgstr "Přihlášeno na Nexus Mods."
+msgstr "Přihlášeno k Nexus Mods."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9011,12 +9011,12 @@ msgstr "{0} nelze přidat: není aktivní profil, do kterého by se uložil."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in staging."
-msgstr "V aranžmá nebyly nalezeny žádné vykonatelné předměty."
+msgstr "Ve složce modů (staging) nebyly nalezeny žádné spustitelné soubory."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No game folder configured."
-msgstr "Není nastavena složka hry."
+msgstr "Není nastavená složka hry."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"

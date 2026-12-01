@@ -8436,7 +8436,7 @@ msgstr "● Waarschuwingen"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open as tab"
-msgstr "Als tabblad openen"
+msgstr "Openen als tabblad"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8446,12 +8446,12 @@ msgstr "Logboek wissen"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open Log Folder"
-msgstr "Map met logbestanden openen"
+msgstr "Logboekmap openen"
 
 #: gui_qt/app_parts/app_log.py gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Changelog"
-msgstr "Wijzigingslogboek"
+msgstr "Wijzigingslog"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8481,7 +8481,7 @@ msgstr "Koppel eerst je Modhold-account (Modhold ▸ Account…)."
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod staging folder for this profile."
-msgstr "Er is geen mod-stagingmap voor dit profiel."
+msgstr "Dit profiel heeft geen stagingmap voor mods."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8526,7 +8526,7 @@ msgstr "Dit account kan {0} niet downloaden (Pass, aankoop of bèta-toegang)."
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading {0}…"
-msgstr "{0} wordt gedownload…"
+msgstr "{0} downloaden…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8586,7 +8586,7 @@ msgstr "Loadout installeren: {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Pack {0}"
-msgstr "Pakket{0}"
+msgstr "Inpakken als {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8596,12 +8596,12 @@ msgstr "{0} uitpakken"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods enabled"
-msgstr "Alle mods zijn ingeschakeld"
+msgstr "Alle mods ingeschakeld"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods disabled"
-msgstr "Alle mods zijn uitgeschakeld"
+msgstr "Alle mods uitgeschakeld"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8616,42 +8616,42 @@ msgstr "Alles uitschakelen"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Modlist refreshed"
-msgstr "Modlijst bijgewerkt"
+msgstr "Modlijst vernieuwd"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Updates"
-msgstr "Bijwerken"
+msgstr "Updates"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning conflicts"
-msgstr "Conflicten winnen"
+msgstr "Wint conflicten"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Losing conflicts"
-msgstr "Verloren conflicten"
+msgstr "Verliest conflicten"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning & losing"
-msgstr "Winnen & verliezen"
+msgstr "Wint en verliest"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Fully conflicted"
-msgstr "Volledig tegenstrijdig"
+msgstr "Volledig overschreven"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "FOMOD installs"
-msgstr "FOMOD installeert"
+msgstr "FOMOD-installaties"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "BAIN installs"
-msgstr "BAIN installeert"
+msgstr "BAIN-installaties"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8661,22 +8661,22 @@ msgstr "Ontbrekende vereisten"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has notes"
-msgstr "Heeft aantekeningen"
+msgstr "Met notities"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has plugins"
-msgstr "Heeft plugins"
+msgstr "Met plug-ins"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has BSA/BA2 archives"
-msgstr "Heeft BSA/BA2 archieven"
+msgstr "Met BSA/BA2-archieven"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "PGPatcher textures"
-msgstr "PGPatcher texturen"
+msgstr "PGPatcher-textures"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8686,17 +8686,17 @@ msgstr "Ingeschakeld / uitgeschakeld"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "By file type"
-msgstr "Per bestandstype"
+msgstr "Op bestandstype"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "By category"
-msgstr "Per categorie"
+msgstr "Op categorie"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Filter the modlist with search tags (combine them, and with text):"
-msgstr "Filter de modlist met zoektags (samenvoegen met tekst):"
+msgstr "Filter de modlijst met zoektags (te combineren met elkaar en met tekst):"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8706,7 +8706,7 @@ msgstr "Mods met BA2-archieven"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with PAK archives"
-msgstr "Mods met PAK archieven"
+msgstr "Mods met PAK-archieven"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8716,7 +8716,7 @@ msgstr "Mods met BSA-archieven"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} enabled of {1} mods"
-msgstr "{0} {1}-mods ingeschakeld"
+msgstr "Ingeschakelde mods: {0} van {1}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8731,7 +8731,7 @@ msgstr "Overlapcontrole mislukt — zie het logboek."
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0}: no record overlap with other plugins."
-msgstr "{0}: geen record overlap met andere plugins."
+msgstr "{0}: geen overlappende records met andere plug-ins."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8741,27 +8741,27 @@ msgstr "{0} overlapt {1} plugin(s) — gemarkeerd in de lijst"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsing {0} mod(s)…"
-msgstr "De volgende mod(s) van {0} aanbevelen…"
+msgstr "Mods aanbevelen (aantal: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstaining from {0} mod(s)…"
-msgstr "Geen gebruik maken van {0}-mod(s)…"
+msgstr "Afzien voor mods (aantal: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsed {0} mod(s)."
-msgstr "Goedgekeurd do{0}-mod(s)."
+msgstr "Aanbevolen mods: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstained from {0} mod(s)."
-msgstr "{0}-mod(s) hebben zich van stemming onthouden."
+msgstr "Afgezien voor mods: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were updated (already in that state or no Nexus id)."
-msgstr "Er zijn geen mods bijgewerkt (ze waren al in die staat of hadden geen Nexus-ID)."
+msgstr "Geen mods gewijzigd (al in die staat of zonder Nexus-ID)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8816,32 +8816,32 @@ msgstr "mod.io heeft geen mods bijgewerkt — zie het logboek voor de precieze r
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)…"
-msgstr "{0} mod(s) volgen.."
+msgstr "Mods volgen (aantal: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)."
-msgstr "{0} mod(s) volgen."
+msgstr "Gevolgde mods: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were tracked (no Nexus id)."
-msgstr "Er werden geen mods gevolgd (geen Nexus id)."
+msgstr "Geen mods gevolgd (geen Nexus-ID)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Moved {0}/{1} mod(s) to '{2}'."
-msgstr "De mod(s) {0} / {1} zijn verplaatst naar '{2}'."
+msgstr "Mods verplaatst naar '{2}': {0} van {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Copied {0}/{1} mod(s) to '{2}'."
-msgstr "De mod(s) {0} / {1} zijn gekopieerd naar '{2}'."
+msgstr "Mods gekopieerd naar '{2}': {0} van {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading…"
-msgstr "Bezig met downloaden…"
+msgstr "Downloaden…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8856,17 +8856,17 @@ msgstr "Nexus-download"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus first."
-msgstr "Log eerst in op Nexus."
+msgstr "Log eerst in bij Nexus."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "That requirement has no Nexus mod page."
-msgstr "Voor die vereiste is er geen Nexus-modpagina."
+msgstr "Deze vereiste heeft geen modpagina op Nexus."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No downloadable files for that mod."
-msgstr "Er zijn geen bestanden beschikbaar om te downloaden voor die mod."
+msgstr "Deze mod heeft geen downloadbare bestanden."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8901,12 +8901,12 @@ msgstr "♥ Aanbevelen"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Received a malformed NXM link."
-msgstr "Er is een ongeldige NXM-link ontvangen."
+msgstr "Ongeldige NXM-link ontvangen."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Downloading mod from Nexus…"
-msgstr "De mod wordt gedownload van Nexus…"
+msgstr "Mod downloaden van Nexus…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8921,7 +8921,7 @@ msgstr "Gedownload — geen spel gekozen; zie het tabblad downloads."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "No configured game for Nexus domain '{0}'."
-msgstr "Er is geen spel geconfigureerd voor het Nexus-domein '{0}'."
+msgstr "Geen ingestelde game voor Nexus-domein '{0}'."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8936,12 +8936,12 @@ msgstr "Inloggen bij Nexus is in deze build niet beschikbaar."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Opening browser to log in to Nexus Mods…"
-msgstr "De browser wordt geopend om in te loggen bij Nexus Mods…"
+msgstr "Browser openen om in te loggen bij Nexus Mods…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Start 'Login via SSO' first, then paste the code."
-msgstr "Start eerst 'Inloggen via SSO' en plak vervolgens de code."
+msgstr "Start eerst 'Inloggen via SSO' en plak dan de code."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8961,7 +8961,7 @@ msgstr "Nexus-inloggegevens gewist."
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler unregistered."
-msgstr "NXM-handler niet geregistreerd."
+msgstr "NXM-handler afgemeld."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8976,17 +8976,17 @@ msgstr "Registreren mislukt — xdg-mime niet gevonden?"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler error: {0}"
-msgstr "NXM-handlerfout: {0}"
+msgstr "Fout in NXM-handler: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus login failed: {0}"
-msgstr "Nexus-aanmelding mislukt: {0}"
+msgstr "Inloggen bij Nexus mislukt: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Logged in to Nexus Mods."
-msgstr "Ingelogd op Nexus Mods."
+msgstr "Ingelogd bij Nexus Mods."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9001,7 +9001,7 @@ msgstr "▶  Uitvoeren"
 #: gui_qt/app_parts/app_play.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "No game selected."
-msgstr "Er is geen spel geselecteerd."
+msgstr "Geen game geselecteerd."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9011,7 +9011,7 @@ msgstr "Kan {0} niet toevoegen: geen actief profiel om het in op te slaan."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in staging."
-msgstr "Geen uitvoerbare bestanden gevonden."
+msgstr "Geen uitvoerbare bestanden gevonden in de stagingmap."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"

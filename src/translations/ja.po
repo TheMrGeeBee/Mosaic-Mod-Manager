@@ -8436,7 +8436,7 @@ msgstr "● 警告"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open as tab"
-msgstr "タブとして開く"
+msgstr "タブで開く"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
@@ -8446,7 +8446,7 @@ msgstr "ログを消去"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open Log Folder"
-msgstr "ログフォルダを開く"
+msgstr "ログフォルダーを開く"
 
 #: gui_qt/app_parts/app_log.py gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -8481,7 +8481,7 @@ msgstr "先に Modhold アカウントを接続してください（Modhold ▸ 
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod staging folder for this profile."
-msgstr "このプロファイルには、modステージングフォルダがありません。"
+msgstr "このプロフィールには MOD のステージングフォルダーがありません。"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8526,7 +8526,7 @@ msgstr "このアカウントでは {0} をダウンロードできません（P
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading {0}…"
-msgstr "{0}のダウンロード中…"
+msgstr "{0} をダウンロード中…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8586,7 +8586,7 @@ msgstr "ロードアウトをインストール中: {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Pack {0}"
-msgstr "{0} パック"
+msgstr "{0} にパック"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8596,12 +8596,12 @@ msgstr "{0} を展開"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods enabled"
-msgstr "すべてのMODを有効化"
+msgstr "すべての MOD を有効にしました"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "All mods disabled"
-msgstr "すべてのMODが無効化されています"
+msgstr "すべての MOD を無効にしました"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8611,47 +8611,47 @@ msgstr "すべて折りたたむ"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Disable all"
-msgstr "すべて無効にする"
+msgstr "すべて無効化"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Modlist refreshed"
-msgstr "Modlistが更新されました"
+msgstr "MOD リストを再読み込みしました"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Updates"
-msgstr "アップデート"
+msgstr "更新あり"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning conflicts"
-msgstr "対立を乗り越える"
+msgstr "競合で優先"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Losing conflicts"
-msgstr "紛争での敗北"
+msgstr "競合で負けている"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning & losing"
-msgstr "勝つ&負け"
+msgstr "競合で優先かつ負けている"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Fully conflicted"
-msgstr "完全競合"
+msgstr "完全に上書きされている"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "FOMOD installs"
-msgstr "FOMOD インストール"
+msgstr "FOMOD でインストール"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "BAIN installs"
-msgstr "BAINインストール"
+msgstr "BAIN でインストール"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8661,27 +8661,27 @@ msgstr "要件の欠落"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has notes"
-msgstr "メモを"
+msgstr "メモあり"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has plugins"
-msgstr "プラグインを持っている"
+msgstr "プラグインあり"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has BSA/BA2 archives"
-msgstr "BSA/BA2 アーカイブ"
+msgstr "BSA/BA2 アーカイブあり"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "PGPatcher textures"
-msgstr "PGPatcherのテクスチャー"
+msgstr "PGPatcher テクスチャ"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Enabled / disabled"
-msgstr "有効/無効"
+msgstr "有効 / 無効"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8691,32 +8691,32 @@ msgstr "ファイルの種類別"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "By category"
-msgstr "カテゴリー別"
+msgstr "カテゴリ別"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Filter the modlist with search tags (combine them, and with text):"
-msgstr "検索タグでモダリストをフィルタリング(それらを結合し、テキストで):"
+msgstr "検索タグで MOD リストを絞り込みます（タグ同士やテキストと組み合わせ可能）:"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BA2 archives"
-msgstr "BA2アーカイブを含むMOD"
+msgstr "BA2 アーカイブを含む MOD"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with PAK archives"
-msgstr "PAK アーカイブによる変更"
+msgstr "PAK アーカイブを含む MOD"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Mods with BSA archives"
-msgstr "BSAアーカイブを含むMOD"
+msgstr "BSA アーカイブを含む MOD"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} enabled of {1} mods"
-msgstr "{0} {1}のMODを有効化"
+msgstr "有効な MOD: {0} / {1}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8731,7 +8731,7 @@ msgstr "重複チェックに失敗しました。ログを確認してくださ
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0}: no record overlap with other plugins."
-msgstr "{0}: 他のプラグインとレコードの重複無し."
+msgstr "{0}: 他のプラグインと重なるレコードはありません。"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8741,27 +8741,27 @@ msgstr "{0} は {1} 個のプラグインと重複しています（リストで
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsing {0} mod(s)…"
-msgstr "{0}のMODを推奨します…"
+msgstr "MOD を推奨中（{0} 件）…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstaining from {0} mod(s)…"
-msgstr "{0}のMODの使用を控える…"
+msgstr "MOD の推奨を控え中（{0} 件）…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsed {0} mod(s)."
-msgstr "{0}のMODを推奨しました。"
+msgstr "推奨した MOD: {0} 件。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstained from {0} mod(s)."
-msgstr "{0}のMODについて、投票を棄権しました。"
+msgstr "推奨を控えた MOD: {0} 件。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were updated (already in that state or no Nexus id)."
-msgstr "更新されたMODはありませんでした（すでにその状態だったか、Nexus IDがないため）。"
+msgstr "変更された MOD はありません（すでにその状態か、Nexus ID がありません）。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8816,27 +8816,27 @@ msgstr "mod.io はどの MOD も更新しませんでした。正確な理由は
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)…"
-msgstr "{0} mod(s) の追跡"
+msgstr "MOD をトラッキング中（{0} 件）…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)."
-msgstr "{0} モジュールの追跡."
+msgstr "トラッキング中の MOD: {0} 件。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were tracked (no Nexus id)."
-msgstr "Mod が追跡されていない (Nexus id なし)."
+msgstr "トラッキングした MOD はありません（Nexus ID がありません）。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Moved {0}/{1} mod(s) to '{2}'."
-msgstr "{0} / {1} のMODを「{2}」に移動しました。"
+msgstr "「{2}」 に移動した MOD: {0} / {1}。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Copied {0}/{1} mod(s) to '{2}'."
-msgstr "{0} / {1} の MOD を「{2}」にコピーしました。"
+msgstr "「{2}」 にコピーした MOD: {0} / {1}。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8856,17 +8856,17 @@ msgstr "Nexus ダウンロード"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus first."
-msgstr "まずNexusにログインしてください。"
+msgstr "先に Nexus にログインしてください。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "That requirement has no Nexus mod page."
-msgstr "その要件には、Nexusのモッドページがありません。"
+msgstr "この前提 MOD には Nexus のページがありません。"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No downloadable files for that mod."
-msgstr "そのMODにはダウンロード可能なファイルがありません。"
+msgstr "この MOD にはダウンロードできるファイルがありません。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8901,12 +8901,12 @@ msgstr "♥ 推奨する"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Received a malformed NXM link."
-msgstr "形式が不正なNXMリンクを受信しました。"
+msgstr "不正な形式の NXM リンクを受信しました。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Downloading mod from Nexus…"
-msgstr "NexusからMODをダウンロード中…"
+msgstr "Nexus から MOD をダウンロード中…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8921,12 +8921,12 @@ msgstr "ダウンロードしました。ゲームが選択されていません
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "No configured game for Nexus domain '{0}'."
-msgstr "Nexusドメイン「{0}」には、設定済みのゲームがありません。"
+msgstr "Nexus ドメイン「{0}」に対応する設定済みのゲームがありません。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Collections aren't supported for '{0}'."
-msgstr "「{0}」ではコレクションはサポートされていません。"
+msgstr "「{0}」ではコレクションに対応していません。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8936,37 +8936,37 @@ msgstr "このビルドでは Nexus ログインを利用できません。"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Opening browser to log in to Nexus Mods…"
-msgstr "Nexus Mods にログインするためにブラウザを開いています…"
+msgstr "Nexus Mods にログインするためにブラウザーを開いています…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Start 'Login via SSO' first, then paste the code."
-msgstr "まず「SSO経由でログイン」を開始してから、コードを貼り付けてください。"
+msgstr "先に「SSO でログイン」を開始してから、コードを貼り付けてください。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "The login session has ended — start 'Login via SSO' again."
-msgstr "ログインセッションが終了しました。「SSO でログイン」をもう一度開始してください。"
+msgstr "ログインセッションが終了しました。もう一度「SSO でログイン」を開始してください。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Submit"
-msgstr "送信する"
+msgstr "送信"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
-msgstr "Nexusの認証情報がクリアされました。"
+msgstr "Nexus の認証情報を消去しました。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler unregistered."
-msgstr "NXMハンドラが登録解除されました。"
+msgstr "NXM ハンドラーの登録を解除しました。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler registered."
-msgstr "NXMハンドラが登録されました。"
+msgstr "NXM ハンドラーを登録しました。"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8976,12 +8976,12 @@ msgstr "登録に失敗しました。xdg-mime が見つからない可能性が
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler error: {0}"
-msgstr "NXM ハンドラーエラー：{0}"
+msgstr "NXM ハンドラーのエラー: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus login failed: {0}"
-msgstr "Nexusへのログインに失敗しました：{0}"
+msgstr "Nexus へのログインに失敗しました: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -9011,12 +9011,12 @@ msgstr "{0} を追加できませんでした。保存先のアクティブな�
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in staging."
-msgstr "ステージングでは実行できません."
+msgstr "ステージングフォルダーに実行ファイルが見つかりません。"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No game folder configured."
-msgstr "ゲームフォルダの設定はありません."
+msgstr "ゲームフォルダーが設定されていません。"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"

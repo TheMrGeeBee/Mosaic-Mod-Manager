@@ -8441,12 +8441,12 @@ msgstr "Abrir como separador"
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Clear Log"
-msgstr "Limpar registo"
+msgstr "Limpar o log"
 
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Open Log Folder"
-msgstr "Abrir a pasta de registos"
+msgstr "Abrir a pasta de logs"
 
 #: gui_qt/app_parts/app_log.py gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -8481,7 +8481,7 @@ msgstr "Ligue primeiro a sua conta Modhold (Modhold ▸ Conta…)."
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mod staging folder for this profile."
-msgstr "Não existe nenhuma pasta de preparação de mods para este perfil."
+msgstr "Este perfil não tem pasta de staging de mods."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8526,7 +8526,7 @@ msgstr "Esta conta não pode transferir {0} (Pass, compra ou acesso beta)."
 #: gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading {0}…"
-msgstr "A descarregar {0}…"
+msgstr "A transferir {0}…"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -8586,7 +8586,7 @@ msgstr "A instalar o loadout: {0}"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Pack {0}"
-msgstr "Pacote «{0}»"
+msgstr "Empacotar em {0}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8606,7 +8606,7 @@ msgstr "Todos os mods desativados"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Collapse all"
-msgstr "Ocultar tudo"
+msgstr "Recolher tudo"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8626,32 +8626,32 @@ msgstr "Atualizações"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning conflicts"
-msgstr "Superar conflitos"
+msgstr "Ganha conflitos"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Losing conflicts"
-msgstr "Conflitos perdidos"
+msgstr "Perde conflitos"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Winning & losing"
-msgstr "Ganhar e perder"
+msgstr "Ganha e perde"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Fully conflicted"
-msgstr "Totalmente em conflito"
+msgstr "Totalmente substituídos"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "FOMOD installs"
-msgstr "FOMOD instala"
+msgstr "Instalações FOMOD"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "BAIN installs"
-msgstr "BAIN instala"
+msgstr "Instalações BAIN"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8661,27 +8661,27 @@ msgstr "Requisitos em falta"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has notes"
-msgstr "Tem notas"
+msgstr "Com notas"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has plugins"
-msgstr "Tem plug-ins"
+msgstr "Com plugins"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Has BSA/BA2 archives"
-msgstr "Tem arquivos BSA/BA2"
+msgstr "Com arquivos BSA/BA2"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "PGPatcher textures"
-msgstr "Texturas PGPatcher"
+msgstr "Texturas do PGPatcher"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Enabled / disabled"
-msgstr "Activa/ desactivada"
+msgstr "Ativados / desativados"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8696,7 +8696,7 @@ msgstr "Por categoria"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "Filter the modlist with search tags (combine them, and with text):"
-msgstr "Filtre o modlist com tags de pesquisa (combine-os e com texto):"
+msgstr "Filtre a lista de mods com etiquetas de pesquisa (combináveis entre si e com texto):"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8716,7 +8716,7 @@ msgstr "Mods com arquivos BSA"
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0} enabled of {1} mods"
-msgstr "{0} mods do «{1}» ativados"
+msgstr "Mods ativados: {0} de {1}"
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8731,7 +8731,7 @@ msgstr "A verificação de sobreposições falhou — consulte o registo."
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
 msgid "{0}: no record overlap with other plugins."
-msgstr "{0}: nenhum registro se sobrepõe a outros plugins."
+msgstr "{0}: nenhum registo em comum com outros plugins."
 
 #: gui_qt/app_parts/app_modlist.py
 msgctxt "MainWindow"
@@ -8741,27 +8741,27 @@ msgstr "{0} sobrepõe-se a {1} plugin(s) — realçados na lista"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsing {0} mod(s)…"
-msgstr "Recomendo o(s) mod(s) d{0}…"
+msgstr "A apoiar mods (total: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstaining from {0} mod(s)…"
-msgstr "Abstenho-me de utilizar o(s) mod(s) «{0}»…"
+msgstr "A abster-se em mods (total: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Endorsed {0} mod(s)."
-msgstr "Apoiou uma ou mais modificaçõ{0}."
+msgstr "Mods apoiados: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Abstained from {0} mod(s)."
-msgstr "Abstenção em {0} mod(s)."
+msgstr "Abstenção em mods: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were updated (already in that state or no Nexus id)."
-msgstr "Não foram atualizados quaisquer mods (já se encontravam nesse estado ou não tinham um ID do Nexus)."
+msgstr "Nenhum mod foi alterado (já nesse estado ou sem ID do Nexus)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8816,32 +8816,32 @@ msgstr "O mod.io não atualizou nenhum mod — consulte o registo para o motivo 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)…"
-msgstr "Rastreando mod( s) {0}.."
+msgstr "A acompanhar mods (total: {0})…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Tracking {0} mod(s)."
-msgstr "Rastreando o mod( s) {0}."
+msgstr "Mods acompanhados: {0}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No mods were tracked (no Nexus id)."
-msgstr "Nenhum mods foi rastreado (sem Nexus id)."
+msgstr "Nenhum mod acompanhado (sem ID do Nexus)."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Moved {0}/{1} mod(s) to '{2}'."
-msgstr "Mudei os mods «{0}» e «{1}» para «{2}»."
+msgstr "Mods movidos para «{2}»: {0} de {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Copied {0}/{1} mod(s) to '{2}'."
-msgstr "Copiei os mods «{0}» e «{1}» para «{2}»."
+msgstr "Mods copiados para «{2}»: {0} de {1}."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Downloading…"
-msgstr "A descarregar…"
+msgstr "A transferir…"
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
@@ -8856,17 +8856,17 @@ msgstr "Transferência do Nexus"
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "Log in to Nexus first."
-msgstr "Inicie sessão no Nexus primeiro."
+msgstr "Inicie sessão primeiro no Nexus."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "That requirement has no Nexus mod page."
-msgstr "Esse requisito não tem uma página no Nexus."
+msgstr "Esse requisito não tem página de mod no Nexus."
 
 #: gui_qt/app_parts/app_modlist_actions.py
 msgctxt "MainWindow"
 msgid "No downloadable files for that mod."
-msgstr "Não há ficheiros para descarregar para esse mod."
+msgstr "Esse mod não tem ficheiros para transferir."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8901,12 +8901,12 @@ msgstr "♥ Apoiar"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Received a malformed NXM link."
-msgstr "Foi recebida uma ligação NXM com formato incorreto."
+msgstr "Foi recebida uma ligação NXM inválida."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Downloading mod from Nexus…"
-msgstr "A descarregar o mod do Nexus…"
+msgstr "A transferir o mod do Nexus…"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8921,12 +8921,12 @@ msgstr "Transferido — nenhum jogo selecionado; veja o separador Transferência
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "No configured game for Nexus domain '{0}'."
-msgstr "Não existe nenhum jogo configurado para o domínio Nexus «{0}»."
+msgstr "Nenhum jogo configurado para o domínio Nexus «{0}»."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Collections aren't supported for '{0}'."
-msgstr "As coleções não são suportadas no «{0}»."
+msgstr "As coleções não são suportadas para «{0}»."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8941,12 +8941,12 @@ msgstr "A abrir o navegador para iniciar sessão no Nexus Mods…"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Start 'Login via SSO' first, then paste the code."
-msgstr "Comece por selecionar «Iniciar sessão através do SSO» e, em seguida, cole o código."
+msgstr "Inicie primeiro «Iniciar sessão via SSO» e depois cole o código."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "The login session has ended — start 'Login via SSO' again."
-msgstr "A sessão de início terminou — inicie «Iniciar sessão via SSO» novamente."
+msgstr "A sessão de início de sessão terminou — inicie novamente «Iniciar sessão via SSO»."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8956,17 +8956,17 @@ msgstr "Enviar"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
-msgstr "As credenciais do Nexus foram apagadas."
+msgstr "Credenciais do Nexus apagadas."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler unregistered."
-msgstr "O manipulador NXM não está registado."
+msgstr "Gestor de NXM desregistado."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler registered."
-msgstr "O manipulador NXM foi registado."
+msgstr "Gestor de NXM registado."
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -8976,17 +8976,17 @@ msgstr "Falha ao registar — xdg-mime não encontrado?"
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "NXM handler error: {0}"
-msgstr "Erro do manipulador NXM: {0}"
+msgstr "Erro do gestor de NXM: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Nexus login failed: {0}"
-msgstr "Falha no início de sessão no Nexus: {0}"
+msgstr "O início de sessão no Nexus falhou: {0}"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Logged in to Nexus Mods."
-msgstr "Iniciou sessão no Nexus Mods."
+msgstr "Sessão iniciada no Nexus Mods."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9001,7 +9001,7 @@ msgstr "▶  Executar"
 #: gui_qt/app_parts/app_play.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "No game selected."
-msgstr "Não foi selecionado nenhum jogo."
+msgstr "Nenhum jogo selecionado."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9011,12 +9011,12 @@ msgstr "Não foi possível adicionar {0}: nenhum perfil ativo onde o guardar."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in staging."
-msgstr "Nenhum executável encontrado na fase."
+msgstr "Não foram encontrados executáveis na pasta de staging."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No game folder configured."
-msgstr "Nenhuma pasta de jogo configurada."
+msgstr "Nenhuma pasta do jogo configurada."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
