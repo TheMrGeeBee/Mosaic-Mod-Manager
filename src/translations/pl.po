@@ -2293,7 +2293,7 @@ msgstr "Zainstalowane mody: {0} z {1}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Installing {0}…"
-msgstr "Instalowanie programu „{0}”…"
+msgstr "Instalowanie {0}…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -4233,7 +4233,7 @@ msgstr "Ścieżka"
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
 msgid "Winning Mod"
-msgstr "Mod „Winning”"
+msgstr "Wygrywający mod"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
@@ -6969,7 +6969,7 @@ msgstr "  (wygrywa)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Przewiń, aby zoom · przeciągnij do Pan · podwójne kliknięcie, aby dopasować"
+msgstr "Przewiń, by powiększyć · przeciągnij, by przesunąć · kliknij dwukrotnie, by dopasować"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Pomiń"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Wybierz plik.."
+msgstr "Wybierz plik…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10591,7 +10591,7 @@ msgstr "Wyłącz"
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
 msgid "(no mod selected)"
-msgstr "(nie wybrano modułu)"
+msgstr "(nie wybrano modu)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Pliki przeniesione do Overwrite (najnowsze przywrócone pliki na początku)"
+msgstr "Pliki przeniesione do folderu Overwrite (najnowsze przywrócenie na początku)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Pokaż / Ukryj kolumny"
+msgstr "Pokaż / ukryj kolumny"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Dodaj plik wykonywalny z folderu staging"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Sprawdź wykonywalne pliki, aby dodać do menu Uruchom. Narzędzia z kreatorem otwierają swój kreator podczas uruchomienia."
+msgstr "Zaznacz pliki wykonywalne, które mają trafić do menu „Uruchom”. Narzędzia z kreatorem po uruchomieniu otwierają swój kreator."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Źródło"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(brak ekstraktu)"
+msgstr "(bez rozszerzenia)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -19048,7 +19048,7 @@ msgstr "Dostępna jest nowsza łatka: pobrany instalator ma wersję {0}."
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Game path is not configured."
-msgstr "Ścieżka do gry nie została skonfigurowana."
+msgstr "Nie skonfigurowano ścieżki gry."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -20475,4 +20475,4 @@ msgstr "Pliki przeniesione do folderu głównego (najnowsze przywrócone jako pi
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Pliki przeniesione do folderu „Overwrite” (najnowsze przywrócone pliki na początku)"
+msgstr "Pliki przeniesione do folderu Overwrite (najnowsze przywrócenie na początku)"

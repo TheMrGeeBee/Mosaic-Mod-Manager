@@ -2398,7 +2398,7 @@ msgstr "Abbrechen"
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -4233,7 +4233,7 @@ msgstr "Pfad"
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
 msgid "Winning Mod"
-msgstr "„Winning Mod“"
+msgstr "Gewinnender Mod"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
@@ -4258,7 +4258,7 @@ msgstr "Abbrechen"
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -6969,7 +6969,7 @@ msgstr "  (gewinnt)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Scrollen zum Zoom · Ziehen zum Schwenken · Doppelklicken zum Passen"
+msgstr "Scrollen zum Zoomen · Ziehen zum Verschieben · Doppelklick zum Einpassen"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Überspringen"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Datei auswählen.."
+msgstr "Datei auswählen…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Dateien, die in den Ordner „Überschreiben“ verschoben wurden (neueste Wiederherstellung zuerst)"
+msgstr "In den Ordner Overwrite verschobene Dateien (neueste Wiederherstellung zuerst)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Show/ Decksäulen"
+msgstr "Spalten ein-/ausblenden"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Ausführbare Datei aus dem Staging-Ordner hinzufügen"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Überprüfen Sie die ausführbaren Dateien, um sie zum Run-Menü hinzuzufügen. Werkzeuge mit einem Assistenten öffnen ihren Assistenten beim Laufen."
+msgstr "Hake die ausführbaren Dateien an, die ins Menü „Ausführen“ sollen. Tools mit Assistent öffnen beim Ausführen ihren Assistenten."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Quelle"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(kein ext)"
+msgstr "(ohne Endung)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -19048,7 +19048,7 @@ msgstr "Ein neuerer Patch ist verfügbar: Der heruntergeladene Installer hat Ver
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Game path is not configured."
-msgstr "Der Spielpfad ist nicht konfiguriert."
+msgstr "Der Spielpfad ist nicht eingerichtet."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -20475,4 +20475,4 @@ msgstr "In den Stammordner verschobene Dateien (neueste Wiederherstellung zuerst
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Dateien, die in den Ordner „Überschreiben“ verschoben wurden (neueste Wiederherstellung zuerst)"
+msgstr "In den Ordner Overwrite verschobene Dateien (neueste Wiederherstellung zuerst)"

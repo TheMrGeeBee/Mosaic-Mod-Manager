@@ -2293,7 +2293,7 @@ msgstr "Mods installés : {0} sur {1}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Installing {0}…"
-msgstr "Installation d'{0}…"
+msgstr "Installation de {0}…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2398,7 +2398,7 @@ msgstr "Annuler"
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -4258,7 +4258,7 @@ msgstr "Annuler"
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -6969,7 +6969,7 @@ msgstr "  (l'emporte)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Faites défiler pour zoomer · glisser vers le panneau · double-cliquez pour s'adapter"
+msgstr "Molette pour zoomer · glisser pour déplacer · double-clic pour ajuster"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Passer"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Choisir un fichier.."
+msgstr "Choisir un fichier…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Fichiers déplacés vers le dossier « Overwrite » (restaurations les plus récentes en premier)"
+msgstr "Fichiers déplacés dans le dossier Overwrite (restauration la plus récente en premier)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Afficher / Masquer les colonnes"
+msgstr "Afficher / masquer les colonnes"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Ajouter un exécutable du dossier de staging"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Vérifiez les exécutables à ajouter au menu Exécuter. Les outils avec un assistant ouvrent leur assistant lorsqu'il est lancé."
+msgstr "Cochez les exécutables à ajouter au menu « Lancer ». Les outils dotés d'un assistant ouvrent leur assistant au lancement."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Source"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(sans poste)"
+msgstr "(sans extension)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -19048,7 +19048,7 @@ msgstr "Un patch plus récent est disponible : l'installateur téléchargé est 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Game path is not configured."
-msgstr "Le chemin d'accès au jeu n'est pas configuré."
+msgstr "Le chemin du jeu n'est pas configuré."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -20475,4 +20475,4 @@ msgstr "Fichiers déplacés vers le dossier racine (les plus récents en premier
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Fichiers déplacés vers le dossier « Overwrite » (restaurations les plus récentes en premier)"
+msgstr "Fichiers déplacés dans le dossier Overwrite (restauration la plus récente en premier)"

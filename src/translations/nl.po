@@ -2293,7 +2293,7 @@ msgstr "Geïnstalleerde mods: {0} van {1}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Installing {0}…"
-msgstr "{0} wordt geïnstalleerd…"
+msgstr "{0} installeren…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2398,7 +2398,7 @@ msgstr "Annuleren"
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
 msgid "OK"
-msgstr "Oké"
+msgstr "OK"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -4233,7 +4233,7 @@ msgstr "Pad"
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
 msgid "Winning Mod"
-msgstr "Winnende Mod"
+msgstr "Winnende mod"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
@@ -4258,7 +4258,7 @@ msgstr "Annuleren"
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
 msgid "OK"
-msgstr "Oké"
+msgstr "OK"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -4418,7 +4418,7 @@ msgstr "Naam"
 #: gui_qt/downloads/downloads_model.py
 msgctxt "DownloadsModel"
 msgid "Size"
-msgstr "Afmetingen"
+msgstr "Grootte"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -6969,7 +6969,7 @@ msgstr "  (wint)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Scroll naar zoom · slepen naar pan · dubbelklik om te passen"
+msgstr "Scroll om te zoomen · sleep om te verschuiven · dubbelklik om passend te maken"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Overslaan"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Bestand kiezen.."
+msgstr "Bestand kiezen…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Bestanden die naar de map „Overwrite“ zijn verplaatst (nieuwste herstelbewerking eerst)"
+msgstr "Bestanden verplaatst naar de map Overwrite (nieuwste herstel eerst)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Tonen / Kolommen verbergen"
+msgstr "Kolommen tonen / verbergen"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Uitvoerbaar bestand uit de stagingmap toevoegen"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Controleer de uitvoerbare bestanden om toe te voegen aan het menu Uitvoeren. Tools met een wizard openen hun wizard wanneer uitgevoerd."
+msgstr "Vink de uitvoerbare bestanden aan die aan het menu 'Uitvoeren' moeten worden toegevoegd. Tools met een wizard openen bij uitvoeren hun wizard."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Bron"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(geen ext)"
+msgstr "(geen extensie)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -19048,7 +19048,7 @@ msgstr "Er is een nieuwere patch: de gedownloade installer is versie {0}."
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Game path is not configured."
-msgstr "Het spoor is niet geconfigureerd."
+msgstr "Het gamepad is niet ingesteld."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -20475,4 +20475,4 @@ msgstr "Bestanden die naar de hoofdmap zijn verplaatst (de meest recente herstel
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Bestanden die naar de map „Overwrite“ zijn verplaatst (nieuwste herstelbewerking eerst)"
+msgstr "Bestanden verplaatst naar de map Overwrite (nieuwste herstel eerst)"

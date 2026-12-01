@@ -2293,7 +2293,7 @@ msgstr "Nainstalováno modů: {0} z {1}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Installing {0}…"
-msgstr "Probíhá instalace {0}…"
+msgstr "Instalace {0}…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2398,7 +2398,7 @@ msgstr "Zrušit"
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
 msgid "OK"
-msgstr "Dobře"
+msgstr "OK"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -4258,7 +4258,7 @@ msgstr "Zrušit"
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
 msgid "OK"
-msgstr "Dobře"
+msgstr "OK"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -6969,7 +6969,7 @@ msgstr "  (vyhrává)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Posuňte na zoom · přetáhněte na pan · double- click pro uložení"
+msgstr "Kolečkem přiblížíte · tažením posunete · dvojklikem přizpůsobíte"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Přeskočit"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Vyberte soubor.."
+msgstr "Vybrat soubor…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10591,7 +10591,7 @@ msgstr "Vypnout"
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
 msgid "(no mod selected)"
-msgstr "(není vybrán žádný moderátor)"
+msgstr "(není vybrán žádný mod)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Soubory přesunuté do složky „Overwrite“ (nejnovější obnovené soubory jako první)"
+msgstr "Soubory přesunuté do složky Overwrite (nejnovější obnovení první)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Zobrazit / Skrýt sloupce"
+msgstr "Zobrazit / skrýt sloupce"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16633,7 +16633,7 @@ msgstr "Přidat spustitelný soubor ze složky modů (staging)"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Zkontrolujte, zda lze provést přidat do nabídky Run. Nástroje s čarodějem otevřou svého čaroděje při běhu."
+msgstr "Zaškrtněte spustitelné soubory, které se mají přidat do nabídky „Spustit“. Nástroje s průvodcem po spuštění otevřou svého průvodce."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17305,7 +17305,7 @@ msgstr "Zdroj"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(bez výrazu)"
+msgstr "(bez přípony)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -19047,7 +19047,7 @@ msgstr "Je k dispozici novější patch: stažený instalátor má verzi {0}."
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Game path is not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -20474,4 +20474,4 @@ msgstr "Soubory přesunuté do kořenové složky (nejnovější obnoveny jako p
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Soubory přesunuté do složky „Overwrite“ (nejnovější obnovené soubory jako první)"
+msgstr "Soubory přesunuté do složky Overwrite (nejnovější obnovení první)"

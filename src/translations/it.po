@@ -4418,7 +4418,7 @@ msgstr "Nome"
 #: gui_qt/downloads/downloads_model.py
 msgctxt "DownloadsModel"
 msgid "Size"
-msgstr "Dimensioni"
+msgstr "Dimensione"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -6969,7 +6969,7 @@ msgstr "  (vince)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Scorrere per ingrandire · trascinare a pan · doppio clic per adattarsi"
+msgstr "Scorri per ingrandire · trascina per spostare · doppio clic per adattare"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Salta"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Scegli il file.."
+msgstr "Scegli file…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10591,7 +10591,7 @@ msgstr "Disattiva"
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
 msgid "(no mod selected)"
-msgstr "(nessuna modifica selezionata)"
+msgstr "(nessuna mod selezionata)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "File trasferiti nella cartella \"Overwrite\" (il ripristino più recente per primo)"
+msgstr "File spostati nella cartella Overwrite (ripristino più recente per primo)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Mostrare Nascondi le colonne"
+msgstr "Mostra / nascondi colonne"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Aggiungi un eseguibile dalla cartella di staging"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Controllare gli eseguibili da aggiungere al menu Run. Strumenti con un wizard aprire il loro wizard quando viene eseguito."
+msgstr "Spunta gli eseguibili da aggiungere al menu \"Esegui\". Gli strumenti con procedura guidata la aprono all'avvio."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Fonte"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(non ext)"
+msgstr "(senza estensione)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -20475,4 +20475,4 @@ msgstr "File trasferiti nella cartella principale (i più recenti per primi)"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "File trasferiti nella cartella \"Overwrite\" (il ripristino più recente per primo)"
+msgstr "File spostati nella cartella Overwrite (ripristino più recente per primo)"

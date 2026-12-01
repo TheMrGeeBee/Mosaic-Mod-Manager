@@ -2293,7 +2293,7 @@ msgstr "インストール済みの MOD: {0} / {1}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Installing {0}…"
-msgstr "{0}のインストール中…"
+msgstr "{0} をインストール中…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -4233,7 +4233,7 @@ msgstr "パス"
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
 msgid "Winning Mod"
-msgstr "優勝MOD"
+msgstr "優先される MOD"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
@@ -4413,7 +4413,7 @@ msgstr "インストール"
 #: gui_qt/downloads/downloads_model.py
 msgctxt "DownloadsModel"
 msgid "Name"
-msgstr "お名前 (必須)"
+msgstr "名前"
 
 #: gui_qt/downloads/downloads_model.py
 msgctxt "DownloadsModel"
@@ -6969,7 +6969,7 @@ msgstr "  （優先）"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "ズームにスクロール・パンにドラッグ・ダブルクリックしてフィット"
+msgstr "スクロールでズーム · ドラッグで移動 · ダブルクリックで全体表示"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "スキップ"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "ファイルを選択してください.."
+msgstr "ファイルを選択…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10591,7 +10591,7 @@ msgstr "無効化"
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
 msgid "(no mod selected)"
-msgstr "(選択されたモッドはありません)"
+msgstr "（MOD が選択されていません）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "「上書き」に振り分けられたファイル（最新の復元データが先頭）"
+msgstr "Overwrite フォルダーに移されたファイル（新しい復元が先頭）"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "ショー / 列を隠す"
+msgstr "列の表示 / 非表示"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "ステージングフォルダーから実行ファイルを追加"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "実行可能値をチェックして実行メニューに追加します。 ウィザードが実行時にウィザードを開くツール."
+msgstr "「実行」メニューに追加する実行ファイルにチェックを入れます。ウィザードのあるツールは、実行するとウィザードが開きます。"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17296,7 +17296,7 @@ msgstr "保存"
 #: gui_qt/text_files/text_files_model.py
 msgctxt "TextFilesModel"
 msgid "Name"
-msgstr "お名前 (必須)"
+msgstr "名前"
 
 #: gui_qt/text_files/text_files_model.py
 msgctxt "TextFilesModel"
@@ -17306,7 +17306,7 @@ msgstr "ソース"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(税抜き)"
+msgstr "（拡張子なし）"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -19048,7 +19048,7 @@ msgstr "新しいパッチがあります。ダウンロード済みのインス
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Game path is not configured."
-msgstr "ゲームパスが設定されていません。"
+msgstr "ゲームのパスが設定されていません。"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -20475,4 +20475,4 @@ msgstr "ルートフォルダにコピーされたファイル（最新の復元
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "「上書き」に振り分けられたファイル（最新の復元データが先頭）"
+msgstr "Overwrite フォルダーに移されたファイル（新しい復元が先頭）"

@@ -2293,7 +2293,7 @@ msgstr "Mods instalados: {0} de {1}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Installing {0}…"
-msgstr "A instalar o {0}…"
+msgstr "A instalar {0}…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2398,7 +2398,7 @@ msgstr "Cancelar"
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
 msgid "OK"
-msgstr "Certo"
+msgstr "OK"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -4233,7 +4233,7 @@ msgstr "Caminho"
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
 msgid "Winning Mod"
-msgstr "Mod Vencedor"
+msgstr "Mod vencedor"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
@@ -4258,7 +4258,7 @@ msgstr "Cancelar"
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
 msgid "OK"
-msgstr "Certo"
+msgstr "OK"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -6969,7 +6969,7 @@ msgstr "  (ganha)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Role para ampliar · arraste para a panela · clique duas vezes para caber"
+msgstr "Role para ampliar · arraste para mover · duplo clique para ajustar"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Ignorar"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Escolher arquivo.."
+msgstr "Escolher ficheiro…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10591,7 +10591,7 @@ msgstr "Desativar"
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
 msgid "(no mod selected)"
-msgstr "(nenhum módulo selecionado)"
+msgstr "(nenhum mod selecionado)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Ficheiros transferidos para a pasta «Overwrite» (a restauração mais recente em primeiro lugar)"
+msgstr "Ficheiros movidos para a pasta Overwrite (restauro mais recente primeiro)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Mostrar / Esconder colunas"
+msgstr "Mostrar / ocultar colunas"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Adicionar um executável da pasta de staging"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Verifique os executáveis a adicionar ao menu Executar. Ferramentas com um assistente abrem o assistente ao executar."
+msgstr "Assinale os executáveis a adicionar ao menu «Executar». As ferramentas com assistente abrem o assistente ao serem executadas."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Origem"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(sem ext)"
+msgstr "(sem extensão)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -20475,4 +20475,4 @@ msgstr "Ficheiros transferidos para a pasta raiz (os mais recentes em primeiro l
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Ficheiros transferidos para a pasta «Overwrite» (a restauração mais recente em primeiro lugar)"
+msgstr "Ficheiros movidos para a pasta Overwrite (restauro mais recente primeiro)"

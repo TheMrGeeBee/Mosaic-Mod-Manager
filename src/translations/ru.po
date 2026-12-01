@@ -2398,7 +2398,7 @@ msgstr "Отменить"
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
 msgid "OK"
-msgstr "Хорошо"
+msgstr "ОК"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -4233,7 +4233,7 @@ msgstr "Путь"
 #: gui_qt/data_tab/data_model.py
 msgctxt "DataModel"
 msgid "Winning Mod"
-msgstr "Модификация «Winning»"
+msgstr "Побеждающий мод"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
@@ -4258,7 +4258,7 @@ msgstr "Отменить"
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
 msgid "OK"
-msgstr "Хорошо"
+msgstr "ОК"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -6969,7 +6969,7 @@ msgstr "  (побеждает)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Scroll to zoom · drag to pan · Double-click to fit"
+msgstr "Прокрутка — масштаб · перетаскивание — сдвиг · двойной щелчок — по размеру"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -10244,7 +10244,7 @@ msgstr "Пропустить"
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose file…"
-msgstr "Выберите файл.."
+msgstr "Выбрать файл…"
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
@@ -10591,7 +10591,7 @@ msgstr "Отключить"
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
 msgid "(no mod selected)"
-msgstr "(модуль не выбран)"
+msgstr "(мод не выбран)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Файлы, перемещенные в папку «Overwrite» (сначала восстанавливаются самые новые)"
+msgstr "Файлы, перенесённые в папку Overwrite (сначала последнее восстановление)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Шоу! Спрятать колонны"
+msgstr "Показать / скрыть столбцы"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Добавить исполняемый файл из папки staging
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Проверьте исполняемые файлы, чтобы добавить в меню Run. Волшебники открывают свои двери перед колдуном."
+msgstr "Отметьте исполняемые файлы, которые нужно добавить в меню «Запустить». Инструменты с мастером при запуске открывают свой мастер."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Источник"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(без экстаза)"
+msgstr "(без расширения)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -20475,4 +20475,4 @@ msgstr "Файлы, скопированные в корневую папку (�
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Файлы, перемещенные в папку «Overwrite» (сначала восстанавливаются самые новые)"
+msgstr "Файлы, перенесённые в папку Overwrite (сначала последнее восстановление)"

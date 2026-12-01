@@ -2398,7 +2398,7 @@ msgstr "Cancelar"
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
 msgid "OK"
-msgstr "Certo"
+msgstr "OK"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -4258,7 +4258,7 @@ msgstr "Cancelar"
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
 msgid "OK"
-msgstr "Certo"
+msgstr "OK"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -6969,7 +6969,7 @@ msgstr "  (vence)"
 #: gui_qt/views/image_view.py
 msgctxt "ImageView"
 msgid "Scroll to zoom · drag to pan · double-click to fit"
-msgstr "Role para zoom · arraste para pan · clique duplo para ajustar"
+msgstr "Role para ampliar · arraste para mover · clique duplo para ajustar"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "InstallNamePatternsView"
@@ -13047,7 +13047,7 @@ msgstr ""
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Arquivos movidos para o Overwrite (restauração mais recente primeiro)"
+msgstr "Arquivos movidos para a pasta Overwrite (restauração mais recente primeiro)"
 
 #: gui_qt/overlays/overwrite_log_overlay.py
 msgctxt "OverwriteLogOverlay"
@@ -13934,7 +13934,7 @@ msgstr ""
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
 msgid "Show / Hide columns"
-msgstr "Mostrar / Ocultar colunas"
+msgstr "Mostrar / ocultar colunas"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -16634,7 +16634,7 @@ msgstr "Adicionar um executável da pasta de staging"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Check the executables to add to the Run menu. Tools with a wizard open their wizard when run."
-msgstr "Marque os executáveis para adicionar ao menu Executar. Ferramentas com um wizard abrem o wizard ao executar."
+msgstr "Marque os executáveis para adicionar ao menu \"Executar\". Ferramentas com assistente abrem o assistente ao serem executadas."
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17306,7 +17306,7 @@ msgstr "Fonte"
 #: gui_qt/text_files/text_files_view.py
 msgctxt "TextFilesView"
 msgid "(no ext)"
-msgstr "(sem ext)"
+msgstr "(sem extensão)"
 
 #: gui_qt/overlays/text_input_overlay.py
 msgctxt "TextInputOverlay"
@@ -20475,4 +20475,4 @@ msgstr "Arquivos movidos para a pasta raiz (restauração mais recente primeiro)
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
-msgstr "Arquivos movidos para o Overwrite (restauração mais recente primeiro)"
+msgstr "Arquivos movidos para a pasta Overwrite (restauração mais recente primeiro)"
