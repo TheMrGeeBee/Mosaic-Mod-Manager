@@ -4348,17 +4348,17 @@ msgstr "プレフィックスにオーバーライドを適用できませんで
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Download locations"
-msgstr "ダウンロード先"
+msgstr "ダウンロードの保存場所"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Folders scanned for mod archives in the Downloads tab."
-msgstr "「ダウンロード」タブで、MODアーカイブがスキャンされるフォルダ。"
+msgstr "「ダウンロード」タブが MOD アーカイブを探すフォルダーです。"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Scan this game's download cache"
-msgstr "このゲームのダウンロードキャッシュをスキャンする"
+msgstr "このゲームのダウンロードキャッシュを検索"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -4373,7 +4373,7 @@ msgstr "フォルダを追加…"
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Remove selected"
-msgstr "選択を解除"
+msgstr "選択項目を削除"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -4393,7 +4393,7 @@ msgstr "デフォルトの「ダウンロード」フォルダ（{0}）をスキ
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Add download folder"
-msgstr "ダウンロードフォルダの追加"
+msgstr "ダウンロードフォルダーを追加"
 
 #: gui_qt/downloads/downloads_delegate.py
 msgctxt "DownloadsDelegate"
@@ -7154,7 +7154,7 @@ msgstr "ユーザー名とパスワードでもう一度ログインしてくだ
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Select the MSCLoader archive"
-msgstr "MSCLoader アーカイブを選択"
+msgstr "MSCLoader のアーカイブを選択"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -7169,12 +7169,12 @@ msgstr "MSCFolder.txt の書き込み中…"
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Game path not configured."
-msgstr "設定されていないゲームパス."
+msgstr "ゲームのパスが設定されていません。"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Created MSCFolder.txt → {0}"
-msgstr "作成したMSCFolder.txt → {0}"
+msgstr "MSCFolder.txt を作成しました → {0}"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -11509,32 +11509,32 @@ msgstr "このコレクションをどのようにインストールしますか
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Create a new profile"
-msgstr "新しいプロフィールを作成する"
+msgstr "新しいプロフィールを作成"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "This collection requires a new profile and cannot be appended to an existing one."
-msgstr "このコレクションには新しいプロファイルが必要であり、既存のプロファイルに追加することはできません。"
+msgstr "このコレクションには新しいプロフィールが必要で、既存のプロフィールには追加できません。"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Append to existing profile"
-msgstr "既存のプロファイルに追加する"
+msgstr "既存のプロフィールに追加"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "(no profiles)"
-msgstr "(プロフィールなし)"
+msgstr "（プロフィールなし）"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Overwrite existing mods"
-msgstr "既存のMODを上書きする"
+msgstr "既存の MOD を上書き"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Skip already installed mods"
-msgstr "すでにインストール済みのMODをスキップする"
+msgstr "インストール済みの MOD をスキップ"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11980,27 +11980,27 @@ msgstr "バージョンを変更 (mod.io) — {0}"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Ignore Update"
-msgstr "更新を無視する"
+msgstr "更新を無視"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Stop flagging this mod as having an update until a newer version than the current latest appears."
-msgstr "現在の最新バージョンよりも新しいバージョンが登場するまでは、このMODに「更新あり」のフラグを付けないでください。"
+msgstr "現在の最新版より新しいバージョンが出るまで、この MOD に更新ありの印を付けません。"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Loading files…"
-msgstr "ファイルを読み込んでいます…"
+msgstr "ファイルを読み込み中…"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Could not load files: {0}"
-msgstr "ファイルを読み込めませんでした：{0}"
+msgstr "ファイルを読み込めませんでした: {0}"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "No files found."
-msgstr "ファイルが見つかりませんでした。"
+msgstr "ファイルが見つかりません。"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -12050,7 +12050,7 @@ msgstr "キーを消去"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Test && Save"
-msgstr "テスト && 保存"
+msgstr "テストして保存"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12099,37 +12099,37 @@ msgstr "先にキーを入力してください。"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Testing key…"
-msgstr "キーのテスト.."
+msgstr "キーをテスト中…"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key rejected by mod.io."
-msgstr "Mod.io で拒否されたキー."
+msgstr "mod.io がキーを拒否しました。"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key test failed: {0}"
-msgstr "キーテストが失敗しました: {0}"
+msgstr "キーのテストに失敗しました: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key saved. mod.io update checks are now enabled."
-msgstr "キー保存。 mod.io 更新チェックが有効になりました."
+msgstr "キーを保存しました。mod.io の更新確認が有効になりました。"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not save key: {0}"
-msgstr "キーを保存できません: {0}"
+msgstr "キーを保存できませんでした: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key cleared."
-msgstr "クリアしたキー."
+msgstr "キーを消去しました。"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not clear key: {0}"
-msgstr "キーをクリアできませんでした: {0}"
+msgstr "キーを消去できませんでした: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12209,12 +12209,12 @@ msgstr "プロフィール名"
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Use Profile Specific Mods"
-msgstr "プロファイル固有のMODを使用する"
+msgstr "プロフィール専用の MOD を使用"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Profiles with this setting use their own mods folders"
-msgstr "この設定が適用されたプロファイルは、独自のmodsフォルダを使用します"
+msgstr "この設定のプロフィールは専用の MOD フォルダーを使います"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
@@ -13691,7 +13691,7 @@ msgstr "Groundcover: 通常のコンテンツファイルではなく、groundco
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "LOOT Groups - Right click plugins to add them to groups"
-msgstr "LOOTグループ - プラグインを右クリックしてグループに追加します"
+msgstr "LOOT グループ – プラグインを右クリックしてグループに追加"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -13711,7 +13711,7 @@ msgstr "追加"
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "Remove Selected"
-msgstr "選択した項目を削除"
+msgstr "選択項目を削除"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15518,22 +15518,22 @@ msgstr "保存"
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Mod: {0}"
-msgstr "Mod: {0}"
+msgstr "MOD: {0}"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "This mod has no recognised top-level folders."
-msgstr "このMODには、認識されるトップレベルのフォルダがありません。"
+msgstr "この MOD には認識できる最上位フォルダーがありません。"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Expected one of:  {0}"
-msgstr "以下のいずれかの一つが予想されます：  {0}"
+msgstr "次のいずれかが必要です:  {0}"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install all files under this path (e.g. archive/pc/mod):"
-msgstr "このパス（例：archive/pc/mod）にあるすべてのファイルをインストールしてください："
+msgstr "すべてのファイルをこのパスの下にインストール（例: archive/pc/mod）:"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
@@ -15548,12 +15548,12 @@ msgstr "キャンセル"
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install Anyway"
-msgstr "とにかくインストールする"
+msgstr "それでもインストール"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install with Prefix"
-msgstr "プレフィックスを指定してインストールする"
+msgstr "プレフィックス付きでインストール"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"

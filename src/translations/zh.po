@@ -4348,12 +4348,12 @@ msgstr "无法将覆盖应用到前缀。"
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Download locations"
-msgstr "下载地址"
+msgstr "下载位置"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Folders scanned for mod archives in the Downloads tab."
-msgstr "“下载”选项卡中扫描了用于查找模组存档的文件夹。"
+msgstr "“下载”选项卡在这些文件夹中查找模组压缩包。"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -4373,7 +4373,7 @@ msgstr "添加文件夹……"
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Remove selected"
-msgstr "取消选中"
+msgstr "移除所选"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -7154,7 +7154,7 @@ msgstr "请使用用户名和密码重新登录。"
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Select the MSCLoader archive"
-msgstr "选择 MSC Loader 归档"
+msgstr "选择 MSCLoader 压缩包"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -7169,12 +7169,12 @@ msgstr "正在写入 MSCFolder.txt…"
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Game path not configured."
-msgstr "未配置游戏路径 ."
+msgstr "未配置游戏路径。"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Created MSCFolder.txt → {0}"
-msgstr "创建了 MSCFolder.txt → {0}"
+msgstr "已创建 MSCFolder.txt → {0}"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -11504,7 +11504,7 @@ msgstr "安装合集"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "How would you like to install this collection?"
-msgstr "您希望如何安装此合集？"
+msgstr "你希望如何安装此合集？"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11514,17 +11514,17 @@ msgstr "创建新个人资料"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "This collection requires a new profile and cannot be appended to an existing one."
-msgstr "此集合需要一个新的配置文件，无法追加到现有配置文件中。"
+msgstr "此合集需要新的个人资料，无法追加到现有个人资料中。"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Append to existing profile"
-msgstr "追加到现有个人资料中"
+msgstr "追加到现有个人资料"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "(no profiles)"
-msgstr "(无剖面图)"
+msgstr "（没有个人资料）"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11970,7 +11970,7 @@ msgstr "添加日期"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Size"
-msgstr "尺寸"
+msgstr "大小"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -11985,12 +11985,12 @@ msgstr "忽略更新"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Stop flagging this mod as having an update until a newer version than the current latest appears."
-msgstr "在出现比当前最新版本更新的版本之前，请不要再将此模组标记为“有更新”。"
+msgstr "不再将此模组标记为有更新，直到出现比当前最新版本更新的版本。"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Loading files…"
-msgstr "正在加载文件……"
+msgstr "正在加载文件…"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -12050,7 +12050,7 @@ msgstr "清除密钥"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Test && Save"
-msgstr "测试 && 保存"
+msgstr "测试并保存"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12099,37 +12099,37 @@ msgstr "请先输入密钥。"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Testing key…"
-msgstr "测试密钥.."
+msgstr "正在测试密钥…"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key rejected by mod.io."
-msgstr "键被mod.io拒绝."
+msgstr "mod.io 拒绝了该密钥。"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key test failed: {0}"
-msgstr "密钥测试失败: {0}"
+msgstr "密钥测试失败：{0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key saved. mod.io update checks are now enabled."
-msgstr "密钥已保存 。 Mod.io 更新检查现已启用 ."
+msgstr "密钥已保存。mod.io 更新检查现已启用。"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not save key: {0}"
-msgstr "无法保存密钥: {0}"
+msgstr "无法保存密钥：{0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key cleared."
-msgstr "钥匙清空了."
+msgstr "密钥已清除。"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not clear key: {0}"
-msgstr "无法清除密钥: {0}"
+msgstr "无法清除密钥：{0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12209,12 +12209,12 @@ msgstr "个人资料名称"
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Use Profile Specific Mods"
-msgstr "使用针对特定配置文件的模组"
+msgstr "使用个人资料专属模组"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Profiles with this setting use their own mods folders"
-msgstr "具有此设置的用户配置文件将使用各自的模组文件夹"
+msgstr "启用此设置的个人资料使用各自的模组文件夹"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
@@ -13691,7 +13691,7 @@ msgstr "Groundcover：作为 groundcover= 写入 openmw.cfg，而不是普通内
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "LOOT Groups - Right click plugins to add them to groups"
-msgstr "战利品分组——右键单击插件将其添加到分组中"
+msgstr "LOOT 分组 – 右键点击插件可将其添加到分组"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -13701,7 +13701,7 @@ msgstr "保存"
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "Groups"
-msgstr "组"
+msgstr "分组"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -13711,12 +13711,12 @@ msgstr "添加"
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "Remove Selected"
-msgstr "取消选中"
+msgstr "移除所选"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "Group Rules"
-msgstr "群规"
+msgstr "分组规则"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15518,22 +15518,22 @@ msgstr "保存"
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Mod: {0}"
-msgstr "Mod：{0}"
+msgstr "模组：{0}"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "This mod has no recognised top-level folders."
-msgstr "该模组没有已识别的顶级文件夹。"
+msgstr "此模组没有可识别的顶级文件夹。"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Expected one of:  {0}"
-msgstr "预期为以下之一：  {0}"
+msgstr "应为以下之一：  {0}"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install all files under this path (e.g. archive/pc/mod):"
-msgstr "将该路径下的所有文件安装到此处（例如 archive/pc/mod）："
+msgstr "将所有文件安装到此路径下（例如 archive/pc/mod）："
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
@@ -15548,7 +15548,7 @@ msgstr "取消"
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install Anyway"
-msgstr "“照常安装”"
+msgstr "仍然安装"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"

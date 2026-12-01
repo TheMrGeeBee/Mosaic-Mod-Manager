@@ -4348,17 +4348,17 @@ msgstr "Overrides konnten nicht auf das Präfix angewendet werden."
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Download locations"
-msgstr "Download-Seiten"
+msgstr "Download-Speicherorte"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Folders scanned for mod archives in the Downloads tab."
-msgstr "Auf der Registerkarte „Downloads“ werden Ordner nach Mod-Archiven durchsucht."
+msgstr "Ordner, die der Tab „Downloads“ nach Mod-Archiven durchsucht."
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Scan this game's download cache"
-msgstr "Den Download-Cache dieses Spiels scannen"
+msgstr "Download-Cache dieses Spiels durchsuchen"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -4373,7 +4373,7 @@ msgstr "Ordner hinzufügen…"
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Remove selected"
-msgstr "Auswahl aufheben"
+msgstr "Ausgewählte entfernen"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -7154,7 +7154,7 @@ msgstr "Melde dich erneut mit Benutzername und Passwort an."
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Select the MSCLoader archive"
-msgstr "Wählen Sie das MSCLoader Archiv"
+msgstr "MSCLoader-Archiv auswählen"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -7169,12 +7169,12 @@ msgstr "MSCFolder.txt wird geschrieben…"
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Game path not configured."
-msgstr "Spielpfad nicht konfiguriert."
+msgstr "Spielpfad nicht eingerichtet."
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Created MSCFolder.txt → {0}"
-msgstr "Erstellt MSCFolder.txt → {0}"
+msgstr "MSCFolder.txt erstellt → {0}"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -11504,7 +11504,7 @@ msgstr "Sammlung installieren"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "How would you like to install this collection?"
-msgstr "Wie möchten Sie diese Sammlung installieren?"
+msgstr "Wie möchtest du diese Sammlung installieren?"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11514,7 +11514,7 @@ msgstr "Neues Profil erstellen"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "This collection requires a new profile and cannot be appended to an existing one."
-msgstr "Für diese Sammlung ist ein neues Profil erforderlich; sie kann nicht an ein bestehendes Profil angehängt werden."
+msgstr "Diese Sammlung braucht ein neues Profil und kann nicht an ein bestehendes angehängt werden."
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11524,7 +11524,7 @@ msgstr "An bestehendes Profil anhängen"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "(no profiles)"
-msgstr "(keine profile)"
+msgstr "(keine Profile)"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11985,7 +11985,7 @@ msgstr "Update ignorieren"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Stop flagging this mod as having an update until a newer version than the current latest appears."
-msgstr "Bitte kennzeichnet dieses Mod nicht länger als „aktualisiert“, bis eine neuere Version als die aktuell aktuellste erscheint."
+msgstr "Markiert diesen Mod nicht mehr als aktualisierbar, bis eine neuere Version als die derzeit neueste erscheint."
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -11995,12 +11995,12 @@ msgstr "Dateien werden geladen…"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Could not load files: {0}"
-msgstr "Die Dateien konnten nicht geladen werden: {0}"
+msgstr "Dateien konnten nicht geladen werden: {0}"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "No files found."
-msgstr "Es wurden keine Dateien gefunden."
+msgstr "Keine Dateien gefunden."
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -12050,7 +12050,7 @@ msgstr "Schlüssel löschen"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Test && Save"
-msgstr "Testen && Speichern"
+msgstr "Testen und speichern"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12099,22 +12099,22 @@ msgstr "Gib zuerst einen Schlüssel ein."
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Testing key…"
-msgstr "Prüfschlüssel.."
+msgstr "Schlüssel wird getestet…"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key rejected by mod.io."
-msgstr "Key abgelehnt von mod.io."
+msgstr "mod.io hat den Schlüssel abgelehnt."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key test failed: {0}"
-msgstr "Haupttest fehlgeschlagen: {0}"
+msgstr "Schlüsseltest fehlgeschlagen: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key saved. mod.io update checks are now enabled."
-msgstr "Schlüssel gespeichert. mod.io Update Checks sind jetzt aktiviert."
+msgstr "Schlüssel gespeichert. Update-Prüfungen über mod.io sind jetzt aktiv."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12124,12 +12124,12 @@ msgstr "Schlüssel konnte nicht gespeichert werden: {0}"
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key cleared."
-msgstr "Schlüssel gelöscht."
+msgstr "Schlüssel entfernt."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not clear key: {0}"
-msgstr "Der Schlüssel konnte nicht gelöscht werden: {0}"
+msgstr "Schlüssel konnte nicht entfernt werden: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12209,12 +12209,12 @@ msgstr "Profilname"
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Use Profile Specific Mods"
-msgstr "Profilspezifische Mods verwenden"
+msgstr "Profileigene Mods verwenden"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Profiles with this setting use their own mods folders"
-msgstr "Profile mit dieser Einstellung verwenden ihre eigenen Mod-Ordner"
+msgstr "Profile mit dieser Einstellung nutzen einen eigenen Mod-Ordner"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
@@ -13691,7 +13691,7 @@ msgstr "Groundcover: als groundcover= in openmw.cfg eingetragen, nicht als norma
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "LOOT Groups - Right click plugins to add them to groups"
-msgstr "LOOT-Gruppen – Klicke mit der rechten Maustaste auf Plugins, um sie zu Gruppen hinzuzufügen"
+msgstr "LOOT-Gruppen – Plugins per Rechtsklick zu Gruppen hinzufügen"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -13711,7 +13711,7 @@ msgstr "Hinzufügen"
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "Remove Selected"
-msgstr "Auswahl aufheben"
+msgstr "Ausgewählte entfernen"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15523,17 +15523,17 @@ msgstr "Mod: {0}"
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "This mod has no recognised top-level folders."
-msgstr "Dieser Mod enthält keine bekannten Ordner auf oberster Ebene."
+msgstr "Dieser Mod hat keine erkannten Ordner auf oberster Ebene."
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Expected one of:  {0}"
-msgstr "Eines der folgenden wurde erwartet:  {0}"
+msgstr "Erwartet wird eine von:  {0}"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install all files under this path (e.g. archive/pc/mod):"
-msgstr "Installiere alle Dateien unter diesem Pfad (z. B. archive/pc/mod):"
+msgstr "Alle Dateien unter diesem Pfad installieren (z. B. archive/pc/mod):"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"

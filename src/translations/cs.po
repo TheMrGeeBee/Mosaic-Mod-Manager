@@ -4348,17 +4348,17 @@ msgstr "Přepisy se nepodařilo použít na prefix."
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Download locations"
-msgstr "Místa ke stažení"
+msgstr "Umístění stažených souborů"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Folders scanned for mod archives in the Downloads tab."
-msgstr "Složky, ve kterých se na kartě „Stahování“ vyhledávají archivy modů."
+msgstr "Složky, ve kterých karta „Stažené“ hledá archivy modů."
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Scan this game's download cache"
-msgstr "Prohledat mezipaměť stažených souborů této hry"
+msgstr "Prohledávat mezipaměť stahování této hry"
 
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
@@ -4393,7 +4393,7 @@ msgstr "Prohledat výchozí složku „Downloads“ ({0})"
 #: gui_qt/downloads/download_locations_overlay.py
 msgctxt "DownloadLocationsOverlay"
 msgid "Add download folder"
-msgstr "Přidat složku ke stažení"
+msgstr "Přidat složku se staženými soubory"
 
 #: gui_qt/downloads/downloads_delegate.py
 msgctxt "DownloadsDelegate"
@@ -7154,7 +7154,7 @@ msgstr "Přihlaste se znovu uživatelským jménem a heslem."
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Select the MSCLoader archive"
-msgstr "Vybrat archiv MSCLoader"
+msgstr "Vyberte archiv MSCLoader"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -7169,12 +7169,12 @@ msgstr "Zápis souboru MSCFolder.txt…"
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Game path not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
 msgid "Created MSCFolder.txt → {0}"
-msgstr "Vytvořeno MSCFolder.txt → {0}"
+msgstr "Soubor MSCFolder.txt vytvořen → {0}"
 
 #: wizards_qt/mscloader_view.py
 msgctxt "MSCLoaderView"
@@ -11504,7 +11504,7 @@ msgstr "Nainstalovat sbírku"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "How would you like to install this collection?"
-msgstr "Jak byste chtěli tuto kolekci nainstalovat?"
+msgstr "Jak chcete tuto kolekci nainstalovat?"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11514,27 +11514,27 @@ msgstr "Vytvořit nový profil"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "This collection requires a new profile and cannot be appended to an existing one."
-msgstr "Tato kolekce vyžaduje nový profil a nelze ji připojit k již existujícímu profilu."
+msgstr "Tato kolekce vyžaduje nový profil a nelze ji připojit k existujícímu."
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Append to existing profile"
-msgstr "Přidat k existujícímu profilu"
+msgstr "Připojit k existujícímu profilu"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "(no profiles)"
-msgstr "(bez profilů)"
+msgstr "(žádné profily)"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Overwrite existing mods"
-msgstr "Přepsat stávající mody"
+msgstr "Přepsat existující mody"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
 msgid "Skip already installed mods"
-msgstr "Přeskočit již nainstalované mody"
+msgstr "Přeskočit už nainstalované mody"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ModeOverlay"
@@ -11985,7 +11985,7 @@ msgstr "Ignorovat aktualizaci"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Stop flagging this mod as having an update until a newer version than the current latest appears."
-msgstr "Přestaňte označovat tento mod jako aktualizovaný, dokud se neobjeví novější verze než ta aktuálně nejnovější."
+msgstr "Přestane u tohoto modu hlásit aktualizaci, dokud se neobjeví verze novější než současná nejnovější."
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -11995,7 +11995,7 @@ msgstr "Načítání souborů…"
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
 msgid "Could not load files: {0}"
-msgstr "Nelze načíst soubory: {0}"
+msgstr "Soubory se nepodařilo načíst: {0}"
 
 #: gui_qt/views/change_version_modio_view.py
 msgctxt "ModioChangeVersionView"
@@ -12099,37 +12099,37 @@ msgstr "Nejdřív zadejte klíč."
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Testing key…"
-msgstr "Testovací klíč.."
+msgstr "Testuje se klíč…"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key rejected by mod.io."
-msgstr "Klíč zamítnut mod.io."
+msgstr "mod.io klíč odmítl."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key test failed: {0}"
-msgstr "Klíčový test selhal: {0}"
+msgstr "Test klíče se nezdařil: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key saved. mod.io update checks are now enabled."
-msgstr "Klíč uložen. Mod.io aktualizace kontroly jsou nyní povoleny."
+msgstr "Klíč uložen. Kontrola aktualizací z mod.io je teď zapnutá."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not save key: {0}"
-msgstr "Nelze uložit klíč: {0}"
+msgstr "Klíč se nepodařilo uložit: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Key cleared."
-msgstr "Klíč čistý."
+msgstr "Klíč odstraněn."
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
 msgid "Could not clear key: {0}"
-msgstr "Nelze vyčistit klíč: {0}"
+msgstr "Klíč se nepodařilo odstranit: {0}"
 
 #: wizards_qt/modio_settings_view.py
 msgctxt "ModioSettingsView"
@@ -12209,12 +12209,12 @@ msgstr "Název profilu"
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Use Profile Specific Mods"
-msgstr "Použít mody specifické pro profil"
+msgstr "Použít mody jen pro tento profil"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
 msgid "Profiles with this setting use their own mods folders"
-msgstr "Profily s tímto nastavením používají své vlastní složky s mody"
+msgstr "Profily s tímto nastavením používají vlastní složku modů"
 
 #: gui_qt/new_profile_bar.py
 msgctxt "NewProfileBar"
@@ -13691,7 +13691,7 @@ msgstr "Groundcover: zapsáno do openmw.cfg jako groundcover=, ne jako běžný 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
 msgid "LOOT Groups - Right click plugins to add them to groups"
-msgstr "Skupiny LOOT – Kliknutím pravým tlačítkem myši na pluginy je můžete přidat do skupin"
+msgstr "Skupiny LOOT – pluginy přidáte do skupin kliknutím pravým tlačítkem"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15522,17 +15522,17 @@ msgstr "Mod: {0}"
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "This mod has no recognised top-level folders."
-msgstr "Tento mod neobsahuje žádné rozpoznané složky nejvyšší úrovně."
+msgstr "Tento mod nemá žádné rozpoznané složky nejvyšší úrovně."
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Expected one of:  {0}"
-msgstr "Očekávám jednu z následujících možností:  {0}"
+msgstr "Očekávána jedna z:  {0}"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install all files under this path (e.g. archive/pc/mod):"
-msgstr "Nainstalujte všechny soubory do této složky (např. archive/pc/mod):"
+msgstr "Nainstalovat všechny soubory pod tuto cestu (např. archive/pc/mod):"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
@@ -15547,12 +15547,12 @@ msgstr "Zrušit"
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install Anyway"
-msgstr "Nainstalovat i tak"
+msgstr "Přesto nainstalovat"
 
 #: gui_qt/overlays/set_prefix_overlay.py
 msgctxt "SetPrefixOverlay"
 msgid "Install with Prefix"
-msgstr "Instalace s předponou"
+msgstr "Nainstalovat s prefixem"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
