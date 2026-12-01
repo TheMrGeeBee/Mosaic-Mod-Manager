@@ -8037,37 +8037,37 @@ msgctxt "MainWindow"
 msgid "Open"
 msgstr ""
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Game folder"
 msgstr ""
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
 msgstr ""
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "My Games folder"
 msgstr ""
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "AppData folder"
 msgstr ""
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Staging folder"
 msgstr ""
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Profile folder"
 msgstr ""
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid ".config folder"
 msgstr ""
@@ -8944,12 +8944,22 @@ msgstr ""
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Rule {0} '{1}' {2} not found in userlist.yaml."
+msgid "Rule '{0} loads after {1}' not found in userlist.yaml."
 msgstr ""
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Flipped: {0} now '{1}' {2}"
+msgid "Rule '{0} loads before {1}' not found in userlist.yaml."
+msgstr ""
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads before {1}."
+msgstr ""
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads after {1}."
 msgstr ""
 
 #: gui_qt/app_parts/app_plugins.py
@@ -9184,7 +9194,7 @@ msgstr ""
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
-msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them? (Cancel skips those.)"
+msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them, or skip them?"
 msgstr ""
 
 #: gui_qt/app_parts/app_profiles.py

@@ -8279,37 +8279,37 @@ msgctxt "MainWindow"
 msgid "Open"
 msgstr "開く"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Game folder"
 msgstr "ゲームフォルダー"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
 msgstr "プレフィックスフォルダー"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "My Games folder"
 msgstr "My Games フォルダー"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "AppData folder"
 msgstr "AppData フォルダー"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Staging folder"
 msgstr "ステージングフォルダー"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Profile folder"
 msgstr "プロフィールフォルダー"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid ".config folder"
 msgstr ".config フォルダー"
@@ -9021,12 +9021,12 @@ msgstr "ゲームフォルダーが設定されていません。"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in the game folder."
-msgstr "ゲームフォルダに実行できません."
+msgstr "ゲームフォルダーに実行ファイルが見つかりません。"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Add executable from game folder"
-msgstr "ゲームフォルダから実行可能を追加"
+msgstr "ゲームフォルダーから実行ファイルを追加"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9041,17 +9041,17 @@ msgstr "起動に失敗しました。ログを確認してください。"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Executable not found: {0}"
-msgstr "実行ファイルが見つかりません：{0}"
+msgstr "実行ファイルが見つかりません: {0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Configure: {0}"
-msgstr "設定：{0}"
+msgstr "設定: {0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add custom EXE…"
-msgstr "+ カスタムEXEファイルを追加…"
+msgstr "+ カスタム EXE を追加…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9061,22 +9061,22 @@ msgstr "+ 共有ツールを追加（全ゲーム）…"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add exe from staging…"
-msgstr "+ ステージングからexeを追加.."
+msgstr "+ ステージングフォルダーから exe を追加…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add exe from game folder…"
-msgstr "+ ゲームフォルダからexeを追加.."
+msgstr "+ ゲームフォルダーから exe を追加…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Open application folder"
-msgstr "アプリケーションフォルダを開く"
+msgstr "アプリケーションフォルダーを開く"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Sort Plugins"
-msgstr "プラグインの並べ替え"
+msgstr "プラグインを並べ替え"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9172,7 +9172,7 @@ msgstr "アクティブなプロフィールがないため、グループを設
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT Groups"
-msgstr "LOOTグループ"
+msgstr "LOOT グループ"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9182,17 +9182,17 @@ msgstr "アクティブなプロフィールがないため、プラグインの
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT Plugin Rules"
-msgstr "LOOTプラグインのルール"
+msgstr "LOOT のプラグインルール"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} has no userlist rules to display."
-msgstr "{0} 表示すべきユーザーリストのルールがありません。"
+msgstr "{0} には表示できる userlist のルールがありません。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Plugin Cycle"
-msgstr "プラグイン・サイクル"
+msgstr "プラグインの循環"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9201,13 +9201,23 @@ msgstr "userlist.yaml が見つからないため、ルールを反転できま�
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Rule {0} '{1}' {2} not found in userlist.yaml."
-msgstr "ルール {0} '{1}' {2} が userlist.yaml に見つかりません。"
+msgid "Rule '{0} loads after {1}' not found in userlist.yaml."
+msgstr "ルール「{0} を {1} の後に読み込む」が userlist.yaml に見つかりません。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Flipped: {0} now '{1}' {2}"
-msgstr "「Flipped」：{0}が「{1}」に {2}"
+msgid "Rule '{0} loads before {1}' not found in userlist.yaml."
+msgstr "ルール「{0} を {1} の前に読み込む」が userlist.yaml に見つかりません。"
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads before {1}."
+msgstr "反転しました: {0} は {1} の前に読み込まれます。"
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads after {1}."
+msgstr "反転しました: {0} は {1} の後に読み込まれます。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9227,7 +9237,7 @@ msgstr "アクティブなプロフィールがないため、userlist を編集
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Removed from userlist: {0} plugin(s)"
-msgstr "ユーザーリストから削除されました：{0} プラグイン"
+msgstr "userlist から削除したプラグイン: {0}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9237,27 +9247,27 @@ msgstr "LOOT ライブラリが利用できないため、並べ替えできま�
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT sorting isn't supported for this game."
-msgstr "このゲームでは、LOOTの仕分け機能はサポートされていません。"
+msgstr "このゲームでは LOOT による並べ替えに対応していません。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No plugins to sort."
-msgstr "並べ替えるプラグインはありません。"
+msgstr "並べ替えるプラグインがありません。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "A sort is already running."
-msgstr "現在、ソートが実行中です。"
+msgstr "並べ替えはすでに実行中です。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Refreshing LOOT metadata for {0} plugins…"
-msgstr "{0}プラグイン用のLOOTメタデータをリフレッシュ.."
+msgstr "LOOT のメタデータを更新中（プラグイン {0} 件）…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Running LOOT on {0} plugins…"
-msgstr "{0}プラグインでLOOTを実行中…"
+msgstr "LOOT を実行中（プラグイン {0} 件）…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9272,17 +9282,17 @@ msgstr "LOOT の並べ替えに失敗しました。ログを確認してくだ�
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Plugin metadata refreshed."
-msgstr "プラグインメタデータが更新されました."
+msgstr "プラグインのメタデータを更新しました。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Failed to write load order: {0}"
-msgstr "ロード順の書き込みに失敗しました：{0}"
+msgstr "ロード順を書き込めませんでした: {0}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Load order is already sorted."
-msgstr "読み込み順序はすでに並べ替えられています。"
+msgstr "ロード順はすでに並べ替え済みです。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9302,12 +9312,12 @@ msgstr "LOOT ライブラリが利用できないため、重複をチェック�
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "An overlap check is already running."
-msgstr "オーバーラップチェックは既に実行中です."
+msgstr "重複チェックはすでに実行中です。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Checking record overlap for {0}…"
-msgstr "{0}のレコードオーバーラップをチェック.."
+msgstr "{0} のレコードの重複を確認中…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9352,7 +9362,7 @@ msgstr "追跡中: {0}"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Restoring bundled mods + profile files…"
-msgstr "バンドルされたMOD +プロファイルファイルを復元する.."
+msgstr "同梱の MOD とプロフィールのファイルを復元中…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9402,37 +9412,37 @@ msgstr "バックアップ"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "'{0}' has no bundle configuration."
-msgstr "「{0}」にはバンドル設定がありません。"
+msgstr "「{0}」にはバンドルの設定がありません。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Bundle: {0}"
-msgstr "バンドル：{0}"
+msgstr "バンドル: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not update bundle: {0}"
-msgstr "バンドルを更新できませんでした：{0}"
+msgstr "バンドルを更新できませんでした: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Updated bundle: {0}"
-msgstr "更新されたバンドル：{0}"
+msgstr "バンドルを更新しました: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not resolve target profile: {0}"
-msgstr "ターゲットプロファイル「{0}」を解決できませんでした。"
+msgstr "移動先のプロフィールを特定できませんでした: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copy cancelled."
-msgstr "コピーがキャンセルされました。"
+msgstr "コピーを取り消しました。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "All selected mods already exist there."
-msgstr "選択したMODはすべて、すでにそこに存在しています。"
+msgstr "選択した MOD はすべてすでに存在します。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9441,13 +9451,13 @@ msgstr "プロフィールにコピー"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
-msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them? (Cancel skips those.)"
-msgstr "{1} mod(s) の {0} は '{2}' に既に存在しています。 それらを置き換える? (それらをスキップできます。)"
+msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them, or skip them?"
+msgstr "「{2}」にすでにある MOD: {0} / {1}。置き換えますか、スキップしますか？"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Replace"
-msgstr "リプレース"
+msgstr "置き換える"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9462,22 +9472,22 @@ msgstr "コピーまたは移動はすでに実行中です。"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moving"
-msgstr "引っ越し"
+msgstr "移動中"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copying"
-msgstr "コピー"
+msgstr "コピー中"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moving {0} mod(s) to '{1}'…"
-msgstr "{0}のMODを「{1}」に移動中…"
+msgstr "MOD を「{1}」に移動中（{0} 件）…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copying {0} mod(s) to '{1}'…"
-msgstr "{0}のMODを「{1}」にコピー中…"
+msgstr "MOD を「{1}」にコピー中（{0} 件）…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9502,12 +9512,12 @@ msgstr "選択したセパレーターはすべて「{0}」に既に存在しま
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export Profile"
-msgstr "プロファイルのエクスポート"
+msgstr "プロフィールのエクスポート"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not read manifest: {0}"
-msgstr "マニフェストを読み込めませんでした：{0}"
+msgstr "マニフェストを読み込めませんでした: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9517,7 +9527,7 @@ msgstr "そのファイルは Mosaic のマニフェストではないようで�
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not build share code."
-msgstr "共有コードをビルドできませんでした。"
+msgstr "共有コードを作成できませんでした。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9532,12 +9542,12 @@ msgstr "共有できる Nexus の MOD ID とファイル ID を持つ MOD があ
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not read code: {0}"
-msgstr "コードを読み込めませんでした：{0}"
+msgstr "コードを読み込めませんでした: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile Settings"
-msgstr "プロフィール設定"
+msgstr "プロフィールの設定"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9582,22 +9592,22 @@ msgstr "「{0}」を「{1}」として複製しました。"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile '{0}' already exists."
-msgstr "「{0}」というプロフィールはすでに存在します。"
+msgstr "プロフィール「{0}」はすでに存在します。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile '{0}' created"
-msgstr "プロフィール「{0}」が作成されました"
+msgstr "プロフィール「{0}」を作成しました"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile INI files folder"
-msgstr "INIファイルの保存先フォルダ"
+msgstr "プロフィールの INI フォルダー"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile saves folder"
-msgstr "プロファイルの保存先フォルダ"
+msgstr "プロフィールのセーブフォルダー"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9622,7 +9632,7 @@ msgstr "クイック設定"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile settings…"
-msgstr "プロフィール設定…"
+msgstr "プロフィールの設定…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9637,12 +9647,12 @@ msgstr "バックアップ…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export profile…"
-msgstr "プロファイルのエクスポート…"
+msgstr "プロフィールをエクスポート…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Import profile…"
-msgstr "プロファイルのインポート…"
+msgstr "プロフィールをインポート…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9662,17 +9672,17 @@ msgstr "コレクションを作成/公開…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} is not configured for this game."
-msgstr "{0} このゲーム用に設定されていません。"
+msgstr "{0}: このゲームでは設定されていません。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} not found ({1})."
-msgstr "{0} 見つかりません ({1})。"
+msgstr "{0}: 見つかりません（{1}）。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Cannot change the deploy method while mods are deployed. Restore first."
-msgstr "MODがデプロイされている間は、デプロイ方法を変更できません。まず復元を行ってください。"
+msgstr "MOD のデプロイ中はデプロイ方法を変更できません。先に「復元」をクリックしてください。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"

@@ -8279,37 +8279,37 @@ msgctxt "MainWindow"
 msgid "Open"
 msgstr "Apri"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Game folder"
 msgstr "Cartella del gioco"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
 msgstr "Cartella del prefisso"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "My Games folder"
 msgstr "Cartella My Games"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "AppData folder"
 msgstr "Cartella AppData"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Staging folder"
 msgstr "Cartella di staging"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Profile folder"
 msgstr "Cartella del profilo"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid ".config folder"
 msgstr "Cartella .config"
@@ -9021,12 +9021,12 @@ msgstr "Nessuna cartella del gioco configurata."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in the game folder."
-msgstr "Nessun eseguibile trovato nella cartella di gioco."
+msgstr "Nessun eseguibile trovato nella cartella del gioco."
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Add executable from game folder"
-msgstr "Aggiungi eseguibile dalla cartella di gioco"
+msgstr "Aggiungi un eseguibile dalla cartella del gioco"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9041,17 +9041,17 @@ msgstr "Avvio non riuscito: vedi il registro."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Executable not found: {0}"
-msgstr "File eseguibile non trovato: {0}"
+msgstr "Eseguibile non trovato: {0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Configure: {0}"
-msgstr "Configurazione: {0}"
+msgstr "Configura: {0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add custom EXE…"
-msgstr "+ Aggiungi file EXE personalizzato…"
+msgstr "+ Aggiungi un EXE personalizzato…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9061,22 +9061,22 @@ msgstr "+ Aggiungi strumento condiviso (tutti i giochi)…"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add exe from staging…"
-msgstr "+ Aggiungi exe da staging.."
+msgstr "+ Aggiungi un exe dalla cartella di staging…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add exe from game folder…"
-msgstr "+ Aggiungi exe dalla cartella di gioco.."
+msgstr "+ Aggiungi un exe dalla cartella del gioco…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Open application folder"
-msgstr "Apri la cartella delle applicazioni"
+msgstr "Apri la cartella dell'applicazione"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Sort Plugins"
-msgstr "Ordina i plugin"
+msgstr "Ordina plugin"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9182,17 +9182,17 @@ msgstr "Nessun profilo attivo: impossibile configurare le regole dei plugin."
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT Plugin Rules"
-msgstr "Regole del plugin LOOT"
+msgstr "Regole dei plugin LOOT"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} has no userlist rules to display."
-msgstr "{0} non ci sono regole relative all'elenco utenti da visualizzare."
+msgstr "{0} non ha regole userlist da mostrare."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Plugin Cycle"
-msgstr "Ciclo dei plugin"
+msgstr "Ciclo di plugin"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9201,13 +9201,23 @@ msgstr "userlist.yaml non trovato: impossibile invertire la regola."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Rule {0} '{1}' {2} not found in userlist.yaml."
-msgstr "Regola {0} \"{1}\" {2} non presente nel file userlist.yaml."
+msgid "Rule '{0} loads after {1}' not found in userlist.yaml."
+msgstr "Regola \"{0} si carica dopo {1}\" non trovata in userlist.yaml."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Flipped: {0} now '{1}' {2}"
-msgstr "Flipped: “{0}” diventa “{1}” {2}"
+msgid "Rule '{0} loads before {1}' not found in userlist.yaml."
+msgstr "Regola \"{0} si carica prima di {1}\" non trovata in userlist.yaml."
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads before {1}."
+msgstr "Invertita: {0} ora si carica prima di {1}."
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads after {1}."
+msgstr "Invertita: {0} ora si carica dopo {1}."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9227,7 +9237,7 @@ msgstr "Nessun profilo attivo: impossibile modificare la userlist."
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Removed from userlist: {0} plugin(s)"
-msgstr "Rimosso dall'elenco utenti: plugin {0}"
+msgstr "Plugin rimossi dalla userlist: {0}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9237,27 +9247,27 @@ msgstr "Libreria LOOT non disponibile: impossibile ordinare."
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT sorting isn't supported for this game."
-msgstr "La funzione di smistamento del bottino non è supportata in questo gioco."
+msgstr "L'ordinamento con LOOT non è supportato per questo gioco."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No plugins to sort."
-msgstr "Non ci sono plugin da ordinare."
+msgstr "Nessun plugin da ordinare."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "A sort is already running."
-msgstr "È già in corso un'operazione di ordinamento."
+msgstr "È già in corso un ordinamento."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Refreshing LOOT metadata for {0} plugins…"
-msgstr "Aggiornare i metadati LOOT per i plugin {0}.."
+msgstr "Aggiornamento dei metadati LOOT (plugin: {0})…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Running LOOT on {0} plugins…"
-msgstr "Esecuzione di LOOT sui plugin \"{0}\"..."
+msgstr "Esecuzione di LOOT (plugin: {0})…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9272,7 +9282,7 @@ msgstr "Ordinamento LOOT non riuscito: vedi il registro."
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Plugin metadata refreshed."
-msgstr "I metadati Plugin sono rinfrescati."
+msgstr "Metadati dei plugin aggiornati."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9302,12 +9312,12 @@ msgstr "Libreria LOOT non disponibile: impossibile controllare le sovrapposizion
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "An overlap check is already running."
-msgstr "Un controllo sovrapposto è già in funzione."
+msgstr "È già in corso un controllo delle sovrapposizioni."
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Checking record overlap for {0}…"
-msgstr "Controllare sovrapposizione record per {0}.."
+msgstr "Controllo dei record in comune per {0}…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9352,7 +9362,7 @@ msgstr "Seguita: {0}"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Restoring bundled mods + profile files…"
-msgstr "Ripristino in bundle mod + file di profilo.."
+msgstr "Ripristino delle mod incluse e dei file del profilo…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9402,7 +9412,7 @@ msgstr "Backup"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "'{0}' has no bundle configuration."
-msgstr "\"{0}\" non presenta alcuna configurazione del bundle."
+msgstr "\"{0}\" non ha una configurazione del pacchetto."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9422,7 +9432,7 @@ msgstr "Pacchetto aggiornato: {0}"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not resolve target profile: {0}"
-msgstr "Impossibile risolvere il profilo di destinazione: {0}"
+msgstr "Impossibile determinare il profilo di destinazione: {0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9432,7 +9442,7 @@ msgstr "Copia annullata."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "All selected mods already exist there."
-msgstr "Tutte le mod selezionate sono già presenti lì."
+msgstr "Tutte le mod selezionate esistono già lì."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9441,13 +9451,13 @@ msgstr "Copia nel profilo"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
-msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them? (Cancel skips those.)"
-msgstr "{0} di {1} mod(s) esistono già in '{2}'. Sostituirli? (Cancel salta quelle.)"
+msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them, or skip them?"
+msgstr "Mod già presenti in \"{2}\": {0} su {1}. Sostituirle o saltarle?"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Replace"
-msgstr "Sostituire"
+msgstr "Sostituisci"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9462,7 +9472,7 @@ msgstr "Una copia o uno spostamento è già in corso."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moving"
-msgstr "Trasloco"
+msgstr "Spostamento"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9472,12 +9482,12 @@ msgstr "Copia"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moving {0} mod(s) to '{1}'…"
-msgstr "Spostamento delle mod di \"{0}\" nella cartella \"{1}\"…"
+msgstr "Spostamento delle mod in \"{1}\" (totale: {0})…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copying {0} mod(s) to '{1}'…"
-msgstr "Copiaggio delle mod di \"{0}\" in \"{1}\"…"
+msgstr "Copia delle mod in \"{1}\" (totale: {0})…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9502,7 +9512,7 @@ msgstr "Tutti i separatori selezionati esistono già in «{0}»."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export Profile"
-msgstr "Profilo di esportazione"
+msgstr "Esporta profilo"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9517,12 +9527,12 @@ msgstr "Quel file non sembra un manifesto di Mosaic."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not build share code."
-msgstr "Impossibile compilare il codice condiviso."
+msgstr "Impossibile creare il codice di condivisione."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "No active profile to export."
-msgstr "Non ci sono profili attivi da esportare."
+msgstr "Nessun profilo attivo da esportare."
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9587,17 +9597,17 @@ msgstr "Il profilo \"{0}\" esiste già."
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile '{0}' created"
-msgstr "È stato creato il profilo \"{0}\""
+msgstr "Profilo \"{0}\" creato"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile INI files folder"
-msgstr "Cartella dei file INI di profilo"
+msgstr "Cartella dei file INI del profilo"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile saves folder"
-msgstr "Cartella in cui vengono salvati i profili"
+msgstr "Cartella dei salvataggi del profilo"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9612,7 +9622,7 @@ msgstr "Duplica il profilo attuale…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Remove current profile…"
-msgstr "Elimina il profilo attuale…"
+msgstr "Rimuovi il profilo attuale…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9637,22 +9647,22 @@ msgstr "Backup…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export profile…"
-msgstr "Esporta profilo…"
+msgstr "Esporta il profilo…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Import profile…"
-msgstr "Importa profilo…"
+msgstr "Importa un profilo…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export code…"
-msgstr "Esporta codice…"
+msgstr "Esporta il codice…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Import code…"
-msgstr "Importa codice…"
+msgstr "Importa un codice…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9662,17 +9672,17 @@ msgstr "Crea/pubblica collezione…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} is not configured for this game."
-msgstr "{0} non è configurato per questo gioco."
+msgstr "{0}: non configurato per questo gioco."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} not found ({1})."
-msgstr "{0} non trovato ({1})."
+msgstr "{0}: non trovato ({1})."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Cannot change the deploy method while mods are deployed. Restore first."
-msgstr "Non è possibile modificare il metodo di distribuzione mentre le mod sono distribuite. Eseguire prima il ripristino."
+msgstr "Impossibile cambiare il metodo di implementazione con le mod implementate. Fai prima clic su \"Ripristina\"."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"

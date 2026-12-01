@@ -8279,37 +8279,37 @@ msgctxt "MainWindow"
 msgid "Open"
 msgstr "打开"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Game folder"
 msgstr "游戏文件夹"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Prefix folder"
 msgstr "前缀文件夹"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "My Games folder"
 msgstr "My Games 文件夹"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "AppData folder"
 msgstr "AppData 文件夹"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Staging folder"
 msgstr "暂存文件夹"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Profile folder"
 msgstr "个人资料文件夹"
 
-#: gui_qt/app_parts/app_game_switch.py
+#: gui_qt/app_parts/app_game_switch.py gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid ".config folder"
 msgstr ".config 文件夹"
@@ -9021,12 +9021,12 @@ msgstr "未配置游戏文件夹。"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "No executables found in the game folder."
-msgstr "在游戏文件夹中找不到可执行文件 ."
+msgstr "游戏文件夹中未找到可执行文件。"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Add executable from game folder"
-msgstr "从游戏文件夹中添加可执行文件"
+msgstr "从游戏文件夹添加可执行文件"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9041,7 +9041,7 @@ msgstr "启动失败——请查看日志。"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Executable not found: {0}"
-msgstr "找不到可执行文件：{0}"
+msgstr "未找到可执行文件：{0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9051,7 +9051,7 @@ msgstr "配置：{0}"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add custom EXE…"
-msgstr "+ 添加自定义 EXE 文件…"
+msgstr "+ 添加自定义 EXE…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9061,22 +9061,22 @@ msgstr "+ 添加共享工具（所有游戏）…"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add exe from staging…"
-msgstr "+ 从中添加 exe.."
+msgstr "+ 从暂存文件夹添加 exe…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "+ Add exe from game folder…"
-msgstr "+ 从游戏文件夹中添加exe.."
+msgstr "+ 从游戏文件夹添加 exe…"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "Open application folder"
-msgstr "打开“应用程序”文件夹"
+msgstr "打开应用程序文件夹"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Sort Plugins"
-msgstr "按插件排序"
+msgstr "排序插件"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9172,7 +9172,7 @@ msgstr "没有活动的个人资料——无法配置分组。"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT Groups"
-msgstr "LOOT 小组"
+msgstr "LOOT 分组"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9187,7 +9187,7 @@ msgstr "LOOT 插件规则"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "{0} has no userlist rules to display."
-msgstr "{0} 没有要显示的用户列表规则。"
+msgstr "{0} 没有可显示的 userlist 规则。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9201,13 +9201,23 @@ msgstr "找不到 userlist.yaml——无法反转规则。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Rule {0} '{1}' {2} not found in userlist.yaml."
-msgstr "规则 {0} '{1}' {2} 在 userlist.yaml 中未找到。"
+msgid "Rule '{0} loads after {1}' not found in userlist.yaml."
+msgstr "在 userlist.yaml 中找不到规则“{0} 在 {1} 之后加载”。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
-msgid "Flipped: {0} now '{1}' {2}"
-msgstr "名称变更：{0} 现更名为“{1}” {2}"
+msgid "Rule '{0} loads before {1}' not found in userlist.yaml."
+msgstr "在 userlist.yaml 中找不到规则“{0} 在 {1} 之前加载”。"
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads before {1}."
+msgstr "已反转：{0} 现在在 {1} 之前加载。"
+
+#: gui_qt/app_parts/app_plugins.py
+msgctxt "MainWindow"
+msgid "Flipped: {0} now loads after {1}."
+msgstr "已反转：{0} 现在在 {1} 之后加载。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9227,7 +9237,7 @@ msgstr "没有活动的个人资料——无法编辑 userlist。"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Removed from userlist: {0} plugin(s)"
-msgstr "已从用户列表中移除：{0} 个插件"
+msgstr "已从 userlist 移除的插件：{0}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9237,27 +9247,27 @@ msgstr "LOOT 库不可用——无法排序。"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "LOOT sorting isn't supported for this game."
-msgstr "本游戏不支持战利品分类功能。"
+msgstr "此游戏不支持 LOOT 排序。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "No plugins to sort."
-msgstr "没有插件需要排序。"
+msgstr "没有要排序的插件。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "A sort is already running."
-msgstr "排序操作正在进行中。"
+msgstr "已有排序正在进行。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Refreshing LOOT metadata for {0} plugins…"
-msgstr "正在刷新 {0} 插件的 LOOT 元数据.."
+msgstr "正在刷新 LOOT 元数据（插件 {0} 个）…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Running LOOT on {0} plugins…"
-msgstr "正在{0}插件上运行LOOT……"
+msgstr "正在运行 LOOT（插件 {0} 个）…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9272,17 +9282,17 @@ msgstr "LOOT 排序失败——请查看日志。"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Plugin metadata refreshed."
-msgstr "插件元数据已刷新 ."
+msgstr "插件元数据已刷新。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Failed to write load order: {0}"
-msgstr "写入加载顺序失败：{0}"
+msgstr "无法写入加载顺序：{0}"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Load order is already sorted."
-msgstr "加载顺序已按顺序排列。"
+msgstr "加载顺序已排好。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9302,12 +9312,12 @@ msgstr "LOOT 库不可用——无法检查重叠。"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "An overlap check is already running."
-msgstr "重叠检查已经在运行中 ."
+msgstr "已有重叠检查正在进行。"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Checking record overlap for {0}…"
-msgstr "正在检查 {0} 的记录重叠.."
+msgstr "正在检查 {0} 的记录重叠…"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -9352,7 +9362,7 @@ msgstr "跟踪中：{0}"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Restoring bundled mods + profile files…"
-msgstr "正在恢复捆绑的 Mods + profile 文件.."
+msgstr "正在恢复捆绑的模组和个人资料文件…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9402,27 +9412,27 @@ msgstr "备份"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "'{0}' has no bundle configuration."
-msgstr "“{0}” 没有捆绑配置。"
+msgstr "“{0}”没有捆绑包配置。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Bundle: {0}"
-msgstr "套装：{0}"
+msgstr "捆绑包：{0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not update bundle: {0}"
-msgstr "无法更新软件包：{0}"
+msgstr "无法更新捆绑包：{0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Updated bundle: {0}"
-msgstr "更新后的软件包：{0}"
+msgstr "已更新捆绑包：{0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not resolve target profile: {0}"
-msgstr "无法解析目标配置文件：{0}"
+msgstr "无法确定目标个人资料：{0}"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9432,7 +9442,7 @@ msgstr "复制已取消。"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "All selected mods already exist there."
-msgstr "所有选中的模组都已存在于该处。"
+msgstr "所选模组在那里都已存在。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9441,8 +9451,8 @@ msgstr "复制到个人资料"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
-msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them? (Cancel skips those.)"
-msgstr "{1} Mod(s)中的{0}已经存在于\"{2}\"中. 替换他们? (跳过那些"
+msgid "{0} of {1} mod(s) already exist in '{2}'. Replace them, or skip them?"
+msgstr "“{2}”中已存在的模组：{0} / {1}。要替换还是跳过？"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9462,22 +9472,22 @@ msgstr "复制/移动操作已在进行中。"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moving"
-msgstr "搬家"
+msgstr "正在移动"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copying"
-msgstr "复制"
+msgstr "正在复制"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Moving {0} mod(s) to '{1}'…"
-msgstr "将{0}个模组移动到“{1}”……"
+msgstr "正在将模组移动到“{1}”（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Copying {0} mod(s) to '{1}'…"
-msgstr "正在将 {0} 中的模组复制到 '{1}'…"
+msgstr "正在将模组复制到“{1}”（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9502,7 +9512,7 @@ msgstr "所选分隔符均已存在于“{0}”中。"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export Profile"
-msgstr "导出配置文件"
+msgstr "导出个人资料"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9517,12 +9527,12 @@ msgstr "该文件看起来不是 Mosaic 清单。"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not build share code."
-msgstr "无法构建共享代码。"
+msgstr "无法生成分享代码。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "No active profile to export."
-msgstr "没有可导出的活跃个人资料。"
+msgstr "没有可导出的活动个人资料。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9582,27 +9592,27 @@ msgstr "已将“{0}”复制为“{1}”。"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile '{0}' already exists."
-msgstr "用户“{0}”已存在。"
+msgstr "个人资料“{0}”已存在。"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile '{0}' created"
-msgstr "已创建“{0}”个人资料"
+msgstr "已创建个人资料“{0}”"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile INI files folder"
-msgstr "配置文件 INI 文件文件夹"
+msgstr "个人资料 INI 文件夹"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile saves folder"
-msgstr "配置文件保存文件夹"
+msgstr "个人资料存档文件夹"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Add new profile…"
-msgstr "添加新个人资料……"
+msgstr "添加新个人资料…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9612,7 +9622,7 @@ msgstr "复制当前个人资料…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Remove current profile…"
-msgstr "删除当前个人资料……"
+msgstr "移除当前个人资料…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9622,7 +9632,7 @@ msgstr "快速配置"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Profile settings…"
-msgstr "个人资料设置……"
+msgstr "个人资料设置…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9637,22 +9647,22 @@ msgstr "备份…"
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export profile…"
-msgstr "导出配置文件……"
+msgstr "导出个人资料…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Import profile…"
-msgstr "导入配置文件……"
+msgstr "导入个人资料…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Export code…"
-msgstr "导出代码……"
+msgstr "导出代码…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Import code…"
-msgstr "导入代码……"
+msgstr "导入代码…"
 
 #: gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -9662,17 +9672,17 @@ msgstr "创建/发布合集…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} is not configured for this game."
-msgstr "{0} 尚未为此游戏进行配置。"
+msgstr "{0}：此游戏未配置。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "{0} not found ({1})."
-msgstr "{0} 未找到（{1}）。"
+msgstr "{0}：未找到（{1}）。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Cannot change the deploy method while mods are deployed. Restore first."
-msgstr "在模组已部署的情况下无法更改部署方式。请先还原。"
+msgstr "模组已部署时无法更改部署方式。请先点击“恢复”。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"

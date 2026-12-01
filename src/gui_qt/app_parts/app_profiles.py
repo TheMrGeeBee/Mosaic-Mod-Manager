@@ -322,7 +322,7 @@ class MainWindow:
             ConfirmOverlay.show_over(
                 self, self.tr("Copy to profile"),
                 self.tr("{0} of {1} mod(s) already exist in "
-                        "'{2}'. Replace them? (Cancel skips those.)").format(
+                        "'{2}'. Replace them, or skip them?").format(
                             len(existing), len(names), target_profile),
                 _resolved, confirm_label=self.tr("Replace"),
                 cancel_label=self.tr("Skip"), danger=False)
@@ -937,10 +937,10 @@ class MainWindow:
         profile = self._gs.profile
         if which == "ini":
             getter = getattr(game, "_profile_ini_dir", None)
-            descr = "profile INI files folder"
+            descr = self.tr("Profile INI files folder")
         elif which == "saves":
             getter = getattr(game, "_profile_saves_dir", None)
-            descr = "profile saves folder"
+            descr = self.tr("Profile saves folder")
         else:
             return
         path = getter(profile) if callable(getter) else None

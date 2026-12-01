@@ -158,9 +158,9 @@ class MainWindow:
         # opens resolve against the profile the dropdown actually shows.
         self._gs.reassert_active_profile()
         if which == "game":
-            self._open_folder_path(game.get_game_path(), "game folder")
+            self._open_folder_path(game.get_game_path(), self.tr("Game folder"))
         elif which == "prefix":
-            self._open_folder_path(game.get_prefix_path(), "prefix folder")
+            self._open_folder_path(game.get_prefix_path(), self.tr("Prefix folder"))
         elif which == "mygames":
             getter = getattr(game, "_mygames_path", None)
             path = getter() if callable(getter) else None
@@ -168,24 +168,24 @@ class MainWindow:
                 prefix = game.get_prefix_path()
                 if prefix is not None:
                     path = prefix / "drive_c/users/steamuser/Documents/My Games"
-            self._open_folder_path(path, "My Games folder")
+            self._open_folder_path(path, self.tr("My Games folder"))
         elif which == "appdata":
             prefix = game.get_prefix_path()
             if prefix is None:
-                self._open_folder_path(None, "AppData folder")
+                self._open_folder_path(None, self.tr("AppData folder"))
                 return
             sub = getattr(game, "_APPDATA_SUBPATH", None)
             if sub is not None:
-                self._open_folder_path(prefix / sub, "AppData folder")
+                self._open_folder_path(prefix / sub, self.tr("AppData folder"))
             else:
                 self._open_folder_path(
                     prefix / "drive_c/users/steamuser/AppData/Local",
-                    "AppData folder")
+                    self.tr("AppData folder"))
         elif which == "staging":
             getter = getattr(game, "get_effective_mod_staging_path", None) \
                 or getattr(game, "get_mod_staging_path", None)
             path = getter() if callable(getter) else None
-            self._open_folder_path(path, "staging folder")
+            self._open_folder_path(path, self.tr("Staging folder"))
         elif which == "profile":
             path = getattr(game, "_active_profile_dir", None)
             if path is None:
@@ -193,14 +193,14 @@ class MainWindow:
                     path = game.get_profile_root() / "profiles"
                 except Exception:
                     path = None
-            self._open_folder_path(path, "profile folder")
+            self._open_folder_path(path, self.tr("Profile folder"))
         elif which == "config":
             try:
                 from Utils.config_paths import get_config_dir
                 path = get_config_dir()
             except Exception:
                 path = None
-            self._open_folder_path(path, ".config folder")
+            self._open_folder_path(path, self.tr(".config folder"))
 
     def _proton_winecfg(self):
         game = self._proton_game()

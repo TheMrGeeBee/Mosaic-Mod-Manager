@@ -714,11 +714,18 @@ class MainWindow:
             return
         data = parse_userlist(ul_path)
         if not flip_plugin_rule(data, owner, field, target):
-            self._notify(self.tr("Rule {0} '{1}' {2} not found in userlist.yaml.").format(owner, field, target), "warning")
+            if field == "after":
+                _nf = self.tr("Rule '{0} loads after {1}' not found in userlist.yaml.")
+            else:
+                _nf = self.tr("Rule '{0} loads before {1}' not found in userlist.yaml.")
+            self._notify(_nf.format(owner, target), "warning")
             return
         write_userlist(ul_path, data)
-        other = "before" if field == "after" else "after"
-        self._notify(self.tr("Flipped: {0} now '{1}' {2}").format(owner, other, target), "success")
+        if field == "after":
+            _flipped = self.tr("Flipped: {0} now loads before {1}.")
+        else:
+            _flipped = self.tr("Flipped: {0} now loads after {1}.")
+        self._notify(_flipped.format(owner, target), "success")
         self._refresh_userlist_flags()
         self._refresh_cycle_tab_data()
 
