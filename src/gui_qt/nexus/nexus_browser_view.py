@@ -918,22 +918,22 @@ class NexusBrowserView(QWidget):
                         category_names=cats, language_names=langs,
                         created_since_days=time_days,
                         sort_key=sort_key)
-                    status = f"Browse: page {page + 1}"
+                    status = self.tr("Browse: page {0}").format(page + 1)
                 elif section == "Trending":
                     entries = self._api.get_trending_mods_graphql(
                         domain, count=size, offset=page * size,
                         category_names=cats, language_names=langs)
-                    status = f"Trending (7 days): page {page + 1}"
+                    status = self.tr("Trending (7 days): page {0}").format(page + 1)
                 elif section == "Tracked":
                     entries = self._fetch_user_mods(domain, self._api.get_tracked_mods)
-                    status = f"Tracked: {len(entries)} mod(s)"
+                    status = self.tr("Tracked mods: {0}").format(len(entries))
                 elif section == "Endorsed":
                     entries = self._fetch_user_mods(
                         domain, self._api.get_endorsements, only_status="Endorsed")
-                    status = f"Endorsed: {len(entries)} mod(s)"
+                    status = self.tr("Endorsed mods: {0}").format(len(entries))
             except Exception as exc:
                 self._log(f"Nexus: fetch error: {exc}")
-                status = f"Error: {exc}"
+                status = self.tr("Error: {0}").format(exc)
                 entries = []
             safe_emit(self._results_ready, entries, status, token)
 

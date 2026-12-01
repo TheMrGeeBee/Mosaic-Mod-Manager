@@ -1505,6 +1505,15 @@ msgstr "展開"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
+msgid ""
+"Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
+"When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
+msgstr ""
+"有効にするオプションを選びます。「1 つ選択」グループでは 1 つだけ選べ、任意のアドオンは組み合わせられます。\n"
+"任意のアドオンが重なる場合はリストの下にあるものが優先されます。▲/▼ で並べ替えてください。  アドオンにチェックを入れると、それが完全に置き換える下のアドオンはオフになり、選んだものが優先されます。"
+
+#: gui_qt/views/bundle_options_view.py
+msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
 msgstr "バンドルのオプション — {0}"
 
@@ -2663,6 +2672,16 @@ msgstr "設定を保存しました。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid "Game already configured. You can update the path below."
+msgstr "ゲームは設定済みです。下でパスを変更できます。"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Heroic Games Launcher."
+msgstr "Heroic Games Launcher から見つかりました。"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Found via Lutris."
 msgstr "Lutris から見つかりました。"
 
@@ -2680,6 +2699,16 @@ msgstr "このフォルダに実行ファイル（{0}）が見つかりません
 msgctxt "ConfigureGameView"
 msgid "Detected version: {0}"
 msgstr "検出されたバージョン: {0}"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Prefix already configured. You can update the path below."
+msgstr "プレフィックスは設定済みです。下でパスを変更できます。"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Steam compatdata."
+msgstr "Steam の compatdata から見つかりました。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -3026,6 +3055,21 @@ msgstr "インストールを続行"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "Exact only"
+msgstr "このバージョンのみ"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Prefer this, accept newer"
+msgstr "これを優先し、新しい版も可"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Always latest"
+msgstr "常に最新"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Create / Publish Collection"
 msgstr "コレクションの作成 / 公開"
 
@@ -3291,8 +3335,18 @@ msgstr "準備中…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "No exportable mods."
+msgstr "エクスポートできる MOD がありません。"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Requesting upload URL…"
 msgstr "アップロード URL を要求中…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Could not get an upload URL from Nexus."
+msgstr "Nexus からアップロード用 URL を取得できませんでした。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3303,6 +3357,11 @@ msgstr "アップロード中…"
 msgctxt "CreateCollectionView"
 msgid "Creating revision…"
 msgstr "リビジョンを作成中…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Nexus rejected the collection."
+msgstr "Nexus がコレクションを拒否しました。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -4236,6 +4295,21 @@ msgstr "例: skse64_loader.exe"
 msgctxt "CustomGameView"
 msgid "Remove framework"
 msgstr "フレームワークを削除"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is required."
+msgstr "ゲーム名は必須です。"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Executable Filename is required."
+msgstr "実行ファイル名は必須です。"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is too long (max 120 characters)."
+msgstr "ゲーム名が長すぎます（最大 120 文字）。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -7581,6 +7655,26 @@ msgstr "{0} に失敗しました: {1}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
+msgid " (loose files deleted: {0})"
+msgstr "（削除したルーズファイル: {0}）"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " (packed files disabled)"
+msgstr "（パックしたファイルを無効化）"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid "no files packed"
+msgstr "パックしたファイルはありません"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " + stub .esp"
+msgstr " + スタブ .esp"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
 msgid "Packed {0}{1}{2}"
 msgstr "パック完了 {0}{1}{2}"
 
@@ -9019,6 +9113,16 @@ msgstr "送信"
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
 msgstr "Nexus の認証情報を消去しました。"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Unregister NXM handler"
+msgstr "NXM ハンドラーの登録を解除"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Register NXM handler"
+msgstr "NXM ハンドラーを登録"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -12622,6 +12726,31 @@ msgstr "このゲームには Nexus のドメインがありません。"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Browse: page {0}"
+msgstr "閲覧: {0} ページ"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Trending (7 days): page {0}"
+msgstr "トレンド（7 日間）: {0} ページ"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Tracked mods: {0}"
+msgstr "トラッキング中の MOD: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Endorsed mods: {0}"
+msgstr "推奨した MOD: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Error: {0}"
+msgstr "エラー: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "Open on Nexus"
 msgstr "Nexus で開く"
 
@@ -13226,6 +13355,16 @@ msgstr "クリア"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
+msgid "Select Default Mod Staging Folder"
+msgstr "既定の MOD ステージングフォルダーを選択"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
+msgid "Select Download Cache Folder"
+msgstr "ダウンロードキャッシュフォルダーを選択"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
 msgid "Step {0} of {1}"
 msgstr "ステップ {0} / {1}"
 
@@ -13262,6 +13401,11 @@ msgstr "Overwrite フォルダーに移されたファイル（新しい復元�
 msgctxt "OverwriteLogOverlay"
 msgid "Close"
 msgstr "閉じる"
+
+#: gui_qt/overlays/overwrite_log_overlay.py
+msgctxt "OverwriteLogOverlay"
+msgid "No files have entered overwrite yet."
+msgstr "overwrite に入ったファイルはまだありません。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13864,6 +14008,16 @@ msgstr "ユーザーリストのルール（プラグイン {0} 個）— 起点
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
+msgid "Status: BROKEN — these plugins still form a cycle."
+msgstr "状態: 異常 — これらのプラグインはまだ循環しています。"
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
+msgid "Status: OK — no cycle among these plugins."
+msgstr "状態: OK — これらのプラグインに循環はありません。"
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
 msgid "No rules between these plugins."
 msgstr "これらのプラグイン間にルールはありません。"
 
@@ -13894,8 +14048,28 @@ msgstr "バージョンが一致しないマスター:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
+msgid "This plugin is marked as Light (ESL)"
+msgstr "このプラグインは Light（ESL）としてマークされています"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
 msgstr "Groundcover: 通常のコンテンツファイルではなく、groundcover= として openmw.cfg に書き込まれます"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
+msgstr "このプラグインには循環の不具合があります。詳細は右クリック ▸ 「循環を表示…」。"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin is managed by userlist.yaml"
+msgstr "このプラグインは userlist.yaml で管理されています"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "Group: {0}"
+msgstr "グループ: {0}"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15810,6 +15984,21 @@ msgstr "振り分けルールをスキップし、ファイルをそのままデ
 msgctxt "SeparatorSettingsView"
 msgid "File Transfer Method"
 msgstr "ファイルの転送方法"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Default (use global setting)"
+msgstr "既定（全体の設定を使用）"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Hardlink"
+msgstr "ハードリンク"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Symlink"
+msgstr "シンボリックリンク"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -18499,6 +18688,16 @@ msgstr "競合の行 — アンカー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
+msgid "Requirement row — requires"
+msgstr "前提条件の行 — 必要とする"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
+msgid "Requirement row — required by"
+msgstr "前提条件の行 — 必要とされる"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
 msgid "Framework detection"
 msgstr "フレームワークの検出"
 
@@ -18659,8 +18858,8 @@ msgstr "「データ」と「MOD ファイル」ビューでの、プラグイ�
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
-msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "競合する MOD を選んだときの行の色（優先 / 上書きされる側 / アンカー）。"
+msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor), plus the requirement tints used by the View Requirements tab."
+msgstr "競合する MOD を選んだときの行の色（優先 / 上書きされる側 / アンカー）。「前提条件を表示」タブで使う前提条件の色合いも含みます。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -20752,6 +20951,26 @@ msgstr "インストール中に表示されます（例:「X と Y の両方が
 msgctxt "_InstructionsOverlay"
 msgid "Save"
 msgstr "保存"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Currently installed"
+msgstr "現在インストール済み"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Newest matching version"
+msgstr "一致する最新バージョン"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Older matching version"
+msgstr "一致する古いバージョン"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "No name match"
+msgstr "名前が一致しない"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"

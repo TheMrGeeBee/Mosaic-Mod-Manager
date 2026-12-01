@@ -447,7 +447,8 @@ class MainWindow:
             registered = NxmHandler.is_registered()
         except Exception:
             registered = False
-        return "Unregister NXM handler" if registered else "Register NXM handler"
+        return (self.tr("Unregister NXM handler") if registered
+                else self.tr("Register NXM handler"))
 
     def _nexus_toggle_nxm(self):
         """Register or unregister the nxm:// protocol handler (for Nexus

@@ -1505,6 +1505,15 @@ msgstr "解包"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
+msgid ""
+"Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
+"When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
+msgstr ""
+"选择要启用的选项。“选择一项”分组只允许一个选择；可选附加项可以组合使用。\n"
+"可选附加项重叠时，列表中位置靠下的优先——用 ▲/▼ 调整顺序。  勾选某个附加项会关闭它完全替代的所有更靠下的附加项，确保你的选择优先。"
+
+#: gui_qt/views/bundle_options_view.py
+msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
 msgstr "捆绑包选项 — {0}"
 
@@ -2663,6 +2672,16 @@ msgstr "设置已保存。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid "Game already configured. You can update the path below."
+msgstr "游戏已配置。可在下方更改路径。"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Heroic Games Launcher."
+msgstr "已通过 Heroic Games Launcher 找到。"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Found via Lutris."
 msgstr "已通过 Lutris 找到。"
 
@@ -2680,6 +2699,16 @@ msgstr "在此文件夹中找不到可执行文件（{0}）——请检查路径
 msgctxt "ConfigureGameView"
 msgid "Detected version: {0}"
 msgstr "检测到的版本：{0}"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Prefix already configured. You can update the path below."
+msgstr "前缀已配置。可在下方更改路径。"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Steam compatdata."
+msgstr "已通过 Steam compatdata 找到。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -3026,6 +3055,21 @@ msgstr "继续安装"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "Exact only"
+msgstr "仅限此版本"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Prefer this, accept newer"
+msgstr "优先此版本，接受更新版本"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Always latest"
+msgstr "始终最新"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Create / Publish Collection"
 msgstr "创建 / 发布合集"
 
@@ -3291,8 +3335,18 @@ msgstr "正在准备…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "No exportable mods."
+msgstr "没有可导出的模组。"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Requesting upload URL…"
 msgstr "正在请求上传 URL…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Could not get an upload URL from Nexus."
+msgstr "无法从 Nexus 获取上传 URL。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3303,6 +3357,11 @@ msgstr "正在上传…"
 msgctxt "CreateCollectionView"
 msgid "Creating revision…"
 msgstr "正在创建修订版…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Nexus rejected the collection."
+msgstr "Nexus 拒绝了该合集。"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -4236,6 +4295,21 @@ msgstr "例如：skse64_loader.exe"
 msgctxt "CustomGameView"
 msgid "Remove framework"
 msgstr "删除框架"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is required."
+msgstr "游戏名称为必填项。"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Executable Filename is required."
+msgstr "可执行文件名为必填项。"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is too long (max 120 characters)."
+msgstr "游戏名称过长（最多 120 个字符）。"
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -7581,6 +7655,26 @@ msgstr "{0} 失败：{1}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
+msgid " (loose files deleted: {0})"
+msgstr "（已删除的散装文件：{0}）"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " (packed files disabled)"
+msgstr "（已禁用打包的文件）"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid "no files packed"
+msgstr "未打包任何文件"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " + stub .esp"
+msgstr " + 占位 .esp"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
 msgid "Packed {0}{1}{2}"
 msgstr "已打包 {0}{1}{2}"
 
@@ -9019,6 +9113,16 @@ msgstr "提交"
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
 msgstr "已清除 Nexus 凭据。"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Unregister NXM handler"
+msgstr "取消注册 NXM 处理程序"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Register NXM handler"
+msgstr "注册 NXM 处理程序"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -12622,6 +12726,31 @@ msgstr "此游戏没有 Nexus 域名。"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Browse: page {0}"
+msgstr "浏览：第 {0} 页"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Trending (7 days): page {0}"
+msgstr "热门（7 天）：第 {0} 页"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Tracked mods: {0}"
+msgstr "已跟踪的模组：{0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Endorsed mods: {0}"
+msgstr "已推荐的模组：{0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Error: {0}"
+msgstr "错误: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "Open on Nexus"
 msgstr "在 Nexus 上打开"
 
@@ -13226,6 +13355,16 @@ msgstr "清除"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
+msgid "Select Default Mod Staging Folder"
+msgstr "选择默认模组暂存文件夹"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
+msgid "Select Download Cache Folder"
+msgstr "选择下载缓存文件夹"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
 msgid "Step {0} of {1}"
 msgstr "第 {0} 步，共 {1} 步"
 
@@ -13262,6 +13401,11 @@ msgstr "移入 Overwrite 文件夹的文件（最近的还原在前）"
 msgctxt "OverwriteLogOverlay"
 msgid "Close"
 msgstr "关闭"
+
+#: gui_qt/overlays/overwrite_log_overlay.py
+msgctxt "OverwriteLogOverlay"
+msgid "No files have entered overwrite yet."
+msgstr "尚无文件进入 overwrite。"
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13864,6 +14008,16 @@ msgstr "用户列表规则（{0} 个插件）— 起点：{1}"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
+msgid "Status: BROKEN — these plugins still form a cycle."
+msgstr "状态：异常——这些插件仍构成循环。"
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
+msgid "Status: OK — no cycle among these plugins."
+msgstr "状态：正常——这些插件之间没有循环。"
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
 msgid "No rules between these plugins."
 msgstr "这些插件之间没有规则。"
 
@@ -13894,8 +14048,28 @@ msgstr "版本不匹配的主文件："
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
+msgid "This plugin is marked as Light (ESL)"
+msgstr "此插件已标记为 Light (ESL)"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
 msgstr "Groundcover：作为 groundcover= 写入 openmw.cfg，而不是普通内容文件"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
+msgstr "此插件存在异常循环。详情请右键 ▸ “显示循环…”。"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin is managed by userlist.yaml"
+msgstr "此插件由 userlist.yaml 管理"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "Group: {0}"
+msgstr "分组：{0}"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15810,6 +15984,21 @@ msgstr "跳过路由规则，按原样部署文件。"
 msgctxt "SeparatorSettingsView"
 msgid "File Transfer Method"
 msgstr "文件传输方式"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Default (use global setting)"
+msgstr "默认（使用全局设置）"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Hardlink"
+msgstr "硬链接"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Symlink"
+msgstr "符号链接"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -18499,6 +18688,16 @@ msgstr "冲突行 — 锚点"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
+msgid "Requirement row — requires"
+msgstr "要求行——需要"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
+msgid "Requirement row — required by"
+msgstr "要求行——被需要"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
 msgid "Framework detection"
 msgstr "框架检测"
 
@@ -18659,8 +18858,8 @@ msgstr "“数据”和“模组文件”视图中的插件循环行与文件冲
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
-msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "选中有冲突的模组时的行色调（胜出 / 被覆盖 / 锚点）。"
+msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor), plus the requirement tints used by the View Requirements tab."
+msgstr "选中有冲突的模组时的行色调（胜出 / 被覆盖 / 锚点），以及“查看要求”标签页使用的要求色调。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -20752,6 +20951,26 @@ msgstr "安装时向用户显示（例如“仅在同时拥有 X 和 Y 时安装
 msgctxt "_InstructionsOverlay"
 msgid "Save"
 msgstr "保存"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Currently installed"
+msgstr "当前已安装"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Newest matching version"
+msgstr "最新的匹配版本"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Older matching version"
+msgstr "较旧的匹配版本"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "No name match"
+msgstr "名称不匹配"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"

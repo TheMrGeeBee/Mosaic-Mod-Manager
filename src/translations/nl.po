@@ -1505,6 +1505,15 @@ msgstr "Uitpakken"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
+msgid ""
+"Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
+"When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
+msgstr ""
+"Kies welke opties actief zijn. Groepen 'Kies er één' staan maar één keuze toe; optionele add-ons zijn te combineren.\n"
+"Als optionele add-ons overlappen, wint de onderste in de lijst — gebruik ▲/▼ om te herordenen.  Een add-on aanvinken schakelt elke lagere uit die hij volledig vervangt, zodat jouw keuze wint."
+
+#: gui_qt/views/bundle_options_view.py
+msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
 msgstr "Bundelopties — {0}"
 
@@ -2663,6 +2672,16 @@ msgstr "Instellingen opgeslagen."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid "Game already configured. You can update the path below."
+msgstr "De game is al ingesteld. Je kunt het pad hieronder wijzigen."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Heroic Games Launcher."
+msgstr "Gevonden via Heroic Games Launcher."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Found via Lutris."
 msgstr "Gevonden via Lutris."
 
@@ -2680,6 +2699,16 @@ msgstr "Programma ({0}) niet gevonden in deze map — controleer het pad."
 msgctxt "ConfigureGameView"
 msgid "Detected version: {0}"
 msgstr "Gevonden versie: {0}"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Prefix already configured. You can update the path below."
+msgstr "De prefix is al ingesteld. Je kunt het pad hieronder wijzigen."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Steam compatdata."
+msgstr "Gevonden via Steam-compatdata."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -3025,6 +3054,21 @@ msgstr "Doorgaan met installeren"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "Exact only"
+msgstr "Alleen exact deze"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Prefer this, accept newer"
+msgstr "Deze bij voorkeur, nieuwere mag"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Always latest"
+msgstr "Altijd de nieuwste"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Create / Publish Collection"
 msgstr "Collectie maken / publiceren"
 
@@ -3290,8 +3334,18 @@ msgstr "Voorbereiden…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "No exportable mods."
+msgstr "Geen exporteerbare mods."
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Requesting upload URL…"
 msgstr "Upload-URL aanvragen…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Could not get an upload URL from Nexus."
+msgstr "Kan geen upload-URL van Nexus krijgen."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3302,6 +3356,11 @@ msgstr "Uploaden…"
 msgctxt "CreateCollectionView"
 msgid "Creating revision…"
 msgstr "Revisie maken…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Nexus rejected the collection."
+msgstr "Nexus heeft de collectie geweigerd."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -4235,6 +4294,21 @@ msgstr "bijv. skse64_loader.exe"
 msgctxt "CustomGameView"
 msgid "Remove framework"
 msgstr "Framework verwijderen"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is required."
+msgstr "Gamenaam is verplicht."
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Executable Filename is required."
+msgstr "Bestandsnaam van het programma is verplicht."
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is too long (max 120 characters)."
+msgstr "Gamenaam is te lang (max. 120 tekens)."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -7580,6 +7654,26 @@ msgstr "{0} mislukt: {1}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
+msgid " (loose files deleted: {0})"
+msgstr " (verwijderde losse bestanden: {0})"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " (packed files disabled)"
+msgstr " (ingepakte bestanden uitgeschakeld)"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid "no files packed"
+msgstr "geen bestanden ingepakt"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " + stub .esp"
+msgstr " + stub-.esp"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
 msgid "Packed {0}{1}{2}"
 msgstr "Ingepakt: {0}{1}{2}"
 
@@ -9018,6 +9112,16 @@ msgstr "Verzenden"
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
 msgstr "Nexus-inloggegevens gewist."
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Unregister NXM handler"
+msgstr "NXM-handler afmelden"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Register NXM handler"
+msgstr "NXM-handler registreren"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -12621,6 +12725,31 @@ msgstr "Deze game heeft geen Nexus-domein."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Browse: page {0}"
+msgstr "Bladeren: pagina {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Trending (7 days): page {0}"
+msgstr "Trending (7 dagen): pagina {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Tracked mods: {0}"
+msgstr "Gevolgde mods: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Endorsed mods: {0}"
+msgstr "Aanbevolen mods: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Error: {0}"
+msgstr "Fout: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "Open on Nexus"
 msgstr "Openen op Nexus"
 
@@ -13225,6 +13354,16 @@ msgstr "Wissen"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
+msgid "Select Default Mod Staging Folder"
+msgstr "Kies de standaard stagingmap voor mods"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
+msgid "Select Download Cache Folder"
+msgstr "Kies de map voor de downloadcache"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
 msgid "Step {0} of {1}"
 msgstr "Stap {0} van {1}"
 
@@ -13261,6 +13400,11 @@ msgstr "Bestanden verplaatst naar de map Overwrite (nieuwste herstel eerst)"
 msgctxt "OverwriteLogOverlay"
 msgid "Close"
 msgstr "Sluiten"
+
+#: gui_qt/overlays/overwrite_log_overlay.py
+msgctxt "OverwriteLogOverlay"
+msgid "No files have entered overwrite yet."
+msgstr "Er zijn nog geen bestanden in overwrite beland."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13863,6 +14007,16 @@ msgstr "Userlist-regels ({0} plugins) — startpunt: {1}"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
+msgid "Status: BROKEN — these plugins still form a cycle."
+msgstr "Status: KAPOT — deze plug-ins vormen nog een cyclus."
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
+msgid "Status: OK — no cycle among these plugins."
+msgstr "Status: OK — geen cyclus tussen deze plug-ins."
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
 msgid "No rules between these plugins."
 msgstr "Geen regels tussen deze plugins."
 
@@ -13893,8 +14047,28 @@ msgstr "Masters met een afwijkende versie:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
+msgid "This plugin is marked as Light (ESL)"
+msgstr "Deze plug-in is gemarkeerd als Light (ESL)"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
 msgstr "Groundcover: als groundcover= in openmw.cfg geschreven, niet als gewoon contentbestand"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
+msgstr "Deze plug-in heeft een kapotte cyclus. Details: rechtsklik ▸ 'Cyclus tonen…'."
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin is managed by userlist.yaml"
+msgstr "Deze plug-in wordt beheerd door userlist.yaml"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "Group: {0}"
+msgstr "Groep: {0}"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15809,6 +15983,21 @@ msgstr "Slaat de routeringsregels over; bestanden worden ongewijzigd geïmplemen
 msgctxt "SeparatorSettingsView"
 msgid "File Transfer Method"
 msgstr "Methode voor bestandsoverdracht"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Default (use global setting)"
+msgstr "Standaard (algemene instelling)"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Hardlink"
+msgstr "Hardlink"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Symlink"
+msgstr "Symlink"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -18498,6 +18687,16 @@ msgstr "Conflictrij — anker"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
+msgid "Requirement row — requires"
+msgstr "Vereistenrij — vereist"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
+msgid "Requirement row — required by"
+msgstr "Vereistenrij — vereist door"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
 msgid "Framework detection"
 msgstr "Frameworkdetectie"
 
@@ -18658,8 +18857,8 @@ msgstr "Rijen voor plugincycli en kleuren voor bestandsconflicten in de weergave
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
-msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "Rijtinten wanneer een mod met conflicten is geselecteerd (winnend / overschreven / anker)."
+msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor), plus the requirement tints used by the View Requirements tab."
+msgstr "Rijtinten wanneer een mod met conflicten is geselecteerd (winnend / overschreven / anker), plus de vereistenkleuren van het tabblad 'Vereisten bekijken'."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -20751,6 +20950,26 @@ msgstr "Wordt tijdens de installatie getoond (bijv. 'alleen installeren als je z
 msgctxt "_InstructionsOverlay"
 msgid "Save"
 msgstr "Opslaan"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Currently installed"
+msgstr "Momenteel geïnstalleerd"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Newest matching version"
+msgstr "Nieuwste overeenkomende versie"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Older matching version"
+msgstr "Oudere overeenkomende versie"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "No name match"
+msgstr "Geen naamovereenkomst"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"

@@ -81,10 +81,10 @@ class _LegendBar(QWidget):
         self._grid.setVerticalSpacing(2)
         hl = _hl_colors(p)
         legend_items = [
-            (hl["installed_fg"], "Currently installed"),
-            (hl["match_fg"], "Newest matching version"),
-            (hl["old_fg"], "Older matching version"),
-            (None, "No name match"),
+            (hl["installed_fg"], self.tr("Currently installed")),
+            (hl["match_fg"], self.tr("Newest matching version")),
+            (hl["old_fg"], self.tr("Older matching version")),
+            (None, self.tr("No name match")),
         ]
         self._entries = [self._make_entry(p, c, lbl) for c, lbl in legend_items]
         self._cols = 0          # force first layout

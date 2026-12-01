@@ -31,7 +31,7 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -91,9 +91,9 @@ def _load_bg3_modio(stem: str):
 
 _POLICY_ORDER = ("exact", "prefer", "latest")
 _POLICY_LABELS = {
-    "exact":  "Exact only",
-    "prefer": "Prefer this, accept newer",
-    "latest": "Always latest",
+    "exact":  QT_TRANSLATE_NOOP("CreateCollectionView", "Exact only"),
+    "prefer": QT_TRANSLATE_NOOP("CreateCollectionView", "Prefer this, accept newer"),
+    "latest": QT_TRANSLATE_NOOP("CreateCollectionView", "Always latest"),
 }
 
 
@@ -1162,7 +1162,7 @@ class CreateCollectionView(QWidget):
             manifest, bundle_jobs, warnings = collection_export.build_collection_manifest(
                 self._all_rows, self._game, info, progress_cb=self._make_progress_cb())
             if not manifest["mods"]:
-                raise ValueError("No exportable mods.")
+                raise ValueError(self.tr("No exportable mods."))
             for w in warnings:
                 self._log(f"[collection] {w}")
 
@@ -1181,7 +1181,7 @@ class CreateCollectionView(QWidget):
             self._progress.emit(0, 0, self.tr("Requesting upload URL…"))
             upload = self._api.get_collection_upload_url()
             if upload is None:
-                raise ValueError("Could not get an upload URL from Nexus.")
+                raise ValueError(self.tr("Could not get an upload URL from Nexus."))
 
             self._progress.emit(0, 0, self.tr("Uploading…"))
             up_ok, up_detail = self._api.upload_collection_archive(
@@ -1198,7 +1198,7 @@ class CreateCollectionView(QWidget):
             else:
                 result = self._api.create_collection(manifest, upload["uuid"])
             if result is None:
-                raise ValueError("Nexus rejected the collection.")
+                raise ValueError(self.tr("Nexus rejected the collection."))
 
             revision = result.get("revision") or {}
             collection = result.get("collection") or {}

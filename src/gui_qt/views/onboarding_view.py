@@ -421,8 +421,8 @@ class OnboardingView(QWidget):
 
     def _browse(self, which: str):
         from Utils.wine_proton.portal_filechooser import pick_folder
-        title = ("Select Default Mod Staging Folder" if which == "staging"
-                 else "Select Download Cache Folder")
+        title = (self.tr("Select Default Mod Staging Folder") if which == "staging"
+                 else self.tr("Select Download Cache Folder"))
 
         def _on_chosen(chosen):
             # Fires on a worker thread — marshal to the GUI thread via a Signal.

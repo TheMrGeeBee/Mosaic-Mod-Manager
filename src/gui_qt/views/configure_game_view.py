@@ -775,9 +775,9 @@ class ConfigureGameView(QWidget):
         # it isn't.
         if source in ("steam", "heroic", "lutris", "config") or configured:
             if configured:
-                msg, tone = "Game already configured. You can update the path below.", "TEXT_OK"
+                msg, tone = self.tr("Game already configured. You can update the path below."), "TEXT_OK"
             elif source == "heroic":
-                msg, tone = "Found via Heroic Games Launcher.", "TEXT_OK"
+                msg, tone = self.tr("Found via Heroic Games Launcher."), "TEXT_OK"
             elif source == "lutris":
                 msg, tone = self.tr("Found via Lutris."), "TEXT_OK"
             elif source == "config":
@@ -816,8 +816,8 @@ class ConfigureGameView(QWidget):
     def _set_prefix(self, path: Path, configured=False):
         self._found_prefix = path
         self._prefix_edit.setText(str(path))
-        msg = ("Prefix already configured. You can update the path below."
-               if configured else "Found via Steam compatdata.")
+        msg = (self.tr("Prefix already configured. You can update the path below.")
+               if configured else self.tr("Found via Steam compatdata."))
         self._prefix_status.setText(msg)
         self._prefix_status.setStyleSheet(f"color:{self._c('TEXT_OK')};")
 

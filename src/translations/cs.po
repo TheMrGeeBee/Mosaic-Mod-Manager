@@ -1505,6 +1505,15 @@ msgstr "Rozbalit"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
+msgid ""
+"Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
+"When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
+msgstr ""
+"Vyberte, které možnosti jsou aktivní. Skupiny „Vyberte jednu“ dovolují jedinou volbu; volitelné doplňky lze kombinovat.\n"
+"Když se volitelné doplňky překrývají, vyhrává ten níže v seznamu — pořadí změníte pomocí ▲/▼.  Zaškrtnutím doplňku se vypne každý níže, který zcela nahrazuje, takže vaše volba vyhraje."
+
+#: gui_qt/views/bundle_options_view.py
+msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
 msgstr "Možnosti balíčku — {0}"
 
@@ -2663,6 +2672,16 @@ msgstr "Nastavení uloženo."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid "Game already configured. You can update the path below."
+msgstr "Hra už je nastavená. Cestu můžete změnit níže."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Heroic Games Launcher."
+msgstr "Nalezeno přes Heroic Games Launcher."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Found via Lutris."
 msgstr "Nalezeno přes Lutris."
 
@@ -2680,6 +2699,16 @@ msgstr "Spustitelný soubor ({0}) v této složce nebyl nalezen — zkontrolujte
 msgctxt "ConfigureGameView"
 msgid "Detected version: {0}"
 msgstr "Zjištěná verze: {0}"
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Prefix already configured. You can update the path below."
+msgstr "Prefix už je nastavený. Cestu můžete změnit níže."
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
+msgid "Found via Steam compatdata."
+msgstr "Nalezeno přes Steam compatdata."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -3025,6 +3054,21 @@ msgstr "Pokračovat v instalaci"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "Exact only"
+msgstr "Jen přesně tato"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Prefer this, accept newer"
+msgstr "Raději tato, novější také"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Always latest"
+msgstr "Vždy nejnovější"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Create / Publish Collection"
 msgstr "Vytvořit / publikovat kolekci"
 
@@ -3290,8 +3334,18 @@ msgstr "Připravuje se…"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
+msgid "No exportable mods."
+msgstr "Žádné mody k exportu."
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
 msgid "Requesting upload URL…"
 msgstr "Žádám o URL pro nahrání…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Could not get an upload URL from Nexus."
+msgstr "Od Nexusu se nepodařilo získat adresu pro nahrání."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -3302,6 +3356,11 @@ msgstr "Nahrávám…"
 msgctxt "CreateCollectionView"
 msgid "Creating revision…"
 msgstr "Vytvářím revizi…"
+
+#: gui_qt/views/create_collection_view.py
+msgctxt "CreateCollectionView"
+msgid "Nexus rejected the collection."
+msgstr "Nexus kolekci odmítl."
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -4235,6 +4294,21 @@ msgstr "např. skse64_loader.exe"
 msgctxt "CustomGameView"
 msgid "Remove framework"
 msgstr "Odebrat framework"
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is required."
+msgstr "Název hry je povinný."
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Executable Filename is required."
+msgstr "Název spustitelného souboru je povinný."
+
+#: gui_qt/views/custom_game_view.py
+msgctxt "CustomGameView"
+msgid "Game Name is too long (max 120 characters)."
+msgstr "Název hry je příliš dlouhý (max. 120 znaků)."
 
 #: gui_qt/views/custom_game_view.py
 msgctxt "CustomGameView"
@@ -7580,6 +7654,26 @@ msgstr "{0} selhalo: {1}"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
+msgid " (loose files deleted: {0})"
+msgstr " (smazané volné soubory: {0})"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " (packed files disabled)"
+msgstr " (zabalené soubory vypnuty)"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid "no files packed"
+msgstr "nebyly zabaleny žádné soubory"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
+msgid " + stub .esp"
+msgstr " + zástupný .esp"
+
+#: gui_qt/app_parts/app_bsa.py
+msgctxt "MainWindow"
 msgid "Packed {0}{1}{2}"
 msgstr "Zabaleno {0}{1}{2}"
 
@@ -9018,6 +9112,16 @@ msgstr "Odeslat"
 msgctxt "MainWindow"
 msgid "Nexus credentials cleared."
 msgstr "Přihlašovací údaje Nexusu byly vymazány."
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Unregister NXM handler"
+msgstr "Odregistrovat obsluhu odkazů NXM"
+
+#: gui_qt/app_parts/app_nexus.py
+msgctxt "MainWindow"
+msgid "Register NXM handler"
+msgstr "Zaregistrovat obsluhu odkazů NXM"
 
 #: gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
@@ -12621,6 +12725,31 @@ msgstr "Tato hra nemá doménu na Nexusu."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Browse: page {0}"
+msgstr "Procházet: strana {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Trending (7 days): page {0}"
+msgstr "Populární (7 dní): strana {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Tracked mods: {0}"
+msgstr "Sledované mody: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Endorsed mods: {0}"
+msgstr "Doporučené mody: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Error: {0}"
+msgstr "Chyba: {0}"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "Open on Nexus"
 msgstr "Otevřít na Nexusu"
 
@@ -13225,6 +13354,16 @@ msgstr "Vymazat"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
+msgid "Select Default Mod Staging Folder"
+msgstr "Vyberte výchozí složku modů (staging)"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
+msgid "Select Download Cache Folder"
+msgstr "Vyberte složku mezipaměti stahování"
+
+#: gui_qt/views/onboarding_view.py
+msgctxt "OnboardingView"
 msgid "Step {0} of {1}"
 msgstr "Krok {0} z {1}"
 
@@ -13261,6 +13400,11 @@ msgstr "Soubory přesunuté do složky Overwrite (nejnovější obnovení první
 msgctxt "OverwriteLogOverlay"
 msgid "Close"
 msgstr "Zavřít"
+
+#: gui_qt/overlays/overwrite_log_overlay.py
+msgctxt "OverwriteLogOverlay"
+msgid "No files have entered overwrite yet."
+msgstr "Do overwrite zatím nepřibyly žádné soubory."
 
 #: wizards_qt/pgpatcher_view.py
 msgctxt "PGPatcherView"
@@ -13863,6 +14007,16 @@ msgstr "Pravidla userlistu (pluginy: {0}) — výchozí: {1}"
 
 #: gui_qt/plugin/plugin_cycle_view.py
 msgctxt "PluginCycleView"
+msgid "Status: BROKEN — these plugins still form a cycle."
+msgstr "Stav: CHYBA — tyto pluginy stále tvoří cyklus."
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
+msgid "Status: OK — no cycle among these plugins."
+msgstr "Stav: OK — mezi těmito pluginy není cyklus."
+
+#: gui_qt/plugin/plugin_cycle_view.py
+msgctxt "PluginCycleView"
 msgid "No rules between these plugins."
 msgstr "Mezi těmito pluginy nejsou žádná pravidla."
 
@@ -13893,8 +14047,28 @@ msgstr "Mastery s nesouhlasnou verzí:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
+msgid "This plugin is marked as Light (ESL)"
+msgstr "Tento plugin je označen jako Light (ESL)"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
 msgstr "Groundcover: zapsáno do openmw.cfg jako groundcover=, ne jako běžný obsahový soubor"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
+msgstr "Tento plugin má porušený cyklus. Podrobnosti: pravé tlačítko ▸ „Zobrazit cyklus…“."
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "This plugin is managed by userlist.yaml"
+msgstr "Tento plugin spravuje userlist.yaml"
+
+#: gui_qt/plugin/plugin_view.py
+msgctxt "PluginDelegate"
+msgid "Group: {0}"
+msgstr "Skupina: {0}"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -15808,6 +15982,21 @@ msgstr "Přeskočí pravidla směrování; soubory se nasadí tak, jak jsou."
 msgctxt "SeparatorSettingsView"
 msgid "File Transfer Method"
 msgstr "Způsob přenosu souborů"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Default (use global setting)"
+msgstr "Výchozí (podle globálního nastavení)"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Hardlink"
+msgstr "Hardlink"
+
+#: gui_qt/views/separator_settings_view.py
+msgctxt "SeparatorSettingsView"
+msgid "Symlink"
+msgstr "Symlink"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -18497,6 +18686,16 @@ msgstr "Řádek konfliktu — kotva"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
+msgid "Requirement row — requires"
+msgstr "Řádek požadavků — vyžaduje"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
+msgid "Requirement row — required by"
+msgstr "Řádek požadavků — vyžadován"
+
+#: gui_qt/theme/theme_editor_view.py
+msgctxt "ThemeEditorView"
 msgid "Framework detection"
 msgstr "Rozpoznání frameworků"
 
@@ -18657,8 +18856,8 @@ msgstr "Řádky cyklů pluginů a barvy konfliktů souborů v zobrazeních Data 
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
-msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "Tónování řádků při výběru modu v konfliktu (vyhrávající / přepsaný / kotva)."
+msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor), plus the requirement tints used by the View Requirements tab."
+msgstr "Tónování řádků při výběru modu v konfliktu (vyhrávající / přepsaný / kotva), a také zabarvení požadavků na kartě „Zobrazit požadavky“."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -20750,6 +20949,26 @@ msgstr "Zobrazí se uživateli během instalace (např. „instalujte jen, pokud
 msgctxt "_InstructionsOverlay"
 msgid "Save"
 msgstr "Uložit"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Currently installed"
+msgstr "Aktuálně nainstalováno"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Newest matching version"
+msgstr "Nejnovější odpovídající verze"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "Older matching version"
+msgstr "Starší odpovídající verze"
+
+#: gui_qt/views/change_version_view.py
+msgctxt "_LegendBar"
+msgid "No name match"
+msgstr "Název se neshoduje"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"

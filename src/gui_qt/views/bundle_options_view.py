@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import copy
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QButtonGroup,
@@ -45,7 +45,8 @@ from Utils.profile.re_bundle import (
     option_image,
 )
 
-_HELP_TEXT = (
+_HELP_TEXT = QT_TRANSLATE_NOOP(
+    "BundleOptionsView",
     "Choose which options are active. “Select one” groups allow a single "
     "choice; optional add-ons can be combined.\n"
     "When optional add-ons overlap, the one lower in the list wins — use "
@@ -159,7 +160,7 @@ class BundleOptionsView(QWidget):
         v.addWidget(bar)
 
         # Help text.
-        help_lbl = QLabel(_HELP_TEXT)
+        help_lbl = QLabel(self.tr(_HELP_TEXT))
         help_lbl.setWordWrap(True)
         help_lbl.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; padding:10px 16px 6px 16px;")
         v.addWidget(help_lbl)

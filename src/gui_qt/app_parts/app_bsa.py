@@ -302,17 +302,18 @@ class MainWindow:
             res = info["result"]
             if info["delete_loose"]:
                 deleted = ops.delete_loose_files(plan.mod_dir, res.packed_keys)
-                tail = f" ({deleted} loose file(s) deleted)" if deleted else ""
+                tail = (self.tr(" (loose files deleted: {0})").format(deleted)
+                        if deleted else "")
             else:
                 ops.auto_disable_packed_files(profile_dir, mod_name, res.packed_keys)
-                tail = " (packed files disabled)"
+                tail = self.tr(" (packed files disabled)")
             parts = []
             if res.main_count:
                 parts.append(f"{res.main_count} → {plan.archive_path.name}")
             if res.tex_count and plan.archive_textures_path is not None:
                 parts.append(f"{res.tex_count} → {plan.archive_textures_path.name}")
-            summary = "; ".join(parts) or "no files packed"
-            stub = " + stub .esp" if plan.stub_plugin_path is not None else ""
+            summary = "; ".join(parts) or self.tr("no files packed")
+            stub = self.tr(" + stub .esp") if plan.stub_plugin_path is not None else ""
             self._notify(self.tr("Packed {0}{1}{2}").format(summary, stub, tail), "success")
         else:  # unpack
             for ap in info["archives"]:

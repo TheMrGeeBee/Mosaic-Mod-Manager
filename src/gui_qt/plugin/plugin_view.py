@@ -310,7 +310,7 @@ class PluginDelegate(QStyledItemDelegate):
         and LOOT flags render the captured per-plugin detail; ESL/userlist use
         fixed strings. Returns None when there's nothing to show."""
         if hit == PF_ESL:
-            return "This plugin is marked as Light (ESL)"
+            return self.tr("This plugin is marked as Light (ESL)")
         if hit == PF_GROUNDCOVER:
             return self.tr("Groundcover: written to openmw.cfg as groundcover=, "
                            "not as a normal content file")
@@ -319,16 +319,16 @@ class PluginDelegate(QStyledItemDelegate):
         if hit == PF_USERLIST:
             bits = index.data(PFlagsRole) or 0
             if bits & PF_UL_CYCLE:
-                msg = ("This plugin has a broken cycle, "
-                       "Right click > Show cycle for info")
+                msg = self.tr("This plugin has a broken cycle. Right-click ▸ "
+                              "Show cycle… for details.")
             else:
-                msg = "This plugin is managed by userlist.yaml"
+                msg = self.tr("This plugin is managed by userlist.yaml")
             model = index.model()
             grp = None
             if row is not None and hasattr(model, "userlist_group"):
                 grp = model.userlist_group(row.name)
             if grp:
-                msg += f"\nGroup: {grp}"
+                msg += "\n" + self.tr("Group: {0}").format(grp)
             return msg
 
         if hit in _MASTER_TIP_HEADERS:

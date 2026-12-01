@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from html import escape
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
@@ -93,8 +93,9 @@ class OverwriteLogOverlay(OverlayBase):
         dim = _c(p, "TEXT_DIM")
         main = _c(p, "TEXT_MAIN")
         if not sections:
-            return (f"<div style='color:{dim}'>No files have entered overwrite "
-                    "yet.</div>")
+            empty = QCoreApplication.translate(
+                "OverwriteLogOverlay", "No files have entered overwrite yet.")
+            return f"<div style='color:{dim}'>{empty}</div>"
         parts: list[str] = []
         for hdr, files in sections:
             parts.append(f"<div style='color:{main};font-weight:600;"

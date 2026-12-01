@@ -1013,11 +1013,11 @@ class CustomGameView(QWidget):
         name = self._name_edit.text().strip()
         exe = self._exe_edit.text().strip()
         if not name:
-            return "Game Name is required."
+            return self.tr("Game Name is required.")
         if not exe:
-            return "Executable Filename is required."
+            return self.tr("Executable Filename is required.")
         if len(name) > 120:
-            return "Game Name is too long (max 120 characters)."
+            return self.tr("Game Name is too long (max 120 characters).")
         return None
 
     # ---- banner image download (worker → signal) -------------------------

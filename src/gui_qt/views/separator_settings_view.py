@@ -181,9 +181,9 @@ class SeparatorSettingsView(QWidget):
             mode = "default"
         self._mode_buttons: dict[str, QRadioButton] = {}
         for val, lbl in (
-            ("default", "Default (use global setting)"),
-            ("hardlink", "Hardlink"),
-            ("symlink", "Symlink"),
+            ("default", self.tr("Default (use global setting)")),
+            ("hardlink", self.tr("Hardlink")),
+            ("symlink", self.tr("Symlink")),
         ):
             rb = QRadioButton(lbl)
             rb.setChecked(val == mode)

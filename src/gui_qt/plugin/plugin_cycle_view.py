@@ -245,10 +245,10 @@ class PluginCycleView(QWidget):
     def _repaint_status(self):
         if self._is_broken:
             bg, fg = STATUS_BROKEN_BG, STATUS_BROKEN_FG
-            text = "Status: BROKEN — these plugins still form a cycle."
+            text = self.tr("Status: BROKEN — these plugins still form a cycle.")
         else:
             bg, fg = STATUS_OK_BG, STATUS_OK_FG
-            text = "Status: OK — no cycle among these plugins."
+            text = self.tr("Status: OK — no cycle among these plugins.")
         self._status_label.setText(text)
         self._status_label.setStyleSheet(
             f"background:{bg}; color:{fg}; font-weight:bold; padding:8px 12px;")
