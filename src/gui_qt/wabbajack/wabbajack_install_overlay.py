@@ -12,7 +12,7 @@ them to its signals, never calls them from the worker.
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -28,6 +28,20 @@ from gui_qt.theme.theme_qt import _c, active_palette
 from Utils.collections.collection_manifest import fmt_size
 
 _MAX_ACTIVE_SHOWN = 4
+
+
+# set_workers lines, keyed by the reason WorkerController reports.
+_WORKER_LINE_PLAIN = QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0}")
+_WORKER_LINES = {
+    "set": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (as set in Settings)"),
+    "starting": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (starting)"),
+    "memory": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (lowered: memory is running low)"),
+    "disk space": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (lowered: disk space is running low)"),
+    "trying one more": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (trying one more)"),
+    "faster with more": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (faster with more)"),
+    "at the maximum": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (at the maximum)"),
+    "fastest found": QT_TRANSLATE_NOOP("WabbajackInstallOverlay", "Archives at once: {0} (the fastest found)"),
+}
 
 
 class WabbajackInstallOverlay(OverlayBase):
@@ -163,9 +177,10 @@ class WabbajackInstallOverlay(OverlayBase):
         self._build_label.setText(self.tr("Building files: {0} of {1}").format(done, total))
 
     def set_workers(self, count: int, reason: str) -> None:
-        """How many archives the build works on at once, and why."""
-        self._workers_label.setText(
-            self.tr("{0} archive(s) at once ({1})").format(count, self.tr(reason)))
+        """How many archives the build works on at once, and why (one whole line per
+        reason from Utils.wabbajack.wabbajack_workers, so each can be translated)."""
+        line = _WORKER_LINES.get(reason, _WORKER_LINE_PLAIN)
+        self._workers_label.setText(self.tr(line).format(count))
 
     def set_packing(self, done: int, total: int, name: str) -> None:
         """The last phase: mod archives are packed one at a time, so the

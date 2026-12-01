@@ -19057,6 +19057,51 @@ msgstr ""
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0}"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (as set in Settings)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (starting)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (lowered: memory is running low)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (lowered: disk space is running low)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (trying one more)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (faster with more)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (at the maximum)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (the fastest found)"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
 msgid "Building files: waiting for downloads"
 msgstr ""
 
@@ -19073,11 +19118,6 @@ msgstr ""
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Building files: {0} of {1}"
-msgstr ""
-
-#: gui_qt/wabbajack/wabbajack_install_overlay.py
-msgctxt "WabbajackInstallOverlay"
-msgid "{0} archive(s) at once ({1})"
 msgstr ""
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py

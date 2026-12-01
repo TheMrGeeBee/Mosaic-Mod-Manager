@@ -12861,12 +12861,12 @@ msgstr "Salvar"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Welcome to Mosaic Mod Manager"
-msgstr ""
+msgstr "Boas-vindas ao Mosaic Mod Manager"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Step 1 of {0}"
-msgstr "Passo 1 de {0}"
+msgstr "Etapa 1 de {0}"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12881,7 +12881,7 @@ msgstr "Próximo →"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "See the wiki for guides on how to use the Manager"
-msgstr "Consulte a wiki para obter guias sobre como usar o Manager"
+msgstr "Veja a wiki para guias sobre como usar o gerenciador"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12891,7 +12891,7 @@ msgstr "Idioma:"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Connect to Nexus Mods"
-msgstr "Conecte-se ao Nexus Mods"
+msgstr "Conectar ao Nexus Mods"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12899,13 +12899,13 @@ msgid ""
 "Logging in lets you browse and download mods directly within the app.\n"
 "You can skip this and connect later from the Nexus button in the toolbar."
 msgstr ""
-"Ao fazer login, você pode navegar e baixar mods diretamente no aplicativo.\n"
-"Você pode pular este passo e se conectar mais tarde usando o botão Nexus na barra de ferramentas."
+"Ao fazer login, você pode navegar e baixar mods diretamente no app.\n"
+"Você pode pular esta etapa e conectar depois pelo botão Nexus da barra de ferramentas."
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Log in via Nexus Mods"
-msgstr "Fazer login via Nexus Mods"
+msgstr "Fazer login pelo Nexus Mods"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12915,17 +12915,17 @@ msgstr "Aguardando o navegador..."
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Browser login started — complete it in your browser."
-msgstr ""
+msgstr "Login iniciado no navegador — conclua-o no navegador."
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "✓ Logged in to Nexus Mods!"
-msgstr "✓ Conectado ao Nexus Mods!"
+msgstr "✓ Login feito no Nexus Mods!"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Default Mod Staging Folder"
-msgstr "Pasta padrão de staging de mods"
+msgstr "Pasta padrão de staging dos mods"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12935,7 +12935,7 @@ msgstr "Padrão: {0}"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "<game name>"
-msgstr "nome do jogo"
+msgstr "<nome do jogo>"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12948,13 +12948,13 @@ msgid ""
 "When set, new games will use <this>/<game name> as their\n"
 "mod staging folder. You can change this later in Settings."
 msgstr ""
-"Quando configurado, os novos jogos usarão <isso>/<nome do jogo> como sua\n"
-"pasta de staging dos mods. Você pode alterar isso posteriormente em Configurações."
+"Se definida, os jogos novos usarão <esta pasta>/<nome do jogo> como\n"
+"pasta de staging dos mods. Você pode mudar isso depois em Configurações."
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Download Cache Folder"
-msgstr "Pasta de cache de download"
+msgstr "Pasta de cache de downloads"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12968,17 +12968,17 @@ msgstr ""
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Add Your First Game"
-msgstr ""
+msgstr "Adicione seu primeiro jogo"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Select a game to manage."
-msgstr ""
+msgstr "Selecione um jogo para gerenciar."
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Add a Game"
-msgstr ""
+msgstr "Adicionar um jogo"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12993,7 +12993,7 @@ msgstr "Limpar"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Step {0} of {1}"
-msgstr "Passo {0} de {1}"
+msgstr "Etapa {0} de {1}"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -13442,27 +13442,27 @@ msgstr "{0} malha(s) servem{1}"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Plugin Audit — {0}"
-msgstr ""
+msgstr "Auditoria de plugins — {0}"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Scan Load Order"
-msgstr "Verificar Ordem de Carregamento"
+msgstr "Analisar a ordem de carregamento"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Audits your active load order to find patched plugins that can be safely disabled (their patches still apply at runtime), and flags those blocked by new records or by other plugins depending on them."
-msgstr "Verifica sua ordem de carregamento ativa para identificar plugins com patch que podem ser desativados com segurança (seus patches ainda serão aplicados em tempo de execução) e sinaliza os bloqueados por novos registros ou por outros plugins que dependam deles."
+msgstr "Analisa a sua ordem de carregamento ativa para encontrar plugins corrigidos que podem ser desativados com segurança (as correções continuam valendo durante a execução) e sinaliza os bloqueados por registros novos ou por outros plugins que dependem deles."
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Start Scan"
-msgstr "Iniciar verificação"
+msgstr "Iniciar a análise"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Scanning…"
-msgstr "Verificando…"
+msgstr "Analisando…"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13472,7 +13472,7 @@ msgstr "Erro: {0}"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "No active plugins found."
-msgstr "Não foram encontrados plugins ativos."
+msgstr "Nenhum plugin ativo encontrado."
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13482,7 +13482,7 @@ msgstr "Resultados da auditoria"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "← Re-Scan"
-msgstr "← Verificar novamente"
+msgstr "← Analisar novamente"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13497,12 +13497,12 @@ msgstr "Limpar INIs órfãos"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Disable Selected"
-msgstr "Desativar os selecionados"
+msgstr "Desativar a seleção"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Safe to disable"
-msgstr "Seguro para desativar"
+msgstr "Pode ser desativado com segurança"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13512,27 +13512,27 @@ msgstr "Bloqueado"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Safe to disable ({0})"
-msgstr "Seguro para desativar ({0})"
+msgstr "Podem ser desativados com segurança ({0})"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Blocked — adds new records ({0})"
-msgstr ""
+msgstr "Bloqueados — adicionam registros novos ({0})"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Blocked — required by other plugins ({0})"
-msgstr ""
+msgstr "Bloqueados — exigidos por outros plugins ({0})"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Audit complete — {0} plugins, {1} safe to disable."
-msgstr ""
+msgstr "Auditoria concluída — plugins: {0}; podem ser desativados com segurança: {1}."
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Disable Selected Plugins"
-msgstr "Desativar plugins selecionados"
+msgstr "Desativar os plugins selecionados"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13543,11 +13543,11 @@ msgid ""
 "\n"
 "The patches for these plugins will still apply at runtime."
 msgstr ""
-"Desativar {0} plugin(s)?\n"
+"Desativar estes plugins ({0})?\n"
 "\n"
 "{1}\n"
 "\n"
-"Os patches desses plugins ainda serão aplicados em tempo de execução."
+"As correções destes plugins continuam valendo durante a execução."
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13566,9 +13566,9 @@ msgid ""
 "\n"
 "This removes INIs in the SkyGen BOS and SkyGen SkyPatcher output mods. INIs that ship with original mods are not affected."
 msgstr ""
-"Apagar arquivos INI gerados pelo SkyGen para {0} plugin(s) que não podem ser desativados?\n"
+"Excluir os arquivos INI gerados pelo SkyGen para os plugins que não podem ser desativados ({0})?\n"
 "\n"
-"Isso remove INIs nos mods de saída SkyGen BOS e SkyGen SkyPatcher. INIs que acompanham os mods originais não são afetados."
+"Isso remove os INIs dos mods de saída SkyGen BOS e SkyGen SkyPatcher. Os INIs que vêm com os mods originais não são afetados."
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13582,11 +13582,14 @@ msgid ""
 "\n"
 "Re-scan to verify."
 msgstr ""
+"Limpeza concluída — excluídos {0} de {1} INIs encontrados.\n"
+"\n"
+"Analise novamente para verificar."
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "No SkyGen INIs found to clean."
-msgstr "Não foram encontrados INIs do SkyGen para limpar."
+msgstr "Nenhum INI do SkyGen encontrado para limpar."
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13596,7 +13599,7 @@ msgstr "Limpeza concluída"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Re-Scan to Verify"
-msgstr "Verificar novamente para confirmar"
+msgstr "Analisar novamente para verificar"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13919,12 +13922,12 @@ msgstr "Gerenciar prefixos"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Wizard tools each run in their own Wine prefix (created next to the tool's exe or in the app config folder). Deleting one only reclaims disk space — it is recreated automatically the next time the tool runs."
-msgstr ""
+msgstr "Cada ferramenta dos assistentes roda no seu próprio prefixo Wine (criado ao lado do exe da ferramenta ou na pasta de configuração do app). Excluir um só libera espaço em disco — ele é recriado automaticamente na próxima vez que a ferramenta for executada."
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Scanning for prefixes…"
-msgstr "Procurando por prefixos…"
+msgstr "Procurando prefixos…"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
@@ -13939,32 +13942,32 @@ msgstr "Nenhum"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Delete Selected"
-msgstr "Excluir os selecionados"
+msgstr "Excluir a seleção"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Delete All"
-msgstr "Excluir tudo"
+msgstr "Excluir todos"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "No tool prefixes found."
-msgstr "Não foram encontrados prefixos de ferramentas."
+msgstr "Nenhum prefixo de ferramenta encontrado."
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "1 prefix found — calculating sizes…"
-msgstr ""
+msgstr "1 prefixo encontrado — calculando o tamanho…"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "{0} prefixes found — calculating sizes…"
-msgstr ""
+msgstr "{0} prefixos encontrados — calculando os tamanhos…"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
@@ -13999,7 +14002,7 @@ msgstr "Excluindo…"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Deleted {0}; {1} problem(s) — see log."
-msgstr ""
+msgstr "Excluídos: {0}; problemas: {1} — veja o log."
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
@@ -14009,27 +14012,27 @@ msgstr "Cancelar"
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Before installing: the game needs a change"
-msgstr ""
+msgstr "Antes de instalar: o jogo precisa de uma alteração"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Fix and continue"
-msgstr ""
+msgstr "Corrigir e continuar"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Before installing: this needs your attention"
-msgstr ""
+msgstr "Antes de instalar: isto precisa da sua atenção"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Before installing"
-msgstr ""
+msgstr "Antes de instalar"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Continue anyway"
-msgstr ""
+msgstr "Continuar mesmo assim"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
@@ -15901,7 +15904,7 @@ msgstr "Caminhos"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Default Mod Staging Folder"
-msgstr "Pasta padrão de staging de mods"
+msgstr "Pasta padrão de staging dos mods"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15916,7 +15919,7 @@ msgstr "nome do jogo"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Download Cache Folder"
-msgstr "Pasta de cache de download"
+msgstr "Pasta de cache de downloads"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -19532,8 +19535,53 @@ msgstr "Marque primeiro pelo menos um perfil."
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0}"
+msgstr "Arquivos ao mesmo tempo: {0}"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (as set in Settings)"
+msgstr "Arquivos ao mesmo tempo: {0} (conforme as configurações)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (starting)"
+msgstr "Arquivos ao mesmo tempo: {0} (início)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (lowered: memory is running low)"
+msgstr "Arquivos ao mesmo tempo: {0} (reduzido: a memória está acabando)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (lowered: disk space is running low)"
+msgstr "Arquivos ao mesmo tempo: {0} (reduzido: o espaço em disco está acabando)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (trying one more)"
+msgstr "Arquivos ao mesmo tempo: {0} (testando mais um)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (faster with more)"
+msgstr "Arquivos ao mesmo tempo: {0} (mais rápido com mais)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (at the maximum)"
+msgstr "Arquivos ao mesmo tempo: {0} (no máximo)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (the fastest found)"
+msgstr "Arquivos ao mesmo tempo: {0} (o mais rápido encontrado)"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
 msgid "Building files: waiting for downloads"
-msgstr ""
+msgstr "Gerando arquivos: aguardando os downloads"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
@@ -19548,22 +19596,17 @@ msgstr "Fechar"
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Building files: {0} of {1}"
-msgstr ""
-
-#: gui_qt/wabbajack/wabbajack_install_overlay.py
-msgctxt "WabbajackInstallOverlay"
-msgid "{0} archive(s) at once ({1})"
-msgstr ""
+msgstr "Gerando arquivos: {0} de {1}"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Archive {0} of {1}: {2}"
-msgstr ""
+msgstr "Arquivo {0} de {1}: {2}"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Downloads: {0} of {1} archives ({2} of {3})"
-msgstr ""
+msgstr "Downloads: {0} de {1} arquivos ({2} de {3})"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"

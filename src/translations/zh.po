@@ -12869,27 +12869,27 @@ msgstr "保存"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Welcome to Mosaic Mod Manager"
-msgstr ""
+msgstr "欢迎使用 Mosaic Mod Manager"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Step 1 of {0}"
-msgstr "{0} 的第 1 步"
+msgstr "第 1 步，共 {0} 步"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "← Back"
-msgstr "← 返回"
+msgstr "← 上一步"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "See the wiki for guides on how to use the Manager"
-msgstr "有关如何使用管理器的指南，请参阅维基。"
+msgstr "请查看 Wiki 了解管理器的使用指南"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12899,7 +12899,7 @@ msgstr "语言："
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Connect to Nexus Mods"
-msgstr "连接到 Nexus Mods"
+msgstr "连接 Nexus Mods"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12907,8 +12907,8 @@ msgid ""
 "Logging in lets you browse and download mods directly within the app.\n"
 "You can skip this and connect later from the Nexus button in the toolbar."
 msgstr ""
-"登录后，您即可直接在应用内浏览和下载模组。\n"
-"您也可以跳过此步骤，稍后通过工具栏中的“Nexus”按钮进行连接。"
+"登录后即可在应用内直接浏览和下载模组。\n"
+"你可以跳过此步骤，稍后通过工具栏中的 Nexus 按钮连接。"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12923,12 +12923,12 @@ msgstr "正在等待浏览器..."
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Browser login started — complete it in your browser."
-msgstr ""
+msgstr "已开始浏览器登录——请在浏览器中完成。"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "✓ Logged in to Nexus Mods!"
-msgstr "登入Nexus Mods系统!"
+msgstr "✓ 已登录 Nexus Mods！"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12938,17 +12938,17 @@ msgstr "默认模组暂存文件夹"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Default: {0}"
-msgstr "默认值：{0}"
+msgstr "默认：{0}"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "<game name>"
-msgstr "< 游戏名称>"
+msgstr "<游戏名称>"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Leave blank to use the default"
-msgstr "若要使用默认值，请留空"
+msgstr "留空则使用默认值"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12956,8 +12956,8 @@ msgid ""
 "When set, new games will use <this>/<game name> as their\n"
 "mod staging folder. You can change this later in Settings."
 msgstr ""
-"设置后，新游戏将使用 <this>/<游戏名称> 作为其\n"
-"模组暂存文件夹。您稍后可在“设置”中更改此选项。"
+"设置后，新游戏将使用 <此文件夹>/<游戏名称> 作为\n"
+"模组暂存文件夹。之后可以在设置中更改。"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -12970,23 +12970,23 @@ msgid ""
 "Where downloaded mod archives are stored.\n"
 "Each game gets its own subfolder."
 msgstr ""
-"下载的模组压缩包存储在此处。\n"
-"每款游戏都有自己的子文件夹。"
+"下载的模组归档的存放位置。\n"
+"每个游戏都有自己的子文件夹。"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Add Your First Game"
-msgstr ""
+msgstr "添加你的第一个游戏"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Select a game to manage."
-msgstr ""
+msgstr "选择要管理的游戏。"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Add a Game"
-msgstr ""
+msgstr "添加游戏"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -13001,7 +13001,7 @@ msgstr "清除"
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
 msgid "Step {0} of {1}"
-msgstr "{1} 的第{0}步"
+msgstr "第 {0} 步，共 {1} 步"
 
 #: gui_qt/views/onboarding_view.py
 msgctxt "OnboardingView"
@@ -13450,7 +13450,7 @@ msgstr "{0} 个网格适用{1}"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Plugin Audit — {0}"
-msgstr ""
+msgstr "插件审查 — {0}"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13460,7 +13460,7 @@ msgstr "扫描加载顺序"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Audits your active load order to find patched plugins that can be safely disabled (their patches still apply at runtime), and flags those blocked by new records or by other plugins depending on them."
-msgstr "检查您的活动加载顺序，找出可以安全禁用的已打补丁插件（其补丁在运行时仍会生效），并标记那些被新记录或依赖于它们的其他插件所阻塞的插件。"
+msgstr "审查当前的加载顺序，找出可安全禁用的已修补插件（其补丁在运行时仍会生效），并标记因包含新记录或被其他插件依赖而无法禁用的插件。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13470,22 +13470,22 @@ msgstr "开始扫描"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Scanning…"
-msgstr "正在扫描……"
+msgstr "正在扫描…"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "No active plugins found."
-msgstr "未找到任何已启用的插件。"
+msgstr "未找到已启用的插件。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Audit Results"
-msgstr "审计结果"
+msgstr "审查结果"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13495,52 +13495,52 @@ msgstr "← 重新扫描"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Select All Safe"
-msgstr "全选 安全"
+msgstr "全选安全项"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Clean Orphaned INIs"
-msgstr "清理孤立的 INI 文件"
+msgstr "清理孤立的 INI"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Disable Selected"
-msgstr "取消选中"
+msgstr "禁用所选项"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Safe to disable"
-msgstr "可以安全地禁用"
+msgstr "可安全禁用"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Blocked"
-msgstr "被屏蔽"
+msgstr "已阻止"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Safe to disable ({0})"
-msgstr "安全禁用( {0})"
+msgstr "可安全禁用（{0}）"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Blocked — adds new records ({0})"
-msgstr ""
+msgstr "已阻止——添加了新记录（{0}）"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Blocked — required by other plugins ({0})"
-msgstr ""
+msgstr "已阻止——其他插件需要它们（{0}）"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Audit complete — {0} plugins, {1} safe to disable."
-msgstr ""
+msgstr "审查完成——插件：{0}，可安全禁用：{1}。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Disable Selected Plugins"
-msgstr "禁用选中插件"
+msgstr "禁用所选插件"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13551,11 +13551,11 @@ msgid ""
 "\n"
 "The patches for these plugins will still apply at runtime."
 msgstr ""
-"禁用 {0} 插件吗 ?\n"
+"要禁用这些插件吗（{0}）？\n"
 "\n"
-"第{1}号\n"
+"{1}\n"
 "\n"
-"这些插件的补丁仍然会在运行时应用."
+"这些插件的补丁在运行时仍会生效。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13565,7 +13565,7 @@ msgstr "禁用"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "No orphaned INIs to clean."
-msgstr "无需清理任何孤立的 INI 文件。"
+msgstr "没有需要清理的孤立 INI。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13574,14 +13574,14 @@ msgid ""
 "\n"
 "This removes INIs in the SkyGen BOS and SkyGen SkyPatcher output mods. INIs that ship with original mods are not affected."
 msgstr ""
-"删除无法禁用 {0} 插件的 SkyGen 生成的 INI 文件 ?\n"
+"要删除 SkyGen 为无法禁用的插件（{0}）生成的 INI 文件吗？\n"
 "\n"
-"这删除了SkyGen BOS和SkyGen SkyPatcher的输出模式中的 INIs. 具有原型的船舶不受INIs影响."
+"这会删除 SkyGen BOS 和 SkyGen SkyPatcher 输出模组中的 INI。原始模组自带的 INI 不受影响。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Clean"
-msgstr "干净"
+msgstr "清理"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13590,11 +13590,14 @@ msgid ""
 "\n"
 "Re-scan to verify."
 msgstr ""
+"清理完成——在找到的 {1} 个 INI 中删除了 {0} 个。\n"
+"\n"
+"请重新扫描以确认。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "No SkyGen INIs found to clean."
-msgstr "未找到需要清理的 SkyGen INI 文件。"
+msgstr "未找到需要清理的 SkyGen INI。"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13604,7 +13607,7 @@ msgstr "清理完成"
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
 msgid "Re-Scan to Verify"
-msgstr "重新扫描以进行验证"
+msgstr "重新扫描以确认"
 
 #: wizards_qt/plugin_audit_view.py
 msgctxt "PluginAuditView"
@@ -13927,12 +13930,12 @@ msgstr "管理前缀"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Wizard tools each run in their own Wine prefix (created next to the tool's exe or in the app config folder). Deleting one only reclaims disk space — it is recreated automatically the next time the tool runs."
-msgstr ""
+msgstr "每个向导工具都在自己的 Wine 前缀中运行（创建在工具的 exe 旁边或应用的配置文件夹中）。删除前缀只会释放磁盘空间——下次运行该工具时会自动重新创建。"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Scanning for prefixes…"
-msgstr "正在扫描前缀……"
+msgstr "正在搜索前缀…"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
@@ -13947,7 +13950,7 @@ msgstr "无"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Delete Selected"
-msgstr "删除所选内容"
+msgstr "删除所选项"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
@@ -13962,22 +13965,22 @@ msgstr "未找到工具前缀。"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "1 prefix found — calculating sizes…"
-msgstr ""
+msgstr "找到 1 个前缀——正在计算大小…"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "{0} prefixes found — calculating sizes…"
-msgstr ""
+msgstr "找到 {0} 个前缀——正在计算大小…"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "{0} — {1}"
-msgstr ""
+msgstr "{0} — {1}"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "  (active)"
-msgstr "  (有效)"
+msgstr "  （使用中）"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
@@ -13992,7 +13995,7 @@ msgstr "找到 1 个前缀。"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "{0} prefixes found."
-msgstr "{0} 已找到的前缀。"
+msgstr "找到 {0} 个前缀。"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
@@ -14002,12 +14005,12 @@ msgstr "删除"
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Deleting…"
-msgstr "正在删除……"
+msgstr "正在删除…"
 
 #: gui_qt/views/prefix_manager_view.py
 msgctxt "PrefixManagerView"
 msgid "Deleted {0}; {1} problem(s) — see log."
-msgstr ""
+msgstr "已删除：{0}；问题：{1}——请查看日志。"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
@@ -14017,27 +14020,27 @@ msgstr "取消"
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Before installing: the game needs a change"
-msgstr ""
+msgstr "安装前：需要更改游戏"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Fix and continue"
-msgstr ""
+msgstr "修复并继续"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Before installing: this needs your attention"
-msgstr ""
+msgstr "安装前：需要你处理"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Before installing"
-msgstr ""
+msgstr "安装前"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
 msgid "Continue anyway"
-msgstr ""
+msgstr "仍然继续"
 
 #: gui_qt/collections/collection_preflight_overlay.py
 msgctxt "PreflightOverlay"
@@ -19545,8 +19548,53 @@ msgstr "请先至少勾选一个个人资料。"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0}"
+msgstr "同时处理的归档：{0}"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (as set in Settings)"
+msgstr "同时处理的归档：{0}（按设置）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (starting)"
+msgstr "同时处理的归档：{0}（起始）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (lowered: memory is running low)"
+msgstr "同时处理的归档：{0}（已降低：内存不足）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (lowered: disk space is running low)"
+msgstr "同时处理的归档：{0}（已降低：磁盘空间不足）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (trying one more)"
+msgstr "同时处理的归档：{0}（尝试再加一个）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (faster with more)"
+msgstr "同时处理的归档：{0}（越多越快）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (at the maximum)"
+msgstr "同时处理的归档：{0}（已达上限）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives at once: {0} (the fastest found)"
+msgstr "同时处理的归档：{0}（找到的最快设置）"
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
 msgid "Building files: waiting for downloads"
-msgstr ""
+msgstr "正在生成文件：等待下载"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
@@ -19561,32 +19609,27 @@ msgstr "关闭"
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Building files: {0} of {1}"
-msgstr ""
-
-#: gui_qt/wabbajack/wabbajack_install_overlay.py
-msgctxt "WabbajackInstallOverlay"
-msgid "{0} archive(s) at once ({1})"
-msgstr ""
+msgstr "正在生成文件：{0} / {1}"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Archive {0} of {1}: {2}"
-msgstr ""
+msgstr "归档 {0} / {1}：{2}"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Downloads: {0} of {1} archives ({2} of {3})"
-msgstr ""
+msgstr "下载：归档 {0} / {1}（{2} / {3}）"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "…and {0} more"
-msgstr "...还有{0}"
+msgstr "…还有 {0} 个"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
 msgid "Cancelling…"
-msgstr "正在取消.."
+msgstr "正在取消…"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
