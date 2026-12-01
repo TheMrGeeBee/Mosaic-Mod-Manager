@@ -341,21 +341,26 @@ class SkyrimSE(BethesdaGame):
             ),
             WizardTool(
                 id="run_sseedit_skyrimse",
-                label="Run SSEEdit",
-                description="Install SSEEdit, deploy mods, and run SSEEdit.exe.",
+                label="Run {0}",
+                label_args=("SSEEdit",),
+                description="Install {0}, deploy mods, and run {1}.",
+                description_args=("SSEEdit", "SSEEdit.exe"),
                 dialog_class_path="wizards.sseedit.SSEEditWizard",
             ),
             WizardTool(
                 id="run_sseedit_qac_skyrimse",
-                label="Run SSEEdit QAC",
-                description="Deploy mods and run SSEEditQuickAutoClean.exe.",
+                label="Run {0} QAC",
+                label_args=("SSEEdit",),
+                description="Deploy mods and run {0}.",
+                description_args=("SSEEditQuickAutoClean.exe",),
                 dialog_class_path="wizards.sseedit.SSEEditQACWizard",
             ),
             WizardTool(
                 id="run_xedit_discord_skyrimse",
                 label="Run xEdit (Discord version)",
-                description="Deploy mods and run xTESEdit.exe -SSE from the latest "
-                            "xEdit build, released through the xEdit Discord.",
+                description="Deploy mods and run {0} from the latest xEdit build, "
+                            "released through the xEdit Discord.",
+                description_args=("xTESEdit.exe -SSE",),
                 dialog_class_path="wizards.sseedit.XEditDiscordWizard",
                 extra={"xedit_exe": "xTESEdit.exe", "display_name": "xEdit",
                        "app_dir": "xEdit (Discord)", "discord": True,
@@ -364,8 +369,9 @@ class SkyrimSE(BethesdaGame):
             WizardTool(
                 id="run_xedit_discord_qac_skyrimse",
                 label="Run xEdit QAC (Discord version)",
-                description="Deploy mods and run xTESEdit.exe -SSE -quickautoclean "
-                            "from the latest xEdit build, released through the xEdit Discord.",
+                description="Deploy mods and run {0} from the latest xEdit build, "
+                            "released through the xEdit Discord.",
+                description_args=("xTESEdit.exe -SSE -quickautoclean",),
                 dialog_class_path="wizards.sseedit.XEditDiscordQACWizard",
                 extra={"xedit_exe": "xTESEdit.exe", "display_name": "xEdit",
                        "app_dir": "xEdit (Discord)", "discord": True,

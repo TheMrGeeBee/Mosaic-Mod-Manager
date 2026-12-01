@@ -319,6 +319,11 @@ class MainWindow:
             self._notify(self.tr("{0} — failed (see log).").format(title), "error")
 
     # ---- Wizard tools ------------------------------------------------------
+    def _wizard_text(self, source: str, args: tuple[str, ...] = ()) -> str:
+        # Plugin-provided strings may contain literal braces.
+        text = self.tr(source)
+        return text.format(*args) if args else text
+
     def _rebuild_wizard_menu(self):
         """(Re)populate the Wizard header menu for the current game. Runs on
         every aboutToShow: several games' wizard_tools do live filesystem
@@ -356,9 +361,9 @@ class MainWindow:
             fav_menu = menu.addMenu(self.tr("★ Favourites"))
             fav_menu.setToolTipsVisible(True)
             for tool in fav_tools:
-                act = fav_menu.addAction(tool.label)
+                act = fav_menu.addAction(self._wizard_text(tool.label, tool.label_args))
                 if tool.description:
-                    act.setToolTip(tool.description)
+                    act.setToolTip(self._wizard_text(tool.description, tool.description_args))
                 if get_spec(tool.dialog_class_path) is None:
                     act.setEnabled(False)   # not ported to Qt yet
                 else:
@@ -367,12 +372,12 @@ class MainWindow:
             menu.addSeparator()
         groups = group_by_category(tools)
         for cat, cat_tools in groups:
-            target = menu if len(groups) == 1 else menu.addMenu(cat)
+            target = menu if len(groups) == 1 else menu.addMenu(self.tr(cat))
             target.setToolTipsVisible(True)
             for tool in cat_tools:
-                act = target.addAction(tool.label)
+                act = target.addAction(self._wizard_text(tool.label, tool.label_args))
                 if tool.description:
-                    act.setToolTip(tool.description)
+                    act.setToolTip(self._wizard_text(tool.description, tool.description_args))
                 if get_spec(tool.dialog_class_path) is None:
                     act.setEnabled(False)   # not ported to Qt yet
                 else:
@@ -465,7 +470,7 @@ class MainWindow:
 
         # Only offer tools that are actually openable (ported to Qt).
         from wizards_qt import get_spec
-        items = [(t.label, t.id) for t in tools
+        items = [(self._wizard_text(t.label, t.label_args), t.id) for t in tools
                  if get_spec(t.dialog_class_path) is not None]
         if not items:
             return
@@ -507,16 +512,17 @@ class MainWindow:
         spec = get_spec(tool.dialog_class_path)
         if spec is None:
             return
+        label = self._wizard_text(tool.label, tool.label_args)
         if spec.steam_install_only and getattr(game, "uses_game_copy", lambda: False)():
             from gui_qt.overlays.confirm_overlay import ConfirmOverlay
-            self._append_log(f"[wizard] {tool.label}: not available, this profile runs on "
+            self._append_log(f"[wizard] {label}: not available, this profile runs on "
                              f"its own game copy ({game.get_game_path()})")
             ConfirmOverlay.show_message(
                 self, self.tr("Not available for a game copy"),
                 self.tr("This profile runs on its own game copy:\n{0}\n\n{1} changes the "
                         "Steam install's game files, so it can't be used here. The game "
                         "copy keeps the version it was made with.").format(
-                    game.get_game_path(), tool.label))
+                    game.get_game_path(), label))
             return
         key = f"wizard:{tool.id}"
         if self._tabs.has_key(key):
@@ -546,9 +552,9 @@ class MainWindow:
                 on_close=lambda k=key: self._close_wizard_tab(k),
                 ctx=ctx, **extra)
         except Exception as exc:
-            self._append_log(f"Wizards: failed to open {tool.label}: {exc}")
+            self._append_log(f"Wizards: failed to open {label}: {exc}")
             return
-        self._tabs.open_scoped_tab(view, tool.label, stack, key=key)
+        self._tabs.open_scoped_tab(view, label, stack, key=key)
 
     def _wizard_run_deploy(self, on_done) -> bool:
         """Start a deploy for a wizard step through the normal deploy path

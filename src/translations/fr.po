@@ -21140,3 +21140,733 @@ msgstr "Fichiers déplacés vers le dossier racine (les plus récents en premier
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
 msgstr "Fichiers déplacés dans le dossier Overwrite (restauration la plus récente en premier)"
+
+#: Games/Baldur's Gate 3/baldurs_gate_3.py
+msgctxt "MainWindow"
+msgid "mod.io API Key"
+msgstr "Clé API mod.io"
+
+#: Games/Baldur's Gate 3/baldurs_gate_3.py
+msgctxt "MainWindow"
+msgid "Enter a mod.io key to enable update checks for manually-installed mod.io mods."
+msgstr "Saisissez une clé mod.io pour vérifier les mises à jour des mods mod.io installés manuellement."
+
+#: Games/Baldur's Gate 3/baldurs_gate_3.py Games/base_game.py
+msgctxt "MainWindow"
+msgid "Update tracking"
+msgstr "Suivi des mises à jour"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run xEdit (Discord version)"
+msgstr "Lancer xEdit (version Discord)"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run {0} from the latest xEdit build, released through the xEdit Discord."
+msgstr "Déploie les mods et lance {0} de la dernière version publiée sur le Discord de xEdit."
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run xEdit QAC (Discord version)"
+msgstr "Lancer xEdit QAC (version Discord)"
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Run BodySlide (Native Linux)"
+msgstr "Lancer BodySlide (natif Linux)"
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Install/update the shared native BodySlide build, deploy mods, and run it — no Proton prefix needed."
+msgstr "Installe ou met à jour la version Linux native partagée de BodySlide, déploie les mods et lance l’outil. Aucun préfixe Proton requis."
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Run Outfit Studio (Native Linux)"
+msgstr "Lancer Outfit Studio (natif Linux)"
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Install/update the shared native Outfit Studio build, deploy mods, and run it — no Proton prefix needed."
+msgstr "Installe ou met à jour la version Linux native partagée de Outfit Studio, déploie les mods et lance l’outil. Aucun préfixe Proton requis."
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run {0}"
+msgstr "Lancer {0}"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install {0}, deploy mods, and run {1}."
+msgstr "Installe {0}, déploie les mods et lance {1}."
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run {0} QAC"
+msgstr "Lancer {0} QAC"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run {0}."
+msgstr "Déploie les mods et lance {0}."
+
+#: Games/Bethesda/enderal.py Games/Bethesda/enderal_se.py Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py Games/Bethesda/fallout_4.py Games/Bethesda/fallout_4vr.py Games/Bethesda/fallout_nv.py Games/Bethesda/oblivion.py Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py Games/Bethesda/starfield.py Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Run Wrye Bash"
+msgstr "Lancer Wrye Bash"
+
+#: Games/Bethesda/enderal.py Games/Bethesda/enderal_se.py Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py Games/Bethesda/fallout_4.py Games/Bethesda/fallout_4vr.py Games/Bethesda/fallout_nv.py Games/Bethesda/oblivion.py Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py Games/Bethesda/starfield.py Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Download and run Wrye Bash."
+msgstr "Télécharge et lance Wrye Bash."
+
+#: Games/Bethesda/fallout_3.py
+msgctxt "MainWindow"
+msgid "Downgrade Fallout 3"
+msgstr "Rétrograder Fallout 3"
+
+#: Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Downgrade to pre-Anniversary Edition so that the script extender (FOSE) works correctly."
+msgstr "Revient à une version antérieure à Anniversary Edition pour que l’extenseur de scripts FOSE fonctionne correctement."
+
+#: Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (FOSE)"
+msgstr "Installer l’extenseur de scripts (FOSE)"
+
+#: Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Download and install FOSE into the game folder."
+msgstr "Télécharge et installe FOSE dans le dossier du jeu."
+
+#: Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Downgrade Fallout 3 GOTY"
+msgstr "Rétrograder Fallout 3 GOTY"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run BodySlide"
+msgstr "Lancer BodySlide"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run BodySlide from the Data folder."
+msgstr "Déploie les mods et lance BodySlide depuis le dossier Data."
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run Outfit Studio"
+msgstr "Lancer Outfit Studio"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run Outfit Studio from the Data folder."
+msgstr "Déploie les mods et lance Outfit Studio depuis le dossier Data."
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Downgrade Fallout 4"
+msgstr "Rétrograder Fallout 4"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Downgrade the Anniversary Edition (1.11.240) to Old-Gen (1.10.163) so Old-Gen collections and F4SE 0.6.23 work."
+msgstr "Revient d’Anniversary Edition (1.11.240) à Old-Gen (1.10.163) pour que les collections Old-Gen et F4SE 0.6.23 fonctionnent."
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (F4SE)"
+msgstr "Installer l’extenseur de scripts (F4SE)"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Download and install F4SE into the game folder."
+msgstr "Télécharge et installe F4SE dans le dossier du jeu."
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/fallout_nv.py Games/Bethesda/skyrim_se.py Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Run BethINI Pie"
+msgstr "Lancer BethINI Pie"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Fallout 4 INI settings."
+msgstr "Installe BethINI Pie et configure les paramètres INI de Fallout 4."
+
+#: Games/Bethesda/fallout_4vr.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (F4SEVR)"
+msgstr "Installer l’extenseur de scripts (F4SEVR)"
+
+#: Games/Bethesda/fallout_4vr.py
+msgctxt "MainWindow"
+msgid "Download and install F4SEVR into the game folder."
+msgstr "Télécharge et installe F4SEVR dans le dossier du jeu."
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (xNVSE)"
+msgstr "Installer l’extenseur de scripts (xNVSE)"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Download and install xNVSE into the game folder."
+msgstr "Télécharge et installe xNVSE dans le dossier du jeu."
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Apply 4GB Patch"
+msgstr "Appliquer le 4GB Patch"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Patch FalloutNV.exe to use 4 GB of memory (keeps a backup that can be restored)."
+msgstr "Patche FalloutNV.exe pour utiliser 4 Go de mémoire et conserve une sauvegarde restaurable."
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Tale of Two Wastelands"
+msgstr "Installer Tale of Two Wastelands"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Run the native Linux TTW installer (merges Fallout 3 + New Vegas) and add the result as a mod. Requires Fallout 3 installed and a TTW .mpi package from mod.pub."
+msgstr "Lance l’installateur Linux natif de TTW, qui fusionne Fallout 3 et New Vegas, et ajoute le résultat comme mod. Requiert Fallout 3 installé et un paquet TTW .mpi de mod.pub."
+
+#: Games/Bethesda/fallout_nv.py Utils/plugins/plugin_loader.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Setup and Installers"
+msgstr "Configuration et installation"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "BSA Decompressor"
+msgstr "BSA Decompressor"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Decompress the vanilla BSA archives for faster loading (native Linux MPI installer) and add the result as a mod. Needs the FNV BSA Decompressor download from Nexus."
+msgstr "Décompresse les archives BSA d’origine avec l’installateur MPI natif Linux pour accélérer le chargement, puis ajoute le résultat comme mod. Requiert FNV BSA Decompressor de Nexus."
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Ultimate Edition ESM Fixes"
+msgstr "Installer Ultimate Edition ESM Fixes"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Patch the vanilla .esm masters with community bugfixes (native Linux MPI installer) and add the result as a mod. Needs the Ultimate Edition ESM Fixes Remastered download from Nexus."
+msgstr "Applique les correctifs de la communauté aux fichiers maîtres .esm d’origine via l’installateur MPI natif Linux et ajoute le résultat comme mod. Requiert Ultimate Edition ESM Fixes Remastered de Nexus."
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Viva New Vegas"
+msgstr "Installer Viva New Vegas"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Download the curated Viva New Vegas modlist profile and install it"
+msgstr "Télécharge et installe le profil de la liste de mods préparée Viva New Vegas."
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Viva New Vegas Extended"
+msgstr "Installer Viva New Vegas Extended"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Download the curated Viva New Vegas Extended modlist profile and install it"
+msgstr "Télécharge et installe le profil de la liste de mods préparée Viva New Vegas Extended."
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Fallout New Vegas INI settings."
+msgstr "Installe BethINI Pie et configure les paramètres INI de Fallout New Vegas."
+
+#: Games/Bethesda/oblivion.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (OBSE)"
+msgstr "Installer l’extenseur de scripts (OBSE)"
+
+#: Games/Bethesda/oblivion.py
+msgctxt "MainWindow"
+msgid "Download and install OBSE into the game folder."
+msgstr "Télécharge et installe OBSE dans le dossier du jeu."
+
+#: Games/Bethesda/skyrim.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SKSE)"
+msgstr "Installer l’extenseur de scripts (SKSE)"
+
+#: Games/Bethesda/skyrim.py
+msgctxt "MainWindow"
+msgid "Download and install SKSE into the game folder."
+msgstr "Télécharge et installe SKSE dans le dossier du jeu."
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "SkyGen — Patch Generator"
+msgstr "SkyGen — Générateur de patchs"
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Scan your load order for BOS / SkyPatcher patch coverage and generate new patches."
+msgstr "Vérifie quels éléments de l’ordre de chargement sont couverts par des patchs BOS ou SkyPatcher et génère de nouveaux patchs."
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Plugin Audit & Cleanup"
+msgstr "Audit et nettoyage des plugins"
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Scan load order for safe-to-disable plugins, then clean up orphaned SkyGen BOS/SkyPatcher INIs for plugins that must stay enabled."
+msgstr "Analyse l’ordre de chargement pour repérer les plugins pouvant être désactivés sans risque. Ensuite, nettoie les INI orphelins SkyGen BOS/SkyPatcher des plugins qui doivent rester actifs."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "SSE Display Tweaks Config"
+msgstr "Configurer SSE Display Tweaks"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Create or edit SSEDisplayTweaks.ini with per-setting toggles and descriptions."
+msgstr "Crée ou modifie SSEDisplayTweaks.ini avec des commutateurs et des descriptions pour chaque réglage."
+
+#: Games/Bethesda/skyrim_se.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "INI Tweaks"
+msgstr "Réglages INI"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Engine Fixes Config"
+msgstr "Configurer Engine Fixes"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Create or edit EngineFixes.toml with per-setting toggles and descriptions."
+msgstr "Crée ou modifie EngineFixes.toml avec des commutateurs et des descriptions pour chaque réglage."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run Pandora"
+msgstr "Lancer Pandora"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run Pandora Behaviour Engine+."
+msgstr "Déploie les mods et lance Pandora Behaviour Engine+."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Skyrim Runtime (game version)"
+msgstr "Runtime de Skyrim (version du jeu)"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "See which Skyrim version is installed and undo the switch to the older runtime that SKSE64 collections trigger automatically."
+msgstr "Affiche la version de Skyrim installée et permet d’annuler le retour automatique à un runtime plus ancien déclenché par les collections SKSE64."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SKSE64)"
+msgstr "Installer l’extenseur de scripts (SKSE64)"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download and install SKSE64 into the game folder."
+msgstr "Télécharge et installe SKSE64 dans le dossier du jeu."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run PGPatcher"
+msgstr "Lancer PGPatcher"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install PGPatcher, deploy mods, and run PGPatcher.exe."
+msgstr "Installe PGPatcher, déploie les mods et lance PGPatcher.exe."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run Creation Kit"
+msgstr "Lancer Creation Kit"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install Creation Kit Platform Extended, deploy mods, and run CreationKit.exe."
+msgstr "Installe Creation Kit Platform Extended, déploie les mods et lance CreationKit.exe."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run ESLifier"
+msgstr "Lancer ESLifier"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install ESLifier and flag/compact plugins into the light (ESL) space."
+msgstr "Installe ESLifier et marque ou compacte les plugins au format léger (ESL)."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run TexGen"
+msgstr "Lancer TexGen"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install DynDOLOD tools, deploy mods, and run TexGenx64.exe."
+msgstr "Installe DynDOLOD, déploie les mods et lance TexGenx64.exe."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run DynDOLOD"
+msgstr "Lancer DynDOLOD"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install DynDOLOD tools, deploy mods, and run DynDOLODx64.exe."
+msgstr "Installe DynDOLOD, déploie les mods et lance DynDOLODx64.exe."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run xLODGen"
+msgstr "Lancer xLODGen"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install xLODGen, deploy mods, and run xLODGenx64.exe."
+msgstr "Installe xLODGen, déploie les mods et lance xLODGenx64.exe."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Skyrim SE INI settings."
+msgstr "Installe BethINI Pie et configure les paramètres INI de Skyrim SE."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run VRAMr"
+msgstr "Lancer VRAMr"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download VRAMr from Nexus, deploy mods, and run texture optimisation."
+msgstr "Télécharge VRAMr depuis Nexus, déploie les mods et optimise les textures."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run BENDr"
+msgstr "Lancer BENDr"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download BENDr from Nexus, deploy mods, and process normal maps."
+msgstr "Télécharge BENDr depuis Nexus, déploie les mods et traite les cartes de normales."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run ParallaxR"
+msgstr "Lancer ParallaxR"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download ParallaxR from Nexus, deploy mods, and process parallax textures."
+msgstr "Télécharge ParallaxR depuis Nexus, déploie les mods et traite les textures de parallaxe."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Scan your load order for Base Object Swapper / SkyPatcher patch coverage and generate new BOS or SP INI patches."
+msgstr "Vérifie quels éléments de l’ordre de chargement sont couverts par Base Object Swapper ou SkyPatcher et génère de nouveaux patchs INI BOS ou SP."
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Scan load order for safe-to-disable plugins, then disable them or clean up orphaned SkyGen BOS/SkyPatcher INIs for plugins that must stay enabled."
+msgstr "Analyse l’ordre de chargement pour repérer les plugins pouvant être désactivés sans risque. Ensuite, désactive ces plugins ou nettoie les INI orphelins SkyGen BOS/SkyPatcher des plugins qui doivent rester actifs."
+
+#: Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SKSEVR)"
+msgstr "Installer l’extenseur de scripts (SKSEVR)"
+
+#: Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Download and install SKSEVR into the game folder."
+msgstr "Télécharge et installe SKSEVR dans le dossier du jeu."
+
+#: Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SFSE)"
+msgstr "Installer l’extenseur de scripts (SFSE)"
+
+#: Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Download and install SFSE into the game folder."
+msgstr "Télécharge et installe SFSE dans le dossier du jeu."
+
+#: Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Starfield INI settings."
+msgstr "Installe BethINI Pie et configure les paramètres INI de Starfield."
+
+#: Games/Darktide/darktide.py
+msgctxt "MainWindow"
+msgid "Patch Game (dtkit-patch)"
+msgstr "Patcher le jeu (dtkit-patch)"
+
+#: Games/Darktide/darktide.py
+msgctxt "MainWindow"
+msgid "Deploy mods and toggle the Darktide Mod Loader bundle patch (runs the shipped dtkit-patch.exe under Proton). Re-run this wizard after every game update."
+msgstr "Déploie les mods et active ou désactive le patch du paquet Darktide Mod Loader. Lance le fichier dtkit-patch.exe fourni via Proton. Relancez l’assistant après chaque mise à jour du jeu."
+
+#: Games/Mewgenics/mewgenics.py
+msgctxt "MainWindow"
+msgid "GPAK unpack / repack"
+msgstr "Dépaqueter / remballer le GPAK"
+
+#: Games/Mewgenics/mewgenics.py
+msgctxt "MainWindow"
+msgid "Unpack resources.gpak to Unpacked/ or repack Unpacked/ to resources.gpak in the game root."
+msgstr "Décompresse resources.gpak dans Unpacked/ ou recompresse Unpacked/ dans resources.gpak à la racine du jeu."
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Install MGE XE"
+msgstr "Installer MGE XE"
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Download and install MGE XE (Morrowind Graphics Extender), which includes MWSE."
+msgstr "Télécharge et installe MGE XE (Morrowind Graphics Extender), qui inclut MWSE."
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Install Morrowind Code Patch"
+msgstr "Installer Morrowind Code Patch"
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Download and run the Morrowind Code Patch to apply engine-level bug fixes and improvements."
+msgstr "Télécharge et lance Morrowind Code Patch pour appliquer des corrections et des améliorations au moteur du jeu."
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (BLSE)"
+msgstr "Installer l’extenseur de scripts (BLSE)"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Download and install BLSE into the game folder. Also install Harmony below — BLSE requires it."
+msgstr "Télécharge et installe BLSE dans le dossier du jeu. Installez aussi Harmony via l’option ci-dessous, car BLSE en a besoin."
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install Harmony (BLSE requirement)"
+msgstr "Installer Harmony (requis par BLSE)"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Download and install Harmony, required by BLSE, into the game folder."
+msgstr "Télécharge et installe Harmony, requis par BLSE, dans le dossier du jeu."
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install .NET Framework 4.7.2 (required by BLSE)"
+msgstr "Installer .NET Framework 4.7.2 (requis par BLSE)"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install the legacy .NET Framework 4.7.2 into this game's Proton prefix — BLSE's launcher needs it and crashes on startup without it, separately from Bannerlord's own bundled Mono runtime."
+msgstr "Installe l’ancien .NET Framework 4.7.2 dans le préfixe Proton du jeu. Le lanceur de BLSE en a besoin et plante au démarrage sans lui. Il est distinct du runtime Mono fourni avec Bannerlord."
+
+#: Games/Resident Evil Village/resident_evil_village.py
+msgctxt "MainWindow"
+msgid "Repair PAK files"
+msgstr "Réparer les fichiers PAK"
+
+#: Games/Resident Evil Village/resident_evil_village.py
+msgctxt "MainWindow"
+msgid "Restore vanilla PAK entries from the failsafe manifest in the game root. Use if the game won't load after mods were removed."
+msgstr "Restaure les entrées PAK d’origine à partir du manifeste de secours à la racine du jeu. À utiliser si le jeu ne se charge plus après la suppression de mods."
+
+#: Games/The Witcher 3/witcher_3.py
+msgctxt "MainWindow"
+msgid "Run Script Merger"
+msgstr "Lancer Script Merger"
+
+#: Games/The Witcher 3/witcher_3.py
+msgctxt "MainWindow"
+msgid "Deploy mods, install Script Merger, and run WitcherScriptMerger.exe."
+msgstr "Déploie les mods, installe Script Merger et lance WitcherScriptMerger.exe."
+
+#: Games/Vampire The Masquerade - Bloodlines/vampire_bloodlines.py
+msgctxt "MainWindow"
+msgid "Install Unofficial Patch"
+msgstr "Installer le patch non officiel"
+
+#: Games/Vampire The Masquerade - Bloodlines/vampire_bloodlines.py
+msgctxt "MainWindow"
+msgid "Download the Unofficial Patch (Nexus mod 80) and unpack Unofficial_Patch/, the Loader and the 4 GB-patched Vampire.exe. Never touches Vampire/ or Steam's exe."
+msgstr "Télécharge le patch non officiel (mod 80 de Nexus) et extrait Unofficial_Patch/, le chargeur et Vampire.exe avec le patch 4 Go. Ne modifie ni Vampire/ ni l’exécutable Steam."
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Install ReShade"
+msgstr "Installer ReShade"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Download and install ReShade into the game folder."
+msgstr "Télécharge et installe ReShade dans le dossier du jeu."
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Game version (Steam)"
+msgstr "Version du jeu (Steam)"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Switch the game to another Steam build with Valve's own depot downloads, and back."
+msgstr "Passe à une autre version Steam du jeu via les téléchargements de dépôts de Valve et permet de revenir à la version précédente."
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Modhold account"
+msgstr "Compte Modhold"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Connect your Modhold account to download mods and loadouts (a Pass unlocks alpha/beta and paid mods)."
+msgstr "Connectez votre compte Modhold pour télécharger des mods et des loadouts. Un Pass donne accès aux mods en alpha ou bêta et aux mods payants."
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Register Game Path in Wine Registry"
+msgstr "Enregistrer le chemin du jeu dans le registre Wine"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Write the game's install path to the Bethesda Softworks registry keys in the game's Proton prefix."
+msgstr "Écrit le chemin d’installation du jeu dans les clés de registre Bethesda Softworks du préfixe Proton du jeu."
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Run Synthesis"
+msgstr "Lancer Synthesis"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install and run Mutagen Synthesis patcher in its own prefix."
+msgstr "Installe et lance le générateur de patchs Mutagen Synthesis dans son propre préfixe."
+
+#: Utils/plugins/plugin_loader.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Patchers and Cleanup"
+msgstr "Patchs et nettoyage"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Import BG3MM Load Order (.json)"
+msgstr "Importer l’ordre de chargement BG3MM (.json)"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Convert a BG3 Mod Manager modlist.json into this profile's load order and apply it."
+msgstr "Convertit un fichier modlist.json de BG3 Mod Manager en ordre de chargement pour ce profil et l’applique."
+
+#: Utils/plugins/plugin_loader.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Load Order and Config"
+msgstr "Ordre de chargement et configuration"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Sort Load Order"
+msgstr "Trier l’ordre de chargement"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Sort enabled mods into layers (frameworks & UI, libraries, gameplay, story, items, visuals, patches, late loaders), keeping dependencies, your Load Order Insights decisions and a collection's own order."
+msgstr "Répartit les mods actifs en couches (frameworks et interface, bibliothèques, gameplay, histoire, objets, visuels, patchs et mods chargés en dernier). Respecte les dépendances, vos choix dans l’analyse de l’ordre de chargement et l’ordre de la collection."
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Load Order Insights"
+msgstr "Analyse de l’ordre de chargement"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Show which enabled mods define the same stats, treasure tables, UI screens or files, which one currently wins, and pick the winner."
+msgstr "Affiche les mods actifs qui définissent les mêmes statistiques, tables de butin, écrans d’interface ou fichiers. Indique le mod prioritaire et permet de le choisir."
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Show which enabled mods ship the same file, which one currently wins (per mods.settings' Priority), and pick the winner."
+msgstr "Affiche les mods actifs qui fournissent le même fichier et indique celui qui est prioritaire selon la valeur Priority dans mods.settings. Permet de choisir le mod prioritaire."
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install SMAPI"
+msgstr "Installer SMAPI"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Download and install SMAPI (mod loader) for Stardew Valley."
+msgstr "Télécharge et installe SMAPI (chargeur de mods pour Stardew Valley)."
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install SRML"
+msgstr "Installer SRML"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Download and install SRML (Slime Rancher Mod Loader)."
+msgstr "Télécharge et installe SRML (chargeur de mods pour Slime Rancher)."
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install MSCLoader"
+msgstr "Installer MSCLoader"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Download and install MSCLoader (mod loader for My Summer Car)."
+msgstr "Télécharge et installe MSCLoader (chargeur de mods pour My Summer Car)."
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Body and Outfits"
+msgstr "Corps et tenues"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Animation and Physics"
+msgstr "Animation et physique"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "DynDOLOD"
+msgstr "DynDOLOD"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "RSuite (experimental)"
+msgstr "RSuite (expérimental)"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "xEdit"
+msgstr "xEdit"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Other"
+msgstr "Autres"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Setup & Installers"
+msgstr "Préparation et installation"

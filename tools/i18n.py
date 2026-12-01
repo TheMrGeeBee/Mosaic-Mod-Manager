@@ -32,6 +32,7 @@ Commands (run from the repo root with the venv's Python)::
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import subprocess
@@ -39,6 +40,7 @@ import sys
 import tarfile
 import tempfile
 import xml.etree.ElementTree as ET
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from io import BytesIO
 from pathlib import Path
@@ -221,10 +223,48 @@ def _tool(name: str) -> str:
     return str(here) if here.exists() else name
 
 
-def extract(src: Path = SRC) -> "list[Entry]":
-    """Every string lupdate finds under ``src``, in its order, as untranslated
-    entries. Strings lupdate can't place in a class (empty context) are
-    skipped: nothing could look them up."""
+def _wizard_messages(src: Path, *, allow_legacy: bool) -> Iterator[tuple[str, Path]]:
+    """Read built-in wizard text without importing game handlers or plugins."""
+    fields = {"label", "description", "category"}
+
+    def literal(node: ast.expr, path: Path) -> str:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if allow_legacy:
+            # Older revisions formatted xEdit strings before building the menu.
+            return ""
+        raise ValueError(f"{path}:{node.lineno}: use a wizard string template with separate arguments")
+
+    for path in sorted((src / "Games").rglob("*.py")):
+        for node in ast.walk(ast.parse(path.read_bytes(), filename=str(path))):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "WizardTool":
+                for keyword in node.keywords:
+                    if keyword.arg in fields:
+                        yield literal(keyword.value, path), path
+
+    path = src / "Utils/plugins/plugin_loader.py"
+    if path.is_file():
+        for node in ast.parse(path.read_bytes(), filename=str(path)).body:
+            if isinstance(node, ast.AnnAssign) and getattr(node.target, "id", None) == "BUILTIN_WIZARD_TOOLS":
+                for tool in node.value.elts:
+                    for key, value in zip(tool.keys, tool.values, strict=True):
+                        if isinstance(key, ast.Constant) and key.value in fields:
+                            yield literal(value, path), path
+                break
+
+    path = src / "Utils/wizard_support/wizard_catalog.py"
+    if path.is_file():
+        for node in ast.parse(path.read_bytes(), filename=str(path)).body:
+            if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) == "CATEGORY_ORDER":
+                for category in ast.literal_eval(node.value):
+                    yield category, path
+            elif isinstance(node, ast.AnnAssign) and getattr(node.target, "id", None) == "_CATEGORY_RULES":
+                for _, category in ast.literal_eval(node.value):
+                    yield category, path
+
+
+def extract(src: Path = SRC, *, allow_legacy: bool = False) -> "list[Entry]":
+    """Extract Qt UI text and built-in Wizard menu metadata under ``src``."""
     files = sorted(str(p) for p in src.rglob("*.py") if "LOOT" not in p.parts)
     with tempfile.TemporaryDirectory() as tmp:
         lst, ts = Path(tmp) / "files.txt", Path(tmp) / "all.ts"
@@ -251,6 +291,18 @@ def extract(src: Path = SRC) -> "list[Entry]":
                 plural = src_text if m.get("numerus") == "yes" else None
                 out.append(Entry(name, src_text, m.findtext("comment") or "", plural,
                                  locations=locs))
+    by_key = {entry.key: entry for entry in out}
+    for text, path in _wizard_messages(src, allow_legacy=allow_legacy):
+        if not text:
+            continue
+        key = ("MainWindow", text, "")
+        entry = by_key.get(key)
+        if entry is None:
+            entry = by_key[key] = Entry("MainWindow", text)
+            out.append(entry)
+        location = path.relative_to(src).as_posix()
+        if location not in entry.locations:
+            entry.locations.append(location)
     return out
 
 
@@ -261,7 +313,7 @@ def extract_at(ref: str) -> "set[tuple[str, str, str]]":
     with tempfile.TemporaryDirectory() as tmp:
         with tarfile.open(fileobj=BytesIO(data)) as tf:
             tf.extractall(tmp, filter="data")
-        return {e.key for e in extract(Path(tmp) / "src")}
+        return {e.key for e in extract(Path(tmp) / "src", allow_legacy=True)}
 
 
 # -- merging, compiling ------------------------------------------------------------------

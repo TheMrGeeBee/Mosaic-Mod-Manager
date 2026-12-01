@@ -21141,3 +21141,733 @@ msgstr "ルートフォルダにコピーされたファイル（最新の復元
 msgctxt "view"
 msgid "Files swept into Overwrite (newest restore first)"
 msgstr "Overwrite フォルダーに移されたファイル（新しい復元が先頭）"
+
+#: Games/Baldur's Gate 3/baldurs_gate_3.py
+msgctxt "MainWindow"
+msgid "mod.io API Key"
+msgstr "mod.io API キー"
+
+#: Games/Baldur's Gate 3/baldurs_gate_3.py
+msgctxt "MainWindow"
+msgid "Enter a mod.io key to enable update checks for manually-installed mod.io mods."
+msgstr "mod.io キーを入力すると、手動でインストールした mod.io の MOD の更新を確認できます。"
+
+#: Games/Baldur's Gate 3/baldurs_gate_3.py Games/base_game.py
+msgctxt "MainWindow"
+msgid "Update tracking"
+msgstr "更新の追跡"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run xEdit (Discord version)"
+msgstr "xEdit を実行（Discord 版）"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run {0} from the latest xEdit build, released through the xEdit Discord."
+msgstr "MOD をデプロイし、xEdit の Discord で公開された最新ビルドから {0} を実行します。"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run xEdit QAC (Discord version)"
+msgstr "xEdit QAC を実行（Discord 版）"
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Run BodySlide (Native Linux)"
+msgstr "BodySlide を実行（Linux ネイティブ版）"
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Install/update the shared native BodySlide build, deploy mods, and run it — no Proton prefix needed."
+msgstr "共有の Linux ネイティブ版 BodySlide をインストールまたは更新し、MOD をデプロイしてツールを実行します。Proton プレフィックスは不要です。"
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Run Outfit Studio (Native Linux)"
+msgstr "Outfit Studio を実行（Linux ネイティブ版）"
+
+#: Games/Bethesda/bethesda_game.py
+msgctxt "MainWindow"
+msgid "Install/update the shared native Outfit Studio build, deploy mods, and run it — no Proton prefix needed."
+msgstr "共有の Linux ネイティブ版 Outfit Studio をインストールまたは更新し、MOD をデプロイしてツールを実行します。Proton プレフィックスは不要です。"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run {0}"
+msgstr "{0} を実行"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install {0}, deploy mods, and run {1}."
+msgstr "{0} をインストールし、MOD をデプロイして {1} を実行します。"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run {0} QAC"
+msgstr "{0} QAC を実行"
+
+#: Games/Bethesda/bethesda_game.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run {0}."
+msgstr "MOD をデプロイし、{0} を実行します。"
+
+#: Games/Bethesda/enderal.py Games/Bethesda/enderal_se.py Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py Games/Bethesda/fallout_4.py Games/Bethesda/fallout_4vr.py Games/Bethesda/fallout_nv.py Games/Bethesda/oblivion.py Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py Games/Bethesda/starfield.py Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Run Wrye Bash"
+msgstr "Wrye Bash を実行"
+
+#: Games/Bethesda/enderal.py Games/Bethesda/enderal_se.py Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py Games/Bethesda/fallout_4.py Games/Bethesda/fallout_4vr.py Games/Bethesda/fallout_nv.py Games/Bethesda/oblivion.py Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py Games/Bethesda/starfield.py Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Download and run Wrye Bash."
+msgstr "Wrye Bash をダウンロードして実行します。"
+
+#: Games/Bethesda/fallout_3.py
+msgctxt "MainWindow"
+msgid "Downgrade Fallout 3"
+msgstr "Fallout 3 をダウングレード"
+
+#: Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Downgrade to pre-Anniversary Edition so that the script extender (FOSE) works correctly."
+msgstr "FOSE が正しく動作するよう、Anniversary Edition より前のバージョンに戻します。"
+
+#: Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (FOSE)"
+msgstr "スクリプト拡張機能（FOSE）をインストール"
+
+#: Games/Bethesda/fallout_3.py Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Download and install FOSE into the game folder."
+msgstr "FOSE をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/fallout_3_goty.py
+msgctxt "MainWindow"
+msgid "Downgrade Fallout 3 GOTY"
+msgstr "Fallout 3 GOTY をダウングレード"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run BodySlide"
+msgstr "BodySlide を実行"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run BodySlide from the Data folder."
+msgstr "MOD をデプロイし、Data フォルダーから BodySlide を実行します。"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run Outfit Studio"
+msgstr "Outfit Studio を実行"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run Outfit Studio from the Data folder."
+msgstr "MOD をデプロイし、Data フォルダーから Outfit Studio を実行します。"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Downgrade Fallout 4"
+msgstr "Fallout 4 をダウングレード"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Downgrade the Anniversary Edition (1.11.240) to Old-Gen (1.10.163) so Old-Gen collections and F4SE 0.6.23 work."
+msgstr "Old-Gen コレクションと F4SE 0.6.23 が動作するよう、Anniversary Edition（1.11.240）から Old-Gen（1.10.163）に戻します。"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (F4SE)"
+msgstr "スクリプト拡張機能（F4SE）をインストール"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Download and install F4SE into the game folder."
+msgstr "F4SE をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/fallout_4.py Games/Bethesda/fallout_nv.py Games/Bethesda/skyrim_se.py Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Run BethINI Pie"
+msgstr "BethINI Pie を実行"
+
+#: Games/Bethesda/fallout_4.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Fallout 4 INI settings."
+msgstr "BethINI Pie をインストールし、Fallout 4 の INI 設定を変更します。"
+
+#: Games/Bethesda/fallout_4vr.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (F4SEVR)"
+msgstr "スクリプト拡張機能（F4SEVR）をインストール"
+
+#: Games/Bethesda/fallout_4vr.py
+msgctxt "MainWindow"
+msgid "Download and install F4SEVR into the game folder."
+msgstr "F4SEVR をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (xNVSE)"
+msgstr "スクリプト拡張機能（xNVSE）をインストール"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Download and install xNVSE into the game folder."
+msgstr "xNVSE をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Apply 4GB Patch"
+msgstr "4GB Patch を適用"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Patch FalloutNV.exe to use 4 GB of memory (keeps a backup that can be restored)."
+msgstr "FalloutNV.exe が 4 GB のメモリを使えるようにパッチを適用し、復元可能なバックアップを残します。"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Tale of Two Wastelands"
+msgstr "Tale of Two Wastelands をインストール"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Run the native Linux TTW installer (merges Fallout 3 + New Vegas) and add the result as a mod. Requires Fallout 3 installed and a TTW .mpi package from mod.pub."
+msgstr "Linux ネイティブの TTW インストーラーで Fallout 3 と New Vegas を統合し、結果を MOD として追加します。Fallout 3 のインストールと mod.pub の TTW .mpi パッケージが必要です。"
+
+#: Games/Bethesda/fallout_nv.py Utils/plugins/plugin_loader.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Setup and Installers"
+msgstr "セットアップとインストーラー"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "BSA Decompressor"
+msgstr "BSA Decompressor"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Decompress the vanilla BSA archives for faster loading (native Linux MPI installer) and add the result as a mod. Needs the FNV BSA Decompressor download from Nexus."
+msgstr "Linux ネイティブの MPI インストーラーで標準 BSA アーカイブを展開し、読み込みを高速化して結果を MOD として追加します。Nexus の FNV BSA Decompressor が必要です。"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Ultimate Edition ESM Fixes"
+msgstr "Ultimate Edition ESM Fixes をインストール"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Patch the vanilla .esm masters with community bugfixes (native Linux MPI installer) and add the result as a mod. Needs the Ultimate Edition ESM Fixes Remastered download from Nexus."
+msgstr "Linux ネイティブの MPI インストーラーで標準の .esm マスターにコミュニティの修正を適用し、結果を MOD として追加します。Nexus の Ultimate Edition ESM Fixes Remastered が必要です。"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Viva New Vegas"
+msgstr "Viva New Vegas をインストール"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Download the curated Viva New Vegas modlist profile and install it"
+msgstr "厳選 MOD リスト Viva New Vegas のプロフィールをダウンロードしてインストールします。"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install Viva New Vegas Extended"
+msgstr "Viva New Vegas Extended をインストール"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Download the curated Viva New Vegas Extended modlist profile and install it"
+msgstr "厳選 MOD リスト Viva New Vegas Extended のプロフィールをダウンロードしてインストールします。"
+
+#: Games/Bethesda/fallout_nv.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Fallout New Vegas INI settings."
+msgstr "BethINI Pie をインストールし、Fallout New Vegas の INI 設定を変更します。"
+
+#: Games/Bethesda/oblivion.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (OBSE)"
+msgstr "スクリプト拡張機能（OBSE）をインストール"
+
+#: Games/Bethesda/oblivion.py
+msgctxt "MainWindow"
+msgid "Download and install OBSE into the game folder."
+msgstr "OBSE をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/skyrim.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SKSE)"
+msgstr "スクリプト拡張機能（SKSE）をインストール"
+
+#: Games/Bethesda/skyrim.py
+msgctxt "MainWindow"
+msgid "Download and install SKSE into the game folder."
+msgstr "SKSE をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "SkyGen — Patch Generator"
+msgstr "SkyGen — パッチ生成"
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Scan your load order for BOS / SkyPatcher patch coverage and generate new patches."
+msgstr "ロード順を調べて BOS や SkyPatcher のパッチの適用範囲を確認し、新しいパッチを生成します。"
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_se.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Plugin Audit & Cleanup"
+msgstr "プラグインの検査と整理"
+
+#: Games/Bethesda/skyrim.py Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Scan load order for safe-to-disable plugins, then clean up orphaned SkyGen BOS/SkyPatcher INIs for plugins that must stay enabled."
+msgstr "ロード順を調べて安全に無効化できるプラグインを探します。続いて有効のままにする必要があるプラグインの、参照先がなくなった SkyGen BOS/SkyPatcher INI を整理します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "SSE Display Tweaks Config"
+msgstr "SSE Display Tweaks の設定"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Create or edit SSEDisplayTweaks.ini with per-setting toggles and descriptions."
+msgstr "項目ごとの切り替えと説明を使って SSEDisplayTweaks.ini を作成または編集します。"
+
+#: Games/Bethesda/skyrim_se.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "INI Tweaks"
+msgstr "INI 調整"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Engine Fixes Config"
+msgstr "Engine Fixes の設定"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Create or edit EngineFixes.toml with per-setting toggles and descriptions."
+msgstr "項目ごとの切り替えと説明を使って EngineFixes.toml を作成または編集します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run Pandora"
+msgstr "Pandora を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Deploy mods and run Pandora Behaviour Engine+."
+msgstr "MOD をデプロイし、Pandora Behaviour Engine+ を実行します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Skyrim Runtime (game version)"
+msgstr "Skyrim ランタイム（ゲームバージョン）"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "See which Skyrim version is installed and undo the switch to the older runtime that SKSE64 collections trigger automatically."
+msgstr "インストール済みの Skyrim のバージョンを確認し、SKSE64 コレクションによる旧ランタイムへの自動切り替えを元に戻せます。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SKSE64)"
+msgstr "スクリプト拡張機能（SKSE64）をインストール"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download and install SKSE64 into the game folder."
+msgstr "SKSE64 をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run PGPatcher"
+msgstr "PGPatcher を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install PGPatcher, deploy mods, and run PGPatcher.exe."
+msgstr "PGPatcher をインストールし、MOD をデプロイして PGPatcher.exe を実行します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run Creation Kit"
+msgstr "Creation Kit を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install Creation Kit Platform Extended, deploy mods, and run CreationKit.exe."
+msgstr "Creation Kit Platform Extended をインストールし、MOD をデプロイして CreationKit.exe を実行します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run ESLifier"
+msgstr "ESLifier を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install ESLifier and flag/compact plugins into the light (ESL) space."
+msgstr "ESLifier をインストールし、プラグインに Light（ESL）フラグを付けるか、ID を圧縮します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run TexGen"
+msgstr "TexGen を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install DynDOLOD tools, deploy mods, and run TexGenx64.exe."
+msgstr "DynDOLOD をインストールし、MOD をデプロイして TexGenx64.exe を実行します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run DynDOLOD"
+msgstr "DynDOLOD を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install DynDOLOD tools, deploy mods, and run DynDOLODx64.exe."
+msgstr "DynDOLOD をインストールし、MOD をデプロイして DynDOLODx64.exe を実行します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run xLODGen"
+msgstr "xLODGen を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install xLODGen, deploy mods, and run xLODGenx64.exe."
+msgstr "xLODGen をインストールし、MOD をデプロイして xLODGenx64.exe を実行します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Skyrim SE INI settings."
+msgstr "BethINI Pie をインストールし、Skyrim SE の INI 設定を変更します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run VRAMr"
+msgstr "VRAMr を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download VRAMr from Nexus, deploy mods, and run texture optimisation."
+msgstr "Nexus から VRAMr をダウンロードし、MOD をデプロイしてテクスチャを最適化します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run BENDr"
+msgstr "BENDr を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download BENDr from Nexus, deploy mods, and process normal maps."
+msgstr "Nexus から BENDr をダウンロードし、MOD をデプロイして法線マップを処理します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Run ParallaxR"
+msgstr "ParallaxR を実行"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Download ParallaxR from Nexus, deploy mods, and process parallax textures."
+msgstr "Nexus から ParallaxR をダウンロードし、MOD をデプロイして視差テクスチャを処理します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Scan your load order for Base Object Swapper / SkyPatcher patch coverage and generate new BOS or SP INI patches."
+msgstr "ロード順を調べて Base Object Swapper や SkyPatcher のパッチの適用範囲を確認し、新しい BOS または SP 用の INI パッチを生成します。"
+
+#: Games/Bethesda/skyrim_se.py
+msgctxt "MainWindow"
+msgid "Scan load order for safe-to-disable plugins, then disable them or clean up orphaned SkyGen BOS/SkyPatcher INIs for plugins that must stay enabled."
+msgstr "ロード順を調べて安全に無効化できるプラグインを探します。続いてそれらを無効化するか、有効のままにする必要があるプラグインの、参照先がなくなった SkyGen BOS/SkyPatcher INI を整理します。"
+
+#: Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SKSEVR)"
+msgstr "スクリプト拡張機能（SKSEVR）をインストール"
+
+#: Games/Bethesda/skyrim_vr.py
+msgctxt "MainWindow"
+msgid "Download and install SKSEVR into the game folder."
+msgstr "SKSEVR をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (SFSE)"
+msgstr "スクリプト拡張機能（SFSE）をインストール"
+
+#: Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Download and install SFSE into the game folder."
+msgstr "SFSE をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Bethesda/starfield.py
+msgctxt "MainWindow"
+msgid "Install BethINI Pie and configure Starfield INI settings."
+msgstr "BethINI Pie をインストールし、Starfield の INI 設定を変更します。"
+
+#: Games/Darktide/darktide.py
+msgctxt "MainWindow"
+msgid "Patch Game (dtkit-patch)"
+msgstr "ゲームにパッチを適用（dtkit-patch）"
+
+#: Games/Darktide/darktide.py
+msgctxt "MainWindow"
+msgid "Deploy mods and toggle the Darktide Mod Loader bundle patch (runs the shipped dtkit-patch.exe under Proton). Re-run this wizard after every game update."
+msgstr "MOD をデプロイし、Darktide Mod Loader のバンドルパッチを切り替えます。同梱の dtkit-patch.exe を Proton で実行します。ゲームを更新するたびに、このウィザードを実行してください。"
+
+#: Games/Mewgenics/mewgenics.py
+msgctxt "MainWindow"
+msgid "GPAK unpack / repack"
+msgstr "GPAK の展開 / 再パック"
+
+#: Games/Mewgenics/mewgenics.py
+msgctxt "MainWindow"
+msgid "Unpack resources.gpak to Unpacked/ or repack Unpacked/ to resources.gpak in the game root."
+msgstr "ゲームのルートフォルダーで resources.gpak を Unpacked/ に展開するか、Unpacked/ を resources.gpak に再パックします。"
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Install MGE XE"
+msgstr "MGE XE をインストール"
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Download and install MGE XE (Morrowind Graphics Extender), which includes MWSE."
+msgstr "MWSE が含まれる MGE XE（Morrowind Graphics Extender）をダウンロードしてインストールします。"
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Install Morrowind Code Patch"
+msgstr "Morrowind Code Patch をインストール"
+
+#: Games/Morrowind/morrowind.py
+msgctxt "MainWindow"
+msgid "Download and run the Morrowind Code Patch to apply engine-level bug fixes and improvements."
+msgstr "Morrowind Code Patch をダウンロードして実行し、ゲームエンジンの不具合修正と改善を適用します。"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install Script Extender (BLSE)"
+msgstr "スクリプト拡張機能（BLSE）をインストール"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Download and install BLSE into the game folder. Also install Harmony below — BLSE requires it."
+msgstr "BLSE をダウンロードし、ゲームフォルダーにインストールします。BLSE に必要な Harmony も下の項目からインストールしてください。"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install Harmony (BLSE requirement)"
+msgstr "Harmony をインストール（BLSE に必要）"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Download and install Harmony, required by BLSE, into the game folder."
+msgstr "BLSE に必要な Harmony をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install .NET Framework 4.7.2 (required by BLSE)"
+msgstr ".NET Framework 4.7.2 をインストール（BLSE に必要）"
+
+#: Games/Mount & Blade II Bannerlord/mount_and_blade_2_bannerlord.py
+msgctxt "MainWindow"
+msgid "Install the legacy .NET Framework 4.7.2 into this game's Proton prefix — BLSE's launcher needs it and crashes on startup without it, separately from Bannerlord's own bundled Mono runtime."
+msgstr "このゲームの Proton プレフィックスに旧版の .NET Framework 4.7.2 をインストールします。BLSE のランチャーはこれがないと起動時にクラッシュします。Bannerlord に同梱の Mono ランタイムとは別です。"
+
+#: Games/Resident Evil Village/resident_evil_village.py
+msgctxt "MainWindow"
+msgid "Repair PAK files"
+msgstr "PAK ファイルを修復"
+
+#: Games/Resident Evil Village/resident_evil_village.py
+msgctxt "MainWindow"
+msgid "Restore vanilla PAK entries from the failsafe manifest in the game root. Use if the game won't load after mods were removed."
+msgstr "ゲームのルートフォルダーにある復旧用マニフェストから標準の PAK エントリを復元します。MOD を削除した後にゲームが読み込めなくなった場合に使ってください。"
+
+#: Games/The Witcher 3/witcher_3.py
+msgctxt "MainWindow"
+msgid "Run Script Merger"
+msgstr "Script Merger を実行"
+
+#: Games/The Witcher 3/witcher_3.py
+msgctxt "MainWindow"
+msgid "Deploy mods, install Script Merger, and run WitcherScriptMerger.exe."
+msgstr "MOD をデプロイし、Script Merger をインストールして WitcherScriptMerger.exe を実行します。"
+
+#: Games/Vampire The Masquerade - Bloodlines/vampire_bloodlines.py
+msgctxt "MainWindow"
+msgid "Install Unofficial Patch"
+msgstr "非公式パッチをインストール"
+
+#: Games/Vampire The Masquerade - Bloodlines/vampire_bloodlines.py
+msgctxt "MainWindow"
+msgid "Download the Unofficial Patch (Nexus mod 80) and unpack Unofficial_Patch/, the Loader and the 4 GB-patched Vampire.exe. Never touches Vampire/ or Steam's exe."
+msgstr "非公式パッチ（Nexus の MOD 80）をダウンロードし、Unofficial_Patch/、ローダー、4 GB パッチ適用済みの Vampire.exe を展開します。Vampire/ や Steam の実行ファイルには変更を加えません。"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Install ReShade"
+msgstr "ReShade をインストール"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Download and install ReShade into the game folder."
+msgstr "ReShade をダウンロードし、ゲームフォルダーにインストールします。"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Game version (Steam)"
+msgstr "ゲームバージョン（Steam）"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Switch the game to another Steam build with Valve's own depot downloads, and back."
+msgstr "Valve のデポからダウンロードして、ゲームを別の Steam ビルドに切り替えたり、元に戻したりできます。"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Modhold account"
+msgstr "Modhold アカウント"
+
+#: Games/base_game.py
+msgctxt "MainWindow"
+msgid "Connect your Modhold account to download mods and loadouts (a Pass unlocks alpha/beta and paid mods)."
+msgstr "Modhold アカウントを連携して MOD とロードアウトをダウンロードします。Pass があればアルファ版やベータ版、有料の MOD を利用できます。"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Register Game Path in Wine Registry"
+msgstr "Wine レジストリにゲームパスを登録"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Write the game's install path to the Bethesda Softworks registry keys in the game's Proton prefix."
+msgstr "ゲームの Proton プレフィックス内にある Bethesda Softworks のレジストリキーに、ゲームのインストールパスを書き込みます。"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Run Synthesis"
+msgstr "Synthesis を実行"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install and run Mutagen Synthesis patcher in its own prefix."
+msgstr "パッチ作成ツール Mutagen Synthesis を専用プレフィックスにインストールして実行します。"
+
+#: Utils/plugins/plugin_loader.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Patchers and Cleanup"
+msgstr "パッチ作成とクリーンアップ"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Import BG3MM Load Order (.json)"
+msgstr "BG3MM のロード順をインポート（.json）"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Convert a BG3 Mod Manager modlist.json into this profile's load order and apply it."
+msgstr "BG3 Mod Manager の modlist.json をこのプロフィールのロード順に変換して適用します。"
+
+#: Utils/plugins/plugin_loader.py Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Load Order and Config"
+msgstr "ロード順と設定"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Sort Load Order"
+msgstr "ロード順を並べ替え"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Sort enabled mods into layers (frameworks & UI, libraries, gameplay, story, items, visuals, patches, late loaders), keeping dependencies, your Load Order Insights decisions and a collection's own order."
+msgstr "有効な MOD を、フレームワークと UI、ライブラリ、ゲームプレイ、ストーリー、アイテム、外観、パッチ、後から読み込む MOD の層に分けます。依存関係、ロード順分析での選択、コレクション固有の順序を維持します。"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Load Order Insights"
+msgstr "ロード順分析"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Show which enabled mods define the same stats, treasure tables, UI screens or files, which one currently wins, and pick the winner."
+msgstr "同じステータス、戦利品テーブル、UI 画面、またはファイルを定義する有効な MOD と、現在優先される MOD を表示します。優先する MOD を選べます。"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Show which enabled mods ship the same file, which one currently wins (per mods.settings' Priority), and pick the winner."
+msgstr "同じファイルを含む有効な MOD と、mods.settings の Priority に従って現在優先される MOD を表示します。優先する MOD を選べます。"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install SMAPI"
+msgstr "SMAPI をインストール"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Download and install SMAPI (mod loader) for Stardew Valley."
+msgstr "SMAPI（Stardew Valley 用の MOD ローダー）をダウンロードしてインストールします。"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install SRML"
+msgstr "SRML をインストール"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Download and install SRML (Slime Rancher Mod Loader)."
+msgstr "SRML（Slime Rancher 用の MOD ローダー）をダウンロードしてインストールします。"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Install MSCLoader"
+msgstr "MSCLoader をインストール"
+
+#: Utils/plugins/plugin_loader.py
+msgctxt "MainWindow"
+msgid "Download and install MSCLoader (mod loader for My Summer Car)."
+msgstr "MSCLoader（My Summer Car 用の MOD ローダー）をダウンロードしてインストールします。"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Body and Outfits"
+msgstr "体型と衣装"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Animation and Physics"
+msgstr "アニメーションと物理演算"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "DynDOLOD"
+msgstr "DynDOLOD"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "RSuite (experimental)"
+msgstr "RSuite（試験的）"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "xEdit"
+msgstr "xEdit"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Other"
+msgstr "その他"
+
+#: Utils/wizard_support/wizard_catalog.py
+msgctxt "MainWindow"
+msgid "Setup & Installers"
+msgstr "セットアップとインストール"

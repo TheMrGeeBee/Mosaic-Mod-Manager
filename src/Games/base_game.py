@@ -111,6 +111,9 @@ class WizardTool:
     dialog_class_path: str = ""
     extra: dict = field(default_factory=dict)
     category: str = ""  # optional grouping header in the wizard picker; inferred if empty
+    # Built-in strings are extracted as templates. Format after translation.
+    label_args: tuple[str, ...] = ()
+    description_args: tuple[str, ...] = ()
 
 
 class BaseGame(ABC):
