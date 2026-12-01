@@ -8031,8 +8031,73 @@ msgstr "Faltan mods necesarios para {0}: {1}"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
+msgid "{0} exceeds the engine's 255-character limit — some mod BSAs will not load."
+msgstr "{0} supera el límite de 255 caracteres del motor. Algunos archivos BSA de mods no se cargarán."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "{0} exceeds the engine's 255-character limit — some mod BSAs will not load. Install {1} to fix this."
+msgstr "{0} supera el límite de 255 caracteres del motor. Algunos archivos BSA de mods no se cargarán. Instala {1} para solucionar el problema."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "{0} is Steam's stock exe (no 4 GB patch) and tends to crash with mods. Run {1} to install the patched exe."
+msgstr "{0} es el ejecutable original de Steam, sin el parche de 4 GB, y tiende a fallar con mods. Selecciona {1} para instalar el ejecutable parcheado."
+
+#: gui_qt/app_parts/app_deploy.py Games/Vampire The Masquerade - Bloodlines/vampire_bloodlines.py
+msgctxt "MainWindow"
+msgid "Install Unofficial Patch"
+msgstr "Instalar el parche no oficial"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "The Bloodlines Advanced EXE Loader (Loader.exe, Bin/loader) was not found. Stock Vampire.exe cannot be relied on to honour -game; install the Unofficial Patch (it bundles the Loader) or the standalone Loader."
+msgstr "No se encontró Bloodlines Advanced EXE Loader (Loader.exe, Bin/loader). El Vampire.exe original no siempre respeta el argumento -game. Instala el parche no oficial, que incluye el cargador, o el cargador independiente."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
 msgid "Mods with missing requirements ({0}): {1}"
 msgstr "Mods con requisitos pendientes ({0}): {1}"
+
+#: gui_qt/app_parts/app_deploy.py gui_qt/app_parts/app_footers.py
+msgctxt "MainWindow"
+msgid "Wizard"
+msgstr "Asistente"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Could not switch the Proton prefix."
+msgstr "No se pudo cambiar el prefijo de Proton."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Switch Proton prefix?"
+msgstr "¿Cambiar el prefijo de Proton?"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid ""
+"The saved Proton prefix for {0} points to another Steam library:\n"
+"{1}\n"
+"\n"
+"Switch to the prefix in the game's Steam library and deploy again?\n"
+"{2}"
+msgstr ""
+"El prefijo de Proton guardado para {0} apunta a otra biblioteca de Steam:\n"
+"{1}\n"
+"\n"
+"¿Cambiar al prefijo de la biblioteca de Steam del juego y volver a implementar?\n"
+"{2}"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Switch and redeploy"
+msgstr "Cambiar y volver a implementar"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Keep"
+msgstr "Conservar"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -8293,11 +8358,6 @@ msgstr "Entorno de ejecución .NET"
 msgctxt "MainWindow"
 msgid ".NET {0}"
 msgstr ".NET {0}"
-
-#: gui_qt/app_parts/app_footers.py
-msgctxt "MainWindow"
-msgid "Wizard"
-msgstr "Asistente"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -21700,11 +21760,6 @@ msgstr "Ejecutar Script Merger"
 msgctxt "MainWindow"
 msgid "Deploy mods, install Script Merger, and run WitcherScriptMerger.exe."
 msgstr "Implementa los mods, instala Script Merger y ejecuta WitcherScriptMerger.exe."
-
-#: Games/Vampire The Masquerade - Bloodlines/vampire_bloodlines.py
-msgctxt "MainWindow"
-msgid "Install Unofficial Patch"
-msgstr "Instalar el parche no oficial"
 
 #: Games/Vampire The Masquerade - Bloodlines/vampire_bloodlines.py
 msgctxt "MainWindow"

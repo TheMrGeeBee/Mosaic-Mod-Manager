@@ -6,7 +6,10 @@ real d3dcompiler_47) and Mosaic kept silently reverting the user's fix.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
@@ -82,8 +85,6 @@ def test_no_prefix_anywhere(libs):
 
 
 def _configured_game(tmp_path, game_path, prefix):
-    import json
-
     from Games.base_game import BaseGame
 
     class TestGame(BaseGame):
@@ -109,8 +110,6 @@ def _configured_game(tmp_path, game_path, prefix):
 @pytest.mark.parametrize("configured", ["stale", "correct", "symlink", "non-steam",
                                         "game-copy", "no-local-prefix", "deleted"])
 def test_deploy_warns_only_for_stale_saved_steam_prefix(configured, libs, tmp_path):
-    import json
-
     from Utils.deploy.deploy_pipeline import _warn_steam_prefix_mismatch
     from Utils.deploy.deploy_warning import DeployWarning
     from Utils.profile.profile_state import merge_profile_settings
@@ -150,10 +149,100 @@ def test_deploy_warns_only_for_stale_saved_steam_prefix(configured, libs, tmp_pa
     _warn_steam_prefix_mismatch(game, log_fn=log.append)
     if configured in {"stale", "game-copy", "deleted"}:
         assert game.pop_deploy_warnings() == [
-            DeployWarning("steam_prefix_mismatch", (game.name,))
+            DeployWarning("steam_prefix_mismatch", (game.name, str(saved), str(expected)))
         ]
         assert any(str(saved) in line for line in log)
         assert any(str(expected) in line for line in log)
     else:
         assert game.pop_deploy_warnings() == []
         assert log == []
+
+
+@pytest.mark.parametrize("override", [None, "", "stale"])
+def test_switch_to_library_prefix_updates_the_source(override, libs, tmp_path):
+    from Utils.profile.profile_state import merge_profile_settings, read_profile_settings
+
+    default, custom = libs
+    install = custom / "steamapps" / "common" / "Skyrim Special Edition"
+    expected = _prefix(custom)
+    stale = _prefix(default)
+    global_prefix = tmp_path / "global-prefix" if override else stale
+    game = _configured_game(tmp_path, install, global_prefix)
+    global_settings = game._read_global_paths()
+    global_settings["other_setting"] = "preserved"
+    game._paths_file.write_text(json.dumps(global_settings), encoding="utf-8")
+    profile_dir = tmp_path / "profiles" / "Modded"
+    profile_dir.mkdir(parents=True)
+    profile_settings = {"profile_specific_mods": True}
+    if override is not None:
+        profile_settings["prefix_path"] = str(stale) if override else override
+    merge_profile_settings(profile_dir, profile_settings)
+    game.set_active_profile_dir(profile_dir)
+    assert game.load_paths()
+    assert game.steam_prefix_mismatch() == (stale, expected)
+
+    assert game.switch_to_library_prefix(expected)
+
+    assert game.get_prefix_path() == expected
+    assert game.steam_prefix_mismatch() is None
+    if override:
+        profile_settings["prefix_path"] = str(expected)
+    else:
+        global_settings["prefix_path"] = str(expected)
+    assert game._read_global_paths() == global_settings
+    assert read_profile_settings(profile_dir) == profile_settings
+
+
+@pytest.mark.parametrize("response", ["switch", "keep", "busy", "changed", "different-result"])
+def test_prefix_switch_from_deploy_result(response, monkeypatch):
+    from Utils.deploy.deploy_warning import DeployWarning
+    from gui_qt.app_parts.app_deploy import MainWindow
+    from gui_qt.overlays.confirm_overlay import ConfirmOverlay
+
+    stale, expected = Path("/old/pfx"), Path("/new/pfx")
+    game = Mock(name="game")
+    game.name = "Skyrim"
+    game.auto_deploy = False
+    game.steam_prefix_mismatch.return_value = (stale, expected)
+    warning = DeployWarning("steam_prefix_mismatch", (game.name, str(stale), str(expected)))
+    window = Mock(
+        _gs=SimpleNamespace(game=game, profile="Modded", reassert_active_profile=Mock()),
+        _progress_popup=None,
+        _pending_install_batches=[],
+        _staged_finish_queue=[],
+        _deploy_rerun_pending=False,
+        _post_deploy_action=None,
+        _deploy_done_hooks=[],
+        _install_running=False,
+        _col_install_running=False,
+        _staged_finish_running=False,
+    )
+    window.tr.side_effect = lambda text: text
+    window._format_deploy_warning.side_effect = lambda w: MainWindow._format_deploy_warning(window, w)
+    window._offer_library_prefix_switch.side_effect = (
+        lambda *args: MainWindow._offer_library_prefix_switch(window, *args)
+    )
+    show = Mock()
+    monkeypatch.setattr(ConfirmOverlay, "show_over", show)
+
+    deploy_game = Mock() if response == "different-result" else game
+    MainWindow._on_op_done(window, "deploy", True, [warning, warning], (deploy_game, "Modded"))
+
+    if response == "different-result":
+        show.assert_not_called()
+    else:
+        show.assert_called_once()
+        _, _, body, on_done = show.call_args.args
+        assert all(arg in body for arg in warning.args)
+        if response == "busy":
+            window._deploy_running = True
+        elif response == "changed":
+            window._gs.game = Mock()
+        on_done(response != "keep")
+
+    if response == "switch":
+        game.switch_to_library_prefix.assert_called_once_with(expected)
+        window._start_deploy.assert_called_once_with(game, "Modded")
+    else:
+        game.switch_to_library_prefix.assert_not_called()
+        window._start_deploy.assert_not_called()

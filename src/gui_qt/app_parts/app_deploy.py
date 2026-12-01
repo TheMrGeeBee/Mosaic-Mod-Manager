@@ -107,7 +107,7 @@ class MainWindow:
                     warns = list(game.pop_deploy_warnings())
                 except Exception:
                     warns = []
-                self._op_done.emit("deploy", bool(ok), warns)
+                self._op_done.emit("deploy", bool(ok), warns, (game, profile))
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -257,7 +257,7 @@ class MainWindow:
                         game.clear_deploy_active()
                 except Exception:
                     pass
-                self._op_done.emit("restore", ok, [])
+                self._op_done.emit("restore", ok, [], None)
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -297,14 +297,107 @@ class MainWindow:
                 "Steam may miss files such as plugins.txt. See both paths in the deploy log "
                 "and update the prefix under “{1}”."
             )
-            return text.format(*warning.args, self.tr("Configure game…"))
+            return text.format(warning.args[0], self.tr("Configure game…"))
         if warning.kind == "missing_requirement":
             text = self.tr("Required mods missing for {0}: {1}")
+        elif warning.kind == "archive_list_limit":
+            text = self.tr(
+                "{0} exceeds the engine's 255-character limit — some mod BSAs will not load."
+            )
+        elif warning.kind == "archive_list_limit_with_fix":
+            text = self.tr(
+                "{0} exceeds the engine's 255-character limit — some mod BSAs will not load. "
+                "Install {1} to fix this."
+            )
+        elif warning.kind == "bloodlines_stock_exe":
+            text = self.tr(
+                "{0} is Steam's stock exe (no 4 GB patch) and tends to crash with mods. "
+                "Run {1} to install the patched exe."
+            )
+            return text.format(
+                warning.args[0],
+                self._wizard_menu_path("install_unofficial_patch",
+                                       self.tr("Install Unofficial Patch")),
+            )
+        elif warning.kind == "bloodlines_missing_loader":
+            text = self.tr(
+                "The Bloodlines Advanced EXE Loader (Loader.exe, Bin/loader) was not found. "
+                "Stock Vampire.exe cannot be relied on to honour -game; install "
+                "the Unofficial Patch (it bundles the Loader) or the standalone Loader."
+            )
         else:
             text = self.tr("Mods with missing requirements ({0}): {1}")
         return text.format(*warning.args)
 
-    def _on_op_done(self, kind: str, success: bool, warnings):
+    def _wizard_menu_path(self, tool_id: str, label: str) -> str:
+        """The Wizard menu path to a tool, as the menu shows it: the category
+        submenu only exists when the game's tools span more than one category
+        (see _rebuild_wizard_menu)."""
+        parts = [self.tr("Wizard")]
+        try:
+            from Utils.plugins.plugin_loader import get_all_wizard_tools
+            from Utils.wizard_support.wizard_catalog import group_by_category
+            from wizards_qt import EXCLUDED
+            game = self._gs.game
+            tools = [t for t in get_all_wizard_tools(game)
+                     if t.dialog_class_path not in EXCLUDED] if game else []
+            groups = group_by_category(tools)
+            if len(groups) > 1:
+                for cat, cat_tools in groups:
+                    if any(t.id == tool_id for t in cat_tools):
+                        parts.append(self.tr(cat))
+                        break
+        except Exception:
+            pass
+        parts.append(label)
+        return " → ".join(parts)
+
+    def _offer_library_prefix_switch(self, game, profile, warning: DeployWarning):
+        from gui_qt.overlays.confirm_overlay import ConfirmOverlay
+
+        if self._gs.game is not game or self._gs.profile != profile or self._deploy_running:
+            return
+
+        def switch_and_redeploy():
+            if self._gs.game is not game or self._gs.profile != profile or self._deploy_running:
+                return
+            # Install workers may temporarily change the active profile.
+            if (self._install_running or self._col_install_running
+                    or self._staged_finish_running or self._staged_finish_queue
+                    or self._pending_install_batches):
+                self._pending_after_staged.append(switch_and_redeploy)
+                return
+            self._gs.reassert_active_profile()
+            mismatch = game.steam_prefix_mismatch()
+            if mismatch is None:
+                return
+            configured, expected = mismatch
+            if (str(configured), str(expected)) != warning.args[1:]:
+                return
+            try:
+                if game.switch_to_library_prefix(expected):
+                    self._start_deploy(game, profile)
+                    return
+            except OSError as exc:
+                self._append_log(f"Could not switch the Proton prefix: {exc}")
+            self._notify(self.tr("Could not switch the Proton prefix."), "error")
+
+        ConfirmOverlay.show_over(
+            self,
+            self.tr("Switch Proton prefix?"),
+            self.tr(
+                "The saved Proton prefix for {0} points to another Steam library:"
+                "\n{1}\n\nSwitch to the prefix in the game's Steam library and deploy again?"
+                "\n{2}"
+            ).format(*warning.args),
+            lambda confirmed: switch_and_redeploy() if confirmed else None,
+            confirm_label=self.tr("Switch and redeploy"),
+            cancel_label=self.tr("Keep"),
+            danger=False,
+            card_h=300,
+        )
+
+    def _on_op_done(self, kind: str, success: bool, warnings, deploy_target):
         self._deploy_running = False
         self._op_silent = False
         self._set_deploy_buttons_enabled(True)
@@ -335,8 +428,11 @@ class MainWindow:
         else:
             self._notify(self.tr("Deploy failed — see log.") if kind == "deploy"
                          else self.tr("Restore failed — see log."), "error")
+        prefix_warning = None
         for warning in warnings or []:
             self._notify(self._format_deploy_warning(warning), "warning")
+            if isinstance(warning, DeployWarning) and warning.kind == "steam_prefix_mismatch":
+                prefix_warning = warning
         # Drain any install batch that was queued behind this deploy/restore
         # (see _install_paths). Deferred so it starts after this handler +
         # the coalesced re-deploy check below settle. Skipped if a coalesced
@@ -368,6 +464,8 @@ class MainWindow:
                 if self._staged_finish_queue:
                     QTimer.singleShot(0, self._run_staged_finish)
         elif kind == "deploy":
+            if deploy_target is not None and prefix_warning is not None:
+                self._offer_library_prefix_switch(*deploy_target, prefix_warning)
             # Play-button deploy-before-launch: fire the pending launch only
             # after the FINAL (non-coalesced) deploy, and only on success.
             action, self._post_deploy_action = self._post_deploy_action, None

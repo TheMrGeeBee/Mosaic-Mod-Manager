@@ -139,7 +139,9 @@ def _warn_steam_prefix_mismatch(game, *, log_fn: LogFn) -> None:
     log_fn(f"  WARNING: {game.name}'s saved Proton prefix points to another Steam library.")
     log_fn(f"  Configured prefix: {configured}")
     log_fn(f"  Prefix in the game's Steam library: {expected}")
-    game.add_deploy_warning(DeployWarning("steam_prefix_mismatch", (game.name,)))
+    game.add_deploy_warning(
+        DeployWarning("steam_prefix_mismatch", (game.name, str(configured), str(expected)))
+    )
 
 
 def _warn_missing_requirements(game, profile_dir: Path, *, log_fn: LogFn) -> None:

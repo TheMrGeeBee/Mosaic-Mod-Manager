@@ -654,18 +654,10 @@ class VampireBloodlines(BaseGame):
         from Utils.modding_tools.vtmb_patch import find_game_exe, is_large_address_aware
         game_exe = find_game_exe(self._game_path)
         if game_exe is not None and not is_large_address_aware(game_exe):
-            self.add_deploy_warning(
-                f"{game_exe.name} is Steam's stock exe (no 4 GB patch) and tends to "
-                "crash with mods. Run Wizard → Install Unofficial Patch to install "
-                "the patched exe."
-            )
+            self.add_deploy_warning(DeployWarning("bloodlines_stock_exe", (game_exe.name,)))
         if not (self._game_path / "Loader.exe").is_file() and \
                 not (self._game_path / "Bin" / "loader").is_dir():
-            self.add_deploy_warning(
-                "The Bloodlines Advanced EXE Loader (Loader.exe, Bin/loader) was not "
-                "found. Stock Vampire.exe cannot be relied on to honour -game; install "
-                "the Unofficial Patch (it bundles the Loader) or the standalone Loader."
-            )
+            self.add_deploy_warning(DeployWarning("bloodlines_missing_loader", ()))
 
     def pop_deploy_warnings(self) -> list[str | DeployWarning]:
         if self._game_path is not None:

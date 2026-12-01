@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from Utils.deploy.deploy import LinkMode
+from Utils.deploy.deploy_warning import DeployWarning
 
 spec = importlib.util.spec_from_file_location(
     "vampire_bloodlines",
@@ -155,11 +156,11 @@ def _deploy_with_exe(tmp_path, laa):
 
 def test_deploy_warns_while_steams_stock_exe_is_unpatched(tmp_path):
     warnings = _deploy_with_exe(tmp_path, laa=False)
-    assert any("4 GB" in w for w in warnings)
+    assert warnings == [DeployWarning("bloodlines_stock_exe", ("vampire.exe",))]
 
 
 def test_deploy_is_quiet_once_the_exe_is_patched(tmp_path):
-    assert not any("4 GB" in w for w in _deploy_with_exe(tmp_path, laa=True))
+    assert _deploy_with_exe(tmp_path, laa=True) == []
 
 
 def test_no_exe_warning_when_a_root_flagged_mod_replaces_the_stock_exe(tmp_path):
@@ -180,7 +181,12 @@ def test_no_exe_warning_when_a_root_flagged_mod_replaces_the_stock_exe(tmp_path)
     (root / "vampire.exe").unlink()
     (root / "vampire.exe").symlink_to(mod_exe)
 
-    assert not any("4 GB" in w for w in g.pop_deploy_warnings())
+    assert g.pop_deploy_warnings() == []
+
+
+def test_deploy_warns_when_the_advanced_loader_is_missing(tmp_path):
+    g = _game(tmp_path)
+    assert g.pop_deploy_warnings() == [DeployWarning("bloodlines_missing_loader", ())]
 
 
 def _patch_layer_with_config(g, text="UP default config\n"):

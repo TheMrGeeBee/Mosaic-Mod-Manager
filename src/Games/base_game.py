@@ -934,6 +934,22 @@ class BaseGame(ABC):
         self._prefix_path = Path(path) if path else None
         self.save_paths()
 
+    def switch_to_library_prefix(self, expected: Path) -> bool:
+        """Replace the active prefix setting at its source, then reload paths."""
+        from Utils.profile.profile_state import (
+            merge_profile_settings,
+            read_profile_settings,
+        )
+
+        profile_dir = self._active_profile_dir
+        if profile_dir is not None and not self._is_default_profile():
+            override = read_profile_settings(profile_dir).get("prefix_path")
+            if isinstance(override, str) and override:
+                merge_profile_settings(profile_dir, {"prefix_path": str(expected)})
+                return self.load_paths()
+        self._save_global_prefix(expected)
+        return self.load_paths()
+
     def get_deploy_mode(self) -> LinkMode:
         return self._deploy_mode
 
@@ -1997,7 +2013,7 @@ class BaseGame(ABC):
         return False
 
     def _save_global_prefix(self, prefix: Path) -> None:
-        """Write an auto-located prefix into the global paths.json.
+        """Update only the prefix in the global paths.json.
 
         Used during load_paths() so an auto-detected prefix never becomes a
         per-profile override (it is a fallback shared by all profiles).

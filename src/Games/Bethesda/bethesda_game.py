@@ -42,6 +42,7 @@ from Utils.deploy.deploy import (
     restore_custom_rules,
     restore_data_core,
 )
+from Utils.deploy.deploy_warning import DeployWarning
 from Utils.mods.modlist import read_modlist
 
 
@@ -1384,9 +1385,12 @@ class BethesdaGame(BaseGame):
             _log(f"  WARN: {key} is {len(list_str)} characters — the engine "
                  "reads only the first 255 and some mod BSAs will not load."
                  f"{fix}")
-            self.add_deploy_warning(
-                f"{key} exceeds the engine's 255-character limit — some mod "
-                f"BSAs will not load.{fix}")
+            if self._archive_list_fix_name:
+                self.add_deploy_warning(DeployWarning(
+                    "archive_list_limit_with_fix", (key, self._archive_list_fix_name)
+                ))
+            else:
+                self.add_deploy_warning(DeployWarning("archive_list_limit", (key,)))
 
     def revert_archive_invalidation(self, log_fn) -> None:
         """Remove the invalidation keys from every managed game INI.
