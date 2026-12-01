@@ -1989,12 +1989,12 @@ msgstr "Tamanho"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Opt"
-msgstr "Optar"
+msgstr "Opc."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Total size: {0}  |  {1} mods"
-msgstr ""
+msgstr "Tamanho total: {0}  |  Mods: {1}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2009,17 +2009,17 @@ msgstr "A carregar…"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "📝 Instructions from the collection's author"
-msgstr ""
+msgstr "📝 Instruções do autor da coleção"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods"
-msgstr "Modificações externas"
+msgstr "Mods fora do Nexus"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Optional mods"
-msgstr "Modificações opcionais"
+msgstr "Mods opcionais"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2059,42 +2059,42 @@ msgstr "Retomar a instalação"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Install Revision {0}"
-msgstr "Instalar revisão {0}"
+msgstr "Instalar a revisão {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Update Collection"
-msgstr "Coleção de atualizações"
+msgstr "Atualizar a coleção"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Rev {0}"
-msgstr "Rev.{0}"
+msgstr "Rev. {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(installed)"
-msgstr "(instalado)"
+msgstr "(instalada)"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "No optional mods."
-msgstr "Sem mods opcionais."
+msgstr "Não há mods opcionais."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — download manually:"
-msgstr ""
+msgstr "Mods fora do Nexus ({0}) — transfira manualmente:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(+{0} downloaded automatically)"
-msgstr ""
+msgstr "(+{0} com transferência automática)"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — downloaded automatically:"
-msgstr ""
+msgstr "Mods fora do Nexus ({0}) — transferidos automaticamente:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2104,7 +2104,7 @@ msgstr "Abrir"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Mosaic downloads and installs this itself"
-msgstr ""
+msgstr "O Mosaic transfere-o e instala-o sozinho"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"

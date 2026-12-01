@@ -1984,17 +1984,17 @@ msgstr "版本"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Size"
-msgstr "尺寸"
+msgstr "大小"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Opt"
-msgstr "选择"
+msgstr "可选"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Total size: {0}  |  {1} mods"
-msgstr ""
+msgstr "总大小：{0}  |  模组：{1}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2004,17 +2004,17 @@ msgstr "作者：{0}"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Loading…"
-msgstr "正在加载……"
+msgstr "正在加载…"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "📝 Instructions from the collection's author"
-msgstr ""
+msgstr "📝 合集作者的说明"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods"
-msgstr "站外模组"
+msgstr "Nexus 外的模组"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2029,12 +2029,12 @@ msgstr "全选"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Deselect all"
-msgstr "取消全选"
+msgstr "全部取消选择"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Install collection"
-msgstr "安装集合"
+msgstr "安装合集"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2044,7 +2044,7 @@ msgstr "在 Nexus 上查看"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Could not load collection."
-msgstr "无法加载集合。"
+msgstr "无法加载合集。"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2064,37 +2064,37 @@ msgstr "安装修订版 {0}"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Update Collection"
-msgstr "更新集合"
+msgstr "更新合集"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Rev {0}"
-msgstr "{0} 牧师"
+msgstr "修订版 {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(installed)"
-msgstr "(已安装)"
+msgstr "（已安装）"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "No optional mods."
-msgstr "不提供可选模组。"
+msgstr "没有可选模组。"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — download manually:"
-msgstr ""
+msgstr "Nexus 外的模组（{0}）——请手动下载："
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(+{0} downloaded automatically)"
-msgstr ""
+msgstr "（另有 {0} 个自动下载）"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — downloaded automatically:"
-msgstr ""
+msgstr "Nexus 外的模组（{0}）——自动下载："
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2104,7 +2104,7 @@ msgstr "打开"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Mosaic downloads and installs this itself"
-msgstr ""
+msgstr "Mosaic 会自动下载并安装"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"

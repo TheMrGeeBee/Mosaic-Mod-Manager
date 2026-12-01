@@ -1984,17 +1984,17 @@ msgstr "Versione"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Size"
-msgstr "Dimensioni"
+msgstr "Dimensione"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Opt"
-msgstr "Opzione"
+msgstr "Fac."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Total size: {0}  |  {1} mods"
-msgstr ""
+msgstr "Dimensione totale: {0}  |  Mod: {1}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2004,22 +2004,22 @@ msgstr "di {0}"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Loading…"
-msgstr "Caricamento in corso…"
+msgstr "Caricamento…"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "📝 Instructions from the collection's author"
-msgstr ""
+msgstr "📝 Istruzioni dell'autore della collezione"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods"
-msgstr "Modifiche esterne al sito"
+msgstr "Mod fuori da Nexus"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Optional mods"
-msgstr "Mod opzionali"
+msgstr "Mod facoltative"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2044,7 +2044,7 @@ msgstr "Visualizza su Nexus"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Could not load collection."
-msgstr "Impossibile caricare la raccolta."
+msgstr "Impossibile caricare la collezione."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2059,42 +2059,42 @@ msgstr "Riprendi l'installazione"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Install Revision {0}"
-msgstr "Installa revisione {0}"
+msgstr "Installa la revisione {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Update Collection"
-msgstr "Aggiornamento della raccolta"
+msgstr "Aggiorna la collezione"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Rev {0}"
-msgstr "Rev.{0}"
+msgstr "Rev. {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(installed)"
-msgstr "(installato)"
+msgstr "(installata)"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "No optional mods."
-msgstr "Nessuna modifica facoltativa."
+msgstr "Nessuna mod facoltativa."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — download manually:"
-msgstr ""
+msgstr "Mod fuori da Nexus ({0}) — da scaricare manualmente:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(+{0} downloaded automatically)"
-msgstr ""
+msgstr "(+{0} con download automatico)"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — downloaded automatically:"
-msgstr ""
+msgstr "Mod fuori da Nexus ({0}) — scaricate automaticamente:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2104,7 +2104,7 @@ msgstr "Apri"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Mosaic downloads and installs this itself"
-msgstr ""
+msgstr "Mosaic lo scarica e lo installa da sé"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"

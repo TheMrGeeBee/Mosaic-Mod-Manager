@@ -1984,17 +1984,17 @@ msgstr "Versie"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Size"
-msgstr "Afmetingen"
+msgstr "Grootte"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Opt"
-msgstr "Opt"
+msgstr "Opt."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Total size: {0}  |  {1} mods"
-msgstr ""
+msgstr "Totale grootte: {0}  |  Mods: {1}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2004,22 +2004,22 @@ msgstr "door {0}"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Loading…"
-msgstr "Bezig met laden…"
+msgstr "Laden…"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "📝 Instructions from the collection's author"
-msgstr ""
+msgstr "📝 Instructies van de maker van de collectie"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods"
-msgstr "Mods buiten de site"
+msgstr "Mods buiten Nexus"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Optional mods"
-msgstr "Optionele aanpassingen"
+msgstr "Optionele mods"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2039,17 +2039,17 @@ msgstr "Collectie installeren"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "View on Nexus"
-msgstr "Bekijk op Nexus"
+msgstr "Bekijken op Nexus"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Could not load collection."
-msgstr "De collectie kon niet worden geladen."
+msgstr "Kan de collectie niet laden."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Could not load."
-msgstr "Kon niet worden geladen."
+msgstr "Kan niet laden."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2064,12 +2064,12 @@ msgstr "Revisie {0} installeren"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Update Collection"
-msgstr "Updates verzamelen"
+msgstr "Collectie bijwerken"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Rev {0}"
-msgstr "{0}"
+msgstr "Rev. {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2079,22 +2079,22 @@ msgstr "(geïnstalleerd)"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "No optional mods."
-msgstr "Geen optionele aanpassingen."
+msgstr "Geen optionele mods."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — download manually:"
-msgstr ""
+msgstr "Mods buiten Nexus ({0}) — handmatig downloaden:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(+{0} downloaded automatically)"
-msgstr ""
+msgstr "(+{0} automatisch gedownload)"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — downloaded automatically:"
-msgstr ""
+msgstr "Mods buiten Nexus ({0}) — worden automatisch gedownload:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2104,7 +2104,7 @@ msgstr "Openen"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Mosaic downloads and installs this itself"
-msgstr ""
+msgstr "Mosaic downloadt en installeert dit zelf"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"

@@ -1989,17 +1989,17 @@ msgstr "Velikost"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Opt"
-msgstr "Přihlásit se"
+msgstr "Volit."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Total size: {0}  |  {1} mods"
-msgstr ""
+msgstr "Celková velikost: {0}  |  Mody: {1}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "by {0}"
-msgstr "autor: {0}"
+msgstr "Autor: {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2009,17 +2009,17 @@ msgstr "Načítání…"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "📝 Instructions from the collection's author"
-msgstr ""
+msgstr "📝 Pokyny od autora kolekce"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods"
-msgstr "Modifikace mimo web"
+msgstr "Mody mimo Nexus"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Optional mods"
-msgstr "Volitelná vylepšení"
+msgstr "Volitelné mody"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2029,27 +2029,27 @@ msgstr "Vybrat vše"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Deselect all"
-msgstr "Zrušit výběr všeho"
+msgstr "Zrušit výběr všech"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Install collection"
-msgstr "Nainstalovat sbírku"
+msgstr "Instalovat kolekci"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "View on Nexus"
-msgstr "Zobrazit na Nexus"
+msgstr "Zobrazit na Nexusu"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Could not load collection."
-msgstr "Nepodařilo se načíst sbírku."
+msgstr "Kolekci se nepodařilo načíst."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Could not load."
-msgstr "Nelze načíst."
+msgstr "Nepodařilo se načíst."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2064,37 +2064,37 @@ msgstr "Instalovat revizi {0}"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Update Collection"
-msgstr "Aktualizace sbírky"
+msgstr "Aktualizovat kolekci"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Rev {0}"
-msgstr "Rev.{0}"
+msgstr "Rev. {0}"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(installed)"
-msgstr "(instalováno)"
+msgstr "(nainstalováno)"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "No optional mods."
-msgstr "Žádné volitelné modifikace."
+msgstr "Žádné volitelné mody."
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — download manually:"
-msgstr ""
+msgstr "Mody mimo Nexus ({0}) — stáhněte ručně:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "(+{0} downloaded automatically)"
-msgstr ""
+msgstr "(automaticky se stáhne dalších: {0})"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Off-site mods ({0}) — downloaded automatically:"
-msgstr ""
+msgstr "Mody mimo Nexus ({0}) — stahují se automaticky:"
 
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
@@ -2104,7 +2104,7 @@ msgstr "Otevřít"
 #: gui_qt/collections/collection_detail_view.py
 msgctxt "CollectionDetailView"
 msgid "Mosaic downloads and installs this itself"
-msgstr ""
+msgstr "Mosaic ho stáhne a nainstaluje sám"
 
 #: gui_qt/collections/collection_install_overlay.py
 msgctxt "CollectionInstallOverlay"
