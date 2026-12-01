@@ -5231,7 +5231,7 @@ msgstr "Uloženo na {0} / {1}."
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Install Java into prefix"
-msgstr "Nainstalovat Java do prefixu"
+msgstr "Nainstalovat Javu do prefixu"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5241,12 +5241,12 @@ msgstr "Nastavení: {0}"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "This tool is shared — available in every game, not just this one."
-msgstr ""
+msgstr "Tento nástroj je sdílený — je k dispozici ve všech hrách, nejen v této."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Java runtime"
-msgstr "Běh Javy"
+msgstr "Běhové prostředí Java"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5255,91 +5255,94 @@ msgid ""
 "Host: run with your system's java (no Proton). Set the Java command in Launch Options, e.g. 'java -jar %command%' (%command% is the jar path).\n"
 "Proton prefix: click 'Install Java into prefix' once, then it runs automatically as 'java.exe -jar <jar>' — anything you put in Launch Options / Launch arguments is appended as extra flags. Which prefix follows the Proton version below ('Game default' = the game's prefix; a specific version = an isolated prefix next to the jar)."
 msgstr ""
+"Jak spustit tento .jar:\n"
+"Hostitel: spustí se systémovou Javou (bez Protonu). Příkaz Javy nastavte v „Možnosti spuštění“, např. 'java -jar %command%' (%command% je cesta k jar).\n"
+"Prefix Protonu: jednou klikněte na „Nainstalovat Javu do prefixu“, pak se spouští automaticky jako 'java.exe -jar <jar>' — vše, co zadáte do „Možnosti spuštění“ / „Argumenty spuštění“, se připojí jako další přepínače. Který prefix se použije, určuje verze Protonu níže ('Game default' = prefix hry; konkrétní verze = samostatný prefix vedle jar)."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Host (system java)"
-msgstr "Hostitel (systém java)"
+msgstr "Hostitel (systémová Java)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton prefix (Windows Java)"
-msgstr "Proton prefix (Windows Java)"
+msgstr "Prefix Protonu (Java pro Windows)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Execution mode"
-msgstr ""
+msgstr "Režim spouštění"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto detects a native Linux binary (no .exe/.bat extension) vs a Windows program, and runs it accordingly. Override this if the exe doesn't follow that convention."
-msgstr ""
+msgstr "Automatická detekce rozpozná nativní linuxový program (bez přípony .exe/.bat) a program pro Windows a podle toho ho spustí. Pokud exe tuto konvenci nedodržuje, nastavte režim ručně."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto-detect"
-msgstr ""
+msgstr "Automatická detekce"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Native Linux binary"
-msgstr ""
+msgstr "Nativní linuxový program"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Windows (via Proton)"
-msgstr ""
+msgstr "Windows (přes Proton)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Launch arguments"
-msgstr "Argumenty zahájení"
+msgstr "Argumenty spuštění"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Arguments passed to the exe. Use Wine paths for file arguments (e.g. Z:\\home\\...) — the buttons below insert them for you."
-msgstr ""
+msgstr "Argumenty předávané exe. Pro souborové argumenty použijte cesty Wine (např. Z:\\home\\...) — tlačítka níže je vloží za vás."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Insert game path"
-msgstr "Zadejte cestu ke hře"
+msgstr "Vložit cestu ke hře"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Insert mod path ▼"
-msgstr "Vložte cestu k modu ▼"
+msgstr "Vložit cestu k modu ▼"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton version"
-msgstr "Proton verze"
+msgstr "Verze Protonu"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Use a specific Proton version with an isolated prefix next to the exe, instead of the game's prefix. Useful for tools that don't work with the game's Proton version. For Bethesda games the game path (registry), plugins.txt and My Games INIs are set up in the prefix automatically at launch."
-msgstr ""
+msgstr "Použije konkrétní verzi Protonu se samostatným prefixem vedle exe místo prefixu hry. Hodí se pro nástroje, které s verzí Protonu hry nefungují. U her od Bethesdy se při spuštění v prefixu automaticky nastaví cesta ke hře (registr), plugins.txt a INI soubory v My Games."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run EXE in prefix…"
-msgstr ""
+msgstr "Spustit EXE v prefixu…"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run winecfg"
-msgstr "Spusťte winecfg"
+msgstr "Spustit winecfg"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run winetricks"
-msgstr "Spusťte winetricks"
+msgstr "Spustit winetricks"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Open prefix folder"
-msgstr "Otevřít složku předvolby"
+msgstr "Otevřít složku prefixu"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5349,42 +5352,42 @@ msgstr "Možnosti spuštění"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Steam-style options: env vars (KEY=VALUE), wrappers (e.g. gamemoderun), and %command% as placeholder for the full command. Without %command%, appended as suffix."
-msgstr "Volby steam- style: env vars (KEY = VALUE), wrappers (např. gamemoderun) a% command% as placeholder for the full command. Bez% příkazů%, doplněno jako doplněk."
+msgstr "Možnosti ve stylu Steamu: proměnné prostředí (KEY=VALUE), obalové programy (např. gamemoderun) a %command% jako zástupný symbol pro celý příkaz. Bez %command% se možnosti připojí na konec příkazu."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "e.g. PROTON_ENABLE_WAYLAND=0 gamemoderun %command%"
-msgstr "např. PROTON_ENABLE_WAYLAND=0 gamemoderun %příkaz%"
+msgstr "např. PROTON_ENABLE_WAYLAND=0 gamemoderun %command%"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy on run"
-msgstr "Připravte se"
+msgstr "Nasazení při spuštění"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy the modlist before running this exe"
-msgstr "Nastavit modlist před spuštěním tohoto exe"
+msgstr "Před spuštěním tohoto exe nasadit seznam modů"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Runs the same deploy as the Deploy button, then launches this exe once the deploy finishes."
-msgstr "Spustí stejné nasazení jako tlačítko Deploy, poté spustí tento exe, jakmile je rozmístění dokončeno."
+msgstr "Provede stejné nasazení jako tlačítko „Nasazení“ a po jeho dokončení spustí toto exe."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Hide from dropdown"
-msgstr "Skrýt před spadem"
+msgstr "Skrýt z rozbalovací nabídky"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Remove shared tool"
-msgstr ""
+msgstr "Odebrat sdílený nástroj"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Remove EXE"
-msgstr "Odstranit EXE"
+msgstr "Odebrat EXE"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5399,12 +5402,12 @@ msgstr "Uložit"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "(no mods found)"
-msgstr "(nebyly nalezeny žádné mody)"
+msgstr "(nenalezeny žádné mody)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Installing Java …"
-msgstr "Instalace Java.."
+msgstr "Instalace Javy…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"

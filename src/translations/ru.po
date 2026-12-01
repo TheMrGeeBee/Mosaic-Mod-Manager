@@ -5231,22 +5231,22 @@ msgstr "Сохранено по адресу {0} / {1}."
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Install Java into prefix"
-msgstr "Установить Java в каталог с префиксом"
+msgstr "Установить Java в префикс"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Configure: {0}"
-msgstr "Настройки: {0}"
+msgstr "Настройка: {0}"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "This tool is shared — available in every game, not just this one."
-msgstr ""
+msgstr "Этот инструмент общий — он доступен во всех играх, а не только в этой."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Java runtime"
-msgstr "Java Runtime"
+msgstr "Среда выполнения Java"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5255,81 +5255,84 @@ msgid ""
 "Host: run with your system's java (no Proton). Set the Java command in Launch Options, e.g. 'java -jar %command%' (%command% is the jar path).\n"
 "Proton prefix: click 'Install Java into prefix' once, then it runs automatically as 'java.exe -jar <jar>' — anything you put in Launch Options / Launch arguments is appended as extra flags. Which prefix follows the Proton version below ('Game default' = the game's prefix; a specific version = an isolated prefix next to the jar)."
 msgstr ""
+"Как запускать этот .jar:\n"
+"Хост: запуск системной Java (без Proton). Укажите команду Java в «Параметры запуска», например 'java -jar %command%' (%command% — путь к jar).\n"
+"Префикс Proton: один раз нажмите «Установить Java в префикс», после этого файл запускается автоматически как 'java.exe -jar <jar>' — всё, что вы укажете в «Параметры запуска» / «Аргументы запуска», добавляется как дополнительные ключи. Какой префикс используется, зависит от версии Proton ниже ('Game default' — префикс игры; конкретная версия — отдельный префикс рядом с jar)."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Host (system java)"
-msgstr "Хост (система Java)"
+msgstr "Хост (системная Java)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton prefix (Windows Java)"
-msgstr "Префикс «Proton» (Java для Windows)"
+msgstr "Префикс Proton (Java для Windows)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Execution mode"
-msgstr ""
+msgstr "Режим запуска"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto detects a native Linux binary (no .exe/.bat extension) vs a Windows program, and runs it accordingly. Override this if the exe doesn't follow that convention."
-msgstr ""
+msgstr "«Автоопределение» отличает нативную программу Linux (без расширения .exe/.bat) от программы Windows и запускает её соответствующим образом. Измените режим, если exe не следует этому правилу."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto-detect"
-msgstr ""
+msgstr "Автоопределение"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Native Linux binary"
-msgstr ""
+msgstr "Нативная программа Linux"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Windows (via Proton)"
-msgstr ""
+msgstr "Windows (через Proton)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Launch arguments"
-msgstr "Запуск аргументов"
+msgstr "Аргументы запуска"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Arguments passed to the exe. Use Wine paths for file arguments (e.g. Z:\\home\\...) — the buttons below insert them for you."
-msgstr ""
+msgstr "Аргументы, передаваемые exe. Для аргументов-файлов используйте пути Wine (например, Z:\\home\\...) — кнопки ниже вставят их за вас."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Insert game path"
-msgstr "Укажите путь к игре"
+msgstr "Вставить путь к игре"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Insert mod path ▼"
-msgstr "Ввести путь к модулю ▼"
+msgstr "Вставить путь к моду ▼"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton version"
-msgstr "Протонная версия"
+msgstr "Версия Proton"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Use a specific Proton version with an isolated prefix next to the exe, instead of the game's prefix. Useful for tools that don't work with the game's Proton version. For Bethesda games the game path (registry), plugins.txt and My Games INIs are set up in the prefix automatically at launch."
-msgstr ""
+msgstr "Использует конкретную версию Proton с отдельным префиксом рядом с exe вместо префикса игры. Полезно для инструментов, которые не работают с версией Proton игры. Для игр Bethesda путь к игре (реестр), plugins.txt и INI-файлы в My Games настраиваются в префиксе автоматически при запуске."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run EXE in prefix…"
-msgstr ""
+msgstr "Запустить EXE в префиксе…"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run winecfg"
-msgstr "Запустите winecfg"
+msgstr "Запустить winecfg"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5339,17 +5342,17 @@ msgstr "Запустить winetricks"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Open prefix folder"
-msgstr "Откройте папку Prefix"
+msgstr "Открыть папку префикса"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Launch Options"
-msgstr "Запуск опций"
+msgstr "Параметры запуска"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Steam-style options: env vars (KEY=VALUE), wrappers (e.g. gamemoderun), and %command% as placeholder for the full command. Without %command%, appended as suffix."
-msgstr "Параметры в стиле Steam: env vars (KEY=VALUE), обертки (например, gamemoderun) и %command% в качестве заполнителя для полной команды. Без %command%, прилагается как суффикс."
+msgstr "Параметры в стиле Steam: переменные окружения (KEY=VALUE), обёртки (например, gamemoderun) и %command% как заполнитель для всей команды. Без %command% параметры добавляются в конец команды."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5359,27 +5362,27 @@ msgstr "например, PROTON_ENABLE_WAYLAND=0 gamemoderun %command%"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy on run"
-msgstr "Развернуть в бегах"
+msgstr "Развёртывание при запуске"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy the modlist before running this exe"
-msgstr "Разверните модуль перед запуском этого exe"
+msgstr "Развернуть список модов перед запуском этого exe"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Runs the same deploy as the Deploy button, then launches this exe once the deploy finishes."
-msgstr "Запускает то же развертывание, что и кнопка «Развернуть», а затем запускает этот exe после завершения развертывания."
+msgstr "Выполняет то же развёртывание, что и кнопка «Развернуть», а после его завершения запускает этот exe."
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Hide from dropdown"
-msgstr "Скрыться от выпадения"
+msgstr "Скрыть из выпадающего списка"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Remove shared tool"
-msgstr ""
+msgstr "Удалить общий инструмент"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5389,7 +5392,7 @@ msgstr "Удалить EXE"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5399,12 +5402,12 @@ msgstr "Сохранить"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "(no mods found)"
-msgstr "(модификации не найдены)"
+msgstr "(моды не найдены)"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Installing Java …"
-msgstr "Установка Java …"
+msgstr "Установка Java…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"

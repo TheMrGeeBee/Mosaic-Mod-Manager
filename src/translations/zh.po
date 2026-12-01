@@ -5231,7 +5231,7 @@ msgstr "已保存至 {0} / {1}。"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Install Java into prefix"
-msgstr "将 Java 安装到前缀目录下"
+msgstr "将 Java 安装到前缀中"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5241,12 +5241,12 @@ msgstr "配置：{0}"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "This tool is shared — available in every game, not just this one."
-msgstr ""
+msgstr "此工具是共享的——在所有游戏中都可用，而不仅是这个游戏。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Java runtime"
-msgstr "Java 运行时间"
+msgstr "Java 运行环境"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5255,41 +5255,44 @@ msgid ""
 "Host: run with your system's java (no Proton). Set the Java command in Launch Options, e.g. 'java -jar %command%' (%command% is the jar path).\n"
 "Proton prefix: click 'Install Java into prefix' once, then it runs automatically as 'java.exe -jar <jar>' — anything you put in Launch Options / Launch arguments is appended as extra flags. Which prefix follows the Proton version below ('Game default' = the game's prefix; a specific version = an isolated prefix next to the jar)."
 msgstr ""
+"如何运行此 .jar：\n"
+"主机：使用系统的 Java 运行（不使用 Proton）。在“启动选项”中设置 Java 命令，例如 'java -jar %command%'（%command% 为 jar 的路径）。\n"
+"Proton 前缀：点击一次“将 Java 安装到前缀中”，之后会自动以 'java.exe -jar <jar>' 运行——你在“启动选项”/“启动参数”中填写的内容都会作为额外参数追加。使用哪个前缀取决于下方的 Proton 版本（'Game default' = 游戏的前缀；指定版本 = jar 旁边的独立前缀）。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Host (system java)"
-msgstr "主机（Java 系统）"
+msgstr "主机（系统 Java）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton prefix (Windows Java)"
-msgstr "Proton 前缀（Windows Java）"
+msgstr "Proton 前缀（Windows 版 Java）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Execution mode"
-msgstr ""
+msgstr "运行模式"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto detects a native Linux binary (no .exe/.bat extension) vs a Windows program, and runs it accordingly. Override this if the exe doesn't follow that convention."
-msgstr ""
+msgstr "“自动检测”会区分原生 Linux 程序（没有 .exe/.bat 扩展名）和 Windows 程序，并据此运行。如果该 exe 不遵循此约定，请手动更改。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto-detect"
-msgstr ""
+msgstr "自动检测"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Native Linux binary"
-msgstr ""
+msgstr "原生 Linux 程序"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Windows (via Proton)"
-msgstr ""
+msgstr "Windows（通过 Proton）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5299,7 +5302,7 @@ msgstr "启动参数"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Arguments passed to the exe. Use Wine paths for file arguments (e.g. Z:\\home\\...) — the buttons below insert them for you."
-msgstr ""
+msgstr "传递给 exe 的参数。文件参数请使用 Wine 路径（例如 Z:\\home\\...）——下方按钮可以替你插入。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5314,17 +5317,17 @@ msgstr "插入模组路径 ▼"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton version"
-msgstr "质子版本"
+msgstr "Proton 版本"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Use a specific Proton version with an isolated prefix next to the exe, instead of the game's prefix. Useful for tools that don't work with the game's Proton version. For Bethesda games the game path (registry), plugins.txt and My Games INIs are set up in the prefix automatically at launch."
-msgstr ""
+msgstr "使用指定的 Proton 版本，并在 exe 旁边使用独立前缀，而不是游戏的前缀。适用于无法在游戏的 Proton 版本下运行的工具。对于 Bethesda 游戏，启动时会自动在前缀中设置游戏路径（注册表）、plugins.txt 和 My Games 中的 INI。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run EXE in prefix…"
-msgstr ""
+msgstr "在前缀中运行 EXE…"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5349,7 +5352,7 @@ msgstr "启动选项"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Steam-style options: env vars (KEY=VALUE), wrappers (e.g. gamemoderun), and %command% as placeholder for the full command. Without %command%, appended as suffix."
-msgstr "Steam 风格选项: env vars (KEY=VALUE), 包装符 (例如: gamemoderun), 和% command% 作为全命令的占位符 。 没有% 命令%, 附加为后缀 ."
+msgstr "Steam 风格的选项：环境变量（KEY=VALUE）、包装程序（例如 gamemoderun），以及代表完整命令的占位符 %command%。如果没有 %command%，则追加到命令末尾。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5359,32 +5362,32 @@ msgstr "例如：PROTON_ENABLE_WAYLAND=0 gamemoderun %command%"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy on run"
-msgstr "运行中部署"
+msgstr "运行时部署"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy the modlist before running this exe"
-msgstr "运行此exe前请先部署模组列表"
+msgstr "运行此 exe 前部署模组列表"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Runs the same deploy as the Deploy button, then launches this exe once the deploy finishes."
-msgstr "运行与部署按钮相同的部署,然后在部署完成后启动此 exe ."
+msgstr "执行与“部署”按钮相同的部署，完成后启动此 exe。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Hide from dropdown"
-msgstr "隐藏下拉"
+msgstr "从下拉列表中隐藏"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Remove shared tool"
-msgstr ""
+msgstr "移除共享工具"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Remove EXE"
-msgstr "删除 EXE"
+msgstr "移除 EXE"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5399,12 +5402,12 @@ msgstr "保存"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "(no mods found)"
-msgstr "(未找到模组)"
+msgstr "（未找到模组）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Installing Java …"
-msgstr "正在安装 Java …"
+msgstr "正在安装 Java…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"

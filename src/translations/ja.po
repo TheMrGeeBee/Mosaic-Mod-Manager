@@ -5231,17 +5231,17 @@ msgstr "{0} / {1} に保存されました。"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Install Java into prefix"
-msgstr "Javaをプレフィックスにインストールする"
+msgstr "Java をプレフィックスにインストール"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Configure: {0}"
-msgstr "設定：{0}"
+msgstr "設定: {0}"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "This tool is shared — available in every game, not just this one."
-msgstr ""
+msgstr "このツールは共有されています。このゲームだけでなく、すべてのゲームで使用できます。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5255,91 +5255,94 @@ msgid ""
 "Host: run with your system's java (no Proton). Set the Java command in Launch Options, e.g. 'java -jar %command%' (%command% is the jar path).\n"
 "Proton prefix: click 'Install Java into prefix' once, then it runs automatically as 'java.exe -jar <jar>' — anything you put in Launch Options / Launch arguments is appended as extra flags. Which prefix follows the Proton version below ('Game default' = the game's prefix; a specific version = an isolated prefix next to the jar)."
 msgstr ""
+"この .jar の実行方法:\n"
+"ホスト: システムの Java で実行します（Proton なし）。「起動オプション」で Java コマンドを設定してください。例: 'java -jar %command%'（%command% は jar のパス）。\n"
+"Proton プレフィックス: 「Java をプレフィックスにインストール」を一度クリックすると、以後は自動的に 'java.exe -jar <jar>' として実行されます。「起動オプション」/「起動引数」に入力した内容は追加のオプションとして付け加えられます。使用するプレフィックスは下の Proton のバージョンで決まります（'Game default' = ゲームのプレフィックス、特定のバージョン = jar の隣に作られる独立したプレフィックス）。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Host (system java)"
-msgstr "ホスト（システムJava）"
+msgstr "ホスト（システムの Java）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton prefix (Windows Java)"
-msgstr "Proton接頭辞（Windows版Java）"
+msgstr "Proton プレフィックス（Windows 版 Java）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Execution mode"
-msgstr ""
+msgstr "実行モード"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto detects a native Linux binary (no .exe/.bat extension) vs a Windows program, and runs it accordingly. Override this if the exe doesn't follow that convention."
-msgstr ""
+msgstr "「自動検出」は、ネイティブの Linux バイナリ（拡張子 .exe/.bat なし）と Windows プログラムを見分けて、それに応じて実行します。exe がこの規則に従っていない場合は、手動で変更してください。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Auto-detect"
-msgstr ""
+msgstr "自動検出"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Native Linux binary"
-msgstr ""
+msgstr "ネイティブ Linux バイナリ"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Windows (via Proton)"
-msgstr ""
+msgstr "Windows（Proton 経由）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Launch arguments"
-msgstr "引数の起動"
+msgstr "起動引数"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Arguments passed to the exe. Use Wine paths for file arguments (e.g. Z:\\home\\...) — the buttons below insert them for you."
-msgstr ""
+msgstr "exe に渡す引数です。ファイルの引数には Wine のパスを使ってください（例: Z:\\home\\...）。下のボタンで挿入できます。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Insert game path"
-msgstr "ゲームのパスを指定してください"
+msgstr "ゲームのパスを挿入"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Insert mod path ▼"
-msgstr "MODのパスを指定 ▼"
+msgstr "MOD のパスを挿入 ▼"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Proton version"
-msgstr "Protonバージョン"
+msgstr "Proton のバージョン"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Use a specific Proton version with an isolated prefix next to the exe, instead of the game's prefix. Useful for tools that don't work with the game's Proton version. For Bethesda games the game path (registry), plugins.txt and My Games INIs are set up in the prefix automatically at launch."
-msgstr ""
+msgstr "ゲームのプレフィックスの代わりに、exe の隣に作る独立したプレフィックスで特定の Proton バージョンを使います。ゲームの Proton バージョンでは動かないツールに便利です。Bethesda のゲームでは、ゲームのパス（レジストリ）、plugins.txt、My Games の INI が起動時に自動でプレフィックスに設定されます。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run EXE in prefix…"
-msgstr ""
+msgstr "プレフィックスで EXE を実行…"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run winecfg"
-msgstr "winecfg を実行する"
+msgstr "winecfg を実行"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Run winetricks"
-msgstr "winetricks を実行する"
+msgstr "winetricks を実行"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Open prefix folder"
-msgstr "プレフィックスフォルダを開く"
+msgstr "プレフィックスのフォルダーを開く"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5349,42 +5352,42 @@ msgstr "起動オプション"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Steam-style options: env vars (KEY=VALUE), wrappers (e.g. gamemoderun), and %command% as placeholder for the full command. Without %command%, appended as suffix."
-msgstr "蒸気スタイルのオプション: env vars (KEY=VALUE), wrappers (例: gamemoderun), %command% は、完全なコマンドのプレースホルダーとして. %command% なし、サフィックスとして追加."
+msgstr "Steam 形式のオプション: 環境変数（KEY=VALUE）、ラッパー（例: gamemoderun）、コマンド全体のプレースホルダーとしての %command%。%command% がない場合は、コマンドの末尾に追加されます。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "e.g. PROTON_ENABLE_WAYLAND=0 gamemoderun %command%"
-msgstr "例：PROTON_ENABLE_WAYLAND=0 gamemoderun %command%"
+msgstr "例: PROTON_ENABLE_WAYLAND=0 gamemoderun %command%"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy on run"
-msgstr "実行上の展開"
+msgstr "実行時にデプロイ"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Deploy the modlist before running this exe"
-msgstr "この実行を実行する前にモダリストを展開する"
+msgstr "この exe を実行する前に MOD リストをデプロイする"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Runs the same deploy as the Deploy button, then launches this exe once the deploy finishes."
-msgstr "デプロイボタンと同じデプロイを実行し、デプロイが完了したらこの実行を起動します."
+msgstr "「デプロイ」ボタンと同じデプロイを行い、完了後にこの exe を起動します。"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Hide from dropdown"
-msgstr "ドロップダウンから非表示"
+msgstr "ドロップダウンから隠す"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Remove shared tool"
-msgstr ""
+msgstr "共有ツールを削除"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Remove EXE"
-msgstr "EXEを削除"
+msgstr "EXE を削除"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -5399,12 +5402,12 @@ msgstr "保存"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "(no mods found)"
-msgstr "(変更点が見つかりませんでした)"
+msgstr "（MOD が見つかりません）"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Installing Java …"
-msgstr "Javaのインストール中……"
+msgstr "Java をインストール中…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
