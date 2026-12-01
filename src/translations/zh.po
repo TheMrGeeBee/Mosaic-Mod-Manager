@@ -3445,12 +3445,12 @@ msgstr "发射错误: {0}"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "安装 {0} — {1}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install the {0} modlist"
-msgstr "安装 {0} 模组列表"
+msgstr "安装模组列表 {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3459,36 +3459,39 @@ msgid ""
 "\n"
 "The mods are downloaded from Nexus Mods — log in first (Nexus ▸ Login to Nexus) if you haven't."
 msgstr ""
+"此向导会下载精选个人资料“{0}”并打开个人资料导入器，将模组列表安装到一个新的个人资料中。\n"
+"\n"
+"模组从 Nexus Mods 下载——如果尚未登录，请先登录（Nexus ▸ 登录 Nexus）。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Open guide website"
-msgstr "开放指南网站"
+msgstr "打开指南网站"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also install Ultimate Edition ESM Fixes (recommended)"
-msgstr "并安装最终版无害环境管理固定设备(建议)"
+msgstr "同时安装 Ultimate Edition ESM Fixes（推荐）"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patches the vanilla .esm masters with community bugfixes after the modlist is installed. It is too large to bundle, so it runs as an extra step — needs the 'Ultimate Edition ESM Fixes Remastered' download from Nexus."
-msgstr ""
+msgstr "在模组列表安装完成后，用社区修复补丁修补原版 .esm 主文件。它太大，无法随附，因此作为额外步骤运行——需要从 Nexus 下载“Ultimate Edition ESM Fixes Remastered”。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also run the FNV BSA Decompressor (recommended)"
-msgstr "同时运行FNV BSA解压器(推荐)"
+msgstr "同时运行 FNV BSA Decompressor（推荐）"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Rebuilds the vanilla BSA archives without compression for faster loading, added as a mod after the modlist is installed — needs the 'FNV BSA Decompressor' download from Nexus. Can also be run later via its own wizard."
-msgstr ""
+msgstr "以无压缩方式重建原版 BSA 归档以加快加载，并在模组列表安装完成后作为模组添加——需要从 Nexus 下载“FNV BSA Decompressor”。之后也可以通过它自己的向导运行。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The 4GB patch is applied to FalloutNV.exe as the final step (original exe kept as a backup)."
-msgstr "4GB补丁被应用到FalloutNV.exe作为最后一步(原始exe保存为备份)."
+msgstr "最后一步会对 FalloutNV.exe 应用 4GB Patch（原始 exe 会保留为备份）。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3498,12 +3501,12 @@ msgstr "开始"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 1: Download the modlist profile"
-msgstr "步骤1：下载模组列表的配置文件"
+msgstr "第 1 步：下载模组列表的个人资料"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Downloading '{0}' from GitHub…"
-msgstr "从 GitHub 下载“ {0} ”.."
+msgstr "正在从 GitHub 下载“{0}”…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3513,17 +3516,17 @@ msgstr "重试"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Contacting GitHub…"
-msgstr "正在联系 GitHub……"
+msgstr "正在连接 GitHub…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Download failed: {0}"
-msgstr "下载失败: {0}"
+msgstr "下载失败：{0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Premium account — the wizard continues automatically when the import completes."
-msgstr ""
+msgstr "高级账户——导入完成后向导会自动继续。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3533,12 +3536,12 @@ msgstr "无法读取清单：{0}"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Import is unavailable here."
-msgstr "无法在此导入 ."
+msgstr "此处无法导入。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 2: Install the modlist"
-msgstr "步骤2：安装模组列表"
+msgstr "第 2 步：安装模组列表"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3547,11 +3550,14 @@ msgid ""
 "\n"
 "When it completes, the app switches to the new profile — then come back here and press Continue."
 msgstr ""
+"请在“导入”标签页中完成安装：选择个人资料名称并点击“安装”。模组从 Nexus 下载，可能需要一些时间。\n"
+"\n"
+"完成后，应用会切换到新的个人资料——然后回到这里点击“继续”。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Reopen import tab"
-msgstr "重新打开导入标签"
+msgstr "重新打开“导入”标签页"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3561,67 +3567,67 @@ msgstr "继续"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The active profile hasn't changed — the import doesn't look finished. Complete it in the Import tab first, or press Continue again to proceed anyway."
-msgstr ""
+msgstr "当前个人资料没有变化——导入似乎尚未完成。请先在“导入”标签页中完成导入，或再次点击“继续”以仍然继续。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Checking FalloutNV.exe…"
-msgstr "正在检查 FalloutNV.exe.."
+msgstr "正在检查 FalloutNV.exe…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Final step: Apply the 4GB Patch"
-msgstr "最后一步:应用4GB补丁"
+msgstr "最后一步：应用 4GB Patch"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "FalloutNV.exe is patched so the game can use 4 GB of memory and loads NVSE automatically at startup. The original exe is kept as a backup (restorable via the 4GB Patch wizard)."
-msgstr "FalloutNV.exe被补丁,因此游戏可以在启动时使用4GB的内存并自动加载NVSE. 原始exe保存为备份(可以通过4GB补丁向导恢复)."
+msgstr "将修补 FalloutNV.exe，使游戏可以使用 4 GB 内存并在启动时自动加载 NVSE。原始 exe 会保留为备份（可通过 4GB Patch 向导恢复）。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Game path is not configured — skipping the 4GB patch."
-msgstr ""
+msgstr "未配置游戏路径——跳过 4GB Patch。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} is already 4GB patched."
-msgstr "{0}已经被4GB补丁了."
+msgstr "{0} 已应用 4GB Patch。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} not found in the game folder — skipping the 4GB patch."
-msgstr ""
+msgstr "在游戏文件夹中找不到 {0}——跳过 4GB Patch。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Unrecognised {0} version — skipping. Verify game files in Steam/Heroic, then run the 4GB Patch wizard manually."
-msgstr ""
+msgstr "无法识别的 {0} 版本——已跳过。请在 Steam/Heroic 中验证游戏文件，然后手动运行 4GB Patch 向导。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patching {0}…"
-msgstr "修补 {0}…"
+msgstr "正在修补 {0}…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patched {0} ({1} version) — original kept as {2}."
-msgstr ""
+msgstr "已修补 {0}（{1} 版本）——原文件保留为 {2}。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patch failed: {0} — you can run the 4GB Patch wizard manually later."
-msgstr ""
+msgstr "修补失败：{0}——之后可以手动运行 4GB Patch 向导。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "All done"
-msgstr "都结束了"
+msgstr "全部完成"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The {0} profile is set up. Review the mod list, then Deploy and play."
-msgstr "{0}简介设置. 检查mod列表,然后部署和播放."
+msgstr "个人资料 {0} 已设置好。请检查模组列表，然后点击“部署”并开始游戏。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"

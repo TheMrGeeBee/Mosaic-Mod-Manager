@@ -3445,12 +3445,12 @@ msgstr "Chyba spuštění: {0}"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "Instalace: {0} — {1}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install the {0} modlist"
-msgstr "Nainstalovat {0} modlist"
+msgstr "Instalace seznamu modů {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3459,51 +3459,54 @@ msgid ""
 "\n"
 "The mods are downloaded from Nexus Mods — log in first (Nexus ▸ Login to Nexus) if you haven't."
 msgstr ""
+"Tento průvodce stáhne připravený profil „{0}“ a otevře import profilů, který seznam modů nainstaluje do NOVÉHO profilu.\n"
+"\n"
+"Mody se stahují z Nexus Mods — pokud jste se ještě nepřihlásili, přihlaste se nejdřív (Nexus ▸ Přihlásit se do Nexusu)."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Open guide website"
-msgstr "Otevřít webové stránky průvodce"
+msgstr "Otevřít web s návodem"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also install Ultimate Edition ESM Fixes (recommended)"
-msgstr "Také nainstalujte Ultimate Edition ESM Fixes (doporučeno)"
+msgstr "Nainstalovat také Ultimate Edition ESM Fixes (doporučeno)"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patches the vanilla .esm masters with community bugfixes after the modlist is installed. It is too large to bundle, so it runs as an extra step — needs the 'Ultimate Edition ESM Fixes Remastered' download from Nexus."
-msgstr ""
+msgstr "Po instalaci seznamu modů opraví původní hlavní soubory .esm komunitními opravami chyb. Je příliš velký na přibalení, proto běží jako samostatný krok — potřebuje stažení „Ultimate Edition ESM Fixes Remastered“ z Nexusu."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also run the FNV BSA Decompressor (recommended)"
-msgstr "Spustit také dekompresor FNV BSA (doporučený)"
+msgstr "Spustit také FNV BSA Decompressor (doporučeno)"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Rebuilds the vanilla BSA archives without compression for faster loading, added as a mod after the modlist is installed — needs the 'FNV BSA Decompressor' download from Nexus. Can also be run later via its own wizard."
-msgstr ""
+msgstr "Znovu sestaví původní archivy BSA bez komprese pro rychlejší načítání; po instalaci seznamu modů se přidají jako mod — potřebuje stažení „FNV BSA Decompressor“ z Nexusu. Lze ho spustit i později jeho vlastním průvodcem."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The 4GB patch is applied to FalloutNV.exe as the final step (original exe kept as a backup)."
-msgstr "Náplast 4GB se aplikuje na FalloutNV.exe jako závěrečný krok (původní exe jako záloha)."
+msgstr "Jako poslední krok se na FalloutNV.exe použije 4GB Patch (původní exe se ponechá jako záloha)."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Start"
-msgstr "Začít"
+msgstr "Spustit"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 1: Download the modlist profile"
-msgstr "Krok 1: Stáhněte si profil seznamu změn"
+msgstr "Krok 1: Stažení profilu seznamu modů"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Downloading '{0}' from GitHub…"
-msgstr "Stahuji {0} z GitHubu.."
+msgstr "Stahování „{0}“ z GitHubu…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3513,32 +3516,32 @@ msgstr "Zkusit znovu"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Contacting GitHub…"
-msgstr "Navazování spojení s GitHubem…"
+msgstr "Připojování ke GitHubu…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Download failed: {0}"
-msgstr "Stahování selhalo: {0}"
+msgstr "Stažení se nezdařilo: {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Premium account — the wizard continues automatically when the import completes."
-msgstr ""
+msgstr "Prémiový účet — průvodce po dokončení importu automaticky pokračuje."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Could not read manifest: {0}"
-msgstr "Nepodařilo se načíst manifest: {0}"
+msgstr "Nepodařilo se přečíst manifest: {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Import is unavailable here."
-msgstr "Import je nedostupný."
+msgstr "Import zde není k dispozici."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 2: Install the modlist"
-msgstr "Krok 2: Nainstalujte modlist"
+msgstr "Krok 2: Instalace seznamu modů"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3547,11 +3550,14 @@ msgid ""
 "\n"
 "When it completes, the app switches to the new profile — then come back here and press Continue."
 msgstr ""
+"Dokončete instalaci na kartě Import: zvolte název profilu a stiskněte „Instalovat“. Mody se stahují z Nexusu, což může chvíli trvat.\n"
+"\n"
+"Po dokončení se aplikace přepne na nový profil — pak se sem vraťte a stiskněte „Pokračovat“."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Reopen import tab"
-msgstr "Znovu otevřít kartu importu"
+msgstr "Znovu otevřít kartu Import"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3561,67 +3567,67 @@ msgstr "Pokračovat"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The active profile hasn't changed — the import doesn't look finished. Complete it in the Import tab first, or press Continue again to proceed anyway."
-msgstr ""
+msgstr "Aktivní profil se nezměnil — import zřejmě není dokončený. Nejprve ho dokončete na kartě Import, nebo znovu stiskněte „Pokračovat“ a pokračujte i tak."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Checking FalloutNV.exe…"
-msgstr "Kontroluji FalloutNV.exe.."
+msgstr "Kontrola FalloutNV.exe…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Final step: Apply the 4GB Patch"
-msgstr "Závěrečný krok: Aplikujte 4GB Patch"
+msgstr "Poslední krok: Použití 4GB Patch"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "FalloutNV.exe is patched so the game can use 4 GB of memory and loads NVSE automatically at startup. The original exe is kept as a backup (restorable via the 4GB Patch wizard)."
-msgstr "FalloutNV.exe je zálohován, takže hra může při spuštění automaticky použít 4 GB paměti a načíst NVSE. Původní exe je udržován jako záloha (lze obnovit pomocí 4GB Patch průvodce)."
+msgstr "FalloutNV.exe se upraví tak, aby hra mohla využít 4 GB paměti a při spuštění automaticky načetla NVSE. Původní exe se ponechá jako záloha (obnovit ho lze průvodcem 4GB Patch)."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Game path is not configured — skipping the 4GB patch."
-msgstr ""
+msgstr "Cesta ke hře není nastavená — 4GB Patch se přeskočí."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} is already 4GB patched."
-msgstr "{0} je už 4GB."
+msgstr "Soubor {0} už 4GB Patch má."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} not found in the game folder — skipping the 4GB patch."
-msgstr ""
+msgstr "Soubor {0} nebyl ve složce hry nalezen — 4GB Patch se přeskočí."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Unrecognised {0} version — skipping. Verify game files in Steam/Heroic, then run the 4GB Patch wizard manually."
-msgstr ""
+msgstr "Nerozpoznaná verze {0} — přeskakuje se. Ověřte soubory hry ve Steamu/Heroicu a pak spusťte průvodce 4GB Patch ručně."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patching {0}…"
-msgstr "Oprava souboru {0}…"
+msgstr "Záplatování {0}…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patched {0} ({1} version) — original kept as {2}."
-msgstr ""
+msgstr "Soubor {0} byl upraven (verze {1}) — originál je uložen jako {2}."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patch failed: {0} — you can run the 4GB Patch wizard manually later."
-msgstr ""
+msgstr "Úprava se nezdařila: {0} — průvodce 4GB Patch můžete spustit ručně později."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "All done"
-msgstr "Hotovo"
+msgstr "Vše hotovo"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The {0} profile is set up. Review the mod list, then Deploy and play."
-msgstr "{0} profil je nastaven. Projděte si seznam modů, pak nasaďte a hrajte."
+msgstr "Profil {0} je nastavený. Zkontrolujte seznam modů, pak klikněte na „Nasazení“ a hrajte."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"

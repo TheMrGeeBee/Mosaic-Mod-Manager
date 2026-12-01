@@ -3445,12 +3445,12 @@ msgstr "起動エラー: {0}"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "{0} をインストール — {1}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install the {0} modlist"
-msgstr "{0} modlist をインストール"
+msgstr "MOD リスト「{0}」をインストール"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3459,51 +3459,54 @@ msgid ""
 "\n"
 "The mods are downloaded from Nexus Mods — log in first (Nexus ▸ Login to Nexus) if you haven't."
 msgstr ""
+"このウィザードは厳選プロフィール「{0}」をダウンロードし、プロフィールのインポート画面を開きます。MOD リストは新しいプロフィールにインストールされます。\n"
+"\n"
+"MOD は Nexus Mods からダウンロードされます。まだの場合は先にログインしてください（Nexus ▸ Nexusにログインする）。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Open guide website"
-msgstr "サイトマップ"
+msgstr "ガイドのサイトを開く"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also install Ultimate Edition ESM Fixes (recommended)"
-msgstr "また、究極のエディションESM修正(推奨)をインストール"
+msgstr "Ultimate Edition ESM Fixes もインストールする（推奨）"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patches the vanilla .esm masters with community bugfixes after the modlist is installed. It is too large to bundle, so it runs as an extra step — needs the 'Ultimate Edition ESM Fixes Remastered' download from Nexus."
-msgstr ""
+msgstr "MOD リストのインストール後、バニラの .esm マスターにコミュニティ製のバグ修正を適用します。同梱するには大きすぎるため、追加の手順として実行されます。Nexus から「Ultimate Edition ESM Fixes Remastered」をダウンロードする必要があります。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also run the FNV BSA Decompressor (recommended)"
-msgstr "また、FNV BSA Decompressor(推奨)を実行します"
+msgstr "FNV BSA Decompressor も実行する（推奨）"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Rebuilds the vanilla BSA archives without compression for faster loading, added as a mod after the modlist is installed — needs the 'FNV BSA Decompressor' download from Nexus. Can also be run later via its own wizard."
-msgstr ""
+msgstr "バニラの BSA アーカイブを圧縮なしで再構築して読み込みを速くし、MOD リストのインストール後に MOD として追加します。Nexus から「FNV BSA Decompressor」をダウンロードする必要があります。後から専用のウィザードで実行することもできます。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The 4GB patch is applied to FalloutNV.exe as the final step (original exe kept as a backup)."
-msgstr "4GB パッチは、FalloutNV.exe に最終ステップとして適用されます(元の実行はバックアップとして保持されます)."
+msgstr "最後の手順として FalloutNV.exe に 4GB Patch を適用します（元の exe はバックアップとして保持されます）。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Start"
-msgstr "スタート"
+msgstr "開始"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 1: Download the modlist profile"
-msgstr "ステップ1: modlistプロファイルをダウンロード"
+msgstr "ステップ 1: MOD リストのプロフィールをダウンロード"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Downloading '{0}' from GitHub…"
-msgstr "GitHubから「{0}」をダウンロード.."
+msgstr "GitHub から「{0}」をダウンロード中…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3518,27 +3521,27 @@ msgstr "GitHub に接続中…"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Download failed: {0}"
-msgstr "ダウンロード失敗: {0}"
+msgstr "ダウンロードに失敗しました: {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Premium account — the wizard continues automatically when the import completes."
-msgstr ""
+msgstr "プレミアムアカウント — インポートが完了すると、ウィザードは自動的に続行します。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Could not read manifest: {0}"
-msgstr "マニフェストを読み込めませんでした：{0}"
+msgstr "マニフェストを読み込めませんでした: {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Import is unavailable here."
-msgstr "インポートは利用できません."
+msgstr "ここではインポートを使用できません。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 2: Install the modlist"
-msgstr "ステップ2:モダリストをインストールする"
+msgstr "ステップ 2: MOD リストをインストール"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3547,71 +3550,74 @@ msgid ""
 "\n"
 "When it completes, the app switches to the new profile — then come back here and press Continue."
 msgstr ""
+"「インポート」タブでインストールを完了してください。プロフィール名を選んで「インストール」を押します。MOD は Nexus からダウンロードされるため、しばらく時間がかかることがあります。\n"
+"\n"
+"完了するとアプリは新しいプロフィールに切り替わります。その後ここに戻って「続行」を押してください。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Reopen import tab"
-msgstr "インポートタブを開く"
+msgstr "「インポート」タブを開き直す"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Continue"
-msgstr "続きを読む"
+msgstr "続行"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The active profile hasn't changed — the import doesn't look finished. Complete it in the Import tab first, or press Continue again to proceed anyway."
-msgstr ""
+msgstr "アクティブなプロフィールが変わっていません。インポートが完了していないようです。先に「インポート」タブで完了させるか、このまま進める場合はもう一度「続行」を押してください。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Checking FalloutNV.exe…"
-msgstr "FalloutNV.exeをチェックする.."
+msgstr "FalloutNV.exe を確認中…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Final step: Apply the 4GB Patch"
-msgstr "最終ステップ:4GBパッチを適用"
+msgstr "最後の手順: 4GB Patch を適用"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "FalloutNV.exe is patched so the game can use 4 GB of memory and loads NVSE automatically at startup. The original exe is kept as a backup (restorable via the 4GB Patch wizard)."
-msgstr "FalloutNV.exe は、ゲームが 4 GB のメモリを使用し、起動時に自動的に NVSE をロードできるようにパッチを当てています。 元のexeはバックアップとして保存されます(4GBパッチウィザードを介して修復可能)."
+msgstr "ゲームが 4 GB のメモリを使え、起動時に NVSE を自動で読み込むよう FalloutNV.exe にパッチを適用します。元の exe はバックアップとして保持されます（4GB Patch ウィザードで復元できます）。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Game path is not configured — skipping the 4GB patch."
-msgstr ""
+msgstr "ゲームのパスが設定されていません。4GB Patch をスキップします。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} is already 4GB patched."
-msgstr "{0}は既に4GBパッチを当てています."
+msgstr "{0} には 4GB Patch が適用済みです。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} not found in the game folder — skipping the 4GB patch."
-msgstr ""
+msgstr "ゲームフォルダーに {0} が見つかりません。4GB Patch をスキップします。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Unrecognised {0} version — skipping. Verify game files in Steam/Heroic, then run the 4GB Patch wizard manually."
-msgstr ""
+msgstr "{0} のバージョンを認識できません。スキップします。Steam/Heroic でゲームファイルを検証してから、4GB Patch ウィザードを手動で実行してください。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patching {0}…"
-msgstr "{0}のパッチ適用…"
+msgstr "{0} にパッチを適用中…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patched {0} ({1} version) — original kept as {2}."
-msgstr ""
+msgstr "{0} にパッチを適用しました（{1} 版）。元のファイルは {2} として保持されています。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patch failed: {0} — you can run the 4GB Patch wizard manually later."
-msgstr ""
+msgstr "パッチの適用に失敗しました: {0} — 後で 4GB Patch ウィザードを手動で実行できます。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3621,7 +3627,7 @@ msgstr "すべて完了"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The {0} profile is set up. Review the mod list, then Deploy and play."
-msgstr "{0} プロファイルをセットアップします。 mod リストを確認し、デプロイして再生します."
+msgstr "プロフィール「{0}」の設定が完了しました。MOD リストを確認してから「デプロイ」を押し、プレイしてください。"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"

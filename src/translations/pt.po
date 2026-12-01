@@ -3445,12 +3445,12 @@ msgstr "Erro de lançamento: {0}"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "Instalar {0} — {1}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Install the {0} modlist"
-msgstr "Instalar o modlist {0}"
+msgstr "Instalar a lista de mods {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3459,6 +3459,9 @@ msgid ""
 "\n"
 "The mods are downloaded from Nexus Mods — log in first (Nexus ▸ Login to Nexus) if you haven't."
 msgstr ""
+"Este assistente transfere o perfil preparado «{0}» e abre o importador de perfis, que instala a lista de mods num NOVO perfil.\n"
+"\n"
+"Os mods são transferidos do Nexus Mods — inicie sessão primeiro (Nexus ▸ Iniciar sessão no Nexus), se ainda não o fez."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3468,27 +3471,27 @@ msgstr "Abrir o site do guia"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also install Ultimate Edition ESM Fixes (recommended)"
-msgstr "Também instalar Ultimate Edition ESM Fixes (recomendado)"
+msgstr "Instalar também o Ultimate Edition ESM Fixes (recomendado)"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patches the vanilla .esm masters with community bugfixes after the modlist is installed. It is too large to bundle, so it runs as an extra step — needs the 'Ultimate Edition ESM Fixes Remastered' download from Nexus."
-msgstr ""
+msgstr "Depois de instalada a lista de mods, corrige os masters .esm vanilla com correções da comunidade. É demasiado grande para ser incluído, por isso é executado como passo extra — precisa da transferência «Ultimate Edition ESM Fixes Remastered» do Nexus."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Also run the FNV BSA Decompressor (recommended)"
-msgstr "Execute também o Descompressor FNV BSA (recomendado)"
+msgstr "Executar também o FNV BSA Decompressor (recomendado)"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Rebuilds the vanilla BSA archives without compression for faster loading, added as a mod after the modlist is installed — needs the 'FNV BSA Decompressor' download from Nexus. Can also be run later via its own wizard."
-msgstr ""
+msgstr "Reconstrói os arquivos BSA vanilla sem compressão para carregamentos mais rápidos e adiciona-os como mod depois de instalada a lista de mods — precisa da transferência «FNV BSA Decompressor» do Nexus. Também pode ser executado mais tarde no seu próprio assistente."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The 4GB patch is applied to FalloutNV.exe as the final step (original exe kept as a backup)."
-msgstr "O patch 4GB é aplicado ao FalloutNV.exe como o passo final (exe original mantido como backup)."
+msgstr "Como último passo, o 4GB Patch é aplicado ao FalloutNV.exe (o exe original é mantido como cópia de segurança)."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3498,12 +3501,12 @@ msgstr "Iniciar"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 1: Download the modlist profile"
-msgstr "Passo 1: Baixe o perfil modlist"
+msgstr "Passo 1: Transferir o perfil da lista de mods"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Downloading '{0}' from GitHub…"
-msgstr "A transferir o '{0}' do GitHub.."
+msgstr "A transferir «{0}» do GitHub…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3518,12 +3521,12 @@ msgstr "A contactar o GitHub…"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Download failed: {0}"
-msgstr "Falha na transferência: {0}"
+msgstr "A transferência falhou: {0}"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Premium account — the wizard continues automatically when the import completes."
-msgstr ""
+msgstr "Conta Premium — o assistente continua automaticamente quando a importação terminar."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3538,7 +3541,7 @@ msgstr "A importação não está disponível aqui."
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Step 2: Install the modlist"
-msgstr "Passo 2: Instale o modlist"
+msgstr "Passo 2: Instalar a lista de mods"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3547,11 +3550,14 @@ msgid ""
 "\n"
 "When it completes, the app switches to the new profile — then come back here and press Continue."
 msgstr ""
+"Conclua a instalação no separador Importação: escolha o nome do perfil e prima «Instalar». Os mods são transferidos do Nexus, o que pode demorar algum tempo.\n"
+"\n"
+"Quando terminar, a aplicação muda para o novo perfil — depois volte aqui e prima «Continuar»."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Reopen import tab"
-msgstr "Abrir novamente a página de importação"
+msgstr "Reabrir o separador Importação"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
@@ -3561,67 +3567,67 @@ msgstr "Continuar"
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The active profile hasn't changed — the import doesn't look finished. Complete it in the Import tab first, or press Continue again to proceed anyway."
-msgstr ""
+msgstr "O perfil ativo não mudou — a importação não parece concluída. Conclua-a primeiro no separador Importação ou prima «Continuar» novamente para prosseguir mesmo assim."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Checking FalloutNV.exe…"
-msgstr "Verificando FalloutNV.exe.."
+msgstr "A verificar o FalloutNV.exe…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Final step: Apply the 4GB Patch"
-msgstr "Passo final: Aplicar o patch de 4GB"
+msgstr "Último passo: Aplicar o 4GB Patch"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "FalloutNV.exe is patched so the game can use 4 GB of memory and loads NVSE automatically at startup. The original exe is kept as a backup (restorable via the 4GB Patch wizard)."
-msgstr "FalloutNV.exe é corrigido para que o jogo possa usar 4 GB de memória e carrega NVSE automaticamente na inicialização. O exe original é mantido como backup (restaurável através do assistente de 4GB Patch)."
+msgstr "O FalloutNV.exe é modificado para que o jogo possa usar 4 GB de memória e carregue o NVSE automaticamente ao iniciar. O exe original é mantido como cópia de segurança (pode ser reposto no assistente 4GB Patch)."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Game path is not configured — skipping the 4GB patch."
-msgstr ""
+msgstr "O caminho do jogo não está configurado — o 4GB Patch é ignorado."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} is already 4GB patched."
-msgstr "O {0} já está em 4GB."
+msgstr "O {0} já tem o 4GB Patch."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "{0} not found in the game folder — skipping the 4GB patch."
-msgstr ""
+msgstr "O {0} não foi encontrado na pasta do jogo — o 4GB Patch é ignorado."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Unrecognised {0} version — skipping. Verify game files in Steam/Heroic, then run the 4GB Patch wizard manually."
-msgstr ""
+msgstr "Versão do {0} não reconhecida — ignorado. Verifique os ficheiros do jogo no Steam/Heroic e depois execute manualmente o assistente 4GB Patch."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patching {0}…"
-msgstr "A aplicar correções em {0}…"
+msgstr "A aplicar o patch ao {0}…"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patched {0} ({1} version) — original kept as {2}."
-msgstr ""
+msgstr "{0} modificado (versão {1}) — original mantido como {2}."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "Patch failed: {0} — you can run the 4GB Patch wizard manually later."
-msgstr ""
+msgstr "A aplicação do patch falhou: {0} — pode executar o assistente 4GB Patch manualmente mais tarde."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "All done"
-msgstr "Tudo feito"
+msgstr "Tudo concluído"
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
 msgid "The {0} profile is set up. Review the mod list, then Deploy and play."
-msgstr "O perfil {0} está configurado. Reveja a lista de mods, depois implante e jogue."
+msgstr "O perfil {0} está configurado. Reveja a lista de mods, depois prima «Implementar» e jogue."
 
 #: wizards_qt/curated_profile_view.py
 msgctxt "CuratedProfileView"
