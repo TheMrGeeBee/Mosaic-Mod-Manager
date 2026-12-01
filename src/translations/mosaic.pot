@@ -2119,6 +2119,11 @@ msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
 msgstr ""
 
+#: gui_qt/collections/collection_install_overlay.py
+msgctxt "CollectionInstallOverlay"
+msgid "{0} — Queued"
+msgstr ""
+
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Manual Download Required"
@@ -6621,6 +6626,16 @@ msgstr ""
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "waiting"
+msgstr ""
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "downloaded"
+msgstr ""
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "holds another version"
 msgstr ""
 
 #: wizards_qt/game_version_view.py
@@ -14318,17 +14333,22 @@ msgstr ""
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
+msgid "Is Enabled"
+msgstr ""
+
+#: gui_qt/nif_viewer/record_info_card.py
+msgctxt "RecordInfoCard"
 msgid "+{0} more item(s) share this mesh"
 msgstr ""
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
-msgid "{0} found"
+msgid "{0} found, {1} missing"
 msgstr ""
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
-msgid ", {0} missing"
+msgid "{0} found"
 msgstr ""
 
 #: gui_qt/nif_viewer/record_info_card.py

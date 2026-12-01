@@ -2171,6 +2171,11 @@ msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
 msgstr "+ {0} 正在下载更多内容……"
 
+#: gui_qt/collections/collection_install_overlay.py
+msgctxt "CollectionInstallOverlay"
+msgid "{0} — Queued"
+msgstr "{0} — 排队中"
+
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Manual Download Required"
@@ -6824,6 +6829,16 @@ msgstr "此 depot 的 Steam 下载文件夹中有另一个版本。Steam 不会�
 msgctxt "GameVersionView"
 msgid "waiting"
 msgstr "等待中"
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "downloaded"
+msgstr "已下载"
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "holds another version"
+msgstr "存有其他版本"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -14636,62 +14651,67 @@ msgstr "错误：{0}"
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Editor ID"
-msgstr ""
+msgstr "Editor ID"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Base Form ID"
-msgstr ""
+msgstr "基础 Form ID"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Base Type"
-msgstr ""
+msgstr "基础类型"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Textures"
-msgstr ""
+msgstr "纹理"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Keywords"
-msgstr ""
+msgstr "关键字"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Value"
-msgstr ""
+msgstr "价值"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Weight"
-msgstr ""
+msgstr "重量"
+
+#: gui_qt/nif_viewer/record_info_card.py
+msgctxt "RecordInfoCard"
+msgid "Is Enabled"
+msgstr "已启用"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "+{0} more item(s) share this mesh"
-msgstr ""
+msgstr "使用此网格的其他物品：+{0}"
+
+#: gui_qt/nif_viewer/record_info_card.py
+msgctxt "RecordInfoCard"
+msgid "{0} found, {1} missing"
+msgstr "已找到 {0} 个，缺失 {1} 个"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "{0} found"
-msgstr ""
-
-#: gui_qt/nif_viewer/record_info_card.py
-msgctxt "RecordInfoCard"
-msgid ", {0} missing"
-msgstr ""
+msgstr "已找到 {0} 个"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Yes"
-msgstr "对"
+msgstr "是"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "No"
-msgstr ""
+msgstr "否"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"

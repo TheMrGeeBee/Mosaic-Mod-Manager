@@ -490,9 +490,12 @@ class GameVersionView(WizardViewBase):
             clear.setVisible(state == "needs_clear")
             if state == "downloaded":
                 done += 1
-                label.setText(f'<span style="color:{ok_text()}">✓ {self.tr("downloaded")}</span>')
+                # tr() outside the f-string: lupdate can't see calls inside one.
+                text = self.tr("downloaded")
+                label.setText(f'<span style="color:{ok_text()}">✓ {text}</span>')
             elif state == "needs_clear":
-                label.setText(f'<span style="color:{err_text()}">{self.tr("holds another version")}</span>')
+                text = self.tr("holds another version")
+                label.setText(f'<span style="color:{err_text()}">{text}</span>')
             else:
                 label.setText(self.tr("waiting"))
         total = len(self._depot_rows)

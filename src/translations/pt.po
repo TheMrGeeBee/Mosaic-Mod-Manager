@@ -2171,6 +2171,11 @@ msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
 msgstr "+ {0} a descarregar…"
 
+#: gui_qt/collections/collection_install_overlay.py
+msgctxt "CollectionInstallOverlay"
+msgid "{0} — Queued"
+msgstr "{0} — em fila"
+
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Manual Download Required"
@@ -6824,6 +6829,16 @@ msgstr "A pasta de transferência do Steam deste depot tem outra versão. O Stea
 msgctxt "GameVersionView"
 msgid "waiting"
 msgstr "a aguardar"
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "downloaded"
+msgstr "transferido"
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "holds another version"
+msgstr "contém outra versão"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -14636,52 +14651,57 @@ msgstr "Erro: {0}"
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Editor ID"
-msgstr ""
+msgstr "Editor ID"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Base Form ID"
-msgstr ""
+msgstr "Form ID base"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Base Type"
-msgstr ""
+msgstr "Tipo base"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Textures"
-msgstr ""
+msgstr "Texturas"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Keywords"
-msgstr ""
+msgstr "Palavras-chave"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Value"
-msgstr ""
+msgstr "Valor"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Weight"
-msgstr ""
+msgstr "Peso"
+
+#: gui_qt/nif_viewer/record_info_card.py
+msgctxt "RecordInfoCard"
+msgid "Is Enabled"
+msgstr "Ativado"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "+{0} more item(s) share this mesh"
-msgstr ""
+msgstr "Outros itens que usam esta malha: +{0}"
+
+#: gui_qt/nif_viewer/record_info_card.py
+msgctxt "RecordInfoCard"
+msgid "{0} found, {1} missing"
+msgstr "Encontradas: {0}, em falta: {1}"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "{0} found"
-msgstr ""
-
-#: gui_qt/nif_viewer/record_info_card.py
-msgctxt "RecordInfoCard"
-msgid ", {0} missing"
-msgstr ""
+msgstr "Encontradas: {0}"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
@@ -14691,7 +14711,7 @@ msgstr "Sim"
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "No"
-msgstr ""
+msgstr "Não"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"

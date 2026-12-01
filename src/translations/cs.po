@@ -2171,6 +2171,11 @@ msgctxt "CollectionInstallOverlay"
 msgid "+ {0} more downloading…"
 msgstr "+ {0} stahování pokračuje…"
 
+#: gui_qt/collections/collection_install_overlay.py
+msgctxt "CollectionInstallOverlay"
+msgid "{0} — Queued"
+msgstr "{0} — ve frontě"
+
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Manual Download Required"
@@ -6824,6 +6829,16 @@ msgstr "Složka stahování Steamu pro tento depot obsahuje jinou verzi. Steam n
 msgctxt "GameVersionView"
 msgid "waiting"
 msgstr "čeká se"
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "downloaded"
+msgstr "staženo"
+
+#: wizards_qt/game_version_view.py
+msgctxt "GameVersionView"
+msgid "holds another version"
+msgstr "obsahuje jinou verzi"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -14635,52 +14650,57 @@ msgstr "Chyba: {0}"
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Editor ID"
-msgstr ""
+msgstr "Editor ID"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Base Form ID"
-msgstr ""
+msgstr "Form ID základu"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Base Type"
-msgstr ""
+msgstr "Základní typ"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Textures"
-msgstr ""
+msgstr "Textury"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Keywords"
-msgstr ""
+msgstr "Klíčová slova"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Value"
-msgstr ""
+msgstr "Hodnota"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "Weight"
-msgstr ""
+msgstr "Hmotnost"
+
+#: gui_qt/nif_viewer/record_info_card.py
+msgctxt "RecordInfoCard"
+msgid "Is Enabled"
+msgstr "Zapnuto"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "+{0} more item(s) share this mesh"
-msgstr ""
+msgstr "Další předměty se stejným meshem: +{0}"
+
+#: gui_qt/nif_viewer/record_info_card.py
+msgctxt "RecordInfoCard"
+msgid "{0} found, {1} missing"
+msgstr "Nalezeno: {0}, chybí: {1}"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "{0} found"
-msgstr ""
-
-#: gui_qt/nif_viewer/record_info_card.py
-msgctxt "RecordInfoCard"
-msgid ", {0} missing"
-msgstr ""
+msgstr "Nalezeno: {0}"
 
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
@@ -14690,7 +14710,7 @@ msgstr "Ano"
 #: gui_qt/nif_viewer/record_info_card.py
 msgctxt "RecordInfoCard"
 msgid "No"
-msgstr ""
+msgstr "Ne"
 
 #: wizards_qt/bethesda_register_view.py
 msgctxt "RegisterGamePathView"

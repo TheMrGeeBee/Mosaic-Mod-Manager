@@ -432,8 +432,8 @@ class CollectionInstallOverlay(QWidget):
                 lines.append(
                     f"<div style='color:{self._c('TEXT_MAIN')}'>{escape(name)}</div>")
         for name in self._extract_queued.values():
-            lines.append(
-                f"<div style='color:{_QUEUED_TONE}'>{escape(name)} {self.tr('— Queued')}</div>")
+            queued = self.tr("{0} — Queued").format(escape(name))
+            lines.append(f"<div style='color:{_QUEUED_TONE}'>{queued}</div>")
         self._ex_label.setText("".join(lines))
 
     # ---- lifecycle --------------------------------------------------------

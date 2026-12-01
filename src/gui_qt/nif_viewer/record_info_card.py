@@ -107,7 +107,8 @@ class RecordInfoCard(QFrame):
 
         enabled_value = QLabel()
         enabled_value.setTextInteractionFlags(Qt.TextSelectableByMouse)
-        form.addRow(f"{self.tr('Is Enabled')}:", enabled_value)
+        enabled_label = self.tr("Is Enabled")
+        form.addRow(f"{enabled_label}:", enabled_value)
         self._rows["enabled"] = enabled_value
 
         self.hide()
@@ -182,9 +183,12 @@ class RecordInfoCard(QFrame):
         self._rows["formid"].setText(info.display_formid or _DASH)
         self._rows["base_type"].setText(info.base_type_label or _DASH)
         if self._textures_found or self._textures_missing:
-            text = self.tr("{0} found").format(self._textures_found)
+            # One whole phrase per case, so languages can reorder the counts.
             if self._textures_missing:
-                text += self.tr(", {0} missing").format(self._textures_missing)
+                text = self.tr("{0} found, {1} missing").format(
+                    self._textures_found, self._textures_missing)
+            else:
+                text = self.tr("{0} found").format(self._textures_found)
         else:
             text = _DASH
         self._rows["textures"].setText(text)
