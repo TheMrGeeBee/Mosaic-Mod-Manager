@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import Callable
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -53,40 +53,40 @@ from gui_qt.wheel_guard import no_wheel
 # (base fill key, hover key, label) — one sample button per family. Hover is
 # interactive: button_qss emits a real :hover rule from the working palette.
 _BUTTON_FAMILIES = (
-    ("BTN_DANGER", "BTN_DANGER_HOV", "Danger"),
-    ("BTN_CANCEL", "BTN_CANCEL_HOV", "Cancel"),
-    ("BTN_SUCCESS", "BTN_SUCCESS_HOV", "Success"),
-    ("BTN_WARN", "BTN_WARN_HOV", "Warning"),
-    ("BTN_INFO", "BTN_INFO_HOV", "Info"),
-    ("BTN_NEUTRAL", "BTN_NEUTRAL_HOV", "Neutral"),
-    ("BTN_GREY", "BTN_GREY_HOV", "Grey"),
-    ("BTN_PURPLE", "BTN_PURPLE_HOV", "Purple"),
+    ("BTN_DANGER", "BTN_DANGER_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Danger")),
+    ("BTN_CANCEL", "BTN_CANCEL_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Cancel")),
+    ("BTN_SUCCESS", "BTN_SUCCESS_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Success")),
+    ("BTN_WARN", "BTN_WARN_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Warning")),
+    ("BTN_INFO", "BTN_INFO_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Info")),
+    ("BTN_NEUTRAL", "BTN_NEUTRAL_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Neutral")),
+    ("BTN_GREY", "BTN_GREY_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Grey")),
+    ("BTN_PURPLE", "BTN_PURPLE_HOV", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Purple")),
 )
 
 _TEXT_SAMPLES = (
-    ("TEXT_MAIN", "Primary text"),
-    ("TEXT_DIM", "Dimmed text"),
-    ("TEXT_MUTED", "Muted text"),
-    ("TEXT_FAINT", "Faint text"),
-    ("TEXT_OK", "Success text"),
-    ("TEXT_ERR", "Error text"),
-    ("TEXT_WARN", "Warning text"),
-    ("TEXT_OK_BRIGHT", "Success (bright)"),
-    ("TEXT_ERR_BRIGHT", "Error (bright)"),
-    ("TEXT_WARN_BRIGHT", "Warning (bright)"),
-    ("LINK_BLUE", "Hyperlink"),
-    ("TEXT_SEP", "Separator text"),
+    ("TEXT_MAIN", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Primary text")),
+    ("TEXT_DIM", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Dimmed text")),
+    ("TEXT_MUTED", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Muted text")),
+    ("TEXT_FAINT", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Faint text")),
+    ("TEXT_OK", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Success text")),
+    ("TEXT_ERR", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Error text")),
+    ("TEXT_WARN", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Warning text")),
+    ("TEXT_OK_BRIGHT", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Success (bright)")),
+    ("TEXT_ERR_BRIGHT", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Error (bright)")),
+    ("TEXT_WARN_BRIGHT", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Warning (bright)")),
+    ("LINK_BLUE", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Hyperlink")),
+    ("TEXT_SEP", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Separator text")),
 )
 
 _TONES = ("TONE_GREEN", "TONE_RED", "TONE_BLUE", "TONE_CYAN",
           "TONE_BLUE_SOFT", "TONE_FLAG")
 
 _STATUS_PILLS = (
-    ("STATUS_BADGE_RED", "3 errors"),
-    ("STATUS_BADGE_GREEN", "Up to date"),
-    ("STATUS_QUEUED", "Queued"),
-    ("STATUS_DL_GREEN", "Downloading"),
-    ("STATUS_SUCCESS_SOLID", "Installed"),
+    ("STATUS_BADGE_RED", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Errors: 3")),
+    ("STATUS_BADGE_GREEN", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Up to date")),
+    ("STATUS_QUEUED", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Queued")),
+    ("STATUS_DL_GREEN", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Downloading")),
+    ("STATUS_SUCCESS_SOLID", QT_TRANSLATE_NOOP("ThemePreviewPanel", "Installed")),
 )
 
 

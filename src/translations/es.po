@@ -5349,6 +5349,11 @@ msgstr "Versión de Proton"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
+msgid "Game default"
+msgstr "Predeterminado del juego"
+
+#: gui_qt/views/exe_settings_view.py
+msgctxt "ExeSettingsView"
 msgid "Use a specific Proton version with an isolated prefix next to the exe, instead of the game's prefix. Useful for tools that don't work with the game's Proton version. For Bethesda games the game path (registry), plugins.txt and My Games INIs are set up in the prefix automatically at launch."
 msgstr "Usa una versión concreta de Proton con un prefijo aislado junto al exe, en lugar del prefijo del juego. Útil para herramientas que no funcionan con la versión de Proton del juego. En los juegos de Bethesda, la ruta del juego (registro), plugins.txt y los INI de My Games se configuran automáticamente en el prefijo al iniciar."
 
@@ -7040,6 +7045,16 @@ msgstr "Resultado: {0}   (una regla tiene una expresión regular no válida; se 
 msgctxt "InstallNamePatternsView"
 msgid "Result: {0}"
 msgstr "Resultado: {0}"
+
+#: gui_qt/overlays/launcher_settings_overlay.py
+msgctxt "LauncherSettingsOverlay"
+msgid "Auto"
+msgstr "Automático"
+
+#: gui_qt/overlays/launcher_settings_overlay.py
+msgctxt "LauncherSettingsOverlay"
+msgid "None"
+msgstr "Ninguno"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -12308,8 +12323,98 @@ msgstr "Sin descripción."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
+msgid "Downloads"
+msgstr "Descargas"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Date Published"
+msgstr "Fecha de publicación"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Endorsements"
+msgstr "Respaldos"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Last Updated"
+msgstr "Última actualización"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "All time"
+msgstr "Desde siempre"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "24 hours"
+msgstr "24 horas"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "7 days"
+msgstr "7 días"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "14 days"
+msgstr "14 días"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "28 days"
+msgstr "28 días"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "3 months"
+msgstr "3 meses"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "6 months"
+msgstr "6 meses"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Year"
+msgstr "Año"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Browse"
+msgstr "Explorar"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Tracked"
+msgstr "Seguidos"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Endorsed"
+msgstr "Respaldado"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Trending"
+msgstr "Tendencias"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
 msgid "☰ Categories"
 msgstr "☰ Categorías"
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Sort: "
+msgstr "Ordenar: "
+
+#: gui_qt/nexus/nexus_browser_view.py
+msgctxt "NexusBrowserView"
+msgid "Time: "
+msgstr "Período: "
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -18438,6 +18543,131 @@ msgstr "¿Eliminar el tema personalizado «{0}»? No se puede deshacer."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
+msgid "Danger"
+msgstr "Peligro"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Success"
+msgstr "Éxito"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Warning"
+msgstr "Advertencia"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Info"
+msgstr "Información"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Neutral"
+msgstr "Neutro"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Grey"
+msgstr "Gris"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Purple"
+msgstr "Morado"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Primary text"
+msgstr "Texto principal"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Dimmed text"
+msgstr "Texto atenuado"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Muted text"
+msgstr "Texto apagado"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Faint text"
+msgstr "Texto tenue"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Success text"
+msgstr "Texto de éxito"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Error text"
+msgstr "Texto de error"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Warning text"
+msgstr "Texto de advertencia"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Success (bright)"
+msgstr "Éxito (brillante)"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Error (bright)"
+msgstr "Error (brillante)"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Warning (bright)"
+msgstr "Advertencia (brillante)"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Hyperlink"
+msgstr "Enlace"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Separator text"
+msgstr "Texto del separador"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Errors: 3"
+msgstr "Errores: 3"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Up to date"
+msgstr "Actualizado"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Queued"
+msgstr "En cola"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Downloading"
+msgstr "Descargando"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
+msgid "Installed"
+msgstr "Instalado"
+
+#: gui_qt/theme/theme_preview.py
+msgctxt "ThemePreviewPanel"
 msgid "Preview — approximate; use \"Restart to apply\" to see the theme across the whole app."
 msgstr "La vista previa es aproximada; usa «Reiniciar para aplicar» para ver el tema en toda la aplicación."
 
@@ -18575,11 +18805,6 @@ msgstr "Archive.bsa"
 msgctxt "ThemePreviewPanel"
 msgid "Profile.ini"
 msgstr "Profile.ini"
-
-#: gui_qt/theme/theme_preview.py
-msgctxt "ThemePreviewPanel"
-msgid "Installed"
-msgstr "Instalado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18730,21 +18955,6 @@ msgstr "Texto de detalle de la tarjeta"
 msgctxt "ThemePreviewPanel"
 msgid "Card secondary text"
 msgstr "Texto secundario de la tarjeta"
-
-#: gui_qt/theme/theme_preview.py
-msgctxt "ThemePreviewPanel"
-msgid "Info"
-msgstr "Información"
-
-#: gui_qt/theme/theme_preview.py
-msgctxt "ThemePreviewPanel"
-msgid "Success"
-msgstr "Éxito"
-
-#: gui_qt/theme/theme_preview.py
-msgctxt "ThemePreviewPanel"
-msgid "Warning"
-msgstr "Advertencia"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"

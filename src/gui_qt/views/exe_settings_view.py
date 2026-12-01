@@ -215,7 +215,11 @@ class ExeSettingsView(QWidget):
         proton_row = QHBoxLayout()
         proton_row.setSpacing(8)
         self._proton_combo = QComboBox()
-        self._proton_combo.addItems(self._proton_versions)
+        # Item data holds the stored value; only the "Game default" sentinel
+        # is shown translated (Proton build names stay as they are).
+        for v in self._proton_versions:
+            self._proton_combo.addItem(
+                self.tr("Game default") if v == "Game default" else v, v)
         no_wheel(self._proton_combo)
         proton_row.addWidget(self._proton_combo)
         proton_row.addStretch(1)
@@ -303,7 +307,8 @@ class ExeSettingsView(QWidget):
         self._args_box.setPlainText(exe_launch.load_exe_args(game, name))
         self._options_edit.setText(exe_launch.load_launch_options(game, name))
         saved = exe_launch.load_proton_override(game, name) or ""
-        self._proton_combo.setCurrentText(self._best_proton_match(saved))
+        self._proton_combo.setCurrentIndex(max(0, self._proton_combo.findData(
+            self._best_proton_match(saved))))
         self._deploy_on_run_chk.setChecked(
             exe_launch.load_deploy_on_run(game, name))
         if self._is_jar:
@@ -347,7 +352,7 @@ class ExeSettingsView(QWidget):
         game = self._game
         name = exe_launch.exe_settings_key(game, self._exe_path)
         exe_launch.save_exe_args(game, name, self._args_box.toPlainText().strip())
-        selected = self._proton_combo.currentText()
+        selected = self._proton_combo.currentData()
         exe_launch.save_proton_override(
             game, name, "" if selected == "Game default" else selected)
         exe_launch.save_launch_options(game, name,
@@ -425,7 +430,7 @@ class ExeSettingsView(QWidget):
     # read from the combo on the UI thread before the thread starts.
 
     def _selected_proton(self) -> str | None:
-        selected = self._proton_combo.currentText()
+        selected = self._proton_combo.currentData()
         if selected == "Game default":
             self._log("Prefix tools: select a specific Proton version first.")
             return None
@@ -517,7 +522,7 @@ class ExeSettingsView(QWidget):
         game, jar_path, log = self._game, self._exe_path, self._log
         # Persist the chosen Proton override so the worker resolves the same
         # prefix the launch will use (Game default → game prefix).
-        selected = self._proton_combo.currentText()
+        selected = self._proton_combo.currentData()
         exe_launch.save_proton_override(
             game, exe_launch.exe_settings_key(game, jar_path), "" if selected == "Game default" else selected)
         self._install_java_btn.setEnabled(False)

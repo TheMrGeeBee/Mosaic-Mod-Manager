@@ -10,7 +10,7 @@ Dimmed child backdrop + centered card via gui_qt/overlay_base.py.
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -25,6 +25,11 @@ from gui_qt.theme.theme_qt import _c, active_palette
 from gui_qt.wheel_guard import no_wheel
 
 _MODES = ["Auto", "Steam", "Heroic", "Lutris", "None"]
+# Launcher names stay as they are; only these two are words to translate.
+_MODE_LABELS = {
+    "Auto": QT_TRANSLATE_NOOP("LauncherSettingsOverlay", "Auto"),
+    "None": QT_TRANSLATE_NOOP("LauncherSettingsOverlay", "None"),
+}
 
 
 class LauncherSettingsOverlay(OverlayBase):
@@ -51,9 +56,12 @@ class LauncherSettingsOverlay(OverlayBase):
         via_lbl.setStyleSheet(f"color:{_c(p,'TEXT_MAIN')}; font-weight:600;")
         row.addWidget(via_lbl)
         self._mode_combo = QComboBox()
-        self._mode_combo.addItems(_MODES)
+        for m in _MODES:
+            self._mode_combo.addItem(
+                self.tr(_MODE_LABELS[m]) if m in _MODE_LABELS else m, m)
         cap = (mode or "auto").capitalize()
-        self._mode_combo.setCurrentText(cap if cap in _MODES else "Auto")
+        self._mode_combo.setCurrentIndex(
+            _MODES.index(cap) if cap in _MODES else 0)
         no_wheel(self._mode_combo)
         row.addWidget(self._mode_combo)
         row.addStretch(1)
@@ -100,7 +108,7 @@ class LauncherSettingsOverlay(OverlayBase):
         self._done = True
         self._host.removeEventFilter(self)
         cb = self._on_done
-        mode = self._mode_combo.currentText().lower()
+        mode = (self._mode_combo.currentData() or "Auto").lower()
         deploy = self._deploy_check.isChecked()
         self.hide()
         self.deleteLater()

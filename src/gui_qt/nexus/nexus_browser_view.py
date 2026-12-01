@@ -22,7 +22,7 @@ from __future__ import annotations
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from PySide6.QtCore import QDate, QEvent, Qt, QTimer, Signal
+from PySide6.QtCore import QT_TRANSLATE_NOOP, QDate, QEvent, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QFrame,
@@ -45,24 +45,26 @@ from gui_qt.theme.theme_qt import _c, active_palette, contrast_text
 from gui_qt.worker import run_in_worker
 from Utils.config_paths import get_download_cache_dir_for_game
 
-# label → API value (verbatim from Tk browse_mods_panel.SORT_KEYS / TIME_RANGES)
+# label → API value (verbatim from Tk browse_mods_panel.SORT_KEYS / TIME_RANGES).
+# Labels are English msgids; the selectors show self.tr(label) and map the
+# translated pick back through _sort_label_map / _time_label_map.
 SORT_KEYS = [
-    ("Downloads", "downloads"),
-    ("Date Published", "createdAt"),
-    ("Endorsements", "endorsements"),
-    ("Last Updated", "updatedAt"),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "Downloads"), "downloads"),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "Date Published"), "createdAt"),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "Endorsements"), "endorsements"),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "Last Updated"), "updatedAt"),
 ]
 TIME_RANGES = [
-    ("All time", None),
-    ("24 hours", 1),
-    ("7 days", 7),
-    ("14 days", 14),
-    ("28 days", 28),
-    ("3 months", 90),
-    ("6 months", 180),
-    ("Year", 365),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "All time"), None),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "24 hours"), 1),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "7 days"), 7),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "14 days"), 14),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "28 days"), 28),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "3 months"), 90),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "6 months"), 180),
+    (QT_TRANSLATE_NOOP("NexusBrowserView", "Year"), 365),
 ]
-SECTIONS = ["Browse", "Tracked", "Endorsed", "Trending"]
+SECTIONS = [QT_TRANSLATE_NOOP("NexusBrowserView", "Browse"), QT_TRANSLATE_NOOP("NexusBrowserView", "Tracked"), QT_TRANSLATE_NOOP("NexusBrowserView", "Endorsed"), QT_TRANSLATE_NOOP("NexusBrowserView", "Trending")]
 # Language Support filter — matches Nexus's own site search sidebar. There is
 # no API to fetch this list (unlike categories, which come from
 # get_game_categories); languageName's valid values were confirmed by
@@ -265,7 +267,7 @@ class NexusBrowserView(QWidget):
         self._section_btns: dict[str, QToolButton] = {}
         for name in SECTIONS:
             b = QToolButton()
-            b.setText(name)
+            b.setText(self.tr(name))
             b.setObjectName("ActionButton")
             b.setCheckable(True)
             b.setCursor(Qt.PointingHandCursor)
@@ -276,12 +278,12 @@ class NexusBrowserView(QWidget):
         tb.addStretch(1)
 
         self._sort_sel = SelectorButton(
-            items=[lbl for lbl, _ in SORT_KEYS], current="Downloads",
-            prefix="Sort: ", min_width=150, on_select=self._on_sort_changed)
+            items=list(self._sort_label_map()), current=self.tr("Downloads"),
+            prefix=self.tr("Sort: "), min_width=150, on_select=self._on_sort_changed)
         tb.addWidget(self._sort_sel)
         self._time_sel = SelectorButton(
-            items=[lbl for lbl, _ in TIME_RANGES], current="All time",
-            prefix="Time: ", min_width=130, on_select=self._on_time_changed,
+            items=list(self._time_label_map()), current=self.tr("All time"),
+            prefix=self.tr("Time: "), min_width=130, on_select=self._on_time_changed,
             actions=[(self.tr("Custom…"), self._pick_custom_time)])
         tb.addWidget(self._time_sel)
 
@@ -626,8 +628,16 @@ class NexusBrowserView(QWidget):
         self._reload()
 
     # -- toolbar handlers ---------------------------------------------------
+    def _sort_label_map(self) -> dict:
+        """Translated sort label → API sort key, in display order."""
+        return {self.tr(lbl): key for lbl, key in SORT_KEYS}
+
+    def _time_label_map(self) -> dict:
+        """Translated time-range label → day count (None = all time)."""
+        return {self.tr(lbl): days for lbl, days in TIME_RANGES}
+
     def _on_sort_changed(self, label: str):
-        self._sort_key = dict(SORT_KEYS).get(label, "downloads")
+        self._sort_key = self._sort_label_map().get(label, "downloads")
         self._page = 0
         self._reload()
 
@@ -637,8 +647,8 @@ class NexusBrowserView(QWidget):
         if self._custom_time_label and label != self._custom_time_label:
             self._custom_time_label = None
             self._time_sel.set_items(
-                [lbl for lbl, _ in TIME_RANGES], current=label)
-        self._time_days = dict(TIME_RANGES).get(label)
+                list(self._time_label_map()), current=label)
+        self._time_days = self._time_label_map().get(label)
         self._page = 0
         self._reload()
 
@@ -667,7 +677,7 @@ class NexusBrowserView(QWidget):
         self._custom_time_label = label
         # Inject the custom label as a selectable item so the button can show it
         # (set_current only accepts known items), then make it current.
-        items = [lbl for lbl, _ in TIME_RANGES] + [label]
+        items = list(self._time_label_map()) + [label]
         self._time_sel.set_items(items, current=label)
         # daysTo(today)==0 (today picked) would disable the filter in the API
         # (created_since_days>0 guard); clamp to 1 day so "today" still filters.
@@ -833,7 +843,7 @@ class NexusBrowserView(QWidget):
             self._custom_time_label = None
             self._custom_time_date = None
             self._time_sel.set_items(
-                [lbl for lbl, _ in TIME_RANGES], current="All time")
+                list(self._time_label_map()), current=self.tr("All time"))
         self._fetch_token += 1              # invalidate any in-flight fetch
         # Clear the search box without re-triggering a search.
         try:
