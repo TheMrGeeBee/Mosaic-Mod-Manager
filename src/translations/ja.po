@@ -17361,62 +17361,62 @@ msgstr "エラー: {0}"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Backgrounds"
-msgstr "コンテンツ"
+msgstr "背景"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "App background (deepest)"
-msgstr "アプリの背景(最も深い)"
+msgstr "アプリの背景（最も奥）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Panel / card surface"
-msgstr "パネル/カード表面"
+msgstr "パネル / カードの面"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Header / toolbar"
-msgstr "ヘッダー/ツールバー"
+msgstr "ヘッダー / ツールバー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row"
-msgstr "リスト行"
+msgstr "リストの行"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row (alt stripe)"
-msgstr "リスト行(alt stripe)"
+msgstr "リストの行（交互の縞）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row hover"
-msgstr "リスト行ホバー"
+msgstr "リストの行（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree / list surface"
-msgstr "木/リストの表面"
+msgstr "ツリー / リストの面"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator fill"
-msgstr "分離器の盛り土"
+msgstr "セパレーターの塗り"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Hover highlight"
-msgstr "ホバーのハイライト"
+msgstr "ホバー時のハイライト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Selection highlight"
-msgstr "選択ハイライト"
+msgstr "選択のハイライト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text input field"
-msgstr "テキスト入力フィールド"
+msgstr "テキスト入力欄"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17426,102 +17426,102 @@ msgstr "テキスト"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Primary text"
-msgstr "プライマリテキスト"
+msgstr "メインのテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dimmed text"
-msgstr "調光テキスト"
+msgstr "薄暗いテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Muted text"
-msgstr "ミュートテキスト"
+msgstr "控えめなテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Faint text"
-msgstr "テキストの書き方"
+msgstr "薄いテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator text"
-msgstr "分離器テキスト"
+msgstr "セパレーターのテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "White"
-msgstr "ホワイト"
+msgstr "白"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Black"
-msgstr "ブラック"
+msgstr "黒"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text"
-msgstr "成功テキスト"
+msgstr "成功のテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text"
-msgstr "エラーテキスト"
+msgstr "エラーのテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning text"
-msgstr "警告テキスト"
+msgstr "警告のテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text (bright)"
-msgstr "成功テキスト(右)"
+msgstr "成功のテキスト（明るい色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text (bright)"
-msgstr "エラーテキスト(右)"
+msgstr "エラーのテキスト（明るい色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning text (bright)"
-msgstr "警告テキスト(右)"
+msgstr "警告のテキスト（明るい色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text"
-msgstr "カードテキスト"
+msgstr "カードのテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (dim)"
-msgstr "カードテキスト(dim)"
+msgstr "カードのテキスト（控えめな色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (medium)"
-msgstr "カードテキスト(中)"
+msgstr "カードのテキスト（中間色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree foreground"
-msgstr "ツリー・フォアグラウンド"
+msgstr "ツリーの前景色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent"
-msgstr "アセント"
+msgstr "アクセント"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent hover"
-msgstr "アクセントホバー"
+msgstr "アクセント（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text on accent"
-msgstr "アクセントのテキスト"
+msgstr "アクセント上のテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17531,62 +17531,62 @@ msgstr "ハイパーリンク"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dropdown arrow"
-msgstr "ドロップダウン矢印"
+msgstr "ドロップダウンの矢印"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Borders"
-msgstr "ボーダーズ"
+msgstr "枠線"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border"
-msgstr "ボーダー"
+msgstr "枠線"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (dim)"
-msgstr "ボーダー (dim)"
+msgstr "枠線（控えめな色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (faint)"
-msgstr "ボーダー(フェイント)"
+msgstr "枠線（薄い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Red"
-msgstr ""
+msgstr "ボタン — 赤"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger"
-msgstr "危険性"
+msgstr "危険"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger hover"
-msgstr "危険ホバー"
+msgstr "危険（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (alt)"
-msgstr "危険(alt)"
+msgstr "危険（別色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger alt hover"
-msgstr "危険 アルトホバー"
+msgstr "危険（別色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (deep)"
-msgstr "危険(ディープ)"
+msgstr "危険（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger deep hover"
-msgstr "危険深いホバー"
+msgstr "危険（濃い色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17596,122 +17596,122 @@ msgstr "キャンセル"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cancel hover"
-msgstr "キャンセルホバー"
+msgstr "キャンセル（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (legacy)"
-msgstr "赤 (レガシー)"
+msgstr "赤（旧）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red hover (legacy)"
-msgstr "レッドホバー(レガシー)"
+msgstr "赤（ホバー時、旧）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Green"
-msgstr ""
+msgstr "ボタン — 緑"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success"
-msgstr "成功事例"
+msgstr "成功"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success hover"
-msgstr "成功ホバー"
+msgstr "成功（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (alt)"
-msgstr "成功(alt)"
+msgstr "成功（別色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success alt hover"
-msgstr "成功 アルトホバー"
+msgstr "成功（別色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (deep)"
-msgstr "成功(深い)"
+msgstr "成功（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success deep hover"
-msgstr "成功深いホバー"
+msgstr "成功（濃い色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Orange"
-msgstr ""
+msgstr "ボタン — オレンジ"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning"
-msgstr "インフォメーション"
+msgstr "警告"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning hover"
-msgstr "警告ホバー"
+msgstr "警告（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (deep)"
-msgstr "警告(深い)"
+msgstr "警告（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning deep hover"
-msgstr "警告深いホバー"
+msgstr "警告（濃い色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (brown)"
-msgstr "警告(茶色)"
+msgstr "警告（茶色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning brown hover"
-msgstr "警告茶色のホバー"
+msgstr "警告（茶色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (orange)"
-msgstr "警告(オレンジ)"
+msgstr "警告（オレンジ色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning orange hover"
-msgstr "警告オレンジホバー"
+msgstr "警告（オレンジ色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Blue"
-msgstr ""
+msgstr "ボタン — 青"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info"
-msgstr "インフォメーション"
+msgstr "情報"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info hover"
-msgstr "情報ホバー"
+msgstr "情報（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info (deep)"
-msgstr "インフォメーション(ディープ)"
+msgstr "情報（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info deep hover"
-msgstr "ディープホバー情報"
+msgstr "情報（濃い色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17721,12 +17721,12 @@ msgstr "ニュートラル"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Neutral hover"
-msgstr "ニュートラルホバー"
+msgstr "ニュートラル（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Grey"
-msgstr ""
+msgstr "ボタン — グレー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17736,112 +17736,112 @@ msgstr "グレー"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey hover"
-msgstr "グレーホバー"
+msgstr "グレー（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey (alt)"
-msgstr "グレー (alt)"
+msgstr "グレー（別色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey alt hover"
-msgstr "グレーaltホバー"
+msgstr "グレー（別色、ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Purple"
-msgstr ""
+msgstr "ボタン — 紫"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Purple"
-msgstr "パープル"
+msgstr "紫"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Purple hover"
-msgstr "パープルホバー"
+msgstr "紫（ホバー時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree tags"
-msgstr "ツリータグ"
+msgstr "ツリーのタグ"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Folder"
-msgstr "フォルダ"
+msgstr "フォルダー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "BSA archive"
-msgstr "BSAアーカイブ"
+msgstr "BSA アーカイブ"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "BSA archive (alt)"
-msgstr "BSAアーカイブ(alt)"
+msgstr "BSA アーカイブ（別色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "INI profile"
-msgstr "INIプロフィール"
+msgstr "INI プロフィール"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (text)"
-msgstr "バンドル(テキスト)"
+msgstr "バンドル内（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (background)"
-msgstr "バンドル(背景)"
+msgstr "バンドル内（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (background)"
-msgstr "インストール済み(背景)"
+msgstr "インストール済み（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Unordered (text)"
-msgstr "未注文(テキスト)"
+msgstr "未整列（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tones"
-msgstr "トーン"
+msgstr "色調"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tone"
-msgstr "グリーントーン"
+msgstr "緑の色調"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tone"
-msgstr "レッドトーン"
+msgstr "赤の色調"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tone"
-msgstr "ブルートーン"
+msgstr "青の色調"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cyan tone"
-msgstr "シアントーン"
+msgstr "シアンの色調"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Soft blue tone"
-msgstr "ソフトブルートーン"
+msgstr "淡い青の色調"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Flag tone"
-msgstr "フラッグトーン"
+msgstr "フラグの色調"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17856,27 +17856,27 @@ msgstr "スクロールバーの背景"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar trough"
-msgstr "スクロールバーのたらい"
+msgstr "スクロールバーの溝"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar thumb (active)"
-msgstr "スクロールバーの親指(アクティブ)"
+msgstr "スクロールバーのつまみ（アクティブ時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overlays & tinted rows"
-msgstr "オーバーレイと小さな行"
+msgstr "オーバーレイと色付きの行"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error overlay"
-msgstr "エラーオーバーレイ"
+msgstr "エラーのオーバーレイ"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Deep overlay"
-msgstr "ディープオーバーレイ"
+msgstr "濃いオーバーレイ"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17886,7 +17886,7 @@ msgstr "カード"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card (alt)"
-msgstr "カード(alt)"
+msgstr "カード（別色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17896,52 +17896,52 @@ msgstr "緑の行"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green (deep)"
-msgstr "グリーン(ディープ)"
+msgstr "緑（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (deep)"
-msgstr "赤 (深い)"
+msgstr "赤（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange (deep)"
-msgstr "オレンジ(ディープ)"
+msgstr "オレンジ（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue (deep)"
-msgstr "ブルー(ディープ)"
+msgstr "青（濃い色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tint text"
-msgstr "緑の小さなテキスト"
+msgstr "緑がかったテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tint text"
-msgstr "赤い色合いのテキスト"
+msgstr "赤がかったテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange tint text"
-msgstr "オレンジ色の色合いのテキスト"
+msgstr "オレンジがかったテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tint text"
-msgstr "青い色合いのテキスト"
+msgstr "青がかったテキスト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dark blue"
-msgstr "ダークブルー"
+msgstr "濃い青"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dark green"
-msgstr "ダークグリーン"
+msgstr "濃い緑"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17951,142 +17951,142 @@ msgstr "保存ボタン"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Selection bar"
-msgstr "セレクションバー"
+msgstr "選択バー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Required mod"
-msgstr "必須項目"
+msgstr "必須 MOD"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Optional mod"
-msgstr "オプション mod"
+msgstr "任意の MOD"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Status"
-msgstr "ステータス"
+msgstr "状態"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error (bright)"
-msgstr "エラー(右)"
+msgstr "エラー（明るい色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge red"
-msgstr "バッジ赤"
+msgstr "赤いバッジ"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge green"
-msgstr "バッジグリーン"
+msgstr "緑のバッジ"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (solid)"
-msgstr "成功(固体)"
+msgstr "成功（ベタ塗り）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Queued"
-msgstr "キューイング"
+msgstr "待機中"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Download green"
-msgstr "緑のダウンロード"
+msgstr "ダウンロードの緑"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin cycle & files"
-msgstr "プラグインサイクル & ファイル"
+msgstr "プラグインの循環とファイル"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (bg)"
-msgstr "サイクルエラー行 (bg)"
+msgstr "循環エラーの行（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (text)"
-msgstr "サイクルエラー行 (テキスト)"
+msgstr "循環エラーの行（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (bg)"
-msgstr "サイクルOK列(bg)"
+msgstr "循環に問題のない行（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (text)"
-msgstr "サイクルOK行(テキスト)"
+msgstr "循環に問題のない行（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (bg)"
-msgstr "サイクル警告行(bg)"
+msgstr "循環警告の行（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (text)"
-msgstr "サイクル警告行(テキスト)"
+msgstr "循環警告の行（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle anchor"
-msgstr "サイクルアンカー"
+msgstr "循環のアンカー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle link"
-msgstr "サイクルリンク"
+msgstr "循環のリンク"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File winning"
-msgstr "ファイル 勝ち"
+msgstr "優先されるファイル"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File overridden"
-msgstr "ファイルオーバーライドデン"
+msgstr "上書きされるファイル"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File dim"
-msgstr "ファイルダイム"
+msgstr "薄く表示するファイル"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File anchor"
-msgstr "ファイルアンカー"
+msgstr "ファイルのアンカー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Drag selection outline"
-msgstr "選択の輪郭をドラッグして下さい"
+msgstr "ドラッグ選択の枠"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict highlights"
-msgstr "紛争ハイライト"
+msgstr "競合のハイライト"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — winning"
-msgstr ""
+msgstr "競合の行 — 優先"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — overridden"
-msgstr ""
+msgstr "競合の行 — 上書きされる側"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — anchor"
-msgstr ""
+msgstr "競合の行 — アンカー"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18096,67 +18096,67 @@ msgstr "フレームワークの検出"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (bg)"
-msgstr "インストール(bg)"
+msgstr "インストール済み（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (text)"
-msgstr "インストール(テキスト)"
+msgstr "インストール済み（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (bg)"
-msgstr "ステージド(bg)"
+msgstr "ステージング済み（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (text)"
-msgstr "ステージド(テキスト)"
+msgstr "ステージング済み（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Disabled (bg)"
-msgstr "障害者(bg)"
+msgstr "無効（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Disabled (text)"
-msgstr "無効 (テキスト)"
+msgstr "無効（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (bg)"
-msgstr "ミス (bg)"
+msgstr "見つからない（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (text)"
-msgstr "ミス(テキスト)"
+msgstr "見つからない（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator bands"
-msgstr "分離器バンド"
+msgstr "セパレーターの帯"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (bg)"
-msgstr "オーバーライトバンド(bg)"
+msgstr "Overwrite の帯（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (text)"
-msgstr "オーバーライトバンド(テキスト)"
+msgstr "Overwrite の帯（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (bg)"
-msgstr "ルートフォルダバンド(bg)"
+msgstr "Root Folder の帯（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (text)"
-msgstr "ルートフォルダバンド(テキスト)"
+msgstr "Root Folder の帯（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18166,107 +18166,107 @@ msgstr "チェックボックス"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Checkbox fill (checked)"
-msgstr "チェックボックス充填(チェック)"
+msgstr "チェックボックスの塗り（チェック時）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Window, panels, list rows and input fields — the app's surfaces."
-msgstr ""
+msgstr "ウィンドウ、パネル、リストの行、入力欄 — アプリの面です。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Label and list text throughout the app, plus success/warning/error text."
-msgstr "アプリ全体でテキストのラベルとリスト、成功/警告/エラーテキスト."
+msgstr "アプリ全体のラベルとリストのテキスト、および成功・警告・エラーのテキストです。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The highlight colour: links, dropdown arrows and accented controls."
-msgstr "ハイライトカラー:リンク、ドロップダウン矢印、アクセント付きコントロール."
+msgstr "強調色: リンク、ドロップダウンの矢印、強調されたコントロールに使われます。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Lines and frames around panels, lists and inputs."
-msgstr "パネル、リストおよび入力のまわりのラインそしてフレーム."
+msgstr "パネル、リスト、入力欄を囲む線と枠です。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger / cancel / remove buttons (delete, remove profile, ✕ close)."
-msgstr ""
+msgstr "危険・キャンセル・削除のボタン（削除、プロフィールの削除、✕ 閉じる）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success / confirm buttons (Install, Done, Play)."
-msgstr "成功/確認ボタン(インストール、完了、再生)."
+msgstr "成功・確認のボタン（インストール、完了、プレイ）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning buttons (Reinstall, download / update actions)."
-msgstr "警告ボタン(再インストール、ダウンロード/更新アクション)."
+msgstr "警告のボタン（再インストール、ダウンロード・更新の操作）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info / neutral action buttons (Select, Groups, Plugin Rules)."
-msgstr "インフォ/ニュートラルアクションボタン(選択、グループ、プラグインルール)."
+msgstr "情報・中立的な操作のボタン（選択、グループ、プラグインのルール）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Secondary / neutral buttons (View, minor actions)."
-msgstr "二次/中立ボタン(ビュー、マイナーアクション)."
+msgstr "補助的・中立的なボタン（表示、細かな操作）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent buttons like Ko-Fi."
-msgstr "Ko-Fiのようなアクセントボタン."
+msgstr "Ko-Fi などのアクセントボタン。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Coloured labels in file trees (folders, BSA archives, bundled/installed)."
-msgstr "ファイルツリーのラベル(フォルダ、BSAアーカイブ、バンドル/インストール)."
+msgstr "ファイルツリー内の色付きラベル（フォルダー、BSA アーカイブ、バンドル内/インストール済み）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Shared accent tones reused by flags, icons and small highlights."
-msgstr "フラグ、アイコン、小さなハイライトによって再利用されたアクセントのトーンを共有しました."
+msgstr "フラグ、アイコン、小さなハイライトで共通して使われるアクセントの色調です。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The scrollbar track and thumb."
-msgstr "スクロールバーのトラックと親指."
+msgstr "スクロールバーの溝とつまみです。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Popup/overlay backgrounds and coloured info rows (required/optional mods, cards)."
-msgstr "ポップアップ/オーバーレイの背景とカラー情報行(必須/オプションのMOD、カード)."
+msgstr "ポップアップ/オーバーレイの背景と、色付きの情報行（必須/任意の MOD、カード）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Small status pills and badges (queued, download progress, error/success)."
-msgstr "小さなステータスの丸薬とバッジ(キューイング、ダウンロードの進捗、エラー/成功)."
+msgstr "小さな状態表示とバッジ（待機中、ダウンロードの進行状況、エラー/成功）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin-cycle rows and file-conflict colours in the Data / Mod Files views."
-msgstr "プラグイン サイクル 行とデータ/ Mod ファイル ビューのファイル コンバーターの色."
+msgstr "「データ」と「MOD ファイル」ビューでの、プラグインの循環の行とファイル競合の色です。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "競合するモッドが選択されると、行のチンツ(勝ち/オーバーライド/アンカー)."
+msgstr "競合する MOD を選んだときの行の色（優先 / 上書きされる側 / アンカー）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The framework-status banner above the Plugins list (installed / staged / disabled / missing)."
-msgstr "プラグインリスト上にあるフレームワーク・スタタス・バナー(インストール/ステージ/無効/欠落)."
+msgstr "プラグイン一覧の上にあるフレームワークの状態バナー（インストール済み / ステージング済み / 無効 / 見つからない）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The pinned Overwrite and Root Folder bands at the top of the modlist."
-msgstr "ピン留めされたオーバーライトとルートフォルダバンドは、modlistの上部にあります."
+msgstr "MOD リストの上部に固定されている Overwrite と Root Folder の帯です。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The fill colour of a ticked checkbox (the tick stays auto-contrasted)."
-msgstr "刻まれたチェックボックスの塗りつぶしの色(ティックは自動コントラストを保ちます)."
+msgstr "チェックされたチェックボックスの塗りの色です（チェックマークのコントラストは自動で調整されます）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18276,12 +18276,12 @@ msgstr "テーマエディタ"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Start from:"
-msgstr "開始地点："
+msgstr "ベースにするテーマ:"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Advanced (show all colours)"
-msgstr ""
+msgstr "詳細（すべての色を表示）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18291,7 +18291,7 @@ msgstr "保存"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save As…"
-msgstr "「名前を付けて保存…」"
+msgstr "名前を付けて保存…"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18301,7 +18301,7 @@ msgstr "削除"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Restart to apply"
-msgstr ""
+msgstr "再起動して適用"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18311,17 +18311,17 @@ msgstr "✕ 閉じる"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save As New…"
-msgstr "「新しい名前で保存…」"
+msgstr "新規として保存…"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Editing a base colour adjusts its hover/variants automatically. Tick Advanced to edit every colour individually. Use \"Restart to apply\" to save your theme and see it across the whole app."
-msgstr ""
+msgstr "基本色を編集すると、ホバー時の色やバリエーションも自動で調整されます。すべての色を個別に編集するには「詳細」にチェックを入れてください。テーマを保存してアプリ全体で確認するには「再起動して適用」を使います。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Pick colour: {0}"
-msgstr "色をお選びください：{0}"
+msgstr "色を選択: {0}"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18331,7 +18331,7 @@ msgstr "テーマを保存"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Theme name:"
-msgstr "テーマ名："
+msgstr "テーマ名:"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18341,7 +18341,7 @@ msgstr "保存に失敗しました"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "{0} (edited)"
-msgstr ""
+msgstr "{0}（編集済み）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18351,7 +18351,7 @@ msgstr "テーマを削除しますか？"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Delete the custom theme \"{0}\"? This cannot be undone."
-msgstr "カスタムテーマ「{0}」を削除しますか？この操作は元に戻せません。"
+msgstr "カスタムテーマ「{0}」を削除しますか？元に戻せません。"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"

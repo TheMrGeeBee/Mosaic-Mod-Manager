@@ -17361,22 +17361,22 @@ msgstr "错误: {0}"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Backgrounds"
-msgstr "背景情况"
+msgstr "背景"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "App background (deepest)"
-msgstr "App 背景( 最深处)"
+msgstr "应用背景（最底层）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Panel / card surface"
-msgstr "面板/卡片表面"
+msgstr "面板 / 卡片表面"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Header / toolbar"
-msgstr "页眉/ 工具栏"
+msgstr "标题栏 / 工具栏"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17386,12 +17386,12 @@ msgstr "列表行"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row (alt stripe)"
-msgstr "列表行( 备选条纹)"
+msgstr "列表行（交替条纹）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row hover"
-msgstr "列表行徘徊"
+msgstr "列表行（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17406,47 +17406,47 @@ msgstr "分隔符填充"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Hover highlight"
-msgstr "高调"
+msgstr "悬停高亮"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Selection highlight"
-msgstr "选择突出显示"
+msgstr "选中高亮"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text input field"
-msgstr "文本输入字段"
+msgstr "文本输入框"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text"
-msgstr "文本"
+msgstr "文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Primary text"
-msgstr "主要案文"
+msgstr "主要文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dimmed text"
-msgstr "阴暗文本"
+msgstr "变暗文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Muted text"
-msgstr "静音文本"
+msgstr "柔和文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Faint text"
-msgstr "淡出文本"
+msgstr "浅淡文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator text"
-msgstr "分隔文本"
+msgstr "分隔符文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17461,67 +17461,67 @@ msgstr "黑色"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text"
-msgstr "成功文本"
+msgstr "成功文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text"
-msgstr "错误文本"
+msgstr "错误文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning text"
-msgstr "警告文本"
+msgstr "警告文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text (bright)"
-msgstr "成功文本( 淡出)"
+msgstr "成功文字（亮色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text (bright)"
-msgstr "出错文本 (Bright)"
+msgstr "错误文字（亮色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning text (bright)"
-msgstr "警告文本 (直线)"
+msgstr "警告文字（亮色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text"
-msgstr "纸牌文本"
+msgstr "卡片文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (dim)"
-msgstr "纸牌文本( dim)"
+msgstr "卡片文字（暗淡色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (medium)"
-msgstr "卡片文本( 中等)"
+msgstr "卡片文字（中等色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree foreground"
-msgstr "树前缘"
+msgstr "树前景色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent"
-msgstr "百分点"
+msgstr "强调色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent hover"
-msgstr "气温徘徊"
+msgstr "强调色（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text on accent"
-msgstr "重音文字"
+msgstr "强调色上的文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17531,7 +17531,7 @@ msgstr "超链接"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dropdown arrow"
-msgstr "放下箭头"
+msgstr "下拉箭头"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17546,17 +17546,17 @@ msgstr "边框"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (dim)"
-msgstr "边框( dim)"
+msgstr "边框（暗淡色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (faint)"
-msgstr "边框( Faint)"
+msgstr "边框（浅淡色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Red"
-msgstr ""
+msgstr "按钮 — 红色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17566,27 +17566,27 @@ msgstr "危险"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger hover"
-msgstr "危险徘徊"
+msgstr "危险（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (alt)"
-msgstr "危险(备选案文)"
+msgstr "危险（备用）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger alt hover"
-msgstr "危险高地徘徊"
+msgstr "危险（备用、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (deep)"
-msgstr "危险(深度)"
+msgstr "危险（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger deep hover"
-msgstr "危险深层徘徊"
+msgstr "危险（深色、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17596,137 +17596,137 @@ msgstr "取消"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cancel hover"
-msgstr "取消悬浮"
+msgstr "取消（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (legacy)"
-msgstr "红色( 遗留)"
+msgstr "红色（旧版）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red hover (legacy)"
-msgstr "红色悬浮( 遗留)"
+msgstr "红色（悬停、旧版）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Green"
-msgstr ""
+msgstr "按钮 — 绿色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success"
-msgstr "成绩"
+msgstr "成功"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success hover"
-msgstr "成功悬浮"
+msgstr "成功（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (alt)"
-msgstr "成功( 备选案文)"
+msgstr "成功（备用）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success alt hover"
-msgstr "成功悬浮"
+msgstr "成功（备用、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (deep)"
-msgstr "成功(深入)"
+msgstr "成功（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success deep hover"
-msgstr "成功悬浮"
+msgstr "成功（深色、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Orange"
-msgstr ""
+msgstr "按钮 — 橙色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning"
-msgstr "3⁄4 ̄ ̧漯B"
+msgstr "警告"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning hover"
-msgstr "警告悬停"
+msgstr "警告（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (deep)"
-msgstr "警告( 深度)"
+msgstr "警告（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning deep hover"
-msgstr "警告深处徘徊"
+msgstr "警告（深色、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (brown)"
-msgstr "警告( 棕色)"
+msgstr "警告（棕色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning brown hover"
-msgstr "警告棕色悬浮"
+msgstr "警告（棕色、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (orange)"
-msgstr "警告( 橙色)"
+msgstr "警告（橙色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning orange hover"
-msgstr "警告橙色悬浮"
+msgstr "警告（橙色、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Blue"
-msgstr ""
+msgstr "按钮 — 蓝色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info"
-msgstr "资讯"
+msgstr "信息"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info hover"
-msgstr "信息盘旋"
+msgstr "信息（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info (deep)"
-msgstr "信息 (深处)"
+msgstr "信息（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info deep hover"
-msgstr "信息深悬浮"
+msgstr "信息（深色、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Neutral"
-msgstr "中立"
+msgstr "中性"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Neutral hover"
-msgstr "中立地徘徊"
+msgstr "中性（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Grey"
-msgstr ""
+msgstr "按钮 — 灰色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17736,22 +17736,22 @@ msgstr "灰色"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey hover"
-msgstr "灰色悬浮"
+msgstr "灰色（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey (alt)"
-msgstr "灰 (备选案文)"
+msgstr "灰色（备用）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey alt hover"
-msgstr "灰外观徘徊"
+msgstr "灰色（备用、悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Purple"
-msgstr ""
+msgstr "按钮 — 紫色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17761,7 +17761,7 @@ msgstr "紫色"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Purple hover"
-msgstr "紫色悬浮"
+msgstr "紫色（悬停）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17776,57 +17776,57 @@ msgstr "文件夹"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "BSA archive"
-msgstr "BSA 存档"
+msgstr "BSA 压缩包"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "BSA archive (alt)"
-msgstr "BSA 存档( 备选案文)"
+msgstr "BSA 压缩包（备用）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "INI profile"
-msgstr "INI 配置"
+msgstr "INI 配置文件"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (text)"
-msgstr "捆绑 (文本)"
+msgstr "套装内（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (background)"
-msgstr "捆绑 (背景)"
+msgstr "套装内（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (background)"
-msgstr "安装( 背景)"
+msgstr "已安装（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Unordered (text)"
-msgstr "未排序( 文本)"
+msgstr "未排序（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tones"
-msgstr "音调"
+msgstr "色调"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tone"
-msgstr "绿调"
+msgstr "绿色调"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tone"
-msgstr "红色音调"
+msgstr "红色调"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tone"
-msgstr "蓝调"
+msgstr "蓝色调"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17836,57 +17836,57 @@ msgstr "青色调"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Soft blue tone"
-msgstr "软蓝调"
+msgstr "柔和蓝色调"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Flag tone"
-msgstr "旗帜色调"
+msgstr "标记色调"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbars"
-msgstr "滚动栏"
+msgstr "滚动条"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar background"
-msgstr "滚动栏背景"
+msgstr "滚动条背景"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar trough"
-msgstr "卷条槽"
+msgstr "滚动条轨道"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar thumb (active)"
-msgstr "缩略图( 活动)"
+msgstr "滚动条滑块（活动）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overlays & tinted rows"
-msgstr "重叠和有锡行"
+msgstr "覆盖层与着色行"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error overlay"
-msgstr "重叠错误"
+msgstr "错误覆盖层"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Deep overlay"
-msgstr "深层覆盖"
+msgstr "深色覆盖层"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card"
-msgstr "纸牌"
+msgstr "卡片"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card (alt)"
-msgstr "卡片( 备选案文)"
+msgstr "卡片（备用）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17896,52 +17896,52 @@ msgstr "绿色行"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green (deep)"
-msgstr "绿色( 深)"
+msgstr "绿色（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (deep)"
-msgstr "红色 (深)"
+msgstr "红色（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange (deep)"
-msgstr "橙(深处)"
+msgstr "橙色（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue (deep)"
-msgstr "蓝色 (深)"
+msgstr "蓝色（深色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tint text"
-msgstr "绿色文本"
+msgstr "绿色调文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tint text"
-msgstr "红色文本"
+msgstr "红色调文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange tint text"
-msgstr "橙色文本"
+msgstr "橙色调文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tint text"
-msgstr "蓝色文本"
+msgstr "蓝色调文字"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dark blue"
-msgstr "暗蓝色"
+msgstr "深蓝色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dark green"
-msgstr "暗绿色"
+msgstr "深绿色"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17956,12 +17956,12 @@ msgstr "选择栏"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Required mod"
-msgstr "所需模式"
+msgstr "必需模组"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Optional mod"
-msgstr "可选模式"
+msgstr "可选模组"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17971,27 +17971,27 @@ msgstr "状态"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error (bright)"
-msgstr "错误( 错误)"
+msgstr "错误（亮色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge red"
-msgstr "徽章红色"
+msgstr "红色徽章"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge green"
-msgstr "标志绿色"
+msgstr "绿色徽章"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (solid)"
-msgstr "成功( 巩固)"
+msgstr "成功（实色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Queued"
-msgstr "队列"
+msgstr "排队中"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18001,42 +18001,42 @@ msgstr "下载绿色"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin cycle & files"
-msgstr "插件循环文件( F)"
+msgstr "插件循环与文件"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (bg)"
-msgstr "循环出错行 (bg)"
+msgstr "循环错误行（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (text)"
-msgstr "循环出错行( 文本)"
+msgstr "循环错误行（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (bg)"
-msgstr "循环好行( bg)"
+msgstr "循环正常行（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (text)"
-msgstr "循环好行( 文本)"
+msgstr "循环正常行（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (bg)"
-msgstr "周期警告行( bg)"
+msgstr "循环警告行（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (text)"
-msgstr "周期警告行( 文本)"
+msgstr "循环警告行（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle anchor"
-msgstr "循环锁定"
+msgstr "循环锚点"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18046,47 +18046,47 @@ msgstr "循环链接"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File winning"
-msgstr "文件中选"
+msgstr "胜出文件"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File overridden"
-msgstr "文件覆盖"
+msgstr "被覆盖文件"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File dim"
-msgstr "文件淡化"
+msgstr "变暗文件"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File anchor"
-msgstr "文件锁定"
+msgstr "文件锚点"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Drag selection outline"
-msgstr "拖动选择大纲"
+msgstr "拖动选择轮廓"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict highlights"
-msgstr "冲突要点"
+msgstr "冲突高亮"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — winning"
-msgstr ""
+msgstr "冲突行 — 胜出"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — overridden"
-msgstr ""
+msgstr "冲突行 — 被覆盖"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — anchor"
-msgstr ""
+msgstr "冲突行 — 锚点"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18096,42 +18096,42 @@ msgstr "框架检测"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (bg)"
-msgstr "已安装 (bg)"
+msgstr "已安装（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (text)"
-msgstr "已安装( 文本)"
+msgstr "已安装（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (bg)"
-msgstr "分阶段(bg)"
+msgstr "已暂存（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (text)"
-msgstr "分阶段(文本)"
+msgstr "已暂存（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Disabled (bg)"
-msgstr "已禁用( bg)"
+msgstr "已禁用（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Disabled (text)"
-msgstr "已禁用( 文本)"
+msgstr "已禁用（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (bg)"
-msgstr "失踪(bg)"
+msgstr "缺失（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (text)"
-msgstr "缺少( 文本)"
+msgstr "缺失（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18141,22 +18141,22 @@ msgstr "分隔带"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (bg)"
-msgstr "覆盖带 (bg)"
+msgstr "Overwrite 带（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (text)"
-msgstr "覆盖带 (文本)"
+msgstr "Overwrite 带（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (bg)"
-msgstr "根文件夹带 (bg)"
+msgstr "Root Folder 带（背景）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (text)"
-msgstr "根文件夹带( 文本)"
+msgstr "Root Folder 带（文字）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18166,107 +18166,107 @@ msgstr "复选框"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Checkbox fill (checked)"
-msgstr "复选框填充( 已选中)"
+msgstr "复选框填充（已勾选）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Window, panels, list rows and input fields — the app's surfaces."
-msgstr ""
+msgstr "窗口、面板、列表行和输入框——应用的各个表面。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Label and list text throughout the app, plus success/warning/error text."
-msgstr "标签和整个应用程序列表文本,加上成功/警告/错误文本."
+msgstr "整个应用中的标签和列表文字，以及成功、警告、错误文字。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The highlight colour: links, dropdown arrows and accented controls."
-msgstr "突出显示颜色:链接,下放箭头和重音控件."
+msgstr "强调色：链接、下拉箭头和强调控件。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Lines and frames around panels, lists and inputs."
-msgstr "围绕面板,列表和输入的行和框架."
+msgstr "面板、列表和输入框周围的线条与边框。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger / cancel / remove buttons (delete, remove profile, ✕ close)."
-msgstr ""
+msgstr "危险、取消和移除按钮（删除、移除个人资料、✕ 关闭）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success / confirm buttons (Install, Done, Play)."
-msgstr "成功 / 确认按钮( Install, Done, Play) ."
+msgstr "成功和确认按钮（安装、完成、开始游戏）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning buttons (Reinstall, download / update actions)."
-msgstr "警告按钮(Reinstall,下载/更新动作)."
+msgstr "警告按钮（重新安装、下载/更新操作）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info / neutral action buttons (Select, Groups, Plugin Rules)."
-msgstr "信息/ 中性动作按钮( 选择、 组、 插件规则) ."
+msgstr "信息和中性操作按钮（选择、组、插件规则）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Secondary / neutral buttons (View, minor actions)."
-msgstr "二级/中性按钮(视频,小动作)."
+msgstr "次要和中性按钮（查看、次要操作）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent buttons like Ko-Fi."
-msgstr "ACCENT按键如克菲."
+msgstr "强调按钮，例如 Ko-Fi。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Coloured labels in file trees (folders, BSA archives, bundled/installed)."
-msgstr "文件树上的有色标签(文件夹,BSA档案,捆绑/安装)."
+msgstr "文件树中的彩色标签（文件夹、BSA 压缩包、套装内/已安装）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Shared accent tones reused by flags, icons and small highlights."
-msgstr "共享重音调被旗帜,图标和小亮点所再用."
+msgstr "标记、图标和小型高亮共用的强调色调。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The scrollbar track and thumb."
-msgstr "卷轴栏跑道和拇指."
+msgstr "滚动条的轨道和滑块。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Popup/overlay backgrounds and coloured info rows (required/optional mods, cards)."
-msgstr "弹出/覆盖背景和彩色信息行(需要/可选模式,卡片)."
+msgstr "弹出窗口/覆盖层背景和彩色信息行（必需/可选模组、卡片）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Small status pills and badges (queued, download progress, error/success)."
-msgstr "小状态丸和徽章(排行,下载进度,出错/成功)."
+msgstr "小型状态标签和徽章（排队中、下载进度、错误/成功）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin-cycle rows and file-conflict colours in the Data / Mod Files views."
-msgstr "数据/ Mod 文件视图中的插件循环行和文件冲突颜色."
+msgstr "“数据”和“模组文件”视图中的插件循环行与文件冲突颜色。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "当选择了相冲突的模式时( 胜出 / 覆出 / 锚) , 将行编号 ."
+msgstr "选中有冲突的模组时的行色调（胜出 / 被覆盖 / 锚点）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The framework-status banner above the Plugins list (installed / staged / disabled / missing)."
-msgstr "插件列表上方的框架状态横幅( 安装 / 阶段 / 禁用 / 缺失) ."
+msgstr "插件列表上方的框架状态横幅（已安装 / 已暂存 / 已禁用 / 缺失）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The pinned Overwrite and Root Folder bands at the top of the modlist."
-msgstr "被绑定的覆盖和根文件夹带位于调制列表的顶端."
+msgstr "固定在模组列表顶部的 Overwrite 和 Root Folder 带。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The fill colour of a ticked checkbox (the tick stays auto-contrasted)."
-msgstr "已勾选的复选框的填充颜色( 勾选会保持自动接合) ."
+msgstr "已勾选复选框的填充颜色（勾号会自动保持对比度）。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18276,12 +18276,12 @@ msgstr "主题编辑器"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Start from:"
-msgstr "从以下内容开始："
+msgstr "起始主题："
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Advanced (show all colours)"
-msgstr ""
+msgstr "高级（显示所有颜色）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18301,7 +18301,7 @@ msgstr "删除"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Restart to apply"
-msgstr ""
+msgstr "重启以应用"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18311,12 +18311,12 @@ msgstr "✕ 关闭"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save As New…"
-msgstr "另存为新文件…"
+msgstr "另存为新主题…"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Editing a base colour adjusts its hover/variants automatically. Tick Advanced to edit every colour individually. Use \"Restart to apply\" to save your theme and see it across the whole app."
-msgstr ""
+msgstr "编辑基础颜色时，其悬停色和变体会自动调整。勾选“高级”可单独编辑每种颜色。使用“重启以应用”可保存主题并在整个应用中查看效果。"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18341,7 +18341,7 @@ msgstr "保存失败"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "{0} (edited)"
-msgstr ""
+msgstr "{0}（已编辑）"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18351,7 +18351,7 @@ msgstr "删除主题？"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Delete the custom theme \"{0}\"? This cannot be undone."
-msgstr "是否要删除自定义主题“{0}”？此操作无法撤销。"
+msgstr "要删除自定义主题“{0}”吗？此操作无法撤销。"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"

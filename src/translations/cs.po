@@ -9783,7 +9783,7 @@ msgstr "Instal- name Rules"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Theme Editor"
-msgstr "Editor témat"
+msgstr "Editor motivů"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -17360,22 +17360,22 @@ msgstr "Chyba: {0}"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Backgrounds"
-msgstr "Východiska"
+msgstr "Pozadí"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "App background (deepest)"
-msgstr "Pozadí aplikace (nejhlubší)"
+msgstr "Pozadí aplikace (nejspodnější vrstva)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Panel / card surface"
-msgstr "Plocha panelu / karty"
+msgstr "Plocha panelů / karet"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Header / toolbar"
-msgstr "Záhlaví / nástrojová lišta"
+msgstr "Záhlaví / panel nástrojů"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17385,12 +17385,12 @@ msgstr "Řádek seznamu"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row (alt stripe)"
-msgstr "Seznam řádků (alt stripe)"
+msgstr "Řádek seznamu (střídavý pruh)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row hover"
-msgstr "Seznam řádek vznášedlo"
+msgstr "Řádek seznamu (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17400,22 +17400,22 @@ msgstr "Plocha stromu / seznamu"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator fill"
-msgstr "Zaplnění oddělovače"
+msgstr "Výplň oddělovače"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Hover highlight"
-msgstr "Vrchní zvýraznění"
+msgstr "Zvýraznění při najetí"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Selection highlight"
-msgstr "Výběr zvýraznění"
+msgstr "Zvýraznění výběru"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text input field"
-msgstr "Textové vstupní pole"
+msgstr "Textové pole"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17425,12 +17425,12 @@ msgstr "Text"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Primary text"
-msgstr "Primární text"
+msgstr "Hlavní text"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dimmed text"
-msgstr "Zrušený text"
+msgstr "Ztlumený text"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17460,12 +17460,12 @@ msgstr "Černá"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text"
-msgstr "Úspěšný text"
+msgstr "Text úspěchu"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text"
-msgstr "Chyba textu"
+msgstr "Text chyby"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17475,17 +17475,17 @@ msgstr "Text varování"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text (bright)"
-msgstr "Úspěšný text (jasný)"
+msgstr "Text úspěchu (jasný odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text (bright)"
-msgstr "Chyba text (jasný)"
+msgstr "Text chyby (jasný odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning text (bright)"
-msgstr "Výstražný text (jasný)"
+msgstr "Text varování (jasný odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17495,12 +17495,12 @@ msgstr "Text karty"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (dim)"
-msgstr "Text karty (dim)"
+msgstr "Text karty (tlumený odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (medium)"
-msgstr "Text karty (střední)"
+msgstr "Text karty (střední odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17510,52 +17510,52 @@ msgstr "Popředí stromu"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent"
-msgstr "Přírůstek"
+msgstr "Zvýrazňující barva"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent hover"
-msgstr "Převodovka"
+msgstr "Zvýrazňující barva (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text on accent"
-msgstr "Text o přízvuku"
+msgstr "Text na zvýrazňující barvě"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Hyperlink"
-msgstr "Hyperlink"
+msgstr "Odkaz"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dropdown arrow"
-msgstr "Šipka dolů"
+msgstr "Šipka rozbalovací nabídky"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Borders"
-msgstr "Hranice"
+msgstr "Okraje"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border"
-msgstr "Hranice"
+msgstr "Okraj"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (dim)"
-msgstr "Hranice (dim)"
+msgstr "Okraj (tlumený odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (faint)"
-msgstr "Ohraničení (slabé)"
+msgstr "Okraj (slabý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Red"
-msgstr ""
+msgstr "Tlačítka — červená"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17565,52 +17565,52 @@ msgstr "Nebezpečí"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger hover"
-msgstr "Nebezpečí vznášedlo"
+msgstr "Nebezpečí (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (alt)"
-msgstr "Nebezpečí (alt)"
+msgstr "Nebezpečí (varianta)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger alt hover"
-msgstr "Nebezpečí alt hover"
+msgstr "Nebezpečí (varianta, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (deep)"
-msgstr "Nebezpečí (hluboké)"
+msgstr "Nebezpečí (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger deep hover"
-msgstr "Nebezpečný hluboký vznášeč"
+msgstr "Nebezpečí (tmavý odstín, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cancel"
-msgstr "Zrušit"
+msgstr "Zrušení"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cancel hover"
-msgstr "Zrušit vznášení"
+msgstr "Zrušení (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (legacy)"
-msgstr "Červená (odkaz)"
+msgstr "Červená (starší)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red hover (legacy)"
-msgstr "Červený vznášeč (odkaz)"
+msgstr "Červená (při najetí, starší)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Green"
-msgstr ""
+msgstr "Tlačítka — zelená"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17620,32 +17620,32 @@ msgstr "Úspěch"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success hover"
-msgstr "Úspěšný vznášeč"
+msgstr "Úspěch (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (alt)"
-msgstr "Úspěch"
+msgstr "Úspěch (varianta)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success alt hover"
-msgstr "Úspěšný alt hover"
+msgstr "Úspěch (varianta, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (deep)"
-msgstr "Úspěch (hluboký)"
+msgstr "Úspěch (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success deep hover"
-msgstr "Úspěšný hluboký vznášeč"
+msgstr "Úspěch (tmavý odstín, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Orange"
-msgstr ""
+msgstr "Tlačítka — oranžová"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17655,42 +17655,42 @@ msgstr "Varování"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning hover"
-msgstr "Výstražný vznášeč"
+msgstr "Varování (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (deep)"
-msgstr "Varování (hluboké)"
+msgstr "Varování (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning deep hover"
-msgstr "Výstražný hluboký vznášeč"
+msgstr "Varování (tmavý odstín, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (brown)"
-msgstr "Varování (hnědé)"
+msgstr "Varování (hnědý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning brown hover"
-msgstr "Varovný hnědý vznášeč"
+msgstr "Varování (hnědý odstín, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (orange)"
-msgstr "Varování (oranžová)"
+msgstr "Varování (oranžový odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning orange hover"
-msgstr "Varovný oranžový vznášeč"
+msgstr "Varování (oranžový odstín, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Blue"
-msgstr ""
+msgstr "Tlačítka — modrá"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17700,17 +17700,17 @@ msgstr "Informace"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info hover"
-msgstr "Info hover"
+msgstr "Informace (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info (deep)"
-msgstr "Informace (hluboké)"
+msgstr "Informace (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info deep hover"
-msgstr "Info hluboký vznášeč"
+msgstr "Informace (tmavý odstín, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17720,37 +17720,37 @@ msgstr "Neutrální"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Neutral hover"
-msgstr "Neutrální vznášedlo"
+msgstr "Neutrální (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Grey"
-msgstr ""
+msgstr "Tlačítka — šedá"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey"
-msgstr "Šedý"
+msgstr "Šedá"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey hover"
-msgstr "Hovadina šedá"
+msgstr "Šedá (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey (alt)"
-msgstr "Šedý (alt)"
+msgstr "Šedá (varianta)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey alt hover"
-msgstr "Želva šedá"
+msgstr "Šedá (varianta, při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Purple"
-msgstr ""
+msgstr "Tlačítka — fialová"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17760,12 +17760,12 @@ msgstr "Fialová"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Purple hover"
-msgstr "Hovadina purpurová"
+msgstr "Fialová (při najetí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree tags"
-msgstr "Značky stromů"
+msgstr "Štítky ve stromu"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17780,102 +17780,102 @@ msgstr "Archiv BSA"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "BSA archive (alt)"
-msgstr "Archiv BSA (alt)"
+msgstr "Archiv BSA (varianta)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "INI profile"
-msgstr "INI profil"
+msgstr "Profil INI"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (text)"
-msgstr "Splétaná (text)"
+msgstr "Ve svazku (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (background)"
-msgstr "Splétaná (pozadí)"
+msgstr "Ve svazku (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (background)"
-msgstr "Nainstalováno (pozadí)"
+msgstr "Nainstalované (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Unordered (text)"
-msgstr "Neobjednané (text)"
+msgstr "Neseřazené (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tones"
-msgstr "Tones"
+msgstr "Odstíny"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tone"
-msgstr "Zelený tón"
+msgstr "Zelený odstín"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tone"
-msgstr "Červený tón"
+msgstr "Červený odstín"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tone"
-msgstr "Modrý tón"
+msgstr "Modrý odstín"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cyan tone"
-msgstr "Kyanový tón"
+msgstr "Azurový odstín"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Soft blue tone"
-msgstr "Měkký modrý tón"
+msgstr "Jemně modrý odstín"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Flag tone"
-msgstr "Tón vlajky"
+msgstr "Odstín příznaků"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbars"
-msgstr "Svitky"
+msgstr "Posuvníky"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar background"
-msgstr "Skrolní pozadí"
+msgstr "Pozadí posuvníku"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar trough"
-msgstr "Scrollbar"
+msgstr "Žlab posuvníku"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar thumb (active)"
-msgstr "Skroční palec (aktivní)"
+msgstr "Jezdec posuvníku (aktivní)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overlays & tinted rows"
-msgstr "Překryvy a zabarvené řádky"
+msgstr "Překryvy a tónované řádky"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error overlay"
-msgstr "Překrytí chyb"
+msgstr "Překryv chyby"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Deep overlay"
-msgstr "Hluboké překrytí"
+msgstr "Tmavý překryv"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17885,52 +17885,52 @@ msgstr "Karta"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card (alt)"
-msgstr "Karta (alt)"
+msgstr "Karta (varianta)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green row"
-msgstr "Zelená řada"
+msgstr "Zelený řádek"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green (deep)"
-msgstr "Zelená (hluboká)"
+msgstr "Zelená (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (deep)"
-msgstr "Červená (hluboká)"
+msgstr "Červená (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange (deep)"
-msgstr "Oranžová (hluboká)"
+msgstr "Oranžová (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue (deep)"
-msgstr "Modré (hluboké)"
+msgstr "Modrá (tmavý odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tint text"
-msgstr "Zelený text"
+msgstr "Text se zeleným nádechem"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tint text"
-msgstr "Červený text"
+msgstr "Text s červeným nádechem"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange tint text"
-msgstr "Pomerančový text"
+msgstr "Text s oranžovým nádechem"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tint text"
-msgstr "Modrý text"
+msgstr "Text s modrým nádechem"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17945,22 +17945,22 @@ msgstr "Tmavě zelená"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save button"
-msgstr "Uložit tlačítko"
+msgstr "Tlačítko Uložit"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Selection bar"
-msgstr "Vybírací lišta"
+msgstr "Pruh výběru"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Required mod"
-msgstr "Požadované mod"
+msgstr "Povinný mod"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Optional mod"
-msgstr "Volitelná mod"
+msgstr "Volitelný mod"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17970,317 +17970,317 @@ msgstr "Stav"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error (bright)"
-msgstr "Chyba (jasná)"
+msgstr "Chyba (jasný odstín)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge red"
-msgstr "Odznak červený"
+msgstr "Červený odznak"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge green"
-msgstr "Odznak zelený"
+msgstr "Zelený odznak"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (solid)"
-msgstr "Úspěch (pevný)"
+msgstr "Úspěch (plná barva)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Queued"
-msgstr "Kvóty"
+msgstr "Ve frontě"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Download green"
-msgstr "Stáhnout zelenou"
+msgstr "Zelená stahování"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin cycle & files"
-msgstr "Modulové soubory cyklu"
+msgstr "Cykly pluginů a soubory"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (bg)"
-msgstr "Řádek chyb cyklu (bg)"
+msgstr "Řádek s chybou cyklu (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (text)"
-msgstr "Řádek chyb cyklu (text)"
+msgstr "Řádek s chybou cyklu (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (bg)"
-msgstr "Cyklus ok řádek (bg)"
+msgstr "Řádek bez chyby cyklu (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (text)"
-msgstr "Cyklus ok řádek (text)"
+msgstr "Řádek bez chyby cyklu (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (bg)"
-msgstr "Řádek varování cyklu (bg)"
+msgstr "Řádek s varováním cyklu (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (text)"
-msgstr "Řádek varování cyklu (text)"
+msgstr "Řádek s varováním cyklu (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle anchor"
-msgstr "Kotevní úchyt cyklu"
+msgstr "Kotva cyklu"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle link"
-msgstr "Cyklus"
+msgstr "Spojení cyklu"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File winning"
-msgstr "Vyhrání souboru"
+msgstr "Vyhrávající soubor"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File overridden"
-msgstr "Soubor přehozen"
+msgstr "Přepsaný soubor"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File dim"
-msgstr "Soubor dim"
+msgstr "Ztlumený soubor"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File anchor"
-msgstr "Ukotvení souboru"
+msgstr "Kotva souboru"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Drag selection outline"
-msgstr "Nákres výběru drag"
+msgstr "Obrys výběru tažením"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict highlights"
-msgstr "Ukázky konfliktu"
+msgstr "Zvýraznění konfliktů"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — winning"
-msgstr ""
+msgstr "Řádek konfliktu — vyhrávající"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — overridden"
-msgstr ""
+msgstr "Řádek konfliktu — přepsaný"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — anchor"
-msgstr ""
+msgstr "Řádek konfliktu — kotva"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Framework detection"
-msgstr "Rámcové zjišťování"
+msgstr "Rozpoznání frameworků"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (bg)"
-msgstr "Nainstalováno (bg)"
+msgstr "Nainstalované (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (text)"
-msgstr "Nainstalováno (text)"
+msgstr "Nainstalované (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (bg)"
-msgstr "Vyřazeno (bg)"
+msgstr "Ve staging (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (text)"
-msgstr "Vyřazeno (text)"
+msgstr "Ve staging (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Disabled (bg)"
-msgstr "Zakázáno (bg)"
+msgstr "Vypnuté (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Disabled (text)"
-msgstr "Zakázáno (text)"
+msgstr "Vypnuté (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (bg)"
-msgstr "Chybějící (bg)"
+msgstr "Chybí (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (text)"
-msgstr "Chybějící (text)"
+msgstr "Chybí (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator bands"
-msgstr "Separátorové pásy"
+msgstr "Pruhy oddělovačů"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (bg)"
-msgstr "Přepsat pásmo (bg)"
+msgstr "Pruh Overwrite (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (text)"
-msgstr "Přepsat pásmo (text)"
+msgstr "Pruh Overwrite (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (bg)"
-msgstr "Pásmo kořenové složky (bg)"
+msgstr "Pruh Root Folder (pozadí)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (text)"
-msgstr "Kořenové pásmo složky (text)"
+msgstr "Pruh Root Folder (text)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Checkboxes"
-msgstr "Kontrolní schránky"
+msgstr "Zaškrtávací políčka"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Checkbox fill (checked)"
-msgstr "Vyplňte políčko (zaškrtnuto)"
+msgstr "Výplň zaškrtávacího políčka (zaškrtnuto)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Window, panels, list rows and input fields — the app's surfaces."
-msgstr ""
+msgstr "Okno, panely, řádky seznamů a vstupní pole — plochy aplikace."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Label and list text throughout the app, plus success/warning/error text."
-msgstr "Štítek a seznam textu v celé aplikaci, plus úspěch / varování / chyba textu."
+msgstr "Text popisků a seznamů v celé aplikaci a také text úspěchu, varování a chyb."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The highlight colour: links, dropdown arrows and accented controls."
-msgstr "Barva zvýraznění: odkazy, šipky a zvýrazněné ovládání."
+msgstr "Zvýrazňující barva: odkazy, šipky rozbalovacích nabídek a zvýrazněné ovládací prvky."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Lines and frames around panels, lists and inputs."
-msgstr "Čáry a rámy kolem panelů, seznamů a vstupů."
+msgstr "Čáry a rámečky kolem panelů, seznamů a vstupních polí."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger / cancel / remove buttons (delete, remove profile, ✕ close)."
-msgstr ""
+msgstr "Tlačítka pro nebezpečné akce, zrušení a odebrání (smazání, odebrání profilu, ✕ zavřít)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success / confirm buttons (Install, Done, Play)."
-msgstr "Tlačítka Úspěch / potvrzení (nainstalovat, Hotovo, Přehrát)."
+msgstr "Tlačítka úspěchu a potvrzení (Instalovat, Hotovo, Hrát)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning buttons (Reinstall, download / update actions)."
-msgstr "Výstražná tlačítka (Reinstalovat, stáhnout / aktualizovat akce)."
+msgstr "Tlačítka varování (Přeinstalovat, akce stažení a aktualizace)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info / neutral action buttons (Select, Groups, Plugin Rules)."
-msgstr "Info / neutrální akční tlačítka (vyberte, skupiny, pravidla modulu)."
+msgstr "Informační a neutrální akční tlačítka (Vybrat, Skupiny, Pravidla pluginů)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Secondary / neutral buttons (View, minor actions)."
-msgstr "Sekundární / neutrální tlačítka (Zobrazit, menší akce)."
+msgstr "Vedlejší a neutrální tlačítka (Zobrazit, drobné akce)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent buttons like Ko-Fi."
-msgstr "Acent tlačítka jako Ko-Fi."
+msgstr "Zvýrazněná tlačítka, například Ko-Fi."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Coloured labels in file trees (folders, BSA archives, bundled/installed)."
-msgstr "Barevné etikety v souborových stromech (složky, BSA archivy, sdružené / nainstalované)."
+msgstr "Barevné štítky ve stromech souborů (složky, archivy BSA, ve svazku / nainstalované)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Shared accent tones reused by flags, icons and small highlights."
-msgstr "Sdílený přízvuk tóny znovu použity vlajky, ikony a malé zvýraznění."
+msgstr "Společné zvýrazňující odstíny pro příznaky, ikony a drobná zvýraznění."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The scrollbar track and thumb."
-msgstr "Stopa a palec."
+msgstr "Dráha a jezdec posuvníku."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Popup/overlay backgrounds and coloured info rows (required/optional mods, cards)."
-msgstr "Popup / overlay pozadí a barevné řádky informací (povinné / volitelné módy, karty)."
+msgstr "Pozadí vyskakovacích oken a překryvů a barevné informační řádky (povinné/volitelné mody, karty)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Small status pills and badges (queued, download progress, error/success)."
-msgstr "Malý status pilulky a odznaky (fronta, stáhnout pokrok, chyba / úspěch)."
+msgstr "Malé stavové štítky a odznaky (ve frontě, průběh stahování, chyba/úspěch)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin-cycle rows and file-conflict colours in the Data / Mod Files views."
-msgstr "Řádky plugin- cyklu a barvy souborů - konflikt v zobrazení souborů Data / Mod."
+msgstr "Řádky cyklů pluginů a barvy konfliktů souborů v zobrazeních Data a Soubory modů."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "Řadový tón při výběru protichůdné mod (výherní / přeridden / kotva)."
+msgstr "Tónování řádků při výběru modu v konfliktu (vyhrávající / přepsaný / kotva)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The framework-status banner above the Plugins list (installed / staged / disabled / missing)."
-msgstr "Banner framework- status nad seznamem Plugins (instalován / nahrazen / zakázán / chybí)."
+msgstr "Stavový pruh frameworku nad seznamem pluginů (nainstalovaný / ve staging / vypnutý / chybí)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The pinned Overwrite and Root Folder bands at the top of the modlist."
-msgstr "Kroužené přepsat a Root složky kapely v horní části seznamu."
+msgstr "Připnuté pruhy Overwrite a Root Folder nahoře v seznamu modů."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The fill colour of a ticked checkbox (the tick stays auto-contrasted)."
-msgstr "Barva vyplnění zaškrtnutého políčka (klíště zůstává autokontrastní)."
+msgstr "Barva výplně zaškrtnutého políčka (fajfka si kontrast upravuje automaticky)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Theme Editor"
-msgstr "Editor témat"
+msgstr "Editor motivů"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Start from:"
-msgstr "Začněte od:"
+msgstr "Vycházet z:"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Advanced (show all colours)"
-msgstr ""
+msgstr "Pokročilé (zobrazit všechny barvy)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18290,7 +18290,7 @@ msgstr "Uložit"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save As…"
-msgstr "Uložit jako.."
+msgstr "Uložit jako…"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18300,7 +18300,7 @@ msgstr "Odstranit"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Restart to apply"
-msgstr ""
+msgstr "Restartovat a použít"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18310,47 +18310,47 @@ msgstr "✕ Zavřít"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save As New…"
-msgstr "Uložit jako nový.."
+msgstr "Uložit jako nový…"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Editing a base colour adjusts its hover/variants automatically. Tick Advanced to edit every colour individually. Use \"Restart to apply\" to save your theme and see it across the whole app."
-msgstr ""
+msgstr "Úprava základní barvy automaticky upraví i její varianty a barvu při najetí. Zaškrtnutím „Pokročilé“ upravíte každou barvu zvlášť. Tlačítkem „Restartovat a použít“ motiv uložíte a uvidíte ho v celé aplikaci."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Pick colour: {0}"
-msgstr "Barva výběru: {0}"
+msgstr "Vyberte barvu: {0}"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save Theme"
-msgstr "Uložit téma"
+msgstr "Uložit motiv"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Theme name:"
-msgstr "Jméno tématu:"
+msgstr "Název motivu:"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save failed"
-msgstr "Uložit selhalo"
+msgstr "Uložení selhalo"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "{0} (edited)"
-msgstr ""
+msgstr "{0} (upraveno)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Delete theme?"
-msgstr "Smazat téma?"
+msgstr "Smazat motiv?"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Delete the custom theme \"{0}\"? This cannot be undone."
-msgstr "Smazat vlastní téma \"{0}\"? To se nedá odčinit."
+msgstr "Smazat vlastní motiv „{0}“? Tuto akci nelze vrátit."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"

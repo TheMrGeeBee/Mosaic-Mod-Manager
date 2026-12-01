@@ -17366,47 +17366,47 @@ msgstr "Achtergronden"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "App background (deepest)"
-msgstr "Achtergrond van de app (diepste)"
+msgstr "App-achtergrond (diepste laag)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Panel / card surface"
-msgstr "Paneel/kaartoppervlak"
+msgstr "Oppervlak van panelen / kaarten"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Header / toolbar"
-msgstr "Header / werkbalk"
+msgstr "Kop / werkbalk"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row"
-msgstr "Lijst rij"
+msgstr "Lijstrij"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row (alt stripe)"
-msgstr "Lijst rij (altstripe)"
+msgstr "Lijstrij (afwisselende streep)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row hover"
-msgstr "Lijst rij zweven"
+msgstr "Lijstrij (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree / list surface"
-msgstr "Boom/lijstoppervlak"
+msgstr "Oppervlak van boom / lijst"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator fill"
-msgstr "Scheidingsteken vullen"
+msgstr "Vulling van scheidingsrij"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Hover highlight"
-msgstr "Hover highlight"
+msgstr "Markering bij hover"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17426,12 +17426,12 @@ msgstr "Tekst"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Primary text"
-msgstr "Primaire tekst"
+msgstr "Hoofdtekst"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dimmed text"
-msgstr "Tekst gedimd"
+msgstr "Gedimde tekst"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17441,12 +17441,12 @@ msgstr "Gedempte tekst"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Faint text"
-msgstr "Tekst vervagen"
+msgstr "Vage tekst"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator text"
-msgstr "Scheidingstekst"
+msgstr "Tekst van scheidingsrij"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17476,17 +17476,17 @@ msgstr "Waarschuwingstekst"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text (bright)"
-msgstr "Succestekst (helder)"
+msgstr "Succestekst (felle tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text (bright)"
-msgstr "Fouttekst (helder)"
+msgstr "Fouttekst (felle tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning text (bright)"
-msgstr "Waarschuwingstekst (helder)"
+msgstr "Waarschuwingstekst (felle tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17496,17 +17496,17 @@ msgstr "Kaarttekst"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (dim)"
-msgstr "Kaarttekst (dim)"
+msgstr "Kaarttekst (gedempte tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (medium)"
-msgstr "Kaarttekst (medium)"
+msgstr "Kaarttekst (middelste tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree foreground"
-msgstr "Boom voorgrond"
+msgstr "Voorgrond van boom"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17516,7 +17516,7 @@ msgstr "Accent"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent hover"
-msgstr "Accent zweef"
+msgstr "Accent (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17526,12 +17526,12 @@ msgstr "Tekst op accent"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Hyperlink"
-msgstr "Link"
+msgstr "Hyperlink"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dropdown arrow"
-msgstr "Dropdown pijl"
+msgstr "Vervolgkeuzepijl"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17546,17 +17546,17 @@ msgstr "Rand"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (dim)"
-msgstr "Rand (dim)"
+msgstr "Rand (gedempte tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (faint)"
-msgstr "Rand"
+msgstr "Rand (vage tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Red"
-msgstr ""
+msgstr "Knoppen — rood"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17566,27 +17566,27 @@ msgstr "Gevaar"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger hover"
-msgstr "Gevaar zweef"
+msgstr "Gevaar (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (alt)"
-msgstr "Gevaar (alt)"
+msgstr "Gevaar (variant)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger alt hover"
-msgstr "Gevaar alt zweven"
+msgstr "Gevaar (variant, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (deep)"
-msgstr "Gevaar (diep)"
+msgstr "Gevaar (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger deep hover"
-msgstr "Gevaar diepe zweef"
+msgstr "Gevaar (donkere tint, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17596,22 +17596,22 @@ msgstr "Annuleren"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cancel hover"
-msgstr "Hover annuleren"
+msgstr "Annuleren (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (legacy)"
-msgstr "Rood"
+msgstr "Rood (oud)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red hover (legacy)"
-msgstr "Rood zweefvliegtuig (legacy)"
+msgstr "Rood (hover, oud)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Green"
-msgstr ""
+msgstr "Knoppen — groen"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17621,32 +17621,32 @@ msgstr "Succes"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success hover"
-msgstr "Succes zweven"
+msgstr "Succes (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (alt)"
-msgstr "Succes (alt)"
+msgstr "Succes (variant)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success alt hover"
-msgstr "Succes al hover"
+msgstr "Succes (variant, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (deep)"
-msgstr "Succes (diep)"
+msgstr "Succes (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success deep hover"
-msgstr "Succes diep zweven"
+msgstr "Succes (donkere tint, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Orange"
-msgstr ""
+msgstr "Knoppen — oranje"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17656,62 +17656,62 @@ msgstr "Waarschuwing"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning hover"
-msgstr "Waarschuwings zweef"
+msgstr "Waarschuwing (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (deep)"
-msgstr "Waarschuwing (diep)"
+msgstr "Waarschuwing (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning deep hover"
-msgstr "Waarschuwing diepe zweef"
+msgstr "Waarschuwing (donkere tint, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (brown)"
-msgstr "Waarschuwing (bruin)"
+msgstr "Waarschuwing (bruine tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning brown hover"
-msgstr "Waarschuwing bruine zweef"
+msgstr "Waarschuwing (bruine tint, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (orange)"
-msgstr "Waarschuwing (oranje)"
+msgstr "Waarschuwing (oranje tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning orange hover"
-msgstr "Waarschuwing oranje zweef"
+msgstr "Waarschuwing (oranje tint, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Blue"
-msgstr ""
+msgstr "Knoppen — blauw"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info"
-msgstr "Informatie"
+msgstr "Info"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info hover"
-msgstr "Info zweef"
+msgstr "Info (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info (deep)"
-msgstr "Info (diep)"
+msgstr "Info (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info deep hover"
-msgstr "Info diepe zweef"
+msgstr "Info (donkere tint, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17721,12 +17721,12 @@ msgstr "Neutraal"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Neutral hover"
-msgstr "Neutrale zweef"
+msgstr "Neutraal (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Grey"
-msgstr ""
+msgstr "Knoppen — grijs"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17736,22 +17736,22 @@ msgstr "Grijs"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey hover"
-msgstr "Grijze zweef"
+msgstr "Grijs (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey (alt)"
-msgstr "Grijs (alt)"
+msgstr "Grijs (variant)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey alt hover"
-msgstr "Grijze alt zweef"
+msgstr "Grijs (variant, hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Purple"
-msgstr ""
+msgstr "Knoppen — paars"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17761,12 +17761,12 @@ msgstr "Paars"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Purple hover"
-msgstr "Paarse zweef"
+msgstr "Paars (hover)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree tags"
-msgstr "Boomtags"
+msgstr "Boomlabels"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17781,7 +17781,7 @@ msgstr "BSA-archief"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "BSA archive (alt)"
-msgstr "BSA-archief (alt)"
+msgstr "BSA-archief (variant)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17791,12 +17791,12 @@ msgstr "INI-profiel"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (text)"
-msgstr "Gebundeld (tekst)"
+msgstr "In bundel (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (background)"
-msgstr "Gebundeld (achtergrond)"
+msgstr "In bundel (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17811,37 +17811,37 @@ msgstr "Ongeordend (tekst)"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tones"
-msgstr "Tonen"
+msgstr "Tinten"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tone"
-msgstr "Groene toon"
+msgstr "Groene tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tone"
-msgstr "Rode toon"
+msgstr "Rode tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tone"
-msgstr "Blauwe toon"
+msgstr "Blauwe tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cyan tone"
-msgstr "Cyaantoon"
+msgstr "Cyaan tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Soft blue tone"
-msgstr "Zachte blauwe toon"
+msgstr "Zachtblauwe tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Flag tone"
-msgstr "Vlagtoon"
+msgstr "Tint voor markeringen"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17851,32 +17851,32 @@ msgstr "Schuifbalken"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar background"
-msgstr "Achtergrond schuifbalk"
+msgstr "Achtergrond van schuifbalk"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar trough"
-msgstr "Scrollbar-trog"
+msgstr "Goot van schuifbalk"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar thumb (active)"
-msgstr "Schuifbalkduim (actief)"
+msgstr "Schuifknop van schuifbalk (actief)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overlays & tinted rows"
-msgstr "Overlays & getinte rijen"
+msgstr "Overlays en getinte rijen"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error overlay"
-msgstr "Fout bij overlay"
+msgstr "Foutoverlay"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Deep overlay"
-msgstr "Diepe overlay"
+msgstr "Donkere overlay"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17886,7 +17886,7 @@ msgstr "Kaart"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card (alt)"
-msgstr "Kaart (alt)"
+msgstr "Kaart (variant)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17896,42 +17896,42 @@ msgstr "Groene rij"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green (deep)"
-msgstr "Groen (diep)"
+msgstr "Groen (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (deep)"
-msgstr "Rood (diep)"
+msgstr "Rood (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange (deep)"
-msgstr "Oranje (diep)"
+msgstr "Oranje (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue (deep)"
-msgstr "Blauwe (diep)"
+msgstr "Blauw (donkere tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tint text"
-msgstr "Groene tinttekst"
+msgstr "Tekst met groene tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tint text"
-msgstr "Rode tinttekst"
+msgstr "Tekst met rode tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange tint text"
-msgstr "Oranje tinttekst"
+msgstr "Tekst met oranje tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tint text"
-msgstr "Blauwe tint tekst"
+msgstr "Tekst met blauwe tint"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17941,12 +17941,12 @@ msgstr "Donkerblauw"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dark green"
-msgstr "Donker groen"
+msgstr "Donkergroen"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save button"
-msgstr "Opslaan knop"
+msgstr "Knop Opslaan"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17966,77 +17966,77 @@ msgstr "Optionele mod"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Status"
-msgstr "status"
+msgstr "Status"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error (bright)"
-msgstr "Fout (helder)"
+msgstr "Fout (felle tint)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge red"
-msgstr "Badge rood"
+msgstr "Rode badge"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge green"
-msgstr "Badge groen"
+msgstr "Groene badge"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (solid)"
-msgstr "Succes (vast)"
+msgstr "Succes (volle kleur)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Queued"
-msgstr "Wachtwoord"
+msgstr "In wachtrij"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Download green"
-msgstr "Groene downloaden"
+msgstr "Downloadgroen"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin cycle & files"
-msgstr "Plugin-cyclusbestanden"
+msgstr "Plugincycli en bestanden"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (bg)"
-msgstr "Cyclusfoutrij (bg)"
+msgstr "Rij met cyclusfout (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (text)"
-msgstr "Cyclusfoutrij (tekst)"
+msgstr "Rij met cyclusfout (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (bg)"
-msgstr "Cyclus ok rij (bg)"
+msgstr "Rij zonder cyclusprobleem (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (text)"
-msgstr "Cyclus ok rij (tekst)"
+msgstr "Rij zonder cyclusprobleem (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (bg)"
-msgstr "Cycluswaarschuwingsrij (bg)"
+msgstr "Rij met cycluswaarschuwing (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (text)"
-msgstr "Cyclus-waarschuwingsrij (tekst)"
+msgstr "Rij met cycluswaarschuwing (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle anchor"
-msgstr "Fietsanker"
+msgstr "Cyclusanker"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18046,17 +18046,17 @@ msgstr "Cycluskoppeling"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File winning"
-msgstr "Bestand winnen"
+msgstr "Winnend bestand"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File overridden"
-msgstr "Bestand overschreven"
+msgstr "Overschreven bestand"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File dim"
-msgstr "Bestandsdim"
+msgstr "Gedimd bestand"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18066,37 +18066,37 @@ msgstr "Bestandsanker"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Drag selection outline"
-msgstr "Sleep selectie overzicht"
+msgstr "Omlijning van sleepselectie"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict highlights"
-msgstr "Conflict hoogtepunten"
+msgstr "Conflictmarkeringen"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — winning"
-msgstr ""
+msgstr "Conflictrij — winnend"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — overridden"
-msgstr ""
+msgstr "Conflictrij — overschreven"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — anchor"
-msgstr ""
+msgstr "Conflictrij — anker"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Framework detection"
-msgstr "Kaderdetectie"
+msgstr "Frameworkdetectie"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Installed (bg)"
-msgstr "Geïnstalleerd (bg)"
+msgstr "Geïnstalleerd (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18106,17 +18106,17 @@ msgstr "Geïnstalleerd (tekst)"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (bg)"
-msgstr "Stadium (bg)"
+msgstr "In staging (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Staged (text)"
-msgstr "Geplaatst (tekst)"
+msgstr "In staging (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Disabled (bg)"
-msgstr "Uitgeschakeld (bg)"
+msgstr "Uitgeschakeld (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18126,12 +18126,12 @@ msgstr "Uitgeschakeld (tekst)"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (bg)"
-msgstr "Ontbrekend (bg)"
+msgstr "Ontbreekt (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Missing (text)"
-msgstr "Ontbrekend (tekst)"
+msgstr "Ontbreekt (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18141,132 +18141,132 @@ msgstr "Scheidingsbanden"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (bg)"
-msgstr "Band overschrijven (bg)"
+msgstr "Overwrite-band (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overwrite band (text)"
-msgstr "Band overschrijven (tekst)"
+msgstr "Overwrite-band (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (bg)"
-msgstr "Hoofdmapband (bg)"
+msgstr "Root Folder-band (achtergrond)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Root Folder band (text)"
-msgstr "Hoofdmapgroep (tekst)"
+msgstr "Root Folder-band (tekst)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Checkboxes"
-msgstr "Checkboxen"
+msgstr "Selectievakjes"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Checkbox fill (checked)"
-msgstr "Vulvakje (aangevinkt)"
+msgstr "Vulling van selectievakje (aangevinkt)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Window, panels, list rows and input fields — the app's surfaces."
-msgstr ""
+msgstr "Venster, panelen, lijstrijen en invoervelden — de oppervlakken van de app."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Label and list text throughout the app, plus success/warning/error text."
-msgstr "Label en lijst tekst in de app, plus succes/waarschuwing/fout tekst."
+msgstr "Tekst van labels en lijsten in de hele app, plus succes-, waarschuwings- en fouttekst."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The highlight colour: links, dropdown arrows and accented controls."
-msgstr "De highlight kleur: links, dropdown pijlen en geaccentueerde bedieningen."
+msgstr "De accentkleur: links, vervolgkeuzepijlen en geaccentueerde bedieningselementen."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Lines and frames around panels, lists and inputs."
-msgstr "Lijnen en frames rond panelen, lijsten en ingangen."
+msgstr "Lijnen en kaders rond panelen, lijsten en invoervelden."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger / cancel / remove buttons (delete, remove profile, ✕ close)."
-msgstr ""
+msgstr "Knoppen voor gevaar, annuleren en verwijderen (verwijderen, profiel verwijderen, ✕ sluiten)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success / confirm buttons (Install, Done, Play)."
-msgstr "Succes/bevestigingsknoppen (Installeren, Gereed, Afspelen)."
+msgstr "Knoppen voor succes en bevestiging (Installeren, Klaar, Spelen)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning buttons (Reinstall, download / update actions)."
-msgstr "Waarschuwingsknoppen (Installeer, download / update acties)."
+msgstr "Waarschuwingsknoppen (Opnieuw installeren, download- en updateacties)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info / neutral action buttons (Select, Groups, Plugin Rules)."
-msgstr "Info / neutrale actieknoppen (Selecteer, Groepen, Plugin regels)."
+msgstr "Info- en neutrale actieknoppen (Selecteren, Groepen, Pluginregels)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Secondary / neutral buttons (View, minor actions)."
-msgstr "Secundaire / neutrale knoppen (Bekijk, kleine acties)."
+msgstr "Secundaire en neutrale knoppen (Bekijken, kleine acties)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent buttons like Ko-Fi."
-msgstr "Accent knoppen zoals Ko-Fi."
+msgstr "Accentknoppen zoals Ko-Fi."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Coloured labels in file trees (folders, BSA archives, bundled/installed)."
-msgstr "Gekleurde etiketten in bestandsbomen (mappen, BSA-archieven, gebundeld/geïnstalleerd)."
+msgstr "Gekleurde labels in bestandsbomen (mappen, BSA-archieven, in bundel/geïnstalleerd)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Shared accent tones reused by flags, icons and small highlights."
-msgstr "Gedeelde accenttonen hergebruikt door vlaggen, pictogrammen en kleine hoogtepunten."
+msgstr "Gedeelde accenttinten voor markeringen, pictogrammen en kleine markeringen."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The scrollbar track and thumb."
-msgstr "De scrollbar spoor en duim."
+msgstr "De goot en schuifknop van de schuifbalk."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Popup/overlay backgrounds and coloured info rows (required/optional mods, cards)."
-msgstr "Popup/overlay achtergronden en gekleurde info rijen (verplichte/optionele mods, kaarten)."
+msgstr "Achtergronden van pop-ups/overlays en gekleurde inforijen (vereiste/optionele mods, kaarten)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Small status pills and badges (queued, download progress, error/success)."
-msgstr "Kleine status pillen en badges (in wachtrij, download vooruitgang, fout/succes)."
+msgstr "Kleine statuslabels en badges (in wachtrij, downloadvoortgang, fout/succes)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin-cycle rows and file-conflict colours in the Data / Mod Files views."
-msgstr "Plugin-cyclus rijen en file-conflict kleuren in de Data / Mod Files weergaven."
+msgstr "Rijen voor plugincycli en kleuren voor bestandsconflicten in de weergaven Gegevens en Mod-bestanden."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "Rijtinten wanneer een conflicterende mod is geselecteerd (winnen / overrijden / anker)."
+msgstr "Rijtinten wanneer een mod met conflicten is geselecteerd (winnend / overschreven / anker)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The framework-status banner above the Plugins list (installed / staged / disabled / missing)."
-msgstr "De framework-status banner boven de Plugins lijst (geïnstalleerd / geënsceneerd / uitgeschakeld / ontbreken)."
+msgstr "De framework-statusbanner boven de lijst met plug-ins (geïnstalleerd / in staging / uitgeschakeld / ontbreekt)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The pinned Overwrite and Root Folder bands at the top of the modlist."
-msgstr "De gepinde Overwrite en Root Map bands bovenaan de modlist."
+msgstr "De vastgezette banden Overwrite en Root Folder bovenaan de modlijst."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The fill colour of a ticked checkbox (the tick stays auto-contrasted)."
-msgstr "De vulkleur van een aangevinkt selectievakje (de vink blijft automatisch gecontrast)."
+msgstr "De vulkleur van een aangevinkt selectievakje (het vinkje past het contrast automatisch aan)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18276,12 +18276,12 @@ msgstr "Thema-editor"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Start from:"
-msgstr "Begin bij:"
+msgstr "Beginnen vanaf:"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Advanced (show all colours)"
-msgstr ""
+msgstr "Geavanceerd (alle kleuren tonen)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18291,7 +18291,7 @@ msgstr "Opslaan"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save As…"
-msgstr "Opslaan als.."
+msgstr "Opslaan als…"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18301,7 +18301,7 @@ msgstr "Verwijderen"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Restart to apply"
-msgstr ""
+msgstr "Herstarten om toe te passen"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18311,17 +18311,17 @@ msgstr "✕ Sluiten"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save As New…"
-msgstr "Opslaan als nieuw.."
+msgstr "Opslaan als nieuw…"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Editing a base colour adjusts its hover/variants automatically. Tick Advanced to edit every colour individually. Use \"Restart to apply\" to save your theme and see it across the whole app."
-msgstr ""
+msgstr "Als je een basiskleur bewerkt, worden de hoverkleur en varianten automatisch aangepast. Vink 'Geavanceerd' aan om elke kleur afzonderlijk te bewerken. Gebruik 'Herstarten om toe te passen' om je thema op te slaan en het in de hele app te zien."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Pick colour: {0}"
-msgstr "Kies kleur: {0}"
+msgstr "Kleur kiezen: {0}"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18331,7 +18331,7 @@ msgstr "Thema opslaan"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Theme name:"
-msgstr "Themanaam:"
+msgstr "Naam van thema:"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18341,7 +18341,7 @@ msgstr "Opslaan mislukt"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "{0} (edited)"
-msgstr ""
+msgstr "{0} (bewerkt)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18351,7 +18351,7 @@ msgstr "Thema verwijderen?"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Delete the custom theme \"{0}\"? This cannot be undone."
-msgstr "Het aangepaste thema \"{0}\" verwijderen? Dit kan niet ongedaan worden gemaakt."
+msgstr "Het aangepaste thema '{0}' verwijderen? Dit kan niet ongedaan worden gemaakt."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"

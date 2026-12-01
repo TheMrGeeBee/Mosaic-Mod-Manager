@@ -17355,12 +17355,12 @@ msgstr "Fundos"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "App background (deepest)"
-msgstr "Fundo do app (mais escuro)"
+msgstr "Fundo do app (camada mais profunda)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Panel / card surface"
-msgstr "Superfície de painel / cartão"
+msgstr "Superfície de painéis / cartões"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17375,12 +17375,12 @@ msgstr "Linha da lista"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row (alt stripe)"
-msgstr "Linha da lista (listra alternada)"
+msgstr "Linha da lista (faixa alternada)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "List row hover"
-msgstr "Linha da lista (hover)"
+msgstr "Linha da lista (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17405,7 +17405,7 @@ msgstr "Destaque da seleção"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text input field"
-msgstr "Campo de entrada de texto"
+msgstr "Campo de texto"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17415,7 +17415,7 @@ msgstr "Texto"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Primary text"
-msgstr "Texto primário"
+msgstr "Texto principal"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17425,12 +17425,12 @@ msgstr "Texto esmaecido"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Muted text"
-msgstr "Texto atenuado"
+msgstr "Texto suave"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Faint text"
-msgstr "Texto tênue"
+msgstr "Texto fraco"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17465,17 +17465,17 @@ msgstr "Texto de aviso"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success text (bright)"
-msgstr "Texto de sucesso (claro)"
+msgstr "Texto de sucesso (tom vivo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error text (bright)"
-msgstr "Texto de erro (claro)"
+msgstr "Texto de erro (tom vivo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning text (bright)"
-msgstr "Texto de aviso (claro)"
+msgstr "Texto de aviso (tom vivo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17485,12 +17485,12 @@ msgstr "Texto do cartão"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (dim)"
-msgstr "Texto do cartão (esmaecido)"
+msgstr "Texto do cartão (tom suave)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card text (medium)"
-msgstr "Texto do cartão (médio)"
+msgstr "Texto do cartão (tom médio)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17500,17 +17500,17 @@ msgstr "Primeiro plano da árvore"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent"
-msgstr "Destaque"
+msgstr "Cor de destaque"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent hover"
-msgstr "Destaque (hover)"
+msgstr "Cor de destaque (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Text on accent"
-msgstr "Texto sobre destaque"
+msgstr "Texto sobre a cor de destaque"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17520,7 +17520,7 @@ msgstr "Hiperlink"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Dropdown arrow"
-msgstr "Seta suspensa"
+msgstr "Seta do menu suspenso"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17535,17 +17535,17 @@ msgstr "Borda"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (dim)"
-msgstr "Borda (esmaecida)"
+msgstr "Borda (tom suave)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Border (faint)"
-msgstr "Borda (tênue)"
+msgstr "Borda (tom fraco)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Red"
-msgstr ""
+msgstr "Botões — vermelho"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17555,27 +17555,27 @@ msgstr "Perigo"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger hover"
-msgstr "Perigo (hover)"
+msgstr "Perigo (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (alt)"
-msgstr "Perigo (alt)"
+msgstr "Perigo (variante)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger alt hover"
-msgstr "Perigo alt (hover)"
+msgstr "Perigo (variante, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger (deep)"
-msgstr "Perigo (escuro)"
+msgstr "Perigo (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger deep hover"
-msgstr "Perigo escuro (hover)"
+msgstr "Perigo (tom escuro, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17585,22 +17585,22 @@ msgstr "Cancelar"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cancel hover"
-msgstr "Cancelar (hover)"
+msgstr "Cancelar (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (legacy)"
-msgstr "Vermelho (legado)"
+msgstr "Vermelho (antigo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red hover (legacy)"
-msgstr "Vermelho (hover, legado)"
+msgstr "Vermelho (ao passar o mouse, antigo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Green"
-msgstr ""
+msgstr "Botões — verde"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17610,32 +17610,32 @@ msgstr "Sucesso"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success hover"
-msgstr "Sucesso (hover)"
+msgstr "Sucesso (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (alt)"
-msgstr "Sucesso (alt)"
+msgstr "Sucesso (variante)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success alt hover"
-msgstr "Sucesso alt (hover)"
+msgstr "Sucesso (variante, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (deep)"
-msgstr "Sucesso (escuro)"
+msgstr "Sucesso (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success deep hover"
-msgstr "Sucesso escuro (hover)"
+msgstr "Sucesso (tom escuro, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Orange"
-msgstr ""
+msgstr "Botões — laranja"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17645,42 +17645,42 @@ msgstr "Aviso"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning hover"
-msgstr "Aviso (hover)"
+msgstr "Aviso (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (deep)"
-msgstr "Aviso (escuro)"
+msgstr "Aviso (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning deep hover"
-msgstr "Aviso escuro (hover)"
+msgstr "Aviso (tom escuro, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (brown)"
-msgstr "Aviso (marrom)"
+msgstr "Aviso (tom marrom)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning brown hover"
-msgstr "Aviso marrom (hover)"
+msgstr "Aviso (tom marrom, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning (orange)"
-msgstr "Aviso (laranja)"
+msgstr "Aviso (tom laranja)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning orange hover"
-msgstr "Aviso laranja (hover)"
+msgstr "Aviso (tom laranja, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Blue"
-msgstr ""
+msgstr "Botões — azul"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17690,17 +17690,17 @@ msgstr "Informação"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info hover"
-msgstr "Informação (hover)"
+msgstr "Informação (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info (deep)"
-msgstr "Informação (escuro)"
+msgstr "Informação (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info deep hover"
-msgstr "Informação escuro (hover)"
+msgstr "Informação (tom escuro, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17710,12 +17710,12 @@ msgstr "Neutro"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Neutral hover"
-msgstr "Neutro (hover)"
+msgstr "Neutro (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Grey"
-msgstr ""
+msgstr "Botões — cinza"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17725,22 +17725,22 @@ msgstr "Cinza"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey hover"
-msgstr "Cinza (hover)"
+msgstr "Cinza (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey (alt)"
-msgstr "Cinza (alt)"
+msgstr "Cinza (variante)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Grey alt hover"
-msgstr "Cinza alt (hover)"
+msgstr "Cinza (variante, ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Buttons — Purple"
-msgstr ""
+msgstr "Botões — roxo"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17750,12 +17750,12 @@ msgstr "Roxo"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Purple hover"
-msgstr "Roxo (hover)"
+msgstr "Roxo (ao passar o mouse)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Tree tags"
-msgstr "Tags da árvore"
+msgstr "Etiquetas da árvore"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17770,7 +17770,7 @@ msgstr "Arquivo BSA"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "BSA archive (alt)"
-msgstr "Arquivo BSA (alt)"
+msgstr "Arquivo BSA (variante)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17780,12 +17780,12 @@ msgstr "Perfil INI"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (text)"
-msgstr "Agrupado (texto)"
+msgstr "Em pacote (texto)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Bundled (background)"
-msgstr "Agrupado (fundo)"
+msgstr "Em pacote (fundo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17795,7 +17795,7 @@ msgstr "Instalado (fundo)"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Unordered (text)"
-msgstr "Não ordenado (texto)"
+msgstr "Sem ordem (texto)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17830,7 +17830,7 @@ msgstr "Tom azul suave"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Flag tone"
-msgstr "Tom de flag"
+msgstr "Tom dos indicadores"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17845,17 +17845,17 @@ msgstr "Fundo da barra de rolagem"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar trough"
-msgstr "Trilho da barra de rolagem"
+msgstr "Calha da barra de rolagem"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Scrollbar thumb (active)"
-msgstr "Indicador da barra de rolagem (ativo)"
+msgstr "Cursor da barra de rolagem (ativo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Overlays & tinted rows"
-msgstr "Sobreposições & linhas coloridas"
+msgstr "Sobreposições e linhas coloridas"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17875,7 +17875,7 @@ msgstr "Cartão"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Card (alt)"
-msgstr "Cartão (alt)"
+msgstr "Cartão (variante)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17885,42 +17885,42 @@ msgstr "Linha verde"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green (deep)"
-msgstr "Verde (escuro)"
+msgstr "Verde (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red (deep)"
-msgstr "Vermelho (escuro)"
+msgstr "Vermelho (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange (deep)"
-msgstr "Laranja (escuro)"
+msgstr "Laranja (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue (deep)"
-msgstr "Azul (escuro)"
+msgstr "Azul (tom escuro)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Green tint text"
-msgstr "Texto verde"
+msgstr "Texto com tom verde"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Red tint text"
-msgstr "Texto vermelho"
+msgstr "Texto com tom vermelho"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Orange tint text"
-msgstr "Texto laranja"
+msgstr "Texto com tom laranja"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Blue tint text"
-msgstr "Texto azul"
+msgstr "Texto com tom azul"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17935,7 +17935,7 @@ msgstr "Verde escuro"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Save button"
-msgstr "Botão de salvar"
+msgstr "Botão Salvar"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -17955,72 +17955,72 @@ msgstr "Mod opcional"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Status"
-msgstr "SItuação"
+msgstr "Status"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Error (bright)"
-msgstr "Erro (claro)"
+msgstr "Erro (tom vivo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge red"
-msgstr "Badge vermelho"
+msgstr "Selo vermelho"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Badge green"
-msgstr "Badge verde"
+msgstr "Selo verde"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success (solid)"
-msgstr "Sucesso (sólido)"
+msgstr "Sucesso (cor sólida)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Queued"
-msgstr "Em fila"
+msgstr "Na fila"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Download green"
-msgstr "Download verde"
+msgstr "Verde de download"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin cycle & files"
-msgstr "Ciclo de plugin & arquivos"
+msgstr "Ciclos de plugins e arquivos"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (bg)"
-msgstr "Linha de erro do ciclo (fundo)"
+msgstr "Linha com erro de ciclo (fundo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle error row (text)"
-msgstr "Linha de erro do ciclo (texto)"
+msgstr "Linha com erro de ciclo (texto)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (bg)"
-msgstr "Linha OK do ciclo (fundo)"
+msgstr "Linha sem problemas de ciclo (fundo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle ok row (text)"
-msgstr "Linha OK do ciclo (texto)"
+msgstr "Linha sem problemas de ciclo (texto)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (bg)"
-msgstr "Linha de aviso do ciclo (fundo)"
+msgstr "Linha com aviso de ciclo (fundo)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle warn row (text)"
-msgstr "Linha de aviso do ciclo (texto)"
+msgstr "Linha com aviso de ciclo (texto)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18030,7 +18030,7 @@ msgstr "Âncora do ciclo"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Cycle link"
-msgstr "Link do ciclo"
+msgstr "Vínculo do ciclo"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18050,37 +18050,37 @@ msgstr "Arquivo esmaecido"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "File anchor"
-msgstr "Arquivo âncora"
+msgstr "Âncora do arquivo"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Drag selection outline"
-msgstr "Contorno da seleção por arraste"
+msgstr "Contorno da seleção por arrasto"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict highlights"
-msgstr "Destaques do conflito"
+msgstr "Destaques de conflitos"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — winning"
-msgstr ""
+msgstr "Linha de conflito — vencedora"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — overridden"
-msgstr ""
+msgstr "Linha de conflito — sobrescrita"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Conflict row — anchor"
-msgstr ""
+msgstr "Linha de conflito — âncora"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Framework detection"
-msgstr "Detecção de framework"
+msgstr "Detecção de frameworks"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18125,7 +18125,7 @@ msgstr "Ausente (texto)"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Separator bands"
-msgstr "Faixas separadoras"
+msgstr "Faixas de separador"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18155,107 +18155,107 @@ msgstr "Caixas de seleção"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Checkbox fill (checked)"
-msgstr "Preenchimento da caixa de seleção (marcada)"
+msgstr "Preenchimento da caixa (marcada)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Window, panels, list rows and input fields — the app's surfaces."
-msgstr ""
+msgstr "Janela, painéis, linhas de listas e campos de entrada — as superfícies do app."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Label and list text throughout the app, plus success/warning/error text."
-msgstr "Textos de rótulos e listas em todo o app, além de mensagens de sucesso, aviso e erro."
+msgstr "O texto de rótulos e listas em todo o app, além do texto de sucesso, aviso e erro."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The highlight colour: links, dropdown arrows and accented controls."
-msgstr "A cor de destaque: links, setas de lista suspensa e controles em destaque."
+msgstr "A cor de destaque: links, setas de menus suspensos e controles destacados."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Lines and frames around panels, lists and inputs."
-msgstr "Linhas e molduras em torno de painéis, listas e campos de entrada."
+msgstr "Linhas e molduras ao redor de painéis, listas e campos de entrada."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Danger / cancel / remove buttons (delete, remove profile, ✕ close)."
-msgstr ""
+msgstr "Botões de perigo, cancelar e remover (excluir, remover perfil, ✕ fechar)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Success / confirm buttons (Install, Done, Play)."
-msgstr "Botões de sucesso / confirmação (Instalar, Concluído, Jogar)."
+msgstr "Botões de sucesso e confirmação (Instalar, Concluído, Jogar)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Warning buttons (Reinstall, download / update actions)."
-msgstr "Botões de aviso (Reinstalar, ações de download / atualização)."
+msgstr "Botões de aviso (Reinstalar, ações de download e atualização)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Info / neutral action buttons (Select, Groups, Plugin Rules)."
-msgstr "Botões de informação / neutros (Selecionar, Grupos, Regras dos plugins)."
+msgstr "Botões de informação e ações neutras (Selecionar, Grupos, Regras de plugins)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Secondary / neutral buttons (View, minor actions)."
-msgstr "Botões secundários / neutros (Ver, ações menores)."
+msgstr "Botões secundários e neutros (Ver, ações menores)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Accent buttons like Ko-Fi."
-msgstr "Botões de destaque como Ko-Fi."
+msgstr "Botões de destaque, como o Ko-Fi."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Coloured labels in file trees (folders, BSA archives, bundled/installed)."
-msgstr "Rótulos coloridos em árvores de arquivos (pastas, arquivos BSA, agrupados/instalados)."
+msgstr "Etiquetas coloridas nas árvores de arquivos (pastas, arquivos BSA, em pacote/instalado)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Shared accent tones reused by flags, icons and small highlights."
-msgstr "Tons de destaque compartilhados reutilizados por flags, ícones e pequenos realces."
+msgstr "Tons de destaque compartilhados, usados pelos indicadores, ícones e pequenos destaques."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The scrollbar track and thumb."
-msgstr "O trilho e o indicador da barra de rolagem."
+msgstr "A calha e o cursor da barra de rolagem."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Popup/overlay backgrounds and coloured info rows (required/optional mods, cards)."
-msgstr "Fundo popup/overlay e linhas de informação coloridas (mods obrigatórios / opcionais, cartões)."
+msgstr "Fundos de pop-ups/sobreposições e linhas de informação coloridas (mods obrigatórios/opcionais, cartões)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Small status pills and badges (queued, download progress, error/success)."
-msgstr "Pílulas de status e badges (na fila, progresso de download, erro/sucesso)."
+msgstr "Pequenas etiquetas e selos de status (na fila, progresso do download, erro/sucesso)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Plugin-cycle rows and file-conflict colours in the Data / Mod Files views."
-msgstr "Linhas de ciclo de plugin e cores de conflito de arquivos nas visualizações de Data / Mod Files."
+msgstr "Linhas de ciclos de plugins e cores de conflitos de arquivos nas telas Dados e Arquivos do mod."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Row tints when a conflicting mod is selected (winning / overridden / anchor)."
-msgstr "Tons das linhas quando um mod em conflito é selecionado (vencedor / sobrescrito / âncora)."
+msgstr "Tons das linhas quando um mod em conflito está selecionado (vencedor / sobrescrito / âncora)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The framework-status banner above the Plugins list (installed / staged / disabled / missing)."
-msgstr "O banner de status do framework acima da lista de Plugins (instalado / em staging / desativado / ausente)."
+msgstr "O banner de status dos frameworks acima da lista de complementos (instalado / em staging / desativado / ausente)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The pinned Overwrite and Root Folder bands at the top of the modlist."
-msgstr "As faixas Overwrite e Root Folder fixadas no topo da lista de mods."
+msgstr "As faixas fixas Overwrite e Root Folder no topo da lista de mods."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "The fill colour of a ticked checkbox (the tick stays auto-contrasted)."
-msgstr "A cor de preenchimento de uma caixa marcada (o tique permanece auto-contrastado)."
+msgstr "A cor de preenchimento de uma caixa marcada (a marca ajusta o contraste automaticamente)."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18265,12 +18265,12 @@ msgstr "Editor de temas"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Start from:"
-msgstr "Partir de:"
+msgstr "Começar a partir de:"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Advanced (show all colours)"
-msgstr ""
+msgstr "Avançado (mostrar todas as cores)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18290,7 +18290,7 @@ msgstr "Excluir"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Restart to apply"
-msgstr ""
+msgstr "Reiniciar para aplicar"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18305,12 +18305,12 @@ msgstr "Salvar como novo…"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Editing a base colour adjusts its hover/variants automatically. Tick Advanced to edit every colour individually. Use \"Restart to apply\" to save your theme and see it across the whole app."
-msgstr ""
+msgstr "Editar uma cor base ajusta automaticamente a cor ao passar o mouse e as variantes. Marque \"Avançado\" para editar cada cor individualmente. Use \"Reiniciar para aplicar\" para salvar o tema e vê-lo em todo o app."
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Pick colour: {0}"
-msgstr "Escolha a cor: {0}"
+msgstr "Escolher cor: {0}"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18330,7 +18330,7 @@ msgstr "Falha ao salvar"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "{0} (edited)"
-msgstr ""
+msgstr "{0} (editado)"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
@@ -18340,7 +18340,7 @@ msgstr "Excluir o tema?"
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
 msgid "Delete the custom theme \"{0}\"? This cannot be undone."
-msgstr "Deseja excluir o tema personalizado \"{0}\"? Essa ação não pode ser revertida."
+msgstr "Excluir o tema personalizado \"{0}\"? Não é possível desfazer."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
