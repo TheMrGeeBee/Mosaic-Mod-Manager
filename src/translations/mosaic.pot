@@ -15606,7 +15606,7 @@ msgstr ""
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
 msgstr ""
 
 #: gui_qt/overlays/share_code_overlay.py

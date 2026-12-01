@@ -11,12 +11,12 @@ msgstr ""
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Select a game to add"
-msgstr "选择一款游戏添加"
+msgstr "选择要添加的游戏"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Show only installed"
-msgstr "仅显示已安装的"
+msgstr "仅显示已安装"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1456,7 +1456,7 @@ msgstr "打包"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Only conflicts"
-msgstr "只有冲突"
+msgstr "仅显示冲突"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "作者：{0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥ {0}    ↓ {1}    {2} 版主"
+msgstr "♥ {0}    ↓ {1}    {2} 个模组"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2975,17 +2975,17 @@ msgstr "删除"
 #: gui_qt/overlays/confirm_overlay.py
 msgctxt "ConfirmOverlay"
 msgid "OK"
-msgstr "好的"
+msgstr "确定"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "Continue Collection Install"
-msgstr "继续安装集合"
+msgstr "继续安装合集"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "This collection is already installed in profile '{0}'."
-msgstr "该集合已安装在“{0}”配置文件中。"
+msgstr "此合集已安装在个人资料“{0}”中。"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -12179,7 +12179,7 @@ msgstr "无法退出登录：{0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "将{0}中的存档移动到……"
+msgstr "将压缩包（共 {0} 个）移动到…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -14114,12 +14114,12 @@ msgstr "已删除个人资料“{0}”"
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Deploying"
-msgstr "部署"
+msgstr "正在部署"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Working…"
-msgstr "正在处理……"
+msgstr "正在处理…"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -16043,8 +16043,8 @@ msgstr "导出代码"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "将此代码分享给他人，向他们发送您的加载顺序（{0} {1}）。他们可以通过“导入代码”功能将其添加进去。"
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "分享此代码即可把你的加载顺序发给他人（模组：{0}）。对方可通过“导入代码”添加。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "正在启动 Mosaic…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "从启动中添加可执行文件"
+msgstr "从暂存文件夹添加可执行文件"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17271,17 +17271,17 @@ msgstr "清除"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Find…"
-msgstr "查找……"
+msgstr "查找…"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "上一场比赛"
+msgstr "上一个匹配项"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "下一场比赛"
+msgstr "下一个匹配项"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18955,7 +18955,7 @@ msgstr "之前："
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Separate multiple plugins with  |"
-msgstr "用 | 分隔多个插件"
+msgstr "多个插件请用  |  分隔"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20325,7 +20325,7 @@ msgstr "保存"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "装入导出设置"
+msgstr "加载导出设置"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20335,7 +20335,7 @@ msgstr "选择一个已保存的设置文件："
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load"
-msgstr "装入"
+msgstr "加载"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20455,7 +20455,7 @@ msgstr "搜索正则表达式"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Replacement (e.g. \\1)"
-msgstr "替换（例如 \\1）"
+msgstr "替换为（例如 \\1）"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

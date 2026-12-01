@@ -16,7 +16,7 @@ msgstr "Selecione um jogo para adicionar"
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Show only installed"
-msgstr "Mostrar apenas os que estão instalados"
+msgstr "Mostrar só os instalados"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1456,17 +1456,17 @@ msgstr "Empacotar"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Only conflicts"
-msgstr "Apenas conflitos"
+msgstr "Só conflitos"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Expand All"
-msgstr "Expandir Tudo"
+msgstr "Expandir tudo"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "Recolher Tudo"
+msgstr "Recolher tudo"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "por {0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥ {0} ↓ {1} {2} mods"
+msgstr "♥ {0}    ↓ {1}    {2} mods"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2975,7 +2975,7 @@ msgstr "Remover"
 #: gui_qt/overlays/confirm_overlay.py
 msgctxt "ConfirmOverlay"
 msgid "OK"
-msgstr "Certo"
+msgstr "OK"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -10586,7 +10586,7 @@ msgstr "Nível Superior"
 #: gui_qt/mod_files/mod_files_model.py
 msgctxt "ModFilesModel"
 msgid "Disable"
-msgstr "Desligado"
+msgstr "Desativar"
 
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
@@ -12179,7 +12179,7 @@ msgstr "Não foi possível terminar a sessão: {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "Mover o(s) arquivo(s) d{0} para…"
+msgstr "Mover arquivos (total: {0}) para…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -14114,12 +14114,12 @@ msgstr "Perfil «{0}» removido"
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Deploying"
-msgstr "Implementação"
+msgstr "A implementar"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Working…"
-msgstr "A trabalhar…"
+msgstr "A processar…"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -16039,12 +16039,12 @@ msgstr "Não foi possível guardar a definição: {0}"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Export code"
-msgstr "Exportar código"
+msgstr "Exportar o código"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "Partilha este código com alguém para lhe enviar a tua ordem de reprodução ({0} {1}). Essa pessoa pode adicioná-la através da opção «Importar código»."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "Partilhe este código para enviar a alguém a sua ordem de carregamento (mods: {0}). Essa pessoa pode adicioná-la com «Importar um código»."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "A iniciar o Mosaic…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "Adicionar executável a partir do stageamento"
+msgstr "Adicionar um executável da pasta de staging"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17271,17 +17271,17 @@ msgstr "Limpar"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Find…"
-msgstr "Encontrar…"
+msgstr "Procurar…"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "Jogo anterior"
+msgstr "Correspondência anterior"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "Próximo jogo"
+msgstr "Correspondência seguinte"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18945,12 +18945,12 @@ msgstr "Mais tarde"
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "After:"
-msgstr "Depois:"
+msgstr "Depois de:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Before:"
-msgstr "Antes:"
+msgstr "Antes de:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
@@ -20325,7 +20325,7 @@ msgstr "Guardar"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "Carregar configurações de exportação"
+msgstr "Carregar definições de exportação"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20450,17 +20450,17 @@ msgstr "Ativar esta regra"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "Expressão regular de pesquisa"
+msgstr "Regex de pesquisa"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Replacement (e.g. \\1)"
-msgstr "Substituição (por exemplo, \\1)"
+msgstr "Substituição (p. ex. \\1)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "Redefinir esta regra para o valor predefinido"
+msgstr "Repor esta regra para a predefinição"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

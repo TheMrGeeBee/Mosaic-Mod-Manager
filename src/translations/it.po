@@ -16,7 +16,7 @@ msgstr "Seleziona un gioco da aggiungere"
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Show only installed"
-msgstr "Mostra solo quelli installati"
+msgstr "Mostra solo installati"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1461,12 +1461,12 @@ msgstr "Solo conflitti"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Expand All"
-msgstr "Espandere tutti"
+msgstr "Espandi tutto"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "Tutti"
+msgstr "Comprimi tutto"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "di {0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥️ {0}    ↓ {1}    {2} mod"
+msgstr "♥ {0}    ↓ {1}    {2} mod"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2980,12 +2980,12 @@ msgstr "OK"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "Continue Collection Install"
-msgstr "Continua l'installazione della raccolta"
+msgstr "Continua l'installazione della collezione"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "This collection is already installed in profile '{0}'."
-msgstr "Questa raccolta è già installata nel profilo \"{0}\"."
+msgstr "Questa collezione è già installata nel profilo \"{0}\"."
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -10586,7 +10586,7 @@ msgstr "Livello superiore"
 #: gui_qt/mod_files/mod_files_model.py
 msgctxt "ModFilesModel"
 msgid "Disable"
-msgstr "Disabilita"
+msgstr "Disattiva"
 
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
@@ -12179,7 +12179,7 @@ msgstr "Impossibile uscire: {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "Sposta gli archivi d{0}..."
+msgstr "Sposta gli archivi (totale: {0}) in…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -14119,7 +14119,7 @@ msgstr "Implementazione"
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Working…"
-msgstr "In corso..."
+msgstr "In corso…"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -16039,12 +16039,12 @@ msgstr "Impossibile salvare l'impostazione: {0}"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Export code"
-msgstr "Esporta codice"
+msgstr "Esporta il codice"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "Condividi questo codice con qualcuno per inviargli il tuo ordine di caricamento ({0} {1}). Potrà aggiungerlo tramite l'opzione \"Importa codice\"."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "Condividi questo codice per inviare a qualcuno il tuo ordine di caricamento (mod: {0}). Potrà aggiungerlo con \"Importa un codice\"."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "Avvio di Mosaic…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "Aggiungere eseguibile dalla messa in scena"
+msgstr "Aggiungi un eseguibile dalla cartella di staging"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17276,17 +17276,17 @@ msgstr "Trova…"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "Partita precedente"
+msgstr "Corrispondenza precedente"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "Prossima partita"
+msgstr "Corrispondenza successiva"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Revert"
-msgstr "Annulla"
+msgstr "Ripristina"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18950,12 +18950,12 @@ msgstr "Dopo:"
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Before:"
-msgstr "Prima:"
+msgstr "Prima di:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Separate multiple plugins with  |"
-msgstr "Separare più plugin con  |"
+msgstr "Separa più plugin con  |"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20325,7 +20325,7 @@ msgstr "Salva"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "Impostazioni di esportazione del carico"
+msgstr "Carica impostazioni di esportazione"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20335,7 +20335,7 @@ msgstr "Seleziona un file di impostazioni salvato:"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load"
-msgstr "Carico"
+msgstr "Carica"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20450,7 +20450,7 @@ msgstr "Attiva questa regola"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "Espressione regolare di ricerca"
+msgstr "Regex di ricerca"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
@@ -20460,7 +20460,7 @@ msgstr "Sostituzione (ad es. \\1)"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "Ripristina questa regola ai valori predefiniti"
+msgstr "Ripristina questa regola al valore predefinito"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

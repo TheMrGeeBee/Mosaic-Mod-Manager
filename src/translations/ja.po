@@ -11,12 +11,12 @@ msgstr ""
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Select a game to add"
-msgstr "追加するゲームを選択してください"
+msgstr "追加するゲームを選択"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Show only installed"
-msgstr "インストール済みのもののみを表示"
+msgstr "インストール済みのみ表示"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1456,17 +1456,17 @@ msgstr "パック"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Only conflicts"
-msgstr "紛争のみ"
+msgstr "競合のみ"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Expand All"
-msgstr "すべて表示"
+msgstr "すべて展開"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "崩壊 すべて"
+msgstr "すべて折りたたむ"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "{0} 著"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥ {0} ↓ {1} {2} モジュール"
+msgstr "♥ {0}    ↓ {1}    MOD {2} 件"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2985,7 +2985,7 @@ msgstr "コレクションのインストールを続行"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "This collection is already installed in profile '{0}'."
-msgstr "このコレクションは、プロファイル「{0}」にすでにインストールされています。"
+msgstr "このコレクションはすでにプロフィール「{0}」にインストールされています。"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -10586,7 +10586,7 @@ msgstr "トップレベル"
 #: gui_qt/mod_files/mod_files_model.py
 msgctxt "ModFilesModel"
 msgid "Disable"
-msgstr "無効"
+msgstr "無効化"
 
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
@@ -12179,7 +12179,7 @@ msgstr "ログアウトできませんでした: {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "{0}のアーカイブを…に移動します"
+msgstr "アーカイブ（{0} 件）の移動先…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -14114,7 +14114,7 @@ msgstr "プロフィール「{0}」を削除しました"
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Deploying"
-msgstr "展開中"
+msgstr "デプロイ中"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -14844,7 +14844,7 @@ msgstr ""
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
 msgid "Keep"
-msgstr "保持"
+msgstr "残す"
 
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
@@ -16043,8 +16043,8 @@ msgstr "コードをエクスポート"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "このコードを誰かに共有して、自分のロード順を送ってください（{0} {1}）。相手は「コードをインポート」からそれを追加できます。"
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "このコードを共有すると、相手にロード順を送れます（MOD: {0}）。相手は「コードをインポート」で追加できます。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16059,7 +16059,7 @@ msgstr "クリップボードにコピー"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Copied ✓"
-msgstr "コピー済み ✓"
+msgstr "コピーしました ✓"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "Mosaic を起動中…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "ステージングから実行可能を追加"
+msgstr "ステージングフォルダーから実行ファイルを追加"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17271,17 +17271,17 @@ msgstr "クリア"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Find…"
-msgstr "探す…"
+msgstr "検索…"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "前回の試合"
+msgstr "前の一致"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "次の試合"
+msgstr "次の一致"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18945,17 +18945,17 @@ msgstr "後で"
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "After:"
-msgstr "その後："
+msgstr "後に読み込む:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Before:"
-msgstr "以前："
+msgstr "前に読み込む:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Separate multiple plugins with  |"
-msgstr "複数のプラグインは「|」で区切ってください"
+msgstr "複数のプラグインは  |  で区切ります"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20325,7 +20325,7 @@ msgstr "保存"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "エクスポート設定をロードする"
+msgstr "エクスポート設定を読み込む"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20335,7 +20335,7 @@ msgstr "保存済みの設定ファイルを選択してください："
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load"
-msgstr "ログイン"
+msgstr "読み込む"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20450,17 +20450,17 @@ msgstr "このルールを有効にする"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "正規表現の検索"
+msgstr "検索する正規表現"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Replacement (e.g. \\1)"
-msgstr "置換（例：\\1）"
+msgstr "置換後（例: \\1）"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "このルールをデフォルト設定に戻す"
+msgstr "このルールを既定に戻す"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

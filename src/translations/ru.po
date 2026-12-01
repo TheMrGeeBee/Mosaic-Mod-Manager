@@ -1461,12 +1461,12 @@ msgstr "Только конфликты"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Expand All"
-msgstr "Расширить все"
+msgstr "Развернуть все"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "Крах всех"
+msgstr "Свернуть все"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "Автор: {0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥️ {0}    <unk> {1}    {2} моды"
+msgstr "♥ {0}    ↓ {1}    модов: {2}"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2975,7 +2975,7 @@ msgstr "Удалить"
 #: gui_qt/overlays/confirm_overlay.py
 msgctxt "ConfirmOverlay"
 msgid "OK"
-msgstr "Хорошо"
+msgstr "ОК"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -10586,7 +10586,7 @@ msgstr "Верхний уровень"
 #: gui_qt/mod_files/mod_files_model.py
 msgctxt "ModFilesModel"
 msgid "Disable"
-msgstr "Отключено"
+msgstr "Отключить"
 
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
@@ -12179,7 +12179,7 @@ msgstr "Не удалось выйти: {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "Переместить архив(ы) «{0}» в…"
+msgstr "Переместить архивы (всего: {0}) в…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -14114,12 +14114,12 @@ msgstr "Профиль «{0}» удалён"
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Deploying"
-msgstr "Развертывание"
+msgstr "Развёртывание"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Working…"
-msgstr "Работает…"
+msgstr "Выполняется…"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -14844,7 +14844,7 @@ msgstr ""
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
 msgid "Keep"
-msgstr "Сохранить"
+msgstr "Оставить"
 
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
@@ -16039,12 +16039,12 @@ msgstr "Не удалось сохранить настройку: {0}"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Export code"
-msgstr "Экспорт кода"
+msgstr "Экспортировать код"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "Поделитесь этим кодом с кем-нибудь, чтобы отправить ему свой порядок загрузки ({0} {1}). Он сможет добавить его с помощью функции «Импорт кода»."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "Поделитесь этим кодом, чтобы отправить кому-то свой порядок загрузки (модов: {0}). Его можно добавить через «Импортировать код»."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "Запуск Mosaic…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "Добавить исполняемый от постановки"
+msgstr "Добавить исполняемый файл из папки staging"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17276,17 +17276,17 @@ msgstr "Найти…"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "Предыдущий матч"
+msgstr "Предыдущее совпадение"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "Следующий матч"
+msgstr "Следующее совпадение"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Revert"
-msgstr "Вернуть предыдущее состояние"
+msgstr "Отменить изменения"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18955,7 +18955,7 @@ msgstr "До:"
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Separate multiple plugins with  |"
-msgstr "Разделите несколько плагинов символом  |"
+msgstr "Разделяйте несколько плагинов символом  |"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20325,7 +20325,7 @@ msgstr "Сохранить"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "Параметры экспорта груза"
+msgstr "Загрузить настройки экспорта"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20335,7 +20335,7 @@ msgstr "Выберите файл с сохраненными настройка
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load"
-msgstr "Груз"
+msgstr "Загрузить"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20450,7 +20450,7 @@ msgstr "Включить это правило"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "Поиск по регулярному выражению"
+msgstr "Регулярное выражение для поиска"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
@@ -20460,7 +20460,7 @@ msgstr "Замена (например, \\1)"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "Сбросить настройки этого правила до значений по умолчанию"
+msgstr "Сбросить это правило к значению по умолчанию"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

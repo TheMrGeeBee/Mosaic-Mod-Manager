@@ -16,7 +16,7 @@ msgstr "Sélectionnez un jeu à ajouter"
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Show only installed"
-msgstr "Afficher uniquement les applications installées"
+msgstr "Afficher uniquement les jeux installés"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1456,17 +1456,17 @@ msgstr "Empaqueter"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Only conflicts"
-msgstr "Seuls les conflits"
+msgstr "Conflits uniquement"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Expand All"
-msgstr "Tout agrandir"
+msgstr "Tout développer"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "Tout tomber"
+msgstr "Tout réduire"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "par {0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥️ {0}    Ω {1}    {2} mods"
+msgstr "♥ {0}    ↓ {1}    {2} mods"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2975,7 +2975,7 @@ msgstr "Supprimer"
 #: gui_qt/overlays/confirm_overlay.py
 msgctxt "ConfirmOverlay"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -12179,7 +12179,7 @@ msgstr "Impossible de se déconnecter : {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "Déplacer les archives d'{0} vers…"
+msgstr "Déplacer les archives (total : {0}) vers…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -16043,8 +16043,8 @@ msgstr "Exporter le code"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "Partagez ce code avec quelqu'un pour lui envoyer votre liste de chargement ({0} {1}). Il pourra l'ajouter via la fonction « Importer un code »."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "Partagez ce code pour envoyer votre ordre de chargement à quelqu'un (mods : {0}). Il pourra l'ajouter avec « Importer un code »."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "Démarrage de Mosaic…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "Ajouter exécutable à partir de la mise en scène"
+msgstr "Ajouter un exécutable du dossier de staging"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17271,22 +17271,22 @@ msgstr "Effacer"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Find…"
-msgstr "Trouver…"
+msgstr "Rechercher…"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "Match précédent"
+msgstr "Occurrence précédente"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "Prochain match"
+msgstr "Occurrence suivante"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Revert"
-msgstr "Revenir en arrière"
+msgstr "Rétablir"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -20325,7 +20325,7 @@ msgstr "Enregistrer"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "Paramètres d'exportation de chargement"
+msgstr "Charger des paramètres d'exportation"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20450,17 +20450,17 @@ msgstr "Activer cette règle"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "Recherche par expression régulière"
+msgstr "Regex de recherche"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Replacement (e.g. \\1)"
-msgstr "Remplacement (par exemple, \\1)"
+msgstr "Remplacement (par ex. \\1)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "Réinitialiser cette règle à ses paramètres par défaut"
+msgstr "Rétablir cette règle par défaut"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

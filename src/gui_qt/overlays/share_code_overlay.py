@@ -75,10 +75,9 @@ class ShareCodeExportOverlay(_CodeOverlayBase):
         self._on_copy = on_copy
 
         self._v.addWidget(self._title(self.tr("Export code")))
-        noun = "mod" if mod_count == 1 else "mods"
         self._v.addWidget(self._sub(self.tr(
             "Share this code with someone to send them your load order "
-            "({0} {1}). They can add it with Import code.").format(mod_count, noun)))
+            "(mods: {0}). They can add it with Import code.").format(mod_count)))
 
         self._area = self._text_area(read_only=True)
         self._area.setPlainText(code)

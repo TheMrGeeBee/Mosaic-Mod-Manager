@@ -11,12 +11,12 @@ msgstr ""
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Select a game to add"
-msgstr "Kies een spel om toe te voegen"
+msgstr "Kies een game om toe te voegen"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Show only installed"
-msgstr "Alleen geïnstalleerde weergeven"
+msgstr "Alleen geïnstalleerde tonen"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1466,7 +1466,7 @@ msgstr "Alles uitvouwen"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "Alles invouwen"
+msgstr "Alles samenvouwen"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "door {0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥️ {0}    ・ {1}    {2} mods"
+msgstr "♥ {0}    ↓ {1}    {2} mods"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2975,17 +2975,17 @@ msgstr "Verwijderen"
 #: gui_qt/overlays/confirm_overlay.py
 msgctxt "ConfirmOverlay"
 msgid "OK"
-msgstr "Oké"
+msgstr "OK"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "Continue Collection Install"
-msgstr "Doorgaan met het installeren van de collectie"
+msgstr "Collectie-installatie voortzetten"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "This collection is already installed in profile '{0}'."
-msgstr "Deze collectie is al geïnstalleerd in het profiel '{0}'."
+msgstr "Deze collectie is al geïnstalleerd in profiel '{0}'."
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -12179,7 +12179,7 @@ msgstr "Kan niet uitloggen: {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "{0}-archief(en) verplaatsen naar…"
+msgstr "Archieven verplaatsen (aantal: {0}) naar…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -14844,7 +14844,7 @@ msgstr ""
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
 msgid "Keep"
-msgstr "Bewaren"
+msgstr "Behouden"
 
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
@@ -16039,12 +16039,12 @@ msgstr "Kan de instelling niet opslaan: {0}"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Export code"
-msgstr "Uitvoercode"
+msgstr "Code exporteren"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "Deel deze code met iemand om ze uw lastorder te sturen ({0} {1}). Ze kunnen het toevoegen met importcode."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "Deel deze code om iemand je laadvolgorde te sturen (mods: {0}). Diegene kan hem toevoegen met 'Code importeren'."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16059,7 +16059,7 @@ msgstr "Kopiëren naar klembord"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Copied ✓"
-msgstr "Gekopiëerd"
+msgstr "Gekopieerd ✓"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "Mosaic starten…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "Uitvoerbaar bestand toevoegen vanaf enscenering"
+msgstr "Uitvoerbaar bestand uit de stagingmap toevoegen"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17271,22 +17271,22 @@ msgstr "Wissen"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Find…"
-msgstr "Zoek…"
+msgstr "Zoeken…"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "Vorige wedstrijd"
+msgstr "Vorige overeenkomst"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "Volgende wedstrijd"
+msgstr "Volgende overeenkomst"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Revert"
-msgstr "Terugzetten"
+msgstr "Terugdraaien"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18950,7 +18950,7 @@ msgstr "Na:"
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Before:"
-msgstr "Voorheen:"
+msgstr "Vóór:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
@@ -20450,17 +20450,17 @@ msgstr "Deze regel inschakelen"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "Regex zoeken"
+msgstr "Zoek-regex"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Replacement (e.g. \\1)"
-msgstr "Vervanging (bv. \\1)"
+msgstr "Vervanging (bijv. \\1)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "Deze regel terugzetten naar standaard"
+msgstr "Deze regel terugzetten naar de standaard"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

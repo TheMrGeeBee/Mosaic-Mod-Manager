@@ -11,7 +11,7 @@ msgstr ""
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Select a game to add"
-msgstr "Wybierz grę, którą chcesz dodać"
+msgstr "Wybierz grę do dodania"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1461,12 +1461,12 @@ msgstr "Tylko konflikty"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Expand All"
-msgstr "Rozwiń wszystkie"
+msgstr "Rozwiń wszystko"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "Zwiń wszystkie"
+msgstr "Zwiń wszystko"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "autor: {0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥️ {0}    ↓ {1}    mody    {2}"
+msgstr "♥ {0}    ↓ {1}    modów: {2}"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -4403,7 +4403,7 @@ msgstr "Zaznacz wszystko"
 #: gui_qt/downloads/downloads_delegate.py
 msgctxt "DownloadsDelegate"
 msgid "Reinstall"
-msgstr "Ponowna instalacja"
+msgstr "Zainstaluj ponownie"
 
 #: gui_qt/downloads/downloads_delegate.py
 msgctxt "DownloadsDelegate"
@@ -12179,7 +12179,7 @@ msgstr "Nie udało się wylogować: {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "Przenieś archiwum (archiwa) „{0}” do…"
+msgstr "Przenieś archiwa (liczba: {0}) do…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -16043,8 +16043,8 @@ msgstr "Eksportuj kod"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "Udostępnij ten kod komuś, aby przesłać mu swoją kolejność ładowania ({0} {1}). Osoba ta może go dodać, korzystając z opcji „Importuj kod”."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "Udostępnij ten kod, aby wysłać komuś swoją kolejność wczytywania (mody: {0}). Ta osoba doda ją za pomocą „Importuj kod”."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16629,7 +16629,7 @@ msgstr "Uruchamianie Mosaic…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "Dodaj wykonywalny z instalacji"
+msgstr "Dodaj plik wykonywalny z folderu staging"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17276,17 +17276,17 @@ msgstr "Znajdź…"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "Poprzedni mecz"
+msgstr "Poprzednie dopasowanie"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "Następny mecz"
+msgstr "Następne dopasowanie"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Revert"
-msgstr "Cofnij"
+msgstr "Przywróć"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18950,12 +18950,12 @@ msgstr "Po:"
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Before:"
-msgstr "Wcześniej:"
+msgstr "Przed:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Separate multiple plugins with  |"
-msgstr "Oddziel wiele wtyczek znakiem |"
+msgstr "Oddziel kilka pluginów znakiem  |"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20325,7 +20325,7 @@ msgstr "Zapisz"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "Ustawienia eksportu ładunku"
+msgstr "Wczytaj ustawienia eksportu"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20335,7 +20335,7 @@ msgstr "Wybierz zapisany plik ustawień:"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load"
-msgstr "Ładunek"
+msgstr "Wczytaj"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20450,17 +20450,17 @@ msgstr "Włącz tę regułę"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "Wyszukiwanie wyrażenia regularnego"
+msgstr "Regex wyszukiwania"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Replacement (e.g. \\1)"
-msgstr "Zastąpienie (np. \\1)"
+msgstr "Zamiennik (np. \\1)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "Przywróć domyślne ustawienia tej reguły"
+msgstr "Przywróć domyślną postać tej reguły"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"

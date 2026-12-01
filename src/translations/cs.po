@@ -16,7 +16,7 @@ msgstr "Vyberte hru, kterou chcete přidat"
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
 msgid "Show only installed"
-msgstr "Zobrazit pouze nainstalované"
+msgstr "Zobrazit jen nainstalované"
 
 #: gui_qt/views/add_game_view.py
 msgctxt "AddGameView"
@@ -1456,7 +1456,7 @@ msgstr "Zabalit"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Only conflicts"
-msgstr "Pouze konflikty"
+msgstr "Jen konflikty"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1466,7 +1466,7 @@ msgstr "Rozbalit vše"
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
 msgid "Collapse All"
-msgstr "Zhroutit vše"
+msgstr "Sbalit vše"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -1973,7 +1973,7 @@ msgstr "autor: {0}"
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
 msgid "♥ {0}    ↓ {1}    {2} mods"
-msgstr "♥️ {0}    ⁣ {1}    {2} mods"
+msgstr "♥ {0}    ↓ {1}    modů: {2}"
 
 #: gui_qt/collections/collection_card.py
 msgctxt "CollectionCard"
@@ -2975,7 +2975,7 @@ msgstr "Odstranit"
 #: gui_qt/overlays/confirm_overlay.py
 msgctxt "ConfirmOverlay"
 msgid "OK"
-msgstr "Dobře"
+msgstr "OK"
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -2985,7 +2985,7 @@ msgstr "Pokračovat v instalaci kolekce"
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
 msgid "This collection is already installed in profile '{0}'."
-msgstr "Tato kolekce je již nainstalována v profilu „{0}“."
+msgstr "Tato kolekce už je nainstalovaná v profilu „{0}“."
 
 #: gui_qt/collections/collection_mode_overlay.py
 msgctxt "ContinueOverlay"
@@ -10586,7 +10586,7 @@ msgstr "Nejvyšší úroveň"
 #: gui_qt/mod_files/mod_files_model.py
 msgctxt "ModFilesModel"
 msgid "Disable"
-msgstr "Zakázat"
+msgstr "Vypnout"
 
 #: gui_qt/mod_files/mod_files_view.py
 msgctxt "ModFilesView"
@@ -12179,7 +12179,7 @@ msgstr "Odhlášení se nezdařilo: {0}"
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
 msgid "Move {0} archive(s) to…"
-msgstr "Přesunout archiv(y) „{0}“ do…"
+msgstr "Přesunout archivy (počet: {0}) do…"
 
 #: gui_qt/downloads/move_downloads_overlay.py
 msgctxt "MoveDownloadsOverlay"
@@ -14114,7 +14114,7 @@ msgstr "Profil „{0}“ byl odstraněn"
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
 msgid "Deploying"
-msgstr "Nasazení"
+msgstr "Nasazování"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -14843,7 +14843,7 @@ msgstr ""
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
 msgid "Keep"
-msgstr "Uchovat"
+msgstr "Ponechat"
 
 #: gui_qt/overlays/remove_previous_overlay.py
 msgctxt "RemovePreviousOverlay"
@@ -16038,12 +16038,12 @@ msgstr "Nastavení se nepodařilo uložit: {0}"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Export code"
-msgstr "Kód vývozu"
+msgstr "Exportovat kód"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
-msgid "Share this code with someone to send them your load order ({0} {1}). They can add it with Import code."
-msgstr "Sdílejte tento kód s někým, kdo jim pošle vaši objednávku nákladu ({0} {1}). Mohou to přidat importním kódem."
+msgid "Share this code with someone to send them your load order (mods: {0}). They can add it with Import code."
+msgstr "Pošlete tento kód někomu, kdo má dostat vaše pořadí načítání (mody: {0}). Přidá si ho pomocí „Importovat kód“."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
@@ -16058,7 +16058,7 @@ msgstr "Kopírovat do schránky"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"
 msgid "Copied ✓"
-msgstr "Name"
+msgstr "Zkopírováno ✓"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16628,7 +16628,7 @@ msgstr "Spouští se Mosaic…"
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Add executable from staging"
-msgstr "Přidat spustitelný ze stagingu"
+msgstr "Přidat spustitelný soubor ze složky modů (staging)"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -17275,17 +17275,17 @@ msgstr "Najít…"
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Previous match"
-msgstr "Předchozí zápas"
+msgstr "Předchozí shoda"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Next match"
-msgstr "Příští zápas"
+msgstr "Další shoda"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
 msgid "Revert"
-msgstr "Vrátit zpět"
+msgstr "Vrátit změny"
 
 #: gui_qt/text_editor.py
 msgctxt "TextEditor"
@@ -18944,12 +18944,12 @@ msgstr "Později"
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "After:"
-msgstr "Poté:"
+msgstr "Po:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
 msgid "Before:"
-msgstr "Předtím:"
+msgstr "Před:"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
@@ -20324,7 +20324,7 @@ msgstr "Uložit"
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
 msgid "Load export settings"
-msgstr "Nastavení exportu zatížení"
+msgstr "Načíst nastavení exportu"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "_LoadSettingsOverlay"
@@ -20449,17 +20449,17 @@ msgstr "Povolit toto pravidlo"
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Search regex"
-msgstr "Name"
+msgstr "Hledaný regulární výraz"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Replacement (e.g. \\1)"
-msgstr "Náhrada (např.\\ 1)"
+msgstr "Náhrada (např. \\1)"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
 msgid "Reset this rule to its default"
-msgstr "Obnovit toto pravidlo na jeho výchozí"
+msgstr "Obnovit výchozí podobu tohoto pravidla"
 
 #: gui_qt/views/install_name_patterns_view.py
 msgctxt "parent_view"
