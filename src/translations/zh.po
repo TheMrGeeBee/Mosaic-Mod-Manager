@@ -1064,22 +1064,22 @@ msgstr "删除超出设定上限的自动备份（设置 ▸ 个人资料备份�
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "{0} — BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "{0} — BAIN 包 — 选择要安装的子包"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "BAIN 包 — 选择要安装的子包"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Sub-packages ({0}) — tick to install · green = files used · red = fully overridden by a later package"
-msgstr ""
+msgstr "子包（{0}）— 勾选以安装 · 绿色 = 文件被使用 · 红色 = 被后面的包完全覆盖"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Package readme"
-msgstr "软件包读我文件"
+msgstr "包的说明文件"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1089,7 +1089,7 @@ msgstr "全选"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Select None"
-msgstr "选择“无”"
+msgstr "全不选"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1104,7 +1104,7 @@ msgstr "安装"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Use this package — turn off the later packages overriding its files"
-msgstr ""
+msgstr "使用此包——关闭覆盖其文件的后续包"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -6323,12 +6323,12 @@ msgstr "还原失败：{0}"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Restored your previous selections"
-msgstr ""
+msgstr "已恢复你之前的选择"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "These options come from the last time you installed this mod, not from the mod's defaults. Use Reset Selections to start fresh."
-msgstr ""
+msgstr "这些选项来自你上次安装此模组时的选择，而不是模组的默认值。使用“重置选择”可重新开始。"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -6338,17 +6338,17 @@ msgstr "重置选择"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Forget the saved selections for this mod and restart the wizard with its defaults"
-msgstr "清除此模组的已保存选项，并使用默认设置重新启动向导"
+msgstr "清除此模组已保存的选择，并以默认值重新启动向导"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Back"
-msgstr "返回"
+msgstr "上一步"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Next"
-msgstr "下一页"
+msgstr "下一步"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -6358,7 +6358,7 @@ msgstr "取消"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Step {0} of {1}"
-msgstr "{1} 的第{0}步"
+msgstr "第 {0} 步，共 {1} 步"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -6368,17 +6368,17 @@ msgstr "完成"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Newly available — this option's required plugin is now installed since your last run of this installer."
-msgstr ""
+msgstr "新可用——自你上次运行此安装程序以来，此选项所需的插件已安装。"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "This option's required plugin isn't enabled — enable it first, or select this only if you plan to add it."
-msgstr ""
+msgstr "此选项所需的插件未启用——请先启用它，或仅在你打算添加它时选择此项。"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Click to view full size"
-msgstr "点击查看大图"
+msgstr "点击查看原尺寸"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -16555,22 +16555,22 @@ msgstr "错误：{0}"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Source — {0}"
-msgstr ""
+msgstr "来源 — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "{0}   — {1}"
-msgstr ""
+msgstr "{0}   — {1}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Download URL:"
-msgstr ""
+msgstr "下载链接："
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "https://…"
-msgstr ""
+msgstr "https://…"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
@@ -18735,12 +18735,12 @@ msgstr "文字与色调"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update Collection"
-msgstr "更新集合"
+msgstr "更新合集"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Rev {0}"
-msgstr "{0} 牧师"
+msgstr "修订版 {0}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18750,22 +18750,22 @@ msgstr "?"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Profile '{0}' — {1} → {2}"
-msgstr ""
+msgstr "个人资料“{0}”— {1} → {2}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "{0} to remove · {1} to update · {2} to add · {3} orphan(s)"
-msgstr "{0} 删除 · {1} 更新 · {2} 添加 · {3} 孤立条目"
+msgstr "移除：{0} · 更新：{1} · 添加：{2} · 孤立模组：{3}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Removed and updated mods will be reinstalled. Your existing load order is preserved where possible."
-msgstr ""
+msgstr "被移除和更新的模组将重新安装。现有的加载顺序会尽量保留。"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Remove"
-msgstr "删除"
+msgstr "移除"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18780,7 +18780,7 @@ msgstr "添加"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Orphans"
-msgstr "孤儿"
+msgstr "孤立模组"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18800,7 +18800,7 @@ msgstr "{0} ({1})"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "  (none)"
-msgstr "  (无)"
+msgstr "  （无）"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18813,35 +18813,47 @@ msgid ""
 "Update via your AUR helper, e.g.\n"
 "  yay -Syu mosaic-mod-manager"
 msgstr ""
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Pre-release"
-msgstr "预发布"
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Stable"
-msgstr "稳定"
+"AUR 上有新版本的 Mosaic Mod Manager。\n"
+"\n"
+"当前：{0}\n"
+"AUR：{1}\n"
+"\n"
+"请通过你的 AUR 助手更新，例如：\n"
+"  yay -Syu mosaic-mod-manager"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid ""
-"You're running a pre-release. Switch to the latest {0} build?\n"
+"You're running a pre-release. Switch to the latest pre-release build?\n"
 "\n"
-"Current:     {1}\n"
-"{2}: {3}\n"
+"Current:     {0}\n"
+"Pre-release: {1}\n"
 "\n"
 "This will downgrade your installation."
 msgstr ""
-"您当前运行的是预发布版。是否切换到最新的{0}\n"
-"版本？\n"
+"你正在使用预发布版。要切换到最新的预发布版构建吗？\n"
 "\n"
-"当前版本：     {1}\n"
+"当前：{0}\n"
+"预发布版：{1}\n"
 "\n"
-"{2}\n"
-"：{3}\n"
-"这将使您的安装降级。"
+"这将降级你的安装。"
+
+#: gui_qt/overlays/update_overlay.py
+msgctxt "UpdateOverlay"
+msgid ""
+"You're running a pre-release. Switch to the latest stable build?\n"
+"\n"
+"Current: {0}\n"
+"Stable:  {1}\n"
+"\n"
+"This will downgrade your installation."
+msgstr ""
+"你正在使用预发布版。要切换到最新的稳定版构建吗？\n"
+"\n"
+"当前：{0}\n"
+"稳定版：{1}\n"
+"\n"
+"这将降级你的安装。"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18851,11 +18863,15 @@ msgid ""
 "Current: {0}\n"
 "Latest:  {1}"
 msgstr ""
+"Mosaic Mod Manager 有新版本可用。\n"
+"\n"
+"当前：{0}\n"
+"最新：{1}"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Don't notify me about new versions"
-msgstr "别通知我新版本"
+msgstr "不再提醒新版本"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -19634,7 +19650,7 @@ msgstr "正在取消…"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Reading the modlist…"
-msgstr ""
+msgstr "正在读取模组列表…"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19644,7 +19660,7 @@ msgstr "取消"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Delete the files that don't match and build them again from the modlist. Changes the game or you made to those files are lost."
-msgstr ""
+msgstr "删除不匹配的文件，并根据模组列表重新生成。游戏或你对这些文件所做的更改将会丢失。"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19654,17 +19670,17 @@ msgstr "关闭"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Checked {0} of {1} files ({2} of {3})"
-msgstr ""
+msgstr "已检查 {0} / {1} 个文件（{2} / {3}）"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Repair {0} file(s)"
-msgstr ""
+msgstr "修复文件：{0}"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Cancelling…"
-msgstr "正在取消.."
+msgstr "正在取消…"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"

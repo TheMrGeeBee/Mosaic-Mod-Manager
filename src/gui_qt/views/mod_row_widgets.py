@@ -272,7 +272,10 @@ class SourceOverlay(CardOverlay):
         for value, label, desc in _SOURCE_OPTIONS:
             if value not in allowed_sources:
                 continue
-            rb = QRadioButton(self.tr("{0}   — {1}").format(self.tr(label), self.tr(desc)))
+            # The labels are registered under ModRowWidgets (see _SOURCE_OPTIONS).
+            rb = QRadioButton(self.tr("{0}   — {1}").format(
+                QCoreApplication.translate("ModRowWidgets", label),
+                QCoreApplication.translate("ModRowWidgets", desc)))
             rb.setChecked(value == current_source)
             self._group.addButton(rb)
             self._radios[value] = rb

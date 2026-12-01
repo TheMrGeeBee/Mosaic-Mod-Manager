@@ -58,13 +58,19 @@ class UpdateOverlay(QFrame):
                 "Update via your AUR helper, e.g.\n"
                 "  yay -Syu mosaic-mod-manager").format(current, latest)
         elif is_downgrade:
-            offered_label = self.tr("Pre-release") if is_prerelease else self.tr("Stable")
-            msg = self.tr(
-                "You're running a pre-release. Switch to the latest {0} build?\n\n"
-                "Current:     {1}\n"
-                "{2}: {3}\n\n"
-                "This will downgrade your installation.").format(
-                    offered_label.lower(), current, offered_label, latest)
+            # One whole message per channel, so no label is lower-cased into a sentence.
+            if is_prerelease:
+                msg = self.tr(
+                    "You're running a pre-release. Switch to the latest pre-release build?\n\n"
+                    "Current:     {0}\n"
+                    "Pre-release: {1}\n\n"
+                    "This will downgrade your installation.").format(current, latest)
+            else:
+                msg = self.tr(
+                    "You're running a pre-release. Switch to the latest stable build?\n\n"
+                    "Current: {0}\n"
+                    "Stable:  {1}\n\n"
+                    "This will downgrade your installation.").format(current, latest)
         else:
             msg = self.tr(
                 "A new version of Mosaic Mod Manager is available.\n\n"

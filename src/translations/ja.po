@@ -1064,22 +1064,22 @@ msgstr "設定した上限（設定 ▸ プロフィールのバックアップ�
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "{0} — BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "{0} — BAIN パッケージ — インストールするサブパッケージを選択"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "BAIN パッケージ — インストールするサブパッケージを選択"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Sub-packages ({0}) — tick to install · green = files used · red = fully overridden by a later package"
-msgstr ""
+msgstr "サブパッケージ（{0}）— チェックでインストール · 緑 = ファイルが使われる · 赤 = 後のパッケージに完全に上書きされる"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Package readme"
-msgstr "パッケージのREADME"
+msgstr "パッケージの README"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1089,7 +1089,7 @@ msgstr "すべて選択"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Select None"
-msgstr "「なし」を選択"
+msgstr "選択を解除"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1104,7 +1104,7 @@ msgstr "インストール"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Use this package — turn off the later packages overriding its files"
-msgstr ""
+msgstr "このパッケージを使用 — そのファイルを上書きする後のパッケージをオフにします"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -6323,22 +6323,22 @@ msgstr "復元に失敗しました: {0}"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Restored your previous selections"
-msgstr ""
+msgstr "前回の選択を復元しました"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "These options come from the last time you installed this mod, not from the mod's defaults. Use Reset Selections to start fresh."
-msgstr ""
+msgstr "これらのオプションは MOD の既定値ではなく、前回この MOD をインストールしたときのものです。最初からやり直すには「選択をリセット」を使ってください。"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Reset Selections"
-msgstr "選択内容をリセット"
+msgstr "選択をリセット"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Forget the saved selections for this mod and restart the wizard with its defaults"
-msgstr "このMODの保存済み選択内容をすべて削除し、ウィザードをデフォルト設定で再起動してください"
+msgstr "この MOD の保存済みの選択を破棄し、既定値でウィザードをやり直します"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -6358,27 +6358,27 @@ msgstr "キャンセル"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Step {0} of {1}"
-msgstr "{1} のステップ{0}"
+msgstr "ステップ {0} / {1}"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Finish"
-msgstr "終了"
+msgstr "完了"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Newly available — this option's required plugin is now installed since your last run of this installer."
-msgstr ""
+msgstr "新たに選択可能 — 前回このインストーラーを実行した後に、このオプションに必要なプラグインがインストールされました。"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "This option's required plugin isn't enabled — enable it first, or select this only if you plan to add it."
-msgstr ""
+msgstr "このオプションに必要なプラグインが有効になっていません。先に有効にするか、後で追加する予定の場合のみ選択してください。"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Click to view full size"
-msgstr "クリックしてフルサイズで表示"
+msgstr "クリックすると原寸で表示します"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -16555,22 +16555,22 @@ msgstr "エラー: {0}"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Source — {0}"
-msgstr ""
+msgstr "入手元 — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "{0}   — {1}"
-msgstr ""
+msgstr "{0}   — {1}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Download URL:"
-msgstr ""
+msgstr "ダウンロード URL:"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "https://…"
-msgstr ""
+msgstr "https://…"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
@@ -18735,12 +18735,12 @@ msgstr "テキストと色調"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update Collection"
-msgstr "更新コレクション"
+msgstr "コレクションを更新"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Rev {0}"
-msgstr "{0}牧師"
+msgstr "リビジョン {0}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18750,17 +18750,17 @@ msgstr "?"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Profile '{0}' — {1} → {2}"
-msgstr ""
+msgstr "プロフィール「{0}」— {1} → {2}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "{0} to remove · {1} to update · {2} to add · {3} orphan(s)"
-msgstr "{0} 削除 · {1} 更新 · {2} 追加 · {3} 孤立ファイル"
+msgstr "削除: {0} · 更新: {1} · 追加: {2} · 孤立 MOD: {3}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Removed and updated mods will be reinstalled. Your existing load order is preserved where possible."
-msgstr ""
+msgstr "削除・更新される MOD は再インストールされます。現在のロード順はできる限り維持されます。"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18780,7 +18780,7 @@ msgstr "追加"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Orphans"
-msgstr "孤児たち"
+msgstr "孤立 MOD"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18790,7 +18790,7 @@ msgstr "キャンセル"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Apply Update"
-msgstr "更新を適用する"
+msgstr "更新を適用"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18800,7 +18800,7 @@ msgstr "{0} ({1})"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "  (none)"
-msgstr "  (なし)"
+msgstr "  （なし）"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18813,35 +18813,47 @@ msgid ""
 "Update via your AUR helper, e.g.\n"
 "  yay -Syu mosaic-mod-manager"
 msgstr ""
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Pre-release"
-msgstr "先行公開"
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Stable"
-msgstr "安定"
+"AUR に Mosaic Mod Manager の新しいバージョンがあります。\n"
+"\n"
+"現在: {0}\n"
+"AUR:  {1}\n"
+"\n"
+"AUR ヘルパーで更新してください。例:\n"
+"  yay -Syu mosaic-mod-manager"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid ""
-"You're running a pre-release. Switch to the latest {0} build?\n"
+"You're running a pre-release. Switch to the latest pre-release build?\n"
 "\n"
-"Current:     {1}\n"
-"{2}: {3}\n"
+"Current:     {0}\n"
+"Pre-release: {1}\n"
 "\n"
 "This will downgrade your installation."
 msgstr ""
-"プレリリース版を実行しています。最新の{0}\n"
-"ビルドに切り替えますか？\n"
+"プレリリース版を使用しています。最新のプレリリース版ビルドに切り替えますか？\n"
 "\n"
-"現在：     {1}\n"
+"現在: {0}\n"
+"プレリリース版: {1}\n"
 "\n"
-"{2}\n"
-"：{3}\n"
-"これにより、インストールがダウングレードされます。"
+"インストールがダウングレードされます。"
+
+#: gui_qt/overlays/update_overlay.py
+msgctxt "UpdateOverlay"
+msgid ""
+"You're running a pre-release. Switch to the latest stable build?\n"
+"\n"
+"Current: {0}\n"
+"Stable:  {1}\n"
+"\n"
+"This will downgrade your installation."
+msgstr ""
+"プレリリース版を使用しています。最新の安定版ビルドに切り替えますか？\n"
+"\n"
+"現在: {0}\n"
+"安定版: {1}\n"
+"\n"
+"インストールがダウングレードされます。"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18851,11 +18863,15 @@ msgid ""
 "Current: {0}\n"
 "Latest:  {1}"
 msgstr ""
+"Mosaic Mod Manager の新しいバージョンがあります。\n"
+"\n"
+"現在: {0}\n"
+"最新: {1}"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Don't notify me about new versions"
-msgstr "新しいバージョンについて通知しないでください"
+msgstr "新しいバージョンを通知しない"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18865,12 +18881,12 @@ msgstr "安定版に切り替える"
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update via installer"
-msgstr "インストーラーによる更新"
+msgstr "インストーラーで更新"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Open AUR page"
-msgstr "AURのページを開く"
+msgstr "AUR のページを開く"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18880,7 +18896,7 @@ msgstr "リリースページを開く"
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Later"
-msgstr "また後で"
+msgstr "後で"
 
 #: gui_qt/userlist_bars.py
 msgctxt "UserlistBar"
@@ -19634,7 +19650,7 @@ msgstr "キャンセル中…"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Reading the modlist…"
-msgstr ""
+msgstr "MOD リストを読み込み中…"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19644,7 +19660,7 @@ msgstr "キャンセル"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Delete the files that don't match and build them again from the modlist. Changes the game or you made to those files are lost."
-msgstr ""
+msgstr "一致しないファイルを削除し、MOD リストから作り直します。ゲームやあなたがそれらのファイルに加えた変更は失われます。"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19654,17 +19670,17 @@ msgstr "閉じる"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Checked {0} of {1} files ({2} of {3})"
-msgstr ""
+msgstr "{1} 個中 {0} 個のファイルを確認済み（{2} / {3}）"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Repair {0} file(s)"
-msgstr ""
+msgstr "ファイルを修復: {0}"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Cancelling…"
-msgstr "キャンセル.."
+msgstr "キャンセル中…"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"

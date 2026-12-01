@@ -18344,21 +18344,22 @@ msgstr ""
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
-msgid "Pre-release"
-msgstr ""
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Stable"
+msgid ""
+"You're running a pre-release. Switch to the latest pre-release build?\n"
+"\n"
+"Current:     {0}\n"
+"Pre-release: {1}\n"
+"\n"
+"This will downgrade your installation."
 msgstr ""
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid ""
-"You're running a pre-release. Switch to the latest {0} build?\n"
+"You're running a pre-release. Switch to the latest stable build?\n"
 "\n"
-"Current:     {1}\n"
-"{2}: {3}\n"
+"Current: {0}\n"
+"Stable:  {1}\n"
 "\n"
 "This will downgrade your installation."
 msgstr ""

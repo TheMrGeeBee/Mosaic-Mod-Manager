@@ -1064,22 +1064,22 @@ msgstr "Remover as cópias automáticas acima do limite configurado (Definiçõe
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "{0} — BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "{0} — pacote BAIN — escolha os subpacotes a instalar"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "Pacote BAIN — escolha os subpacotes a instalar"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Sub-packages ({0}) — tick to install · green = files used · red = fully overridden by a later package"
-msgstr ""
+msgstr "Subpacotes ({0}) — marque para instalar · verde = ficheiros usados · vermelho = totalmente substituído por um pacote posterior"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Package readme"
-msgstr "Arquivo «readme» do pacote"
+msgstr "Readme do pacote"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1089,7 +1089,7 @@ msgstr "Selecionar tudo"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Select None"
-msgstr "Selecionar «Nenhum»"
+msgstr "Desmarcar tudo"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1104,7 +1104,7 @@ msgstr "Instalar"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Use this package — turn off the later packages overriding its files"
-msgstr ""
+msgstr "Usar este pacote — desliga os pacotes posteriores que substituem os seus ficheiros"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -6323,32 +6323,32 @@ msgstr "O restauro falhou: {0}"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Restored your previous selections"
-msgstr ""
+msgstr "As suas escolhas anteriores foram restauradas"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "These options come from the last time you installed this mod, not from the mod's defaults. Use Reset Selections to start fresh."
-msgstr ""
+msgstr "Estas opções vêm da última vez que instalou este mod, não das predefinições do mod. Use «Repor as escolhas» para recomeçar."
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Reset Selections"
-msgstr "Redefinir seleções"
+msgstr "Repor as escolhas"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Forget the saved selections for this mod and restart the wizard with its defaults"
-msgstr "Esqueça as seleções guardadas para este mod e reinicie o assistente com as predefinições"
+msgstr "Esquece as escolhas guardadas deste mod e reinicia o assistente com as predefinições"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Back"
-msgstr "Voltar"
+msgstr "Anterior"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Next"
-msgstr "A seguir"
+msgstr "Seguinte"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -6368,12 +6368,12 @@ msgstr "Concluir"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Newly available — this option's required plugin is now installed since your last run of this installer."
-msgstr ""
+msgstr "Disponível agora — o plugin de que esta opção precisa foi instalado desde a última vez que executou este instalador."
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "This option's required plugin isn't enabled — enable it first, or select this only if you plan to add it."
-msgstr ""
+msgstr "O plugin de que esta opção precisa não está ativado — ative-o primeiro, ou escolha isto só se tencionar adicioná-lo."
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -16555,22 +16555,22 @@ msgstr "Erro: {0}"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Source — {0}"
-msgstr ""
+msgstr "Origem — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "{0}   — {1}"
-msgstr ""
+msgstr "{0}   — {1}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Download URL:"
-msgstr ""
+msgstr "URL de transferência:"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "https://…"
-msgstr ""
+msgstr "https://…"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
@@ -18735,12 +18735,12 @@ msgstr "Texto e tons"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update Collection"
-msgstr "Coleção de atualizações"
+msgstr "Atualizar a coleção"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Rev {0}"
-msgstr "Rev.{0}"
+msgstr "Rev. {0}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18750,17 +18750,17 @@ msgstr "?"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Profile '{0}' — {1} → {2}"
-msgstr ""
+msgstr "Perfil «{0}» — {1} → {2}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "{0} to remove · {1} to update · {2} to add · {3} orphan(s)"
-msgstr "{0} para remover · {1} para atualizar · {2} para adicionar · {3} itens órfãos"
+msgstr "Remover: {0} · Atualizar: {1} · Adicionar: {2} · Órfãos: {3}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Removed and updated mods will be reinstalled. Your existing load order is preserved where possible."
-msgstr ""
+msgstr "Os mods removidos e atualizados serão reinstalados. A sua ordem de carregamento atual é mantida sempre que possível."
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18770,7 +18770,7 @@ msgstr "Remover"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update"
-msgstr "Atualização"
+msgstr "Atualizar"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18790,7 +18790,7 @@ msgstr "Cancelar"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Apply Update"
-msgstr "Aplicar atualização"
+msgstr "Aplicar a atualização"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18813,35 +18813,47 @@ msgid ""
 "Update via your AUR helper, e.g.\n"
 "  yay -Syu mosaic-mod-manager"
 msgstr ""
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Pre-release"
-msgstr "Pré-lançamento"
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Stable"
-msgstr "Estável"
+"Está disponível uma nova versão do Mosaic Mod Manager no AUR.\n"
+"\n"
+"Atual: {0}\n"
+"AUR:   {1}\n"
+"\n"
+"Atualize com o seu assistente do AUR, p. ex.\n"
+"  yay -Syu mosaic-mod-manager"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid ""
-"You're running a pre-release. Switch to the latest {0} build?\n"
+"You're running a pre-release. Switch to the latest pre-release build?\n"
 "\n"
-"Current:     {1}\n"
-"{2}: {3}\n"
+"Current:     {0}\n"
+"Pre-release: {1}\n"
 "\n"
 "This will downgrade your installation."
 msgstr ""
-"Está a utilizar uma versão pré-lançamento. Quer mudar para a versão mais recente do{0}\n"
-"?\n"
+"Está a usar uma versão de pré-lançamento. Mudar para a compilação de pré-lançamento mais recente?\n"
 "\n"
-"Atual:     {1}\n"
+"Atual: {0}\n"
+"Pré-lançamento: {1}\n"
 "\n"
-"{2}\n"
-":{3}\n"
-"Isto irá reverter a sua instalação para uma versão anterior."
+"Isto instala uma versão anterior."
+
+#: gui_qt/overlays/update_overlay.py
+msgctxt "UpdateOverlay"
+msgid ""
+"You're running a pre-release. Switch to the latest stable build?\n"
+"\n"
+"Current: {0}\n"
+"Stable:  {1}\n"
+"\n"
+"This will downgrade your installation."
+msgstr ""
+"Está a usar uma versão de pré-lançamento. Mudar para a compilação estável mais recente?\n"
+"\n"
+"Atual: {0}\n"
+"Estável: {1}\n"
+"\n"
+"Isto instala uma versão anterior."
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18851,21 +18863,25 @@ msgid ""
 "Current: {0}\n"
 "Latest:  {1}"
 msgstr ""
+"Está disponível uma nova versão do Mosaic Mod Manager.\n"
+"\n"
+"Atual: {0}\n"
+"Mais recente: {1}"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Don't notify me about new versions"
-msgstr "Não me notifique sobre novas versões"
+msgstr "Não me avisar de novas versões"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Switch to stable"
-msgstr "Mudar para a versão estável"
+msgstr "Mudar para a estável"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update via installer"
-msgstr "Atualização através do programa de instalação"
+msgstr "Atualizar pelo instalador"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18875,7 +18891,7 @@ msgstr "Abrir a página do AUR"
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Open releases page"
-msgstr "Abrir a página de lançamentos"
+msgstr "Abrir a página de versões"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -19634,7 +19650,7 @@ msgstr "A cancelar…"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Reading the modlist…"
-msgstr ""
+msgstr "A ler a lista de mods…"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19644,7 +19660,7 @@ msgstr "Cancelar"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Delete the files that don't match and build them again from the modlist. Changes the game or you made to those files are lost."
-msgstr ""
+msgstr "Elimina os ficheiros que não correspondem e volta a gerá-los a partir da lista de mods. As alterações feitas a esses ficheiros pelo jogo ou por si perdem-se."
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19654,17 +19670,17 @@ msgstr "Fechar"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Checked {0} of {1} files ({2} of {3})"
-msgstr ""
+msgstr "Verificados {0} de {1} ficheiros ({2} de {3})"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Repair {0} file(s)"
-msgstr ""
+msgstr "Reparar ficheiros: {0}"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Cancelling…"
-msgstr "Cancelando…"
+msgstr "A cancelar…"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"

@@ -1064,22 +1064,22 @@ msgstr "Odstranit automatické zálohy nad nastavený limit (Nastavení ▸ Zál
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "{0} — BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "{0} — balíček BAIN — vyberte dílčí balíčky k instalaci"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "BAIN package — choose sub-packages to install"
-msgstr ""
+msgstr "Balíček BAIN — vyberte dílčí balíčky k instalaci"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Sub-packages ({0}) — tick to install · green = files used · red = fully overridden by a later package"
-msgstr ""
+msgstr "Dílčí balíčky ({0}) — zaškrtnutím nainstalujete · zelená = soubory se používají · červená = zcela přepsáno pozdějším balíčkem"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Package readme"
-msgstr "Soubor readme v balíčku"
+msgstr "Readme balíčku"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1089,7 +1089,7 @@ msgstr "Vybrat vše"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Select None"
-msgstr "Vybrat „Žádné“"
+msgstr "Zrušit výběr"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -1099,12 +1099,12 @@ msgstr "Zrušit"
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Install"
-msgstr "Nainstalovat"
+msgstr "Instalovat"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
 msgid "Use this package — turn off the later packages overriding its files"
-msgstr ""
+msgstr "Použít tento balíček — vypne pozdější balíčky, které přepisují jeho soubory"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -6323,22 +6323,22 @@ msgstr "Obnovení se nezdařilo: {0}"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Restored your previous selections"
-msgstr ""
+msgstr "Obnoveny vaše předchozí volby"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "These options come from the last time you installed this mod, not from the mod's defaults. Use Reset Selections to start fresh."
-msgstr ""
+msgstr "Tyto volby pocházejí z vaší poslední instalace tohoto modu, ne z výchozích hodnot modu. Chcete-li začít znovu, použijte „Obnovit výchozí volby“."
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Reset Selections"
-msgstr "Vynulovat výběr"
+msgstr "Obnovit výchozí volby"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Forget the saved selections for this mod and restart the wizard with its defaults"
-msgstr "Zrušte uložené výběry pro tento modul a spusťte průvodce znovu s výchozími nastaveními"
+msgstr "Zapomene uložené volby pro tento mod a spustí průvodce znovu s výchozími hodnotami"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -6368,17 +6368,17 @@ msgstr "Dokončit"
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Newly available — this option's required plugin is now installed since your last run of this installer."
-msgstr ""
+msgstr "Nově dostupné — plugin, který tato volba vyžaduje, je od posledního spuštění tohoto instalátoru nainstalován."
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "This option's required plugin isn't enabled — enable it first, or select this only if you plan to add it."
-msgstr ""
+msgstr "Plugin, který tato volba vyžaduje, není zapnutý — nejdřív ho zapněte, nebo tuto volbu vyberte, jen pokud ho plánujete přidat."
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
 msgid "Click to view full size"
-msgstr "Klikněte pro zobrazení v plné velikosti"
+msgstr "Klepnutím zobrazíte v plné velikosti"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
@@ -16554,22 +16554,22 @@ msgstr "Chyba: {0}"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Source — {0}"
-msgstr ""
+msgstr "Zdroj — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "{0}   — {1}"
-msgstr ""
+msgstr "{0}   — {1}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "Download URL:"
-msgstr ""
+msgstr "URL ke stažení:"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
 msgid "https://…"
-msgstr ""
+msgstr "https://…"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "SourceOverlay"
@@ -18734,12 +18734,12 @@ msgstr "Text a odstíny"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update Collection"
-msgstr "Aktualizace sbírky"
+msgstr "Aktualizovat kolekci"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Rev {0}"
-msgstr "Rev.{0}"
+msgstr "Rev. {0}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18749,27 +18749,27 @@ msgstr "?"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Profile '{0}' — {1} → {2}"
-msgstr ""
+msgstr "Profil „{0}“ — {1} → {2}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "{0} to remove · {1} to update · {2} to add · {3} orphan(s)"
-msgstr "{0} odstranit · {1} aktualizovat · {2} přidat · {3} osamocené položky"
+msgstr "Odebrat: {0} · Aktualizovat: {1} · Přidat: {2} · Osiřelé: {3}"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Removed and updated mods will be reinstalled. Your existing load order is preserved where possible."
-msgstr ""
+msgstr "Odebrané a aktualizované mody se znovu nainstalují. Stávající pořadí načítání se podle možností zachová."
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Remove"
-msgstr "Odstranit"
+msgstr "Odebrat"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update"
-msgstr "Aktualizace"
+msgstr "Aktualizovat"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18779,7 +18779,7 @@ msgstr "Přidat"
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Orphans"
-msgstr "Sirotci"
+msgstr "Osiřelé"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18812,35 +18812,47 @@ msgid ""
 "Update via your AUR helper, e.g.\n"
 "  yay -Syu mosaic-mod-manager"
 msgstr ""
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Pre-release"
-msgstr "Předběžné vydání"
-
-#: gui_qt/overlays/update_overlay.py
-msgctxt "UpdateOverlay"
-msgid "Stable"
-msgstr "Stáj"
+"Na AUR je k dispozici nová verze Mosaic Mod Manageru.\n"
+"\n"
+"Aktuální: {0}\n"
+"AUR:      {1}\n"
+"\n"
+"Aktualizujte pomocí svého AUR helperu, např.\n"
+"  yay -Syu mosaic-mod-manager"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid ""
-"You're running a pre-release. Switch to the latest {0} build?\n"
+"You're running a pre-release. Switch to the latest pre-release build?\n"
 "\n"
-"Current:     {1}\n"
-"{2}: {3}\n"
+"Current:     {0}\n"
+"Pre-release: {1}\n"
 "\n"
 "This will downgrade your installation."
 msgstr ""
-"Používáte předběžnou verzi. Chcete přejít na nejnovější sestavení z{0}\n"
-"?\n"
+"Používáte předběžnou verzi. Přepnout na nejnovější předběžné sestavení?\n"
 "\n"
-"Aktuální:     {1}\n"
+"Aktuální: {0}\n"
+"Předběžná: {1}\n"
 "\n"
-"{2}\n"
-":{3}\n"
-"Tím dojde k downgradu vaší instalace."
+"Tím se instalace vrátí na starší verzi."
+
+#: gui_qt/overlays/update_overlay.py
+msgctxt "UpdateOverlay"
+msgid ""
+"You're running a pre-release. Switch to the latest stable build?\n"
+"\n"
+"Current: {0}\n"
+"Stable:  {1}\n"
+"\n"
+"This will downgrade your installation."
+msgstr ""
+"Používáte předběžnou verzi. Přepnout na nejnovější stabilní sestavení?\n"
+"\n"
+"Aktuální: {0}\n"
+"Stabilní: {1}\n"
+"\n"
+"Tím se instalace vrátí na starší verzi."
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18850,21 +18862,25 @@ msgid ""
 "Current: {0}\n"
 "Latest:  {1}"
 msgstr ""
+"Je k dispozici nová verze Mosaic Mod Manageru.\n"
+"\n"
+"Aktuální: {0}\n"
+"Nejnovější: {1}"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Don't notify me about new versions"
-msgstr "Neinformujte mě o nových verzích"
+msgstr "Neupozorňovat na nové verze"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Switch to stable"
-msgstr "Přepnout na stabilní verzi"
+msgstr "Přepnout na stabilní"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Update via installer"
-msgstr "Aktualizace pomocí instalačního programu"
+msgstr "Aktualizovat instalátorem"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -18874,7 +18890,7 @@ msgstr "Otevřít stránku AUR"
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
 msgid "Open releases page"
-msgstr "Otevřít stránku s vydanými verzemi"
+msgstr "Otevřít stránku vydání"
 
 #: gui_qt/overlays/update_overlay.py
 msgctxt "UpdateOverlay"
@@ -19633,7 +19649,7 @@ msgstr "Ruší se…"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Reading the modlist…"
-msgstr ""
+msgstr "Načítání seznamu modů…"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19643,7 +19659,7 @@ msgstr "Zrušit"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Delete the files that don't match and build them again from the modlist. Changes the game or you made to those files are lost."
-msgstr ""
+msgstr "Smaže soubory, které nesouhlasí, a znovu je sestaví ze seznamu modů. Změny, které v těchto souborech provedla hra nebo vy, se ztratí."
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
@@ -19653,17 +19669,17 @@ msgstr "Zavřít"
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Checked {0} of {1} files ({2} of {3})"
-msgstr ""
+msgstr "Zkontrolováno souborů: {0} z {1} ({2} z {3})"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Repair {0} file(s)"
-msgstr ""
+msgstr "Opravit soubory: {0}"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"
 msgid "Cancelling…"
-msgstr "Rušení…"
+msgstr "Ruší se…"
 
 #: wizards_qt/winetricks_verb_view.py
 msgctxt "WinetricksVerbView"
