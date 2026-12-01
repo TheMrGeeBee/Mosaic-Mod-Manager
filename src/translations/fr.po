@@ -9702,32 +9702,32 @@ msgstr "Lancement de winetricks…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Select EXE to run in this prefix"
-msgstr "Sélectionner EXE à exécuter dans ce préfixe"
+msgstr "Choisissez l'EXE à exécuter dans ce préfixe"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing VC++ Redistributable"
-msgstr "Installation de VC++ Redistribuable"
+msgstr "Installation : VC++ Redistributable"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing d3dcompiler_47"
-msgstr "Installation de d3dcompiler 47"
+msgstr "Installation : d3dcompiler_47"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing XACT audio (XAudio2)"
-msgstr "Installation de XACT audio (XAudio2)"
+msgstr "Installation : audio XACT (XAudio2)"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing .NET {0}"
-msgstr "Installation de .NET {0}"
+msgstr "Installation : .NET {0}"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "A Proton installer is already running."
-msgstr "Un programme d'installation de Proton est déjà en cours d'exécution."
+msgstr "Un installateur Proton est déjà en cours."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9747,12 +9747,12 @@ msgstr "{0} — échec (voir le journal)."
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "No game selected"
-msgstr "Aucun match sélectionné"
+msgstr "Aucun jeu sélectionné"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "No wizard tools for this game"
-msgstr "Il n'y a pas d'outils d'assistance pour ce jeu"
+msgstr "Aucun outil d'assistant pour ce jeu"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9782,12 +9782,12 @@ msgstr "Habillez un personnage complet sur le squelette du jeu : armure, vêteme
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Add Favourites…"
-msgstr "Ajouter aux favoris…"
+msgstr "Ajouter des favoris…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Choose which wizard tools appear at the top of this menu for quick access."
-msgstr "Sélectionnez les outils de l'assistant que vous souhaitez voir apparaître en haut de ce menu pour y accéder rapidement."
+msgstr "Choisissez les outils d'assistant affichés en haut de ce menu pour un accès rapide."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9797,7 +9797,7 @@ msgstr "Gérer les préfixes…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Browse every wizard-tool Wine prefix and delete them to reclaim disk space."
-msgstr "Parcourez tous les préfixes Wine créés par l'assistant et supprimez-les pour libérer de l'espace disque."
+msgstr "Parcourez tous les préfixes Wine des outils d'assistant et supprimez-les pour libérer de l'espace disque."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9825,7 +9825,7 @@ msgstr ""
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Install-name Rules"
-msgstr "Règles relatives au nom d'installation"
+msgstr "Règles de nom d'installation"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9885,7 +9885,7 @@ msgstr "Paramètres du séparateur"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "No missing requirements."
-msgstr "Aucune exigence n'est omise."
+msgstr "Aucune exigence manquante."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9895,7 +9895,7 @@ msgstr "Exigences manquantes"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "View Requirements"
-msgstr "Afficher les exigences"
+msgstr "Voir les exigences"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9904,13 +9904,18 @@ msgstr "Conflits : {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game — {1}"
-msgstr "Jeu {0} — {1}"
+msgid "Reconfigure game — {0}"
+msgstr "Reconfigurer le jeu — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game"
-msgstr "{0} jeu"
+msgid "Reconfigure game"
+msgstr "Reconfigurer le jeu"
+
+#: gui_qt/app_parts/app_tabs.py
+msgctxt "MainWindow"
+msgid "Add game — {0}"
+msgstr "Ajouter un jeu — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9930,7 +9935,7 @@ msgstr "Importation : {0}"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Updating handler…"
-msgstr "Mise à jour du gestionnaire.."
+msgstr "Mise à jour du handler…"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9975,12 +9980,12 @@ msgstr "Le canal stable n'est pas encore publié sur le dépôt de mises à jour
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change UI scale?"
-msgstr "Faut-il redémarrer pour modifier l'échelle de l'interface utilisateur ?"
+msgstr "Redémarrer pour changer l'échelle de l'interface ?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The UI scale change takes effect after a restart. Restart now?"
-msgstr "La modification de l'échelle de l'interface utilisateur prendra effet après un redémarrage. Voulez-vous redémarrer maintenant ?"
+msgstr "Le changement d'échelle de l'interface prend effet après un redémarrage. Redémarrer maintenant ?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10010,7 +10015,7 @@ msgstr "Redémarrer pour changer de langue ?"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The language change takes effect after a restart. Restart now?"
-msgstr "Le changement de langue prendra effet après un redémarrage. Voulez-vous redémarrer maintenant ?"
+msgstr "Le changement de langue prend effet après un redémarrage. Redémarrer maintenant ?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10029,7 +10034,7 @@ msgstr "Fichier du journal des modifications introuvable."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "An update check is already running."
-msgstr "Une vérification des mises à jour est déjà en cours."
+msgstr "Une recherche de mises à jour est déjà en cours."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10039,7 +10044,7 @@ msgstr "Connectez-vous à Nexus (Nexus ▸ Connexion) ou configurez une clé API
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Checking…"
-msgstr "Vérification en cours…"
+msgstr "Vérification…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10074,12 +10079,12 @@ msgstr "Tous les mods sont à jour."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No install archive found for the selected mod(s)."
-msgstr "Aucun fichier d'installation n'a été trouvé pour le ou les mods sélectionnés."
+msgstr "Aucune archive d'installation trouvée pour les mods sélectionnés."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstalling {0} mod(s); {1} skipped (no archive found)."
-msgstr "Réinstallation du ou des mods « {0} » ; « {1} » ignoré(s) (aucune archive trouvée)."
+msgstr "Réinstallation des mods (total : {0}) ; ignorés : {1} (archive introuvable)."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10089,7 +10094,7 @@ msgstr "Réinstallation — nouveau téléchargement de {0} mod(s)…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Redownloading {0} mod(s)…"
-msgstr "Retélécharger {0} mod(s).."
+msgstr "Nouveau téléchargement des mods (total : {0})…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10119,7 +10124,7 @@ msgstr "Une mise à jour rapide est déjà en cours."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mods with a pending update to quick-update."
-msgstr "Aucun mod ne doit avoir de mise à jour en attente dans « quick-update »."
+msgstr "Aucun mod avec une mise à jour en attente pour la mise à jour rapide."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10134,7 +10139,7 @@ msgstr "Mise à jour rapide — téléchargement de {0} mod(s)…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Downloading {0} mod(s)…"
-msgstr "Téléchargement du ou des mods « {0} »…"
+msgstr "Téléchargement des mods (total : {0})…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"

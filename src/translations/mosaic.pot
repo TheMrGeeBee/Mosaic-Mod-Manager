@@ -9643,12 +9643,17 @@ msgstr ""
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game — {1}"
+msgid "Reconfigure game — {0}"
 msgstr ""
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game"
+msgid "Reconfigure game"
+msgstr ""
+
+#: gui_qt/app_parts/app_tabs.py
+msgctxt "MainWindow"
+msgid "Add game — {0}"
 msgstr ""
 
 #: gui_qt/app_parts/app_tabs.py

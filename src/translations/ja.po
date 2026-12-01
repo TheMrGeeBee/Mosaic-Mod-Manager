@@ -9687,12 +9687,12 @@ msgstr "MOD のデプロイ中はデプロイ方法を変更できません。�
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Could not change {0}."
-msgstr "{0} を変更できませんでした。"
+msgstr "「{0}」を変更できませんでした。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Setting saved."
-msgstr "設定が保存されました。"
+msgstr "設定を保存しました。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9707,27 +9707,27 @@ msgstr "このプレフィックスで実行する EXE を選択"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing VC++ Redistributable"
-msgstr "VC++のインストール リディステーブル"
+msgstr "インストール中: VC++ Redistributable"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing d3dcompiler_47"
-msgstr "D3dcompiler 47 のインストール"
+msgstr "インストール中: d3dcompiler_47"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing XACT audio (XAudio2)"
-msgstr "XACTオーディオ(XAudio2)のインストール"
+msgstr "インストール中: XACT オーディオ（XAudio2）"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing .NET {0}"
-msgstr ".NET {0}のインストール"
+msgstr "インストール中: .NET {0}"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "A Proton installer is already running."
-msgstr "Protonのインストーラーはすでに実行されています。"
+msgstr "Proton のインストーラーはすでに実行中です。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9752,7 +9752,7 @@ msgstr "ゲームが選択されていません"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "No wizard tools for this game"
-msgstr "このゲームにはウィザードツールはありません"
+msgstr "このゲーム用のウィザードツールはありません"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9782,12 +9782,12 @@ msgstr "ゲームのスケルトンにキャラクター全体を着せ付けま
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Add Favourites…"
-msgstr "「お気に入り」に追加…"
+msgstr "お気に入りを追加…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Choose which wizard tools appear at the top of this menu for quick access."
-msgstr "このメニューの上部に表示されるウィザードツールを選択して、すばやくアクセスできるようにします。"
+msgstr "すばやく使えるよう、このメニューの上部に表示するウィザードツールを選びます。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9797,7 +9797,7 @@ msgstr "プレフィックスの管理…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Browse every wizard-tool Wine prefix and delete them to reclaim disk space."
-msgstr "Wineプレフィックスに含まれるすべてのウィザードツールを確認し、それらを削除してディスク容量を解放してください。"
+msgstr "ウィザードツールの Wine プレフィックスを一覧し、削除してディスク容量を空けます。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9825,7 +9825,7 @@ msgstr ""
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Install-name Rules"
-msgstr "Install-name のルール"
+msgstr "インストール名のルール"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9850,7 +9850,7 @@ msgstr "ようこそ"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "'{0}' isn't a Nexus mod."
-msgstr "「{0}」はNexusのMODではありません。"
+msgstr "「{0}」は Nexus の MOD ではありません。"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9880,47 +9880,52 @@ msgstr "バージョンを変更 (mod.io)"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Separator Settings"
-msgstr "区切り文字の設定"
+msgstr "セパレーターの設定"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "No missing requirements."
-msgstr "要件に漏れはありません。"
+msgstr "不足している前提条件はありません。"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Missing Requirements"
-msgstr "不足している要件"
+msgstr "要件の欠落"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "View Requirements"
-msgstr "要件を見る"
+msgstr "前提条件を表示"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Conflicts: {0}"
-msgstr "対立：{0}"
+msgstr "競合: {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game — {1}"
-msgstr "{0} ゲーム — {1}"
+msgid "Reconfigure game — {0}"
+msgstr "ゲームを再設定 — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game"
-msgstr "{0} ゲーム"
+msgid "Reconfigure game"
+msgstr "ゲームを再設定"
+
+#: gui_qt/app_parts/app_tabs.py
+msgctxt "MainWindow"
+msgid "Add game — {0}"
+msgstr "ゲームを追加 — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Create Collection"
-msgstr "コレクションの作成"
+msgstr "コレクションを作成"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "This profile targets '{0}', but the selected game is '{1}'. Switch games first, then import."
-msgstr "このプロフィールは「{0}」を対象としていますが、選択されているゲームは「{1}」です。まずゲームを切り替えてから、インポートしてください。"
+msgstr "このプロフィールは「{0}」用ですが、選択中のゲームは「{1}」です。先にゲームを切り替えてからインポートしてください。"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9930,7 +9935,7 @@ msgstr "インポート：{0}"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Updating handler…"
-msgstr "ハンドラの更新.."
+msgstr "ハンドラーを更新中…"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9975,22 +9980,22 @@ msgstr "安定版チャンネルはまだ更新リモートで公開されてい
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change UI scale?"
-msgstr "UIのスケールを変更するには再起動が必要ですか？"
+msgstr "UI の拡大率を変更するために再起動しますか？"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The UI scale change takes effect after a restart. Restart now?"
-msgstr "UIのスケール変更は、再起動後に反映されます。今すぐ再起動しますか？"
+msgstr "UI の拡大率の変更は再起動後に反映されます。今すぐ再起動しますか？"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart now"
-msgstr "今すぐ再起動する"
+msgstr "今すぐ再起動"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Later"
-msgstr "また後で"
+msgstr "後で"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10010,7 +10015,7 @@ msgstr "言語を変更するために再起動しますか？"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The language change takes effect after a restart. Restart now?"
-msgstr "言語の変更は、再起動後に有効になります。今すぐ再起動しますか？"
+msgstr "言語の変更は再起動後に反映されます。今すぐ再起動しますか？"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10018,18 +10023,18 @@ msgid ""
 "Could not read the changelog:\n"
 "{0}"
 msgstr ""
-"変更履歴を読み込めませんでした：\n"
+"変更履歴を読み込めませんでした:\n"
 "{0}"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Changelog file not found."
-msgstr "変更履歴ファイルが見つかりません。"
+msgstr "変更履歴のファイルが見つかりません。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "An update check is already running."
-msgstr "更新の確認がすでに実行されています。"
+msgstr "更新の確認はすでに実行中です。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10044,7 +10049,7 @@ msgstr "確認中…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Checking for updates ({0})…"
-msgstr "アップデートの確認中（{0}）…"
+msgstr "更新を確認中（{0}）…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10069,17 +10074,17 @@ msgstr "Nexus: 未ログイン"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "All mods are up to date."
-msgstr "すべてのMODは最新の状態です。"
+msgstr "すべての MOD が最新です。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No install archive found for the selected mod(s)."
-msgstr "選択したMODに対応するインストール用アーカイブが見つかりませんでした。"
+msgstr "選択した MOD のインストール用アーカイブが見つかりません。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstalling {0} mod(s); {1} skipped (no archive found)."
-msgstr "{0}のMODを再インストール中。{1}はスキップされました（アーカイブが見つかりませんでした）。"
+msgstr "MOD を再インストール中（{0} 件）。スキップ: {1} 件（アーカイブが見つかりません）。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10089,7 +10094,7 @@ msgstr "再インストール — {0} 個の MOD を再ダウンロード中…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Redownloading {0} mod(s)…"
-msgstr "{0} mod(s) をダウンロード.."
+msgstr "MOD を再ダウンロード中（{0} 件）…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10119,7 +10124,7 @@ msgstr "クイック更新はすでに実行中です。"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mods with a pending update to quick-update."
-msgstr "quick-update への更新が保留中のモッドはありません。"
+msgstr "クイック更新できる更新待ちの MOD はありません。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10134,7 +10139,7 @@ msgstr "クイック更新 — {0} 個の MOD をダウンロード中…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Downloading {0} mod(s)…"
-msgstr "{0}のMODをダウンロード中…"
+msgstr "MOD をダウンロード中（{0} 件）…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"

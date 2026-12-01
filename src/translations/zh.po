@@ -9687,7 +9687,7 @@ msgstr "模组已部署时无法更改部署方式。请先点击“恢复”。
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Could not change {0}."
-msgstr "无法更改{0}。"
+msgstr "无法更改“{0}”。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9702,32 +9702,32 @@ msgstr "正在启动 winetricks…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Select EXE to run in this prefix"
-msgstr "选择在此前缀运行的 EXE"
+msgstr "选择要在此前缀中运行的 EXE"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing VC++ Redistributable"
-msgstr "正在安装 VC++ 可再分配"
+msgstr "正在安装：VC++ Redistributable"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing d3dcompiler_47"
-msgstr "正在安装 d3d 编译器  47"
+msgstr "正在安装：d3dcompiler_47"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing XACT audio (XAudio2)"
-msgstr "安装 XACT 音频( XAudio2)"
+msgstr "正在安装：XACT 音频（XAudio2）"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing .NET {0}"
-msgstr "正在安装.NET {0}"
+msgstr "正在安装：.NET {0}"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "A Proton installer is already running."
-msgstr "Proton 安装程序已经在运行了。"
+msgstr "已有 Proton 安装程序正在运行。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9752,7 +9752,7 @@ msgstr "未选择游戏"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "No wizard tools for this game"
-msgstr "本游戏不提供向导工具"
+msgstr "此游戏没有向导工具"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9782,12 +9782,12 @@ msgstr "在游戏骨架上为整个角色穿戴装备：在基础身体上叠加
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Add Favourites…"
-msgstr "添加到收藏夹……"
+msgstr "添加收藏…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Choose which wizard tools appear at the top of this menu for quick access."
-msgstr "选择要显示在此菜单顶部以便快速访问的向导工具。"
+msgstr "选择哪些向导工具显示在此菜单顶部，以便快速访问。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9797,7 +9797,7 @@ msgstr "管理前缀…"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Browse every wizard-tool Wine prefix and delete them to reclaim disk space."
-msgstr "浏览所有由向导工具创建的 Wine 前缀，并将其删除以回收磁盘空间。"
+msgstr "浏览所有向导工具的 Wine 前缀，并删除它们以释放磁盘空间。"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9850,7 +9850,7 @@ msgstr "欢迎"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "'{0}' isn't a Nexus mod."
-msgstr "“{0}”并不是一个 Nexus 模组。"
+msgstr "“{0}”不是 Nexus 模组。"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9885,7 +9885,7 @@ msgstr "分隔符设置"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "No missing requirements."
-msgstr "没有遗漏的要求。"
+msgstr "没有缺失的要求。"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9904,23 +9904,28 @@ msgstr "冲突：{0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game — {1}"
-msgstr "{0} 游戏 — {1}"
+msgid "Reconfigure game — {0}"
+msgstr "重新配置游戏 — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game"
-msgstr "{0} 游戏"
+msgid "Reconfigure game"
+msgstr "重新配置游戏"
+
+#: gui_qt/app_parts/app_tabs.py
+msgctxt "MainWindow"
+msgid "Add game — {0}"
+msgstr "添加游戏 — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Create Collection"
-msgstr "创建收藏"
+msgstr "创建合集"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "This profile targets '{0}', but the selected game is '{1}'. Switch games first, then import."
-msgstr "该个人资料针对的是《{0}》，但所选游戏是《{1}》。请先切换游戏，然后再导入。"
+msgstr "此个人资料适用于“{0}”，但当前选择的游戏是“{1}”。请先切换游戏，再导入。"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9930,7 +9935,7 @@ msgstr "导入：{0}"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Updating handler…"
-msgstr "更新处理器.."
+msgstr "正在更新处理程序…"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9975,17 +9980,17 @@ msgstr "稳定版频道尚未在更新远程仓库中发布——请在下一个
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change UI scale?"
-msgstr "重启才能更改 UI 缩放比例吗？"
+msgstr "要重新启动以更改界面缩放吗？"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The UI scale change takes effect after a restart. Restart now?"
-msgstr "界面缩放比例的更改将在重启后生效。现在重启吗？"
+msgstr "界面缩放更改将在重新启动后生效。现在重新启动吗？"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart now"
-msgstr "立即重启"
+msgstr "立即重新启动"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10005,12 +10010,12 @@ msgstr "主题更改将在重启后生效。现在重启吗？"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change language?"
-msgstr "重启以更改语言？"
+msgstr "要重新启动以更改语言吗？"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The language change takes effect after a restart. Restart now?"
-msgstr "语言更改将在重启后生效。现在重启吗？"
+msgstr "语言更改将在重新启动后生效。现在重新启动吗？"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10024,12 +10029,12 @@ msgstr ""
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Changelog file not found."
-msgstr "未找到变更日志文件。"
+msgstr "找不到更新日志文件。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "An update check is already running."
-msgstr "更新检查正在进行中。"
+msgstr "已有更新检查正在进行。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10039,12 +10044,12 @@ msgstr "请登录 Nexus（Nexus ▸ 登录）或设置 mod.io API 密钥（向�
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Checking…"
-msgstr "正在检查……"
+msgstr "正在检查…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Checking for updates ({0})…"
-msgstr "正在检查更新（{0}）……"
+msgstr "正在检查更新（{0}）…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10069,17 +10074,17 @@ msgstr "Nexus：未登录"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "All mods are up to date."
-msgstr "所有模组均已更新至最新版本。"
+msgstr "所有模组均为最新。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No install archive found for the selected mod(s)."
-msgstr "未找到所选模组的安装包。"
+msgstr "未找到所选模组的安装压缩包。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstalling {0} mod(s); {1} skipped (no archive found)."
-msgstr "正在重新安装 {0} 模组；{1} 被跳过（未找到存档）。"
+msgstr "正在重新安装模组（共 {0} 个）；已跳过 {1} 个（未找到压缩包）。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10089,7 +10094,7 @@ msgstr "重新安装——正在重新下载 {0} 个模组…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Redownloading {0} mod(s)…"
-msgstr "正在重新下载 {0} mod(s).."
+msgstr "正在重新下载模组（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10119,7 +10124,7 @@ msgstr "快速更新已在运行。"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mods with a pending update to quick-update."
-msgstr "当 quick-update 有待处理的更新时，请勿安装任何模组。"
+msgstr "没有待更新的模组可快速更新。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10134,7 +10139,7 @@ msgstr "快速更新——正在下载 {0} 个模组…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Downloading {0} mod(s)…"
-msgstr "正在下载《{0}》的模组……"
+msgstr "正在下载模组（共 {0} 个）…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"

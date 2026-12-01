@@ -835,11 +835,14 @@ class MainWindow:
     def _configure_tab_title(self, game) -> str:
         """Tab label for the configure view — includes the active profile name
         so the user can see which profile they're configuring."""
-        verb = "Reconfigure" if game.is_configured() else "Add"
         prof = self._gs.profile
+        if game.is_configured():
+            if prof:
+                return self.tr("Reconfigure game — {0}").format(prof)
+            return self.tr("Reconfigure game")
         if prof:
-            return self.tr("{0} game — {1}").format(verb, prof)
-        return self.tr("{0} game").format(verb)
+            return self.tr("Add game — {0}").format(prof)
+        return self.tr("Add game")
 
     def _open_create_collection_tab(self):
         """Open the Create/Publish Collection panel scoped over the MODLIST

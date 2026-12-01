@@ -9687,47 +9687,47 @@ msgstr "Způsob nasazení nelze změnit, dokud jsou mody nasazené. Nejdřív kl
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Could not change {0}."
-msgstr "Nepodařilo se změnit soubor „{0}“."
+msgstr "Nastavení „{0}“ se nepodařilo změnit."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Setting saved."
-msgstr "Nastavení bylo uloženo."
+msgstr "Nastavení uloženo."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Launching winetricks…"
-msgstr "Spouštím winetricks…"
+msgstr "Spouští se winetricks…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Select EXE to run in this prefix"
-msgstr "Zvolte EXE pro spuštění v této prefixu"
+msgstr "Vyberte EXE ke spuštění v tomto prefixu"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing VC++ Redistributable"
-msgstr "Instalace VC + + Rozdělitelné"
+msgstr "Instalace: VC++ Redistributable"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing d3dcompiler_47"
-msgstr "Instalace d3dkompiler _ 47"
+msgstr "Instalace: d3dcompiler_47"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing XACT audio (XAudio2)"
-msgstr "Instalace XACT audio (XAudio2)"
+msgstr "Instalace: zvuk XACT (XAudio2)"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Installing .NET {0}"
-msgstr "Instalace .NET {0}"
+msgstr "Instalace: .NET {0}"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "A Proton installer is already running."
-msgstr "Instalační program Proton již běží."
+msgstr "Instalátor Protonu už běží."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9752,7 +9752,7 @@ msgstr "Není vybrána žádná hra"
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "No wizard tools for this game"
-msgstr "Pro tuto hru nejsou k dispozici žádné nástroje průvodce"
+msgstr "Pro tuto hru nejsou žádné nástroje průvodce"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9782,27 +9782,27 @@ msgstr "Oblékněte celou postavu na kostru hry: brnění, oblečení a vlasy na
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Add Favourites…"
-msgstr "Přidat do oblíbených…"
+msgstr "Přidat oblíbené…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Choose which wizard tools appear at the top of this menu for quick access."
-msgstr "Vyberte, které nástroje průvodce se mají zobrazit v horní části tohoto menu, abyste k nim měli rychlý přístup."
+msgstr "Vyberte, které nástroje průvodce se zobrazí v horní části této nabídky pro rychlý přístup."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Manage Prefixes…"
-msgstr "Správa předpon…"
+msgstr "Správa prefixů…"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Browse every wizard-tool Wine prefix and delete them to reclaim disk space."
-msgstr "Projděte všechny prefixy Wine v nástroji Wizard a odstraňte je, abyste uvolnili místo na disku."
+msgstr "Projděte všechny prefixy Wine nástrojů průvodce a smažte je, abyste uvolnili místo na disku."
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
 msgid "Manage Prefixes"
-msgstr "Správa předpon"
+msgstr "Správa prefixů"
 
 #: gui_qt/app_parts/app_proton.py
 msgctxt "MainWindow"
@@ -9825,7 +9825,7 @@ msgstr ""
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Install-name Rules"
-msgstr "Instal- name Rules"
+msgstr "Pravidla pro názvy instalací"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9850,7 +9850,7 @@ msgstr "Vítejte"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "'{0}' isn't a Nexus mod."
-msgstr "„{0}“ není mod pro Nexus."
+msgstr "„{0}“ není mod z Nexusu."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9885,7 +9885,7 @@ msgstr "Nastavení oddělovače"
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "No missing requirements."
-msgstr "Žádné požadavky nechybí."
+msgstr "Žádné chybějící požadavky."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9904,23 +9904,28 @@ msgstr "Konflikty: {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game — {1}"
-msgstr "Hra {0} — {1}"
+msgid "Reconfigure game — {0}"
+msgstr "Znovu nastavit hru — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
-msgid "{0} game"
-msgstr "{0} hra"
+msgid "Reconfigure game"
+msgstr "Znovu nastavit hru"
+
+#: gui_qt/app_parts/app_tabs.py
+msgctxt "MainWindow"
+msgid "Add game — {0}"
+msgstr "Přidat hru — {0}"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "Create Collection"
-msgstr "Vytvořit sbírku"
+msgstr "Vytvořit kolekci"
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
 msgid "This profile targets '{0}', but the selected game is '{1}'. Switch games first, then import."
-msgstr "Tento profil je určen pro hru „{0}“, ale vybraná hra je „{1}“. Nejprve změňte hru a teprve poté proveďte import."
+msgstr "Tento profil je pro „{0}“, ale vybraná hra je „{1}“. Nejdřív přepněte hru a pak importujte."
 
 #: gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -9930,7 +9935,7 @@ msgstr "Import: {0}"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Updating handler…"
-msgstr "Aktualizace.."
+msgstr "Aktualizace obslužného modulu…"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -9975,17 +9980,17 @@ msgstr "Stabilní kanál zatím na serveru aktualizací není zveřejněn — zk
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change UI scale?"
-msgstr "Je třeba restartovat, aby se změnilo měřítko uživatelského rozhraní?"
+msgstr "Restartovat kvůli změně měřítka rozhraní?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The UI scale change takes effect after a restart. Restart now?"
-msgstr "Změna měřítka uživatelského rozhraní se projeví až po restartu. Chcete restartovat nyní?"
+msgstr "Změna měřítka rozhraní se projeví po restartu. Restartovat teď?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart now"
-msgstr "Restartovat nyní"
+msgstr "Restartovat teď"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10005,12 +10010,12 @@ msgstr "Změna motivu se projeví po restartu. Restartovat nyní?"
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "Restart to change language?"
-msgstr "Chcete restartovat a změnit jazyk?"
+msgstr "Restartovat kvůli změně jazyka?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
 msgid "The language change takes effect after a restart. Restart now?"
-msgstr "Změna jazyka se projeví až po restartu. Chcete restartovat nyní?"
+msgstr "Změna jazyka se projeví po restartu. Restartovat teď?"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -10018,7 +10023,7 @@ msgid ""
 "Could not read the changelog:\n"
 "{0}"
 msgstr ""
-"Nepodařilo se načíst seznam změn:\n"
+"Seznam změn se nepodařilo přečíst:\n"
 "{0}"
 
 #: gui_qt/app_parts/app_update.py
@@ -10029,7 +10034,7 @@ msgstr "Soubor se seznamem změn nebyl nalezen."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "An update check is already running."
-msgstr "Právě probíhá kontrola aktualizací."
+msgstr "Kontrola aktualizací už probíhá."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10044,7 +10049,7 @@ msgstr "Kontrola…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Checking for updates ({0})…"
-msgstr "Vyhledávání aktualizací ({0})…"
+msgstr "Hledají se aktualizace ({0})…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10074,12 +10079,12 @@ msgstr "Všechny mody jsou aktuální."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No install archive found for the selected mod(s)."
-msgstr "Pro vybrané mody nebyl nalezen žádný instalační archiv."
+msgstr "Pro vybrané mody nebyl nalezen instalační archiv."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Reinstalling {0} mod(s); {1} skipped (no archive found)."
-msgstr "Přeinstalování modů „{0}“; „{1}“ bylo přeskočeno (nebyl nalezen žádný archiv)."
+msgstr "Přeinstalace modů (počet: {0}); přeskočeno: {1} (archiv nenalezen)."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10089,7 +10094,7 @@ msgstr "Přeinstalace — znovu stahuji mody: {0}…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Redownloading {0} mod(s)…"
-msgstr "Stáhnout {0} mod (y).."
+msgstr "Opětovné stahování modů (počet: {0})…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10119,7 +10124,7 @@ msgstr "Rychlá aktualizace už probíhá."
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No mods with a pending update to quick-update."
-msgstr "Žádné mody, u nichž je čekající aktualizace v rámci funkce „quick-update“."
+msgstr "Žádné mody nečekají na aktualizaci, kterou by šlo rychle provést."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -10134,7 +10139,7 @@ msgstr "Rychlá aktualizace — stahuji mody: {0}…"
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Downloading {0} mod(s)…"
-msgstr "Stahování modů pro hru „{0}“…"
+msgstr "Stahování modů (počet: {0})…"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
