@@ -959,7 +959,7 @@ msgstr "Terugzetten"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Keep"
-msgstr "Bewaren"
+msgstr "Behouden"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "Rechtstreeks"
+msgstr "Directe link"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -19173,7 +19173,7 @@ msgstr "Onlangs bijgewerkt"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "Sorteer:"
+msgstr "Sorteren: "
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"

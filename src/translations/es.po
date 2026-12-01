@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "Directo"
+msgstr "Enlace directo"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11559,7 +11559,7 @@ msgstr "Más nuevos"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most downloaded"
-msgstr "La mayoría descargada"
+msgstr "Más descargados"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -12567,9 +12567,9 @@ msgid ""
 "Hourly: {0}\n"
 "Daily: {1}"
 msgstr ""
-"Solicitudes de API pendientes:\n"
+"Solicitudes de API restantes:\n"
 "Por hora: {0}\n"
-"Diarias: {1}"
+"Por día: {1}"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
@@ -18474,7 +18474,7 @@ msgstr "Mods"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugins"
-msgstr "Complementos"
+msgstr "Plugins"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -19173,7 +19173,7 @@ msgstr "Actualizadas recientemente"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "Clasificar:"
+msgstr "Ordenar: "
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"

@@ -6824,7 +6824,7 @@ msgstr "Trocar para esta versão"
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Copy"
-msgstr "copiar"
+msgstr "Copiar"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "Direto"
+msgstr "Link direto"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -18474,7 +18474,7 @@ msgstr "Mods"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugins"
-msgstr "Complementos"
+msgstr "Plugins"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -19308,7 +19308,7 @@ msgstr "Importar lista de mods do Wabbajack"
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Wabbajack"
-msgstr "Bajack"
+msgstr "Wabbajack"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -19499,7 +19499,7 @@ msgstr "Baixando o arquivo da lista de mods ({0})…"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Download cancelled."
-msgstr "Transferência cancelada."
+msgstr "Download cancelado."
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"

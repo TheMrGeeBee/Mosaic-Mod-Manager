@@ -959,7 +959,7 @@ msgstr "復元"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Keep"
-msgstr "保持"
+msgstr "残す"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -11424,7 +11424,7 @@ msgstr "アーカイブの競合 — 一部"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Nexus"
-msgstr "ネクサス"
+msgstr "Nexus"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "アクセス"
+msgstr "直接リンク"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11559,7 +11559,7 @@ msgstr "新着"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most downloaded"
-msgstr "ダウンロード"
+msgstr "ダウンロード数順"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11574,7 +11574,7 @@ msgstr "急上昇"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Name"
-msgstr "お名前 (必須)"
+msgstr "名前"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -12567,9 +12567,9 @@ msgid ""
 "Hourly: {0}\n"
 "Daily: {1}"
 msgstr ""
-"残りのAPIリクエスト数：\n"
-"1時間ごと：{0}\n"
-"1日ごと：{1}"
+"残りの API リクエスト:\n"
+"1 時間あたり: {0}\n"
+"1 日あたり: {1}"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
@@ -18998,7 +18998,7 @@ msgstr ""
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Open Nexus Mods Page"
-msgstr "ネクサス変更ページを開く"
+msgstr "Nexus変更ページを開く"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -19173,7 +19173,7 @@ msgstr "最近更新"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "ソート:"
+msgstr "並べ替え: "
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19499,7 +19499,7 @@ msgstr "Modlist ファイルをダウンロード中（{0}）…"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Download cancelled."
-msgstr "ダウンロードはキャンセルされます."
+msgstr "ダウンロードを取り消しました。"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"

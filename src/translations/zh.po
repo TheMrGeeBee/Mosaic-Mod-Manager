@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "直接"
+msgstr "直接链接"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11559,7 +11559,7 @@ msgstr "最新"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most downloaded"
-msgstr "大部分下载"
+msgstr "下载最多"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -12567,7 +12567,7 @@ msgid ""
 "Hourly: {0}\n"
 "Daily: {1}"
 msgstr ""
-"剩余的 API 请求：\n"
+"剩余 API 请求次数：\n"
 "每小时：{0}\n"
 "每天：{1}"
 
@@ -19173,7 +19173,7 @@ msgstr "最近更新"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "排序 :"
+msgstr "排序："
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19308,7 +19308,7 @@ msgstr "导入 Wabbajack 模组列表"
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Wabbajack"
-msgstr "瓦巴杰克"
+msgstr "Wabbajack"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -19499,7 +19499,7 @@ msgstr "正在下载模组列表文件（{0}）…"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Download cancelled."
-msgstr "下载已取消 ."
+msgstr "下载已取消。"
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
@@ -19534,7 +19534,7 @@ msgstr "统计安装会读取的压缩包。当下载缓存中有名称和大小
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
 msgid "Profile"
-msgstr "配置"
+msgstr "个人资料"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "Direkt"
+msgstr "Direktlink"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11559,7 +11559,7 @@ msgstr "Neueste"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most downloaded"
-msgstr "Meist heruntergeladen"
+msgstr "Meistgeladen"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11589,7 +11589,7 @@ msgstr "Mods für Erwachsene anzeigen"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Search"
-msgstr "Suche"
+msgstr "Suchen"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -12568,8 +12568,8 @@ msgid ""
 "Daily: {1}"
 msgstr ""
 "Verbleibende API-Anfragen:\n"
-"Stündlich: {0}\n"
-"Täglich: {1}"
+"Pro Stunde: {0}\n"
+"Pro Tag: {1}"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
@@ -19173,7 +19173,7 @@ msgstr "Kürzlich aktualisiert"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "Sortierung:"
+msgstr "Sortieren: "
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19499,7 +19499,7 @@ msgstr "Modlist-Datei wird heruntergeladen ({0})…"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Download cancelled."
-msgstr "Download abgesagt."
+msgstr "Download abgebrochen."
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"

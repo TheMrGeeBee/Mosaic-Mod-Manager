@@ -959,7 +959,7 @@ msgstr "Восстановить"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Keep"
-msgstr "Сохранить"
+msgstr "Оставить"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "Прямой"
+msgstr "Прямая ссылка"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11559,7 +11559,7 @@ msgstr "Новые"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most downloaded"
-msgstr "Большинство загруженных"
+msgstr "Самые скачиваемые"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -11574,7 +11574,7 @@ msgstr "Набирают популярность"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Name"
-msgstr "Имя"
+msgstr "Название"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -12568,8 +12568,8 @@ msgid ""
 "Daily: {1}"
 msgstr ""
 "Оставшиеся запросы API:\n"
-"Ежечасно: {0}\n"
-"Ежедневно: {1}"
+"В час: {0}\n"
+"В день: {1}"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
@@ -19173,7 +19173,7 @@ msgstr "Недавно обновлённые"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "Сорт:"
+msgstr "Сортировка: "
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19308,7 +19308,7 @@ msgstr "Импорт списка модов Wabbajack"
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Wabbajack"
-msgstr "Ваббаджак"
+msgstr "Wabbajack"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -19499,7 +19499,7 @@ msgstr "Скачивание файла списка модов ({0})…"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Download cancelled."
-msgstr "Скачать отменено."
+msgstr "Скачивание отменено."
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"

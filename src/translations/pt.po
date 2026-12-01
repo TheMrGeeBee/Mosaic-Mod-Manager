@@ -6824,7 +6824,7 @@ msgstr "Mudar para esta versão"
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Copy"
-msgstr "copiar"
+msgstr "Copiar"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "Directo"
+msgstr "Ligação direta"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -11559,7 +11559,7 @@ msgstr "Mais recentes"
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
 msgid "Most downloaded"
-msgstr "Mais baixado"
+msgstr "Mais transferidos"
 
 #: gui_qt/modhold/modhold_browser_view.py
 msgctxt "ModholdBrowserView"
@@ -12567,7 +12567,7 @@ msgid ""
 "Hourly: {0}\n"
 "Daily: {1}"
 msgstr ""
-"Pedidos de API pendentes:\n"
+"Pedidos de API restantes:\n"
 "Por hora: {0}\n"
 "Por dia: {1}"
 
@@ -18474,7 +18474,7 @@ msgstr "Mods"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugins"
-msgstr "Plug-ins"
+msgstr "Plugins"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -19173,7 +19173,7 @@ msgstr "Atualizadas recentemente"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "Ordenar:"
+msgstr "Ordenar: "
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19308,7 +19308,7 @@ msgstr "Importar lista de mods Wabbajack"
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
 msgid "Wabbajack"
-msgstr "Bajack"
+msgstr "Wabbajack"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"

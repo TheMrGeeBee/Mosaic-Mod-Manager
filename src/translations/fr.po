@@ -6824,7 +6824,7 @@ msgstr "Passer à cette version"
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
 msgid "Copy"
-msgstr "Copie"
+msgstr "Copier"
 
 #: wizards_qt/game_version_view.py
 msgctxt "GameVersionView"
@@ -11434,7 +11434,7 @@ msgstr "mod.io"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
 msgid "Direct"
-msgstr "Directement"
+msgstr "Lien direct"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "ModRowWidgets"
@@ -12567,7 +12567,7 @@ msgid ""
 "Hourly: {0}\n"
 "Daily: {1}"
 msgstr ""
-"Demandes API restantes :\n"
+"Requêtes API restantes :\n"
 "Par heure : {0}\n"
 "Par jour : {1}"
 
@@ -18474,7 +18474,7 @@ msgstr "Mods"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugins"
-msgstr "Plug-ins"
+msgstr "Plugins"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -19173,7 +19173,7 @@ msgstr "Mises à jour récemment"
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "Sort: "
-msgstr "Tri :"
+msgstr "Trier : "
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
@@ -19499,7 +19499,7 @@ msgstr "Téléchargement du fichier de la liste de mods ({0})…"
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
 msgid "Download cancelled."
-msgstr "Télécharger annulé."
+msgstr "Téléchargement annulé."
 
 #: gui_qt/wabbajack/wabbajack_details_overlay.py
 msgctxt "WabbajackDetailsOverlay"
