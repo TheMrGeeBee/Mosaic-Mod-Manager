@@ -1546,7 +1546,7 @@ msgstr "(overschreven)"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Total: calculating…"
-msgstr "Totaal: wordt berekend…"
+msgstr "Totaal: berekenen…"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1566,7 +1566,7 @@ msgstr "Locatie: {0}"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "All"
-msgstr "Alles"
+msgstr "Alle"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1576,7 +1576,7 @@ msgstr "Geen"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear Selected"
-msgstr "Geselecteerd wissen"
+msgstr "Selectie wissen"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1586,17 +1586,17 @@ msgstr "Alles wissen"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "No per-game caches found."
-msgstr "Er zijn geen caches per wedstrijd gevonden."
+msgstr "Geen caches per game gevonden."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "{0}  (active)"
-msgstr "{0} (actief)"
+msgstr "{0}  (actief)"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Leftover temp folders  ({0})"
-msgstr "Resterende tijdelijke mappen ({0})"
+msgstr "Achtergebleven tijdelijke mappen  ({0})"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1605,8 +1605,13 @@ msgstr "Totaal: {0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
+msgid "Leftover temp folders"
+msgstr "Achtergebleven tijdelijke mappen"
+
+#: gui_qt/overlays/cache_manager_overlay.py
+msgctxt "CacheManagerOverlay"
 msgid "Nothing selected."
-msgstr "Er is niets geselecteerd."
+msgstr "Niets geselecteerd."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1615,7 +1620,7 @@ msgid ""
 "  • …and {0} more"
 msgstr ""
 "\n"
-"  • …en {0} en nog veel meer"
+"  • …en nog {0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1626,11 +1631,16 @@ msgid ""
 "\n"
 "Archives will be re-downloaded as needed."
 msgstr ""
+"{0} wissen (items: {1})?\n"
+"\n"
+"{2}\n"
+"\n"
+"Archieven worden zo nodig opnieuw gedownload."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear {0} Cache(s)"
-msgstr "{0}-cache(s) wissen"
+msgstr "Caches wissen: {0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1656,11 +1666,16 @@ msgid ""
 "\n"
 "The md5 cache is preserved. Archives will be re-downloaded as needed."
 msgstr ""
+"{0} aan gecachte downloads voor alle games wissen?\n"
+"\n"
+"Locatie: {1}\n"
+"\n"
+"De md5-cache blijft behouden. Archieven worden zo nodig opnieuw gedownload."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear All Download Caches"
-msgstr "Alles wissen Download-cache"
+msgstr "Alle downloadcaches wissen"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1670,7 +1685,7 @@ msgstr "Wissen…"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cleared {0}; {1} failed."
-msgstr "{0} is voltooid; {1} is mislukt."
+msgstr "Gewist: {0}; mislukt: {1}."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1680,7 +1695,7 @@ msgstr "1 cache gewist."
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cleared {0} caches."
-msgstr "De cache van {0} is gewist."
+msgstr "{0} caches gewist."
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -5425,7 +5440,7 @@ msgstr "Java installeren…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export Profile"
-msgstr "Exportprofiel"
+msgstr "Profiel exporteren"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5435,7 +5450,7 @@ msgstr "✕ Sluiten"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Search mods…"
-msgstr "Zoek mods…"
+msgstr "Mods zoeken…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5460,7 +5475,7 @@ msgstr "Exporteren…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Mod Name"
-msgstr "Naam van de mod"
+msgstr "Modnaam"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5505,7 +5520,7 @@ msgstr "Opslaan mislukt: {0}"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "No saved settings found."
-msgstr "Er zijn geen opgeslagen instellingen gevonden."
+msgstr "Geen opgeslagen instellingen gevonden."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5515,47 +5530,32 @@ msgstr "Instellingen geladen."
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Load failed: {0}"
-msgstr "Het laden is mislukt: {0}"
+msgstr "Laden mislukt: {0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "No mods to export."
-msgstr "Er zijn geen mods om te exporteren."
+msgstr "Geen mods om te exporteren."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mod"
-msgstr "mod"
+msgid "1 Nexus mod is missing a File ID, which must be set before exporting."
+msgstr "Bij 1 Nexus-mod ontbreekt een bestands-ID, die vóór het exporteren moet worden ingesteld."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mods"
-msgstr "mods"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "is"
-msgstr "is"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "are"
-msgstr "zijn"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
-msgstr "{0} Nexus {1} {2} mist een bestands-ID en moet worden ingesteld voordat er wordt geëxporteerd."
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
+msgstr "Nexus-mods zonder bestands-ID: {0}. Stel ze in vóór het exporteren."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export Mosaic Manifest"
-msgstr ""
+msgstr "Mosaic-manifest exporteren"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Mosaic Manifest (*.mosaic)"
-msgstr ""
+msgstr "Mosaic-manifest (*.mosaic)"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5565,27 +5565,27 @@ msgstr "Alle bestanden"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Preparing export…"
-msgstr "Uitvoer voorbereiden.."
+msgstr "Export voorbereiden…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing mod: {0}"
-msgstr "Verpakkingsmod: {0}"
+msgstr "Mod inpakken: {0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing overwrite files…"
-msgstr "Bestanden overschrijven.."
+msgstr "Bestanden uit Overwrite inpakken…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing profile files…"
-msgstr "Profielbestanden worden ingepakt.."
+msgstr "Profielbestanden inpakken…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing…"
-msgstr "Inpakken.."
+msgstr "Inpakken…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5600,7 +5600,7 @@ msgstr "Geëxporteerd naar {0}"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export failed: {0}"
-msgstr "Exporteren is mislukt: {0}"
+msgstr "Exporteren mislukt: {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"

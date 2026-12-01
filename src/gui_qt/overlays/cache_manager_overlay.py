@@ -296,7 +296,7 @@ class CacheManagerOverlay(OverlayBase):
         return total
 
     def _label_for(self, key: str) -> str:
-        return "Leftover temp folders" if key == _ORPHANS else key
+        return self.tr("Leftover temp folders") if key == _ORPHANS else key
 
     def _on_clear_selected(self):
         keys = self._selected()

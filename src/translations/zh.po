@@ -1546,7 +1546,7 @@ msgstr "（已被覆盖）"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Total: calculating…"
-msgstr "总计：正在计算……"
+msgstr "总计：正在计算…"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1561,7 +1561,7 @@ msgstr "✕ 关闭"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Location: {0}"
-msgstr "网址：{0}"
+msgstr "位置：{0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1576,7 +1576,7 @@ msgstr "无"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear Selected"
-msgstr "清除选中的"
+msgstr "清除所选项"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1586,17 +1586,17 @@ msgstr "全部清除"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "No per-game caches found."
-msgstr "未找到按游戏划分的缓存。"
+msgstr "未找到各游戏的缓存。"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "{0}  (active)"
-msgstr "{0}(活动)"
+msgstr "{0}  （使用中）"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Leftover temp folders  ({0})"
-msgstr "遗留的临时文件夹( {0})"
+msgstr "残留的临时文件夹  （{0}）"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1605,8 +1605,13 @@ msgstr "总计：{0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
+msgid "Leftover temp folders"
+msgstr "残留的临时文件夹"
+
+#: gui_qt/overlays/cache_manager_overlay.py
+msgctxt "CacheManagerOverlay"
 msgid "Nothing selected."
-msgstr "未选中任何内容。"
+msgstr "未选择任何项。"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1615,7 +1620,7 @@ msgid ""
 "  • …and {0} more"
 msgstr ""
 "\n"
-"  • …以及{0}等更多内容"
+"  • …还有 {0} 个"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1626,11 +1631,16 @@ msgid ""
 "\n"
 "Archives will be re-downloaded as needed."
 msgstr ""
+"要清除 {0}（共 {1} 项）吗？\n"
+"\n"
+"{2}\n"
+"\n"
+"归档会在需要时重新下载。"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear {0} Cache(s)"
-msgstr "清除{0}缓存"
+msgstr "清除缓存：{0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1656,6 +1666,11 @@ msgid ""
 "\n"
 "The md5 cache is preserved. Archives will be re-downloaded as needed."
 msgstr ""
+"要清除所有游戏的 {0} 下载缓存吗？\n"
+"\n"
+"位置：{1}\n"
+"\n"
+"md5 缓存会保留。归档会在需要时重新下载。"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1665,12 +1680,12 @@ msgstr "清除所有下载缓存"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clearing…"
-msgstr "正在清理……"
+msgstr "正在清除…"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cleared {0}; {1} failed."
-msgstr "已清除 {0}；{1} 操作失败。"
+msgstr "已清除：{0}；失败：{1}。"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1680,7 +1695,7 @@ msgstr "已清除 1 个缓存。"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cleared {0} caches."
-msgstr "清空了{0}的缓存。"
+msgstr "已清除 {0} 个缓存。"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -5425,7 +5440,7 @@ msgstr "正在安装 Java…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export Profile"
-msgstr "导出配置文件"
+msgstr "导出个人资料"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5435,12 +5450,12 @@ msgstr "✕ 关闭"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Search mods…"
-msgstr "搜索模组……"
+msgstr "搜索模组…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Only mods without a File ID"
-msgstr "仅限没有文件 ID 的模组"
+msgstr "仅显示没有文件 ID 的模组"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5475,7 +5490,7 @@ msgstr "首选版本"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Fomod"
-msgstr "泡沫"
+msgstr "Fomod"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5485,17 +5500,17 @@ msgstr "可选"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Nothing to save."
-msgstr "没什么可保存的。"
+msgstr "没有可保存的内容。"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "No active profile."
-msgstr "没有活跃的个人资料。"
+msgstr "没有活动的个人资料。"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Settings saved: {0}"
-msgstr "已保存设置：{0}"
+msgstr "设置已保存：{0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5510,7 +5525,7 @@ msgstr "未找到已保存的设置。"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Settings loaded."
-msgstr "已加载设置。"
+msgstr "设置已加载。"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5520,42 +5535,27 @@ msgstr "加载失败：{0}"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "No mods to export."
-msgstr "没有要导出的模组。"
+msgstr "没有可导出的模组。"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mod"
-msgstr "模式"
+msgid "1 Nexus mod is missing a File ID, which must be set before exporting."
+msgstr "有 1 个 Nexus 模组缺少文件 ID，导出前必须设置。"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mods"
-msgstr "模式"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "is"
-msgstr "实值"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "are"
-msgstr "为:"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
-msgstr "{0} Nexus {1} {2} 缺少文件 ID，必须在导出前进行设置。"
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
+msgstr "缺少文件 ID 的 Nexus 模组：{0}。请在导出前设置。"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export Mosaic Manifest"
-msgstr ""
+msgstr "导出 Mosaic 清单"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Mosaic Manifest (*.mosaic)"
-msgstr ""
+msgstr "Mosaic 清单 (*.mosaic)"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5565,37 +5565,37 @@ msgstr "所有文件"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Preparing export…"
-msgstr "正在准备导出.."
+msgstr "正在准备导出…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing mod: {0}"
-msgstr "包装模式: {0}"
+msgstr "正在打包模组：{0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing overwrite files…"
-msgstr "正在覆盖文件.."
+msgstr "正在打包 Overwrite 中的文件…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing profile files…"
-msgstr "正在包装配置文件.."
+msgstr "正在打包个人资料文件…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing…"
-msgstr "包装中.."
+msgstr "正在打包…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Exporting profile"
-msgstr "导出配置文件"
+msgstr "正在导出个人资料"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Exported to {0}"
-msgstr "已导出至 {0}"
+msgstr "已导出到 {0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"

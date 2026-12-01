@@ -1546,7 +1546,7 @@ msgstr "(перезаписан)"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Total: calculating…"
-msgstr "Итого: вычисляется…"
+msgstr "Всего: вычисление…"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1561,7 +1561,7 @@ msgstr "✕ Закрыть"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Location: {0}"
-msgstr "Ссылка: {0}"
+msgstr "Расположение: {0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1571,37 +1571,42 @@ msgstr "Все"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "None"
-msgstr "Нет"
+msgstr "Ничего"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear Selected"
-msgstr "Четко выбранный"
+msgstr "Очистить выбранные"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear All"
-msgstr "Все чисто"
+msgstr "Очистить все"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "No per-game caches found."
-msgstr "Кэши для отдельных игр не найдены."
+msgstr "Кэши отдельных игр не найдены."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "{0}  (active)"
-msgstr "{0} (активный)"
+msgstr "{0}  (активный)"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Leftover temp folders  ({0})"
-msgstr "Оставшиеся временные папки ({0})"
+msgstr "Оставшиеся временные папки  ({0})"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Total: {0}"
 msgstr "Всего: {0}"
+
+#: gui_qt/overlays/cache_manager_overlay.py
+msgctxt "CacheManagerOverlay"
+msgid "Leftover temp folders"
+msgstr "Оставшиеся временные папки"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1615,7 +1620,7 @@ msgid ""
 "  • …and {0} more"
 msgstr ""
 "\n"
-"  • …и «{0}» и другие"
+"  • …и ещё {0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1626,11 +1631,16 @@ msgid ""
 "\n"
 "Archives will be re-downloaded as needed."
 msgstr ""
+"Очистить {0} (элементов: {1})?\n"
+"\n"
+"{2}\n"
+"\n"
+"Архивы будут скачаны заново по мере необходимости."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear {0} Cache(s)"
-msgstr "Очистить кэш(и) {0}"
+msgstr "Очистить кэши: {0}"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1640,7 +1650,7 @@ msgstr "Очистить"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1656,11 +1666,16 @@ msgid ""
 "\n"
 "The md5 cache is preserved. Archives will be re-downloaded as needed."
 msgstr ""
+"Очистить {0} кэшированных загрузок для всех игр?\n"
+"\n"
+"Расположение: {1}\n"
+"\n"
+"Кэш md5 сохраняется. Архивы будут скачаны заново по мере необходимости."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Clear All Download Caches"
-msgstr "Очистить все кэши загрузки"
+msgstr "Очистить все кэши загрузок"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -1670,17 +1685,17 @@ msgstr "Очистка…"
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cleared {0}; {1} failed."
-msgstr "Очищено: {0}; {1} — не удалось."
+msgstr "Очищено: {0}; не удалось: {1}."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cleared 1 cache."
-msgstr "Очищено 1 кэш."
+msgstr "Очищен 1 кэш."
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
 msgid "Cleared {0} caches."
-msgstr "Очистил кэши {0}."
+msgstr "Очищено кэшей: {0}."
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -5425,7 +5440,7 @@ msgstr "Установка Java…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export Profile"
-msgstr "Профиль экспорта"
+msgstr "Экспорт профиля"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5440,7 +5455,7 @@ msgstr "Поиск модов…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Only mods without a File ID"
-msgstr "Только моды без идентификатора файла"
+msgstr "Только моды без ID файла"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5450,7 +5465,7 @@ msgstr "Сохранить настройки"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Load settings"
-msgstr "Настройки загрузки"
+msgstr "Загрузить настройки"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5460,7 +5475,7 @@ msgstr "Экспорт…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Mod Name"
-msgstr "Название мода"
+msgstr "Имя мода"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5470,12 +5485,12 @@ msgstr "Источник"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Preferred Version"
-msgstr "Предпочтительная версия"
+msgstr "Предпочитаемая версия"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Fomod"
-msgstr "Фомод"
+msgstr "Fomod"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5485,12 +5500,12 @@ msgstr "Необязательно"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Nothing to save."
-msgstr "Спасать нечего."
+msgstr "Нечего сохранять."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "No active profile."
-msgstr "Активного профиля нет."
+msgstr "Нет активного профиля."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5500,12 +5515,12 @@ msgstr "Настройки сохранены: {0}"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Save failed: {0}"
-msgstr "Ошибка при сохранении: {0}"
+msgstr "Не удалось сохранить: {0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "No saved settings found."
-msgstr "Сохраненных настроек не найдено."
+msgstr "Сохранённые настройки не найдены."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5515,47 +5530,32 @@ msgstr "Настройки загружены."
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Load failed: {0}"
-msgstr "Ошибка загрузки: {0}"
+msgstr "Не удалось загрузить: {0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "No mods to export."
-msgstr "Модификаций для экспорта нет."
+msgstr "Нет модов для экспорта."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mod"
-msgstr "мод"
+msgid "1 Nexus mod is missing a File ID, which must be set before exporting."
+msgstr "У 1 мода с Nexus нет ID файла — его нужно указать перед экспортом."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mods"
-msgstr "мод"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "is"
-msgstr "это"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "are"
-msgstr "есть"
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
-msgstr "{0} В файле Nexus {1} {2} отсутствует идентификатор файла (File ID), который необходимо указать перед экспортом."
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
+msgstr "Моды с Nexus без ID файла: {0}. Укажите их перед экспортом."
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export Mosaic Manifest"
-msgstr ""
+msgstr "Экспорт манифеста Mosaic"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Mosaic Manifest (*.mosaic)"
-msgstr ""
+msgstr "Манифест Mosaic (*.mosaic)"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -5565,42 +5565,42 @@ msgstr "Все файлы"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Preparing export…"
-msgstr "Подготовка к экспорту.."
+msgstr "Подготовка экспорта…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing mod: {0}"
-msgstr "Мод упаковки: {0}"
+msgstr "Упаковка мода: {0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing overwrite files…"
-msgstr "Упаковка перезаписываемых файлов.."
+msgstr "Упаковка файлов из Overwrite…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing profile files…"
-msgstr "Упаковка файлов профиля.."
+msgstr "Упаковка файлов профиля…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Packing…"
-msgstr "Упаковка.."
+msgstr "Упаковка…"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Exporting profile"
-msgstr "Профиль экспорта"
+msgstr "Экспорт профиля"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Exported to {0}"
-msgstr "Экспортировано на сайт {0}"
+msgstr "Экспортировано в {0}"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Export failed: {0}"
-msgstr "Ошибка экспорта: {0}"
+msgstr "Не удалось экспортировать: {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"

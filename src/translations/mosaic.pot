@@ -1555,6 +1555,11 @@ msgstr ""
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
+msgid "Leftover temp folders"
+msgstr ""
+
+#: gui_qt/overlays/cache_manager_overlay.py
+msgctxt "CacheManagerOverlay"
 msgid "Nothing selected."
 msgstr ""
 
@@ -5362,27 +5367,12 @@ msgstr ""
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mod"
+msgid "1 Nexus mod is missing a File ID, which must be set before exporting."
 msgstr ""
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
-msgid "mods"
-msgstr ""
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "is"
-msgstr ""
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "are"
-msgstr ""
-
-#: gui_qt/views/export_profile_view.py
-msgctxt "ExportProfileView"
-msgid "{0} Nexus {1} {2} missing a File ID and must be set before exporting."
+msgid "Nexus mods missing a File ID: {0}. Set them before exporting."
 msgstr ""
 
 #: gui_qt/views/export_profile_view.py
