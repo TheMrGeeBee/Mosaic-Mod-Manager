@@ -929,12 +929,12 @@ msgstr "Klaar! '{0}' is aan je modlijst toegevoegd. Schakel hem in en implemente
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backups — {0}"
-msgstr ""
+msgstr "Back-ups — {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Select a backup to restore the modlist and plugins for this profile."
-msgstr "Kies een back-up om de modlijst en plug-ins voor dit profiel te herstellen."
+msgstr "Selecteer een back-up om de modlijst en plugins van dit profiel terug te zetten."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -944,17 +944,17 @@ msgstr "Nieuwe back-up"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge"
-msgstr ""
+msgstr "Opschonen"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Apply the automated backup limit (Settings ▸ Profile Backups) now, instead of waiting for the next deploy. Manual and kept backups are never removed."
-msgstr ""
+msgstr "Past de limiet voor automatische back-ups (Instellingen ▸ Profielback-ups) nu toe, in plaats van te wachten op de volgende implementatie. Handmatige en bewaarde back-ups worden nooit verwijderd."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Restore"
-msgstr "Herstellen"
+msgstr "Terugzetten"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -964,7 +964,7 @@ msgstr "Bewaren"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Rename"
-msgstr "Naam wijzigen"
+msgstr "Hernoemen"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -974,12 +974,12 @@ msgstr "Verwijderen"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "User backups"
-msgstr "Gebruikersback-ups"
+msgstr "Eigen back-ups"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No user backups. Use New backup, or Keep an automated one."
-msgstr "Geen gebruikers backups. Gebruik Nieuwe back-up, of Houd een automatische."
+msgstr "Geen eigen back-ups. Gebruik 'Nieuwe back-up' of 'Bewaren' bij een automatische."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -989,7 +989,7 @@ msgstr "Automatische back-ups"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No automated backups yet. One is created every time you deploy."
-msgstr "Nog geen automatische back-ups. Er wordt er een gemaakt elke keer als je inzet."
+msgstr "Nog geen automatische back-ups. Bij elke implementatie wordt er een gemaakt."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -999,32 +999,32 @@ msgstr "Bewaard"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} mods ({1} enabled)"
-msgstr "{0} mods (met {1})"
+msgstr "Mods: {0} (ingeschakeld: {1})"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} plugins"
-msgstr "{0} plug-ins"
+msgstr "Plugins: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} separators"
-msgstr "{0} scheidingstekens"
+msgstr "Scheidingsrijen: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Unkeep"
-msgstr "Onbewaar"
+msgstr "Niet meer bewaren"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backup created"
-msgstr ""
+msgstr "Back-up gemaakt"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Optional note for this backup (leave blank to use the date)."
-msgstr ""
+msgstr "Optionele notitie voor deze back-up (leeg laten om de datum te gebruiken)."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1039,27 +1039,27 @@ msgstr "Back-up hernoemen"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Enter a name for this backup (leave blank to use the date)."
-msgstr "Voer een naam in voor deze back-up (laat het veld leeg om de datum te gebruiken)."
+msgstr "Voer een naam in voor deze back-up (leeg laten om de datum te gebruiken)."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove backup"
-msgstr "Reservekopie verwijderen"
+msgstr "Back-up verwijderen"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove backup \"{0}\"? This cannot be undone."
-msgstr "Reservekopie \"{0}\" verwijderen? Dit kan niet ongedaan worden gemaakt."
+msgstr "Back-up '{0}' verwijderen? Dit kan niet ongedaan worden gemaakt."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge old backups"
-msgstr ""
+msgstr "Oude back-ups opschonen"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove automated backups beyond the configured limit (Settings ▸ Profile Backups)? Manual and kept backups are never removed. This cannot be undone."
-msgstr ""
+msgstr "Automatische back-ups boven de ingestelde limiet (Instellingen ▸ Profielback-ups) verwijderen? Handmatige en bewaarde back-ups worden nooit verwijderd. Dit kan niet ongedaan worden gemaakt."
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"

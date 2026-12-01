@@ -929,12 +929,12 @@ msgstr "Hotovo! Mod „{0}“ byl přidán do vašeho seznamu modů. Povolte ho 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backups — {0}"
-msgstr ""
+msgstr "Zálohy — {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Select a backup to restore the modlist and plugins for this profile."
-msgstr "Vyberte zálohu, ze které chcete obnovit seznam modů a pluginy pro tento profil."
+msgstr "Vyberte zálohu, ze které chcete obnovit seznam modů a pluginy tohoto profilu."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -944,12 +944,12 @@ msgstr "Nová záloha"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge"
-msgstr ""
+msgstr "Vyčistit"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Apply the automated backup limit (Settings ▸ Profile Backups) now, instead of waiting for the next deploy. Manual and kept backups are never removed."
-msgstr ""
+msgstr "Použije limit automatických záloh (Nastavení ▸ Zálohy profilů) hned, místo čekání na další nasazení. Ruční a uchované zálohy se nikdy neodstraní."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -979,52 +979,52 @@ msgstr "Uživatelské zálohy"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No user backups. Use New backup, or Keep an automated one."
-msgstr "Žádné zálohy pro uživatele. Použijte novou zálohu, nebo si nechte automatickou."
+msgstr "Žádné uživatelské zálohy. Použijte „Nová záloha“ nebo u některé automatické zvolte „Uchovat“."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Automated backups"
-msgstr "Automatické zálohování"
+msgstr "Automatické zálohy"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No automated backups yet. One is created every time you deploy."
-msgstr "Zatím žádné automatické zálohy. Jeden je vytvořen pokaždé, když se nasadíte."
+msgstr "Zatím žádné automatické zálohy. Jedna se vytvoří při každém nasazení."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Kept"
-msgstr "Uloženo"
+msgstr "Uchováno"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} mods ({1} enabled)"
-msgstr "{0} mody (s podporou {1})"
+msgstr "Mody: {0} (zapnuto: {1})"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} plugins"
-msgstr "{0} pluginy"
+msgstr "Pluginy: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} separators"
-msgstr "{0} oddělovače"
+msgstr "Oddělovače: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Unkeep"
-msgstr "Zrušit zachování"
+msgstr "Neuchovávat"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backup created"
-msgstr ""
+msgstr "Záloha vytvořena"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Optional note for this backup (leave blank to use the date)."
-msgstr ""
+msgstr "Volitelná poznámka k této záloze (nechte prázdné, aby se použilo datum)."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1039,7 +1039,7 @@ msgstr "Přejmenovat zálohu"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Enter a name for this backup (leave blank to use the date)."
-msgstr "Zadejte název této zálohy (pokud pole ponecháte prázdné, použije se datum)."
+msgstr "Zadejte název této zálohy (nechte prázdné, aby se použilo datum)."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1049,17 +1049,17 @@ msgstr "Odstranit zálohu"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove backup \"{0}\"? This cannot be undone."
-msgstr "Odstranit záložní \"{0}\"? To se nedá odčinit."
+msgstr "Odstranit zálohu „{0}“? Tuto akci nelze vrátit zpět."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge old backups"
-msgstr ""
+msgstr "Vyčistit staré zálohy"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove automated backups beyond the configured limit (Settings ▸ Profile Backups)? Manual and kept backups are never removed. This cannot be undone."
-msgstr ""
+msgstr "Odstranit automatické zálohy nad nastavený limit (Nastavení ▸ Zálohy profilů)? Ruční a uchované zálohy se nikdy neodstraní. Tuto akci nelze vrátit zpět."
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"

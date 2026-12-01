@@ -929,27 +929,27 @@ msgstr "完成！“{0}”已添加到你的模组列表。启用它，然后部
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backups — {0}"
-msgstr ""
+msgstr "备份 — {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Select a backup to restore the modlist and plugins for this profile."
-msgstr "选择一个备份，以恢复此配置文件的模组列表和插件。"
+msgstr "选择一个备份，以恢复此个人资料的模组列表和插件。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "New backup"
-msgstr "新备份"
+msgstr "新建备份"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge"
-msgstr ""
+msgstr "清除"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Apply the automated backup limit (Settings ▸ Profile Backups) now, instead of waiting for the next deploy. Manual and kept backups are never removed."
-msgstr ""
+msgstr "立即应用自动备份上限（设置 ▸ 个人资料备份），而不必等到下次部署。手动备份和已保留的备份永远不会被删除。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -979,7 +979,7 @@ msgstr "用户备份"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No user backups. Use New backup, or Keep an automated one."
-msgstr "没有用户备份 。 使用新备份, 或者保留自动备份 ."
+msgstr "没有用户备份。请使用“新建备份”，或对某个自动备份使用“保留”。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -989,27 +989,27 @@ msgstr "自动备份"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No automated backups yet. One is created every time you deploy."
-msgstr "还没有自动备份 。 你每次部署时都会产生一个."
+msgstr "还没有自动备份。每次部署时都会创建一个。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Kept"
-msgstr "保留"
+msgstr "已保留"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} mods ({1} enabled)"
-msgstr "{0} mods（已启用 {1}）"
+msgstr "模组：{0}（已启用 {1}）"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} plugins"
-msgstr "{0} 插件"
+msgstr "插件：{0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} separators"
-msgstr "{0} 分隔符"
+msgstr "分隔符：{0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1019,12 +1019,12 @@ msgstr "取消保留"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backup created"
-msgstr ""
+msgstr "已创建备份"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Optional note for this backup (leave blank to use the date)."
-msgstr ""
+msgstr "此备份的备注（可选，留空则使用日期）。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1039,7 +1039,7 @@ msgstr "重命名备份"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Enter a name for this backup (leave blank to use the date)."
-msgstr "请为此次备份输入名称（留空即使用日期）。"
+msgstr "请输入此备份的名称（留空则使用日期）。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1049,17 +1049,17 @@ msgstr "删除备份"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove backup \"{0}\"? This cannot be undone."
-msgstr "删除备份\"{0}\"? 这一点是无法消除的."
+msgstr "删除备份“{0}”？此操作无法撤销。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge old backups"
-msgstr ""
+msgstr "清除旧备份"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove automated backups beyond the configured limit (Settings ▸ Profile Backups)? Manual and kept backups are never removed. This cannot be undone."
-msgstr ""
+msgstr "删除超出设定上限的自动备份（设置 ▸ 个人资料备份）吗？手动备份和已保留的备份永远不会被删除。此操作无法撤销。"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"

@@ -929,12 +929,12 @@ msgstr "完了！「{0}」を MOD リストに追加しました。有効にし�
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backups — {0}"
-msgstr ""
+msgstr "バックアップ — {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Select a backup to restore the modlist and plugins for this profile."
-msgstr "このプロファイルのmodlistとプラグインを復元するには、バックアップを選択してください。"
+msgstr "バックアップを選択すると、このプロフィールの MOD リストとプラグインを復元できます。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -944,12 +944,12 @@ msgstr "新しいバックアップ"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge"
-msgstr ""
+msgstr "整理"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Apply the automated backup limit (Settings ▸ Profile Backups) now, instead of waiting for the next deploy. Manual and kept backups are never removed."
-msgstr ""
+msgstr "自動バックアップの上限（設定 ▸ プロフィールのバックアップ）を次のデプロイを待たずに今すぐ適用します。手動バックアップと保持中のバックアップは削除されません。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -974,12 +974,12 @@ msgstr "削除"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "User backups"
-msgstr "ユーザーバックアップ"
+msgstr "ユーザーのバックアップ"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No user backups. Use New backup, or Keep an automated one."
-msgstr "ユーザーのバックアップはありません。 新しいバックアップを使用するか、自動化されたバックアップを保って下さい."
+msgstr "ユーザーのバックアップはありません。「新しいバックアップ」を使うか、自動バックアップを「保持」してください。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -989,42 +989,42 @@ msgstr "自動バックアップ"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No automated backups yet. One is created every time you deploy."
-msgstr "自動バックアップはありません。 デプロイ時に一つずつ作成されます."
+msgstr "自動バックアップはまだありません。デプロイするたびに 1 つ作成されます。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Kept"
-msgstr "保持された"
+msgstr "保持中"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} mods ({1} enabled)"
-msgstr "{0} mods（{1}が有効）"
+msgstr "MOD: {0}（有効: {1}）"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} plugins"
-msgstr "{0} プラグイン"
+msgstr "プラグイン: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} separators"
-msgstr "{0} 区切り記号"
+msgstr "セパレーター: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Unkeep"
-msgstr "アンキープ"
+msgstr "保持を解除"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backup created"
-msgstr ""
+msgstr "バックアップを作成しました"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Optional note for this backup (leave blank to use the date)."
-msgstr ""
+msgstr "このバックアップのメモ（任意。空欄にすると日付が使われます）。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1034,12 +1034,12 @@ msgstr "保存"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Rename backup"
-msgstr "バックアップの名前を変更する"
+msgstr "バックアップの名前を変更"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Enter a name for this backup (leave blank to use the date)."
-msgstr "このバックアップの名前を入力してください（日付を使用する場合は空欄のままにしてください）。"
+msgstr "このバックアップの名前を入力してください（空欄にすると日付が使われます）。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1049,17 +1049,17 @@ msgstr "バックアップを削除"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove backup \"{0}\"? This cannot be undone."
-msgstr "バックアップ「{0}」を削除しますか? これは元に戻すことができません."
+msgstr "バックアップ「{0}」を削除しますか？元に戻すことはできません。"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge old backups"
-msgstr ""
+msgstr "古いバックアップを整理"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove automated backups beyond the configured limit (Settings ▸ Profile Backups)? Manual and kept backups are never removed. This cannot be undone."
-msgstr ""
+msgstr "設定した上限（設定 ▸ プロフィールのバックアップ）を超える自動バックアップを削除しますか？手動バックアップと保持中のバックアップは削除されません。元に戻すことはできません。"
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
@@ -15899,7 +15899,7 @@ msgstr "自動バックアップの上限"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "How many automated backups (created before every deploy) to keep per profile before the oldest are pruned. 0 = keep them all. Manual backups and ones marked “Keep” are never pruned. Lowering this doesn't remove anything immediately — use “Purge” in a profile's Backups view to apply the new limit right away."
-msgstr "プロフィールごとに保持する自動バックアップ（デプロイの前に毎回作成）の数で、超えると古いものから削除されます。0 = すべて保持。手動バックアップと「保持」に設定したものは削除されません。値を下げてもすぐには何も削除されません。新しい上限をすぐに適用するには、プロフィールのバックアップ画面で「削除」を使ってください。"
+msgstr "プロフィールごとに保持する自動バックアップ（デプロイの前に毎回作成）の数で、超えると古いものから削除されます。0 = すべて保持。手動バックアップと「保持」に設定したものは削除されません。値を下げてもすぐには何も削除されません。新しい上限をすぐに適用するには、プロフィールのバックアップ画面で「整理」を使ってください。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"

@@ -929,7 +929,7 @@ msgstr "Fatto! \"{0}\" è stata aggiunta al tuo elenco delle mod. Attivala ed es
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backups — {0}"
-msgstr ""
+msgstr "Backup — {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -944,12 +944,12 @@ msgstr "Nuovo backup"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge"
-msgstr ""
+msgstr "Elimina"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Apply the automated backup limit (Settings ▸ Profile Backups) now, instead of waiting for the next deploy. Manual and kept backups are never removed."
-msgstr ""
+msgstr "Applica subito il limite dei backup automatici (Impostazioni ▸ Backup dei profili) invece di attendere la prossima implementazione. I backup manuali e quelli conservati non vengono mai rimossi."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -974,22 +974,22 @@ msgstr "Rimuovi"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "User backups"
-msgstr "Backup utente"
+msgstr "Backup dell'utente"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No user backups. Use New backup, or Keep an automated one."
-msgstr "Nessun backup utente. Utilizzare Nuovo backup, o mantenere uno automatizzato."
+msgstr "Nessun backup dell'utente. Usa \"Nuovo backup\" oppure \"Conserva\" su uno automatico."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Automated backups"
-msgstr "Backup automatizzati"
+msgstr "Backup automatici"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "No automated backups yet. One is created every time you deploy."
-msgstr "Nessun backup automatizzato ancora. Uno viene creato ogni volta che si dispiega."
+msgstr "Nessun backup automatico per ora. Ne viene creato uno a ogni implementazione."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -999,32 +999,32 @@ msgstr "Conservato"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} mods ({1} enabled)"
-msgstr "{0} mod (con {1})"
+msgstr "Mod: {0} (attive: {1})"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} plugins"
-msgstr "{0} plugin"
+msgstr "Plugin: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "{0} separators"
-msgstr "{0} separatori"
+msgstr "Separatori: {0}"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Unkeep"
-msgstr "Non conservato"
+msgstr "Non conservare più"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Backup created"
-msgstr ""
+msgstr "Backup creato"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Optional note for this backup (leave blank to use the date)."
-msgstr ""
+msgstr "Nota facoltativa per questo backup (lascia vuoto per usare la data)."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
@@ -1039,27 +1039,27 @@ msgstr "Rinomina il backup"
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Enter a name for this backup (leave blank to use the date)."
-msgstr "Inserisci un nome per questo backup (lascia il campo vuoto per utilizzare la data)."
+msgstr "Inserisci un nome per questo backup (lascia vuoto per usare la data)."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove backup"
-msgstr "Rimuovere il backup"
+msgstr "Rimuovi il backup"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove backup \"{0}\"? This cannot be undone."
-msgstr "Rimuovere il backup \"{0}\"? Questo non può essere annullato."
+msgstr "Rimuovere il backup \"{0}\"? L'operazione non può essere annullata."
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Purge old backups"
-msgstr ""
+msgstr "Elimina i vecchi backup"
 
 #: gui_qt/views/backup_restore_view.py
 msgctxt "BackupRestoreView"
 msgid "Remove automated backups beyond the configured limit (Settings ▸ Profile Backups)? Manual and kept backups are never removed. This cannot be undone."
-msgstr ""
+msgstr "Rimuovere i backup automatici oltre il limite impostato (Impostazioni ▸ Backup dei profili)? I backup manuali e quelli conservati non vengono mai rimossi. L'operazione non può essere annullata."
 
 #: gui_qt/views/bain_picker_view.py
 msgctxt "BainPickerView"
