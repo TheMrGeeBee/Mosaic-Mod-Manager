@@ -6372,22 +6372,22 @@ msgstr "Obrázek"
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "✔  {0} Installed"
-msgstr "✔  {0} nainstalováno"
+msgstr "✔  {0}: nainstalováno"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "●  {0} present in modlist but not deployed"
-msgstr "● {0} přítomen v modlistu, ale není nasazen"
+msgstr "●  {0}: v seznamu modů, ale nenasazeno"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "●  {0} present in modlist but not enabled"
-msgstr "● {0} přítomen v modlistu, ale není povolen"
+msgstr "●  {0}: v seznamu modů, ale nepovoleno"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "✘  {0} Not Present"
-msgstr "✘  {0} chybí"
+msgstr "✘  {0}: chybí"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -8954,7 +8954,7 @@ msgstr "Přihlášeno na Nexus Mods."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "▶  Play"
-msgstr "▶  Přehrát"
+msgstr "▶  Hrát"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -9290,7 +9290,7 @@ msgstr "Textové soubory"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Data"
-msgstr "Údaje"
+msgstr "Data"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -11100,12 +11100,12 @@ msgstr "Zobrazit / Skrýt sloupce"
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Enabled"
-msgstr "Povoleno"
+msgstr "Povolené"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Disabled"
-msgstr "Zakázáno"
+msgstr "Zakázané"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
@@ -16555,7 +16555,7 @@ msgstr "Zkontrolujte, zda lze provést přidat do nabídky Run. Nástroje s čar
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Search…"
-msgstr "Hledat.."
+msgstr "Hledat…"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -18355,12 +18355,12 @@ msgstr "Smazat vlastní motiv „{0}“? Tuto akci nelze vrátit."
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Preview — approximate; use \"Restart to apply\" to see the theme across the whole app."
-msgstr ""
+msgstr "Náhled je jen přibližný; motiv v celé aplikaci uvidíte tlačítkem „Restartovat a použít“."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Header & tabs"
-msgstr "Záhlaví & záložky"
+msgstr "Záhlaví a karty"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18380,7 +18380,7 @@ msgstr "Uložit"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "▶ Play"
-msgstr "▶ Hrajte"
+msgstr "▶ Hrát"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18395,7 +18395,7 @@ msgstr "Pluginy"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Data"
-msgstr "Údaje"
+msgstr "Data"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18405,7 +18405,7 @@ msgstr "Seznam modů"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Mod name"
-msgstr "Název modifikace"
+msgstr "Název modu"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18415,17 +18415,17 @@ msgstr "Poznámky"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Overwrite"
-msgstr "Přepsat"
+msgstr "Overwrite"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Root Folder"
-msgstr "Kořenová složka"
+msgstr "Root Folder"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "— Gameplay —"
-msgstr ""
+msgstr "— Hratelnost —"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18435,12 +18435,12 @@ msgstr "Neoficiální záplata"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Selected mod"
-msgstr "Vybraná mod"
+msgstr "Vybraný mod"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Wins over selection"
-msgstr "Výhry nad výběrem"
+msgstr "Přepisuje vybraný mod"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18450,12 +18450,12 @@ msgstr "konflikt"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Loses to selection"
-msgstr "Ztráty při výběru"
+msgstr "Přepsán vybraným modem"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugin's mod"
-msgstr "Modul"
+msgstr "Mod pluginu"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18465,32 +18465,32 @@ msgstr "kotva"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Required by selection"
-msgstr "Požadované výběrem"
+msgstr "Vyžadován vybraným modem"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "requirement"
-msgstr "požadavek"
+msgstr "závislost"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Requires selection"
-msgstr "Vyžaduje výběr"
+msgstr "Vyžaduje vybraný mod"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Textures folder"
-msgstr ""
+msgstr "Složka s texturami"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Archive.bsa"
-msgstr ""
+msgstr "Archive.bsa"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Profile.ini"
-msgstr ""
+msgstr "Profile.ini"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18500,37 +18500,37 @@ msgstr "Nainstalováno"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Unordered plugin"
-msgstr ""
+msgstr "Neseřazený plugin"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugins & files"
-msgstr "Moduly a soubory"
+msgstr "Pluginy a soubory"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "✔  SKSE Installed"
-msgstr "Name"
+msgstr "✔  SKSE: nainstalováno"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "●  SKSE present in modlist but not deployed"
-msgstr "● SKSE přítomná v modlistu, ale nepoužívaná"
+msgstr "●  SKSE: v seznamu modů, ale nenasazeno"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "●  SKSE present in modlist but not enabled"
-msgstr "● SKSE přítomný v modelovém seznamu, ale není povolen"
+msgstr "●  SKSE: v seznamu modů, ale nepovoleno"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "✘  SKSE Not Present"
-msgstr "Není přítomen"
+msgstr "✘  SKSE: chybí"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Cycle detected among pinned plugins"
-msgstr "Cyklus detekován mezi připnutými pluginy"
+msgstr "Mezi připnutými pluginy byl zjištěn cyklus"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18540,27 +18540,27 @@ msgstr "Cyklus vyřešen"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Flipping this rule resolves the cycle"
-msgstr "Zmáčknutí tohoto pravidla vyřeší cyklus"
+msgstr "Obrácením tohoto pravidla se cyklus vyřeší"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "load before"
-msgstr "před naložením"
+msgstr "načíst před"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "load after"
-msgstr "zatížení po"
+msgstr "načíst po"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "winning file"
-msgstr "výherní soubor"
+msgstr "vyhrávající soubor"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "overridden file"
-msgstr "převrácený soubor"
+msgstr "přepsaný soubor"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18570,32 +18570,32 @@ msgstr "neaktivní soubor"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "anchor file"
-msgstr "kotevní soubor"
+msgstr "kotvící soubor"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Drag selection outline"
-msgstr "Nákres výběru drag"
+msgstr "Obrys výběru tažením"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Buttons"
-msgstr "Knoflíky"
+msgstr "Tlačítka"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Hover a button to preview its hover colour."
-msgstr "Tlačítko pro zobrazení jeho barvy vznášedla."
+msgstr "Najeďte myší na tlačítko a uvidíte jeho barvu při najetí."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Inputs & scrollbar"
-msgstr "Vstupy & scrollbar"
+msgstr "Vstupní pole a posuvník"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Search…"
-msgstr "Hledat.."
+msgstr "Hledat…"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18605,7 +18605,7 @@ msgstr "Výchozí profil"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Testing"
-msgstr "Zkouška"
+msgstr "Testování"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18625,27 +18625,27 @@ msgstr "Vybraná možnost"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "List row {0}"
-msgstr "Seznam řádků {0}"
+msgstr "Řádek seznamu {0}"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Cards, toasts & progress"
-msgstr "Karty, přípitky a pokrok"
+msgstr "Karty, oznámení a průběh"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card title"
-msgstr "Název karty"
+msgstr "Nadpis karty"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card detail text"
-msgstr "Detailní text karty"
+msgstr "Podrobný text karty"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card secondary text"
-msgstr "Kartový sekundární text"
+msgstr "Vedlejší text karty"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18670,27 +18670,27 @@ msgstr "Chyba"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Required mod"
-msgstr "Požadované mod"
+msgstr "Povinný mod"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Optional mod"
-msgstr "Volitelná mod"
+msgstr "Volitelný mod"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Status badges"
-msgstr "Status odznaků"
+msgstr "Stavové štítky"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Deployed"
-msgstr "Legované"
+msgstr "Nasazeno"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Text & tones"
-msgstr "Text & tóny"
+msgstr "Text a odstíny"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"

@@ -6372,22 +6372,22 @@ msgstr "Imagem"
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "✔  {0} Installed"
-msgstr "↔ {0} Instalado"
+msgstr "✔  {0} instalado"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "●  {0} present in modlist but not deployed"
-msgstr "● {0} presente em modlist mas não implantado"
+msgstr "●  {0} está na lista de mods, mas não implementado"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "●  {0} present in modlist but not enabled"
-msgstr "● {0} presente em modlist mas não habilitado"
+msgstr "●  {0} está na lista de mods, mas não ativado"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "✘  {0} Not Present"
-msgstr "* {0} Not Present"
+msgstr "✘  {0} ausente"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -7232,7 +7232,7 @@ msgstr "Mosaic Mod Manager"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Mods"
-msgstr "Moderadores"
+msgstr "Mods"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -8954,12 +8954,12 @@ msgstr "Iniciou sessão no Nexus Mods."
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "▶  Play"
-msgstr "▶  Reproduzir"
+msgstr "▶  Jogar"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "▶  Run"
-msgstr "▶  Correr"
+msgstr "▶  Executar"
 
 #: gui_qt/app_parts/app_play.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -11100,12 +11100,12 @@ msgstr "Mostrar / Esconder colunas"
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Enabled"
-msgstr "Activado"
+msgstr "Ativados"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Disabled"
-msgstr "Desactivado"
+msgstr "Desativados"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
@@ -16556,7 +16556,7 @@ msgstr "Verifique os executáveis a adicionar ao menu Executar. Ferramentas com 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Search…"
-msgstr "Procurar.."
+msgstr "Procurar…"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -18356,12 +18356,12 @@ msgstr "Apagar o tema personalizado «{0}»? Não é possível anular."
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Preview — approximate; use \"Restart to apply\" to see the theme across the whole app."
-msgstr ""
+msgstr "A pré-visualização é aproximada; use «Reiniciar para aplicar» para ver o tema em toda a aplicação."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Header & tabs"
-msgstr "& Páginas de cabeçalho"
+msgstr "Cabeçalho e separadores"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18381,12 +18381,12 @@ msgstr "Guardar"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "▶ Play"
-msgstr "Reproduzir"
+msgstr "▶ Jogar"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Mods"
-msgstr "Moderadores"
+msgstr "Mods"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18401,7 +18401,7 @@ msgstr "Dados"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Mod list"
-msgstr "Lista de alterações"
+msgstr "Lista de mods"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18416,17 +18416,17 @@ msgstr "Notas"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Overwrite"
-msgstr "Sobrescrever"
+msgstr "Overwrite"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Root Folder"
-msgstr "Pasta raiz"
+msgstr "Root Folder"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "— Gameplay —"
-msgstr ""
+msgstr "— Jogabilidade —"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18441,7 +18441,7 @@ msgstr "Mod selecionado"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Wins over selection"
-msgstr "Ganha sobre a seleção"
+msgstr "Substitui o mod selecionado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18451,12 +18451,12 @@ msgstr "conflito"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Loses to selection"
-msgstr "Perdas na seleção"
+msgstr "Substituído pelo mod selecionado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugin's mod"
-msgstr "Mod do plug-in"
+msgstr "Mod do plugin"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18466,7 +18466,7 @@ msgstr "âncora"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Required by selection"
-msgstr "Requerendo por seleção"
+msgstr "Exigido pelo mod selecionado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18476,22 +18476,22 @@ msgstr "requisito"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Requires selection"
-msgstr "Requer seleção"
+msgstr "Exige o mod selecionado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Textures folder"
-msgstr ""
+msgstr "Pasta de texturas"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Archive.bsa"
-msgstr ""
+msgstr "Archive.bsa"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Profile.ini"
-msgstr ""
+msgstr "Profile.ini"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18501,37 +18501,37 @@ msgstr "Instalado"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Unordered plugin"
-msgstr ""
+msgstr "Plugin sem ordem"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugins & files"
-msgstr "& Arquivos de plug-ins"
+msgstr "Plugins e ficheiros"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "✔  SKSE Installed"
-msgstr "文 SKSE Instalado"
+msgstr "✔  SKSE instalado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "●  SKSE present in modlist but not deployed"
-msgstr "● SKSE presente em modlist mas não implementado"
+msgstr "●  SKSE está na lista de mods, mas não implementado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "●  SKSE present in modlist but not enabled"
-msgstr "● SKSE presente em modlist mas não habilitado"
+msgstr "●  SKSE está na lista de mods, mas não ativado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "✘  SKSE Not Present"
-msgstr "□ SKSE Não Presente"
+msgstr "✘  SKSE ausente"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Cycle detected among pinned plugins"
-msgstr "Ciclo detectado entre plug-ins fixados"
+msgstr "Detetado um ciclo entre plugins fixados"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18541,7 +18541,7 @@ msgstr "Ciclo resolvido"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Flipping this rule resolves the cycle"
-msgstr "Virar esta regra resolve o ciclo"
+msgstr "Inverter esta regra resolve o ciclo"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18551,32 +18551,32 @@ msgstr "carregar antes"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "load after"
-msgstr "carregar após"
+msgstr "carregar depois"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "winning file"
-msgstr "arquivo vencedor"
+msgstr "ficheiro vencedor"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "overridden file"
-msgstr "arquivo sobrescrito"
+msgstr "ficheiro substituído"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "inactive file"
-msgstr "arquivo inativo"
+msgstr "ficheiro inativo"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "anchor file"
-msgstr "arquivo de âncora"
+msgstr "ficheiro âncora"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Drag selection outline"
-msgstr "Arraste o contorno da seleção"
+msgstr "Contorno da seleção por arrasto"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18586,37 +18586,37 @@ msgstr "Botões"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Hover a button to preview its hover colour."
-msgstr "Hover um botão para visualizar sua cor hover."
+msgstr "Passe o rato sobre um botão para ver a cor que ele assume."
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Inputs & scrollbar"
-msgstr "& Barra de rolagem de entradas"
+msgstr "Campos de entrada e barra de deslocamento"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Search…"
-msgstr "Procurar.."
+msgstr "Procurar…"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Default profile"
-msgstr "Perfil padrão"
+msgstr "Perfil predefinido"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Testing"
-msgstr "Teste"
+msgstr "Testes"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Enabled"
-msgstr "Activado"
+msgstr "Ativado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Disabled"
-msgstr "Desactivado"
+msgstr "Desativado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18626,22 +18626,22 @@ msgstr "Opção selecionada"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "List row {0}"
-msgstr "Listar a linha {0}"
+msgstr "Linha da lista {0}"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Cards, toasts & progress"
-msgstr "Cartas, brindes e progresso"
+msgstr "Cartões, notificações e progresso"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card title"
-msgstr "Título da carta"
+msgstr "Título do cartão"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card detail text"
-msgstr "Texto do detalhe do cartão"
+msgstr "Texto de detalhe do cartão"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18661,7 +18661,7 @@ msgstr "Sucesso"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Warning"
-msgstr "Atenção"
+msgstr "Aviso"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18671,7 +18671,7 @@ msgstr "Erro"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Required mod"
-msgstr "Mod necessário"
+msgstr "Mod obrigatório"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18681,7 +18681,7 @@ msgstr "Mod opcional"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Status badges"
-msgstr "Emblemas de estado"
+msgstr "Distintivos de estado"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18691,7 +18691,7 @@ msgstr "Implementado"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Text & tones"
-msgstr "Texto & tons"
+msgstr "Texto e tons"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"

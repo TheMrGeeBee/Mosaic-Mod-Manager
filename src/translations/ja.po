@@ -6372,22 +6372,22 @@ msgstr "画像"
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "✔  {0} Installed"
-msgstr "✔ {0} インストール"
+msgstr "✔  {0} インストール済み"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "●  {0} present in modlist but not deployed"
-msgstr "● modlist に存在する {0} がデプロイされていない"
+msgstr "●  {0} は MOD リストにありますが、デプロイされていません"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "●  {0} present in modlist but not enabled"
-msgstr "● modlist に存在する {0} が機能しない"
+msgstr "●  {0} は MOD リストにありますが、有効になっていません"
 
 #: gui_qt/framework_banner.py
 msgctxt "FrameworkBanner"
 msgid "✘  {0} Not Present"
-msgstr "̇ {0} 未発表"
+msgstr "✘  {0} がありません"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -7232,7 +7232,7 @@ msgstr "Mosaic Mod Manager"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Mods"
-msgstr "Mods"
+msgstr "MOD"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -8954,7 +8954,7 @@ msgstr "Nexus Mods にログインしました。"
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
 msgid "▶  Play"
-msgstr "▶  再生"
+msgstr "▶  プレイ"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
@@ -11100,12 +11100,12 @@ msgstr "ショー / 列を隠す"
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Enabled"
-msgstr "有効化"
+msgstr "有効"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Disabled"
-msgstr "バリアフリー"
+msgstr "無効"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
@@ -16556,7 +16556,7 @@ msgstr "実行可能値をチェックして実行メニューに追加します
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
 msgid "Search…"
-msgstr "お問い合わせ"
+msgstr "検索…"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -18356,7 +18356,7 @@ msgstr "カスタムテーマ「{0}」を削除しますか？元に戻せませ
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Preview — approximate; use \"Restart to apply\" to see the theme across the whole app."
-msgstr ""
+msgstr "プレビューはおおよその表示です。テーマをアプリ全体で確認するには「再起動して適用」を使ってください。"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18386,7 +18386,7 @@ msgstr "▶ プレイ"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Mods"
-msgstr "Mods"
+msgstr "MOD"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18401,32 +18401,32 @@ msgstr "データ"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Mod list"
-msgstr "Mod リスト"
+msgstr "MOD リスト"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Mod name"
-msgstr "MOD名"
+msgstr "MOD 名"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Notes"
-msgstr "インフォメーション"
+msgstr "メモ"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Overwrite"
-msgstr "オーバーライト"
+msgstr "Overwrite"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Root Folder"
-msgstr "ルートフォルダ"
+msgstr "Root Folder"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "— Gameplay —"
-msgstr ""
+msgstr "— ゲームプレイ —"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18436,27 +18436,27 @@ msgstr "非公式パッチ"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Selected mod"
-msgstr "選択されたmod"
+msgstr "選択中の MOD"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Wins over selection"
-msgstr "選択に勝つ"
+msgstr "選択中の MOD を上書き"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "conflict"
-msgstr "インタビュー"
+msgstr "競合"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Loses to selection"
-msgstr "選択を失う"
+msgstr "選択中の MOD に上書きされる"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Plugin's mod"
-msgstr "プラグインのmod"
+msgstr "プラグインの MOD"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18466,32 +18466,32 @@ msgstr "アンカー"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Required by selection"
-msgstr "選択によって必須"
+msgstr "選択中の MOD が必要とする"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "requirement"
-msgstr "条件:"
+msgstr "依存関係"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Requires selection"
-msgstr "選択を要求して下さい"
+msgstr "選択中の MOD を必要とする"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Textures folder"
-msgstr ""
+msgstr "テクスチャフォルダー"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Archive.bsa"
-msgstr ""
+msgstr "Archive.bsa"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Profile.ini"
-msgstr ""
+msgstr "Profile.ini"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18501,7 +18501,7 @@ msgstr "インストール済み"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Unordered plugin"
-msgstr ""
+msgstr "未整列のプラグイン"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18511,62 +18511,62 @@ msgstr "プラグインとファイル"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "✔  SKSE Installed"
-msgstr "✔ SKSEインストール済み"
+msgstr "✔  SKSE インストール済み"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "●  SKSE present in modlist but not deployed"
-msgstr "● SKSE は modlist に存在するがデプロイされていない"
+msgstr "●  SKSE は MOD リストにありますが、デプロイされていません"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "●  SKSE present in modlist but not enabled"
-msgstr "● SKSEはモダリストに提示しますが、有効ではありません"
+msgstr "●  SKSE は MOD リストにありますが、有効になっていません"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "✘  SKSE Not Present"
-msgstr "◀ SKSE 未発表"
+msgstr "✘  SKSE がありません"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Cycle detected among pinned plugins"
-msgstr "ピン留めされたプラグイン間で検出される周期"
+msgstr "固定されたプラグインの間で循環が検出されました"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Cycle resolved"
-msgstr "サイクルの解決"
+msgstr "循環を解消しました"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Flipping this rule resolves the cycle"
-msgstr "このルールを反転すると、サイクルが解消されます"
+msgstr "このルールを反転すると循環が解消されます"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "load before"
-msgstr "負荷の前に"
+msgstr "先に読み込む"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "load after"
-msgstr "負荷の後で"
+msgstr "後に読み込む"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "winning file"
-msgstr "勝ちファイル"
+msgstr "優先されるファイル"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "overridden file"
-msgstr "オーバーライドファイル"
+msgstr "上書きされるファイル"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "inactive file"
-msgstr "非アクティブファイル"
+msgstr "無効なファイル"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18576,7 +18576,7 @@ msgstr "アンカーファイル"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Drag selection outline"
-msgstr "選択の輪郭をドラッグして下さい"
+msgstr "ドラッグ選択の枠"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18586,22 +18586,22 @@ msgstr "ボタン"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Hover a button to preview its hover colour."
-msgstr "ホバーカラーをプレビューするボタンを押します."
+msgstr "ボタンにマウスを重ねると、ホバー時の色を確認できます。"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Inputs & scrollbar"
-msgstr "入力とスクロールバー"
+msgstr "入力欄とスクロールバー"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Search…"
-msgstr "お問い合わせ"
+msgstr "検索…"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Default profile"
-msgstr "デフォルトプロファイル"
+msgstr "既定のプロフィール"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18611,57 +18611,57 @@ msgstr "テスト"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Enabled"
-msgstr "有効化"
+msgstr "有効"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Disabled"
-msgstr "バリアフリー"
+msgstr "無効"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Selected option"
-msgstr "選択されたオプション"
+msgstr "選択したオプション"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "List row {0}"
-msgstr "リスト行 {0}"
+msgstr "リストの行 {0}"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Cards, toasts & progress"
-msgstr "カード、トースト&進行"
+msgstr "カード、通知、進行状況"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card title"
-msgstr "カードタイトル"
+msgstr "カードのタイトル"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card detail text"
-msgstr "カード詳細テキスト"
+msgstr "カードの詳細テキスト"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Card secondary text"
-msgstr "カード二次テキスト"
+msgstr "カードの補足テキスト"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Info"
-msgstr "インフォメーション"
+msgstr "情報"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Success"
-msgstr "成功事例"
+msgstr "成功"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Warning"
-msgstr "インフォメーション"
+msgstr "警告"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18671,12 +18671,12 @@ msgstr "エラー"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Required mod"
-msgstr "必須項目"
+msgstr "必須 MOD"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Optional mod"
-msgstr "オプション mod"
+msgstr "任意の MOD"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
@@ -18686,12 +18686,12 @@ msgstr "ステータスバッジ"
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Deployed"
-msgstr "導入事例"
+msgstr "デプロイ済み"
 
 #: gui_qt/theme/theme_preview.py
 msgctxt "ThemePreviewPanel"
 msgid "Text & tones"
-msgstr "テキストとトーン"
+msgstr "テキストと色調"
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
