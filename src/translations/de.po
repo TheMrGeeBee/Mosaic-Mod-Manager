@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"Wähle, welche Optionen aktiv sind. Gruppen „Eine auswählen“ erlauben nur eine Wahl; optionale Add-ons lassen sich kombinieren.\n"
-"Überschneiden sich optionale Add-ons, gewinnt das weiter unten in der Liste — mit ▲/▼ umsortieren.  Ein angehaktes Add-on schaltet jedes tiefere aus, das es vollständig ersetzt, damit deine Wahl gewinnt."
+"Wähle die Optionen, die du aktivieren möchtest. In Gruppen mit „Eine auswählen“ ist nur eine Auswahl möglich. Optionale Add-ons kannst du kombinieren.\n"
+"Überschneiden sich Add-ons, hat das weiter unten in der Liste Vorrang. Mit ▲/▼ änderst du die Reihenfolge. Aktivierst du ein Add-on, werden alle weiter unten stehenden Add-ons deaktiviert, die es vollständig ersetzt."
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -3370,7 +3370,7 @@ msgstr "Wird veröffentlicht…"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "Collection"
-msgstr "Collection"
+msgstr "Sammlung"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -5450,7 +5450,7 @@ msgstr "Proton-Version"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Game default"
-msgstr "Spielstandard"
+msgstr "Standard des Spiels"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -8700,8 +8700,8 @@ msgstr "Dieses Loadout ist für ein anderes Spiel ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "Melde dich mit einem Premium-Konto bei Nexus an (Nexus ▸ Anmelden), um die Nexus-Einträge automatisch herunterzuladen."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "Melde dich mit einem Premium-Konto bei Nexus an (Nexus ▸ Bei Nexus anmelden), um die Nexus-Einträge automatisch herunterzuladen."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10203,8 +10203,8 @@ msgstr "Eine Update-Prüfung läuft bereits."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "Melde dich bei Nexus an (Nexus ▸ Anmelden) oder richte einen mod.io-API-Schlüssel ein (Assistent ▸ mod.io-API-Schlüssel), um nach Updates zu suchen."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "Melde dich bei Nexus an (Nexus ▸ Bei Nexus anmelden) oder richte einen mod.io-API-Schlüssel ein (Assistent ▸ mod.io-API-Schlüssel), um nach Updates zu suchen."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -14058,7 +14058,7 @@ msgstr "Groundcover: als groundcover= in openmw.cfg eingetragen, nicht als norma
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "Dieses Plugin hat einen fehlerhaften Zyklus. Details: Rechtsklick ▸ „Zyklus anzeigen…“."
+msgstr "Dieses Plugin ist Teil eines Zyklus in der Ladereihenfolge. Details findest du per Rechtsklick unter „Zyklus anzeigen…“."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -16523,7 +16523,7 @@ msgstr "Pfad zum Lutris-AppImage, damit Spielen es direkt starten kann. Nur für
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Steam libraryfolders.vdf"
-msgstr "Steam-libraryfolders.vdf"
+msgstr "libraryfolders.vdf von Steam"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"

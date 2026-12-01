@@ -8441,7 +8441,7 @@ msgstr ""
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
 msgstr ""
 
 #: gui_qt/app_parts/app_modhold.py
@@ -9930,7 +9930,7 @@ msgstr ""
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
 msgstr ""
 
 #: gui_qt/app_parts/app_updates.py

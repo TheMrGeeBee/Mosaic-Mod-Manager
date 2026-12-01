@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"Выберите, какие варианты активны. В группах «Выберите один» допускается только один вариант; необязательные дополнения можно сочетать.\n"
-"Если необязательные дополнения пересекаются, побеждает то, что ниже в списке, — меняйте порядок кнопками ▲/▼.  Отмеченное дополнение отключает все нижние, которые оно полностью заменяет, чтобы победил ваш выбор."
+"Выберите, какие варианты включить. В группах «Выберите один» можно выбрать только один вариант. Необязательные дополнения можно сочетать.\n"
+"Если дополнения пересекаются, приоритет у того, что ниже в списке. Порядок можно изменить кнопками ▲/▼. Если отметить дополнение, все дополнения ниже по списку, которые оно полностью заменяет, отключатся."
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -5695,7 +5695,7 @@ msgstr "Упаковка…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Exporting profile"
-msgstr "Экспорт профиля"
+msgstr "Выполняется экспорт профиля"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -8700,8 +8700,8 @@ msgstr "Эта сборка для другой игры ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "Войдите в Nexus (Nexus ▸ Вход) с аккаунтом Premium, чтобы скачать элементы Nexus автоматически."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "Войдите в Nexus (Nexus ▸ Войти в Nexus) с аккаунтом Premium, чтобы скачать элементы Nexus автоматически."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10203,8 +10203,8 @@ msgstr "Проверка обновлений уже идёт."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "Войдите в Nexus (Nexus ▸ Вход) или задайте ключ API mod.io (Мастер ▸ Ключ API mod.io), чтобы проверять обновления."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "Войдите в Nexus (Nexus ▸ Войти в Nexus) или задайте ключ API mod.io (Мастер ▸ Ключ API mod.io), чтобы проверять обновления."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -14058,7 +14058,7 @@ msgstr "Groundcover: записан в openmw.cfg как groundcover=, а не �
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "У этого плагина ошибочный цикл. Подробности: правая кнопка ▸ «Показать цикл…»."
+msgstr "Этот плагин входит в цикл в порядке загрузки. Чтобы увидеть подробности, щёлкните правой кнопкой мыши и выберите «Показать цикл…»."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -16458,7 +16458,7 @@ msgstr "Лимит автоматических копий"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "How many automated backups (created before every deploy) to keep per profile before the oldest are pruned. 0 = keep them all. Manual backups and ones marked “Keep” are never pruned. Lowering this doesn't remove anything immediately — use “Purge” in a profile's Backups view to apply the new limit right away."
-msgstr "Сколько автоматических копий (создаваемых перед каждым развёртыванием) хранить для профиля, прежде чем удалять самые старые. 0 = хранить все. Ручные копии и отмеченные «Сохранить» никогда не удаляются. Уменьшение значения ничего не удаляет сразу — чтобы применить новый лимит, используйте «Очистить» в окне резервных копий профиля."
+msgstr "Сколько автоматических копий (создаваемых перед каждым развёртыванием) хранить для профиля, прежде чем удалять самые старые. 0 = хранить все. Ручные копии и отмеченные «Оставить» никогда не удаляются. Уменьшение значения ничего не удаляет сразу — чтобы применить новый лимит, используйте «Очистить» в окне резервных копий профиля."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"

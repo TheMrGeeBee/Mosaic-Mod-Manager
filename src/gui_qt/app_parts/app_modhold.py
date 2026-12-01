@@ -316,7 +316,7 @@ class MainWindow:
         api = self._ensure_nexus_api()
         if api is None:
             self._show_modhold_preflight(loadout, None, self.tr(
-                "Log in to Nexus (Nexus ▸ Login) with a Premium account to download "
+                "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download "
                 "the Nexus items automatically."))
             return
         self._notify(self.tr("Checking the Nexus files for {0} item(s)…").format(len(nexus_items)),

@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"Elige qué opciones están activas. Los grupos «Elige una» permiten una sola opción; los complementos opcionales se pueden combinar.\n"
-"Si los complementos opcionales se solapan, gana el que está más abajo en la lista; usa ▲/▼ para reordenar.  Al marcar un complemento se desactiva cualquiera más abajo que sustituya por completo, para que gane tu elección."
+"Elige las opciones que quieres activar. En los grupos «Elige una» solo puedes seleccionar una opción. Los complementos opcionales se pueden combinar.\n"
+"Si dos complementos se solapan, tiene prioridad el que esté más abajo en la lista. Usa ▲/▼ para cambiar el orden. Al marcar un complemento, se desactivan todos los complementos que estén más abajo y que este sustituya por completo."
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -5710,7 +5710,7 @@ msgstr "Error al exportar: {0}"
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
 msgid "Downgrade Fallout 4 — {0}"
-msgstr "Degradar Fallout 4: {0}"
+msgstr "Volver a una versión anterior de Fallout 4 — {0}"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5928,7 +5928,7 @@ msgstr ""
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Downgrade Fallout 3 — {0}"
-msgstr "Degradar Fallout 3: {0}"
+msgstr "Volver a una versión anterior de Fallout 3 — {0}"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -8700,8 +8700,8 @@ msgstr "Este loadout es para otro juego ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "Inicia sesión en Nexus (Nexus ▸ Iniciar sesión) con una cuenta Premium para descargar automáticamente los elementos de Nexus."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "Inicia sesión en Nexus (Nexus ▸ Iniciar sesión en Nexus) con una cuenta Premium para descargar automáticamente los elementos de Nexus."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10203,8 +10203,8 @@ msgstr "Ya se están buscando actualizaciones."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "Inicia sesión en Nexus (Nexus ▸ Iniciar sesión) o configura una clave API de mod.io (Asistente ▸ Clave API de mod.io) para buscar actualizaciones."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "Inicia sesión en Nexus (Nexus ▸ Iniciar sesión en Nexus) o configura una clave API de mod.io (Asistente ▸ Clave API de mod.io) para buscar actualizaciones."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -12991,7 +12991,7 @@ msgstr "Malla + texturas (en el juego)"
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Wireframe"
-msgstr "Alambre"
+msgstr "Malla alámbrica"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
@@ -14058,7 +14058,7 @@ msgstr "Groundcover: se escribe en openmw.cfg como groundcover=, no como archivo
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "Este plugin tiene un ciclo roto. Detalles: clic derecho ▸ «Mostrar el ciclo…»."
+msgstr "Este plugin forma parte de un ciclo en el orden de carga. Para ver los detalles, haz clic con el botón derecho y selecciona «Mostrar el ciclo…»."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -14593,7 +14593,7 @@ msgstr ""
 "• Las selecciones de mods opcionales de las colecciones instaladas\n"
 "• Las opciones recordadas de los asistentes FOMOD/BAIN de este perfil\n"
 "\n"
-"Si es el perfil implementado ahora, sus archivos se quitan antes de la carpeta del juego."
+"Si es el perfil que está implementado actualmente, primero se retirarán sus archivos de la carpeta del juego."
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"

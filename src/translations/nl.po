@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"Kies welke opties actief zijn. Groepen 'Kies er één' staan maar één keuze toe; optionele add-ons zijn te combineren.\n"
-"Als optionele add-ons overlappen, wint de onderste in de lijst — gebruik ▲/▼ om te herordenen.  Een add-on aanvinken schakelt elke lagere uit die hij volledig vervangt, zodat jouw keuze wint."
+"Kies welke opties je wilt inschakelen. In groepen met ‘Kies er één’ kun je maar één optie kiezen. Optionele add-ons kun je combineren.\n"
+"Bij overlap krijgt de add-on die lager in de lijst staat voorrang. Gebruik ▲/▼ om de volgorde te wijzigen. Als je een add-on aanvinkt, worden lager geplaatste add-ons die hij volledig vervangt uitgeschakeld."
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -3280,7 +3280,7 @@ msgstr "Verwijderen"
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
 msgid "+ Variant"
-msgstr "+ Variant"
+msgstr "+ Variant toevoegen"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "CreateCollectionView"
@@ -5695,7 +5695,7 @@ msgstr "Inpakken…"
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
 msgid "Exporting profile"
-msgstr "Profiel exporteren"
+msgstr "Profiel wordt geëxporteerd"
 
 #: gui_qt/views/export_profile_view.py
 msgctxt "ExportProfileView"
@@ -8700,8 +8700,8 @@ msgstr "Deze loadout is voor een ander spel ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "Log in op Nexus (Nexus ▸ Inloggen) met een Premium-account om de Nexus-items automatisch te downloaden."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "Log in op Nexus (Nexus ▸ Inloggen bij Nexus) met een Premium-account om de Nexus-items automatisch te downloaden."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10203,8 +10203,8 @@ msgstr "Er wordt al naar updates gezocht."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "Log in op Nexus (Nexus ▸ Inloggen) of stel een mod.io-API-sleutel in (Wizard ▸ mod.io-API-sleutel) om op updates te controleren."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "Log in op Nexus (Nexus ▸ Inloggen bij Nexus) of stel een mod.io-API-sleutel in (Wizard ▸ mod.io-API-sleutel) om op updates te controleren."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -12601,7 +12601,7 @@ msgstr "Aanbevolen"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Trending"
-msgstr "Trending"
+msgstr "Populair"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12731,7 +12731,7 @@ msgstr "Bladeren: pagina {0}"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Trending (7 days): page {0}"
-msgstr "Trending (7 dagen): pagina {0}"
+msgstr "Populair (7 dagen): pagina {0}"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -14058,7 +14058,7 @@ msgstr "Groundcover: als groundcover= in openmw.cfg geschreven, niet als gewoon 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "Deze plug-in heeft een kapotte cyclus. Details: rechtsklik ▸ 'Cyclus tonen…'."
+msgstr "Deze plug-in maakt deel uit van een cyclus in de laadvolgorde. Klik met de rechtermuisknop en kies ‘Cyclus tonen…’ voor details."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -16458,7 +16458,7 @@ msgstr "Limiet voor automatische back-ups"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "How many automated backups (created before every deploy) to keep per profile before the oldest are pruned. 0 = keep them all. Manual backups and ones marked “Keep” are never pruned. Lowering this doesn't remove anything immediately — use “Purge” in a profile's Backups view to apply the new limit right away."
-msgstr "Hoeveel automatische back-ups (gemaakt vóór elke implementatie) per profiel bewaard blijven voordat de oudste worden opgeruimd. 0 = alles bewaren. Handmatige back-ups en die met 'Bewaren' worden nooit opgeruimd. Een lagere waarde verwijdert niet meteen iets — gebruik 'Opschonen' in de back-upweergave van een profiel om de nieuwe limiet direct toe te passen."
+msgstr "Hoeveel automatische back-ups (gemaakt vóór elke implementatie) per profiel bewaard blijven voordat de oudste worden opgeruimd. 0 = alles bewaren. Handmatige back-ups en die met 'Behouden' worden nooit opgeruimd. Een lagere waarde verwijdert niet meteen iets — gebruik 'Opschonen' in de back-upweergave van een profiel om de nieuwe limiet direct toe te passen."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -19737,7 +19737,7 @@ msgstr "Selecteer de installer van de onofficiële patch"
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
 msgid "Installers (*.exe)"
-msgstr "Installers (*.exe)"
+msgstr "Installatieprogramma’s (*.exe)"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -19882,12 +19882,12 @@ msgstr "Geen modlists die aan deze filters voldoen."
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "0 modlists"
-msgstr "0 modlists"
+msgstr "0 modlijsten"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"
 msgid "{0} modlist(s)"
-msgstr "{0} modlist(s)"
+msgstr "Aantal modlijsten: {0}"
 
 #: gui_qt/wabbajack/wabbajack_browser_view.py
 msgctxt "WabbajackBrowserView"

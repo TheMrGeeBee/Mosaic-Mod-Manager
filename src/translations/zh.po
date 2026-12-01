@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"选择要启用的选项。“选择一项”分组只允许一个选择；可选附加项可以组合使用。\n"
-"可选附加项重叠时，列表中位置靠下的优先——用 ▲/▼ 调整顺序。  勾选某个附加项会关闭它完全替代的所有更靠下的附加项，确保你的选择优先。"
+"选择要启用的选项。“选择一项”分组只能选一项，可选附加项则可以组合使用。\n"
+"如果附加项有重叠，列表中位置靠下的附加项优先。可用 ▲/▼ 调整顺序。勾选某个附加项时，列表中位于其下方且可被它完全替代的附加项会被关闭。"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -6585,7 +6585,7 @@ msgstr "请选择一个文件夹。"
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
 msgid "Build: "
-msgstr "版本: "
+msgstr "内部版本："
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
@@ -8701,8 +8701,8 @@ msgstr "此配装适用于其他游戏（{0}）。"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "请使用 Premium 账户登录 Nexus（Nexus ▸ 登录），以自动下载 Nexus 项目。"
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "请使用 Premium 账户登录 Nexus（Nexus ▸ 登录 Nexus），以自动下载 Nexus 项目。"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10204,8 +10204,8 @@ msgstr "已有更新检查正在进行。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "请登录 Nexus（Nexus ▸ 登录）或设置 mod.io API 密钥（向导 ▸ mod.io API 密钥）以检查更新。"
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "请登录 Nexus（Nexus ▸ 登录 Nexus）或设置 mod.io API 密钥（向导 ▸ mod.io API 密钥）以检查更新。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -14059,7 +14059,7 @@ msgstr "Groundcover：作为 groundcover= 写入 openmw.cfg，而不是普通内
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "此插件存在异常循环。详情请右键 ▸ “显示循环…”。"
+msgstr "此插件所在的加载顺序存在循环依赖。右键单击插件并选择“显示循环…”可查看详情。"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"

@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"Scegli quali opzioni sono attive. I gruppi \"Scegline una\" consentono una sola scelta; i componenti aggiuntivi opzionali si possono combinare.\n"
-"Se i componenti opzionali si sovrappongono, vince quello più in basso nell'elenco: usa ▲/▼ per riordinare.  Spuntare un componente disattiva quelli più in basso che sostituisce del tutto, così vince la tua scelta."
+"Scegli quali opzioni attivare. Nei gruppi «Scegline una» puoi selezionare una sola opzione. I componenti aggiuntivi facoltativi si possono combinare.\n"
+"Se due componenti si sovrappongono, ha la precedenza quello più in basso nell’elenco. Usa ▲/▼ per cambiare l’ordine. Selezionando un componente, disattivi quelli più in basso che sostituisce del tutto."
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -8700,8 +8700,8 @@ msgstr "Questo loadout è per un altro gioco ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "Accedi a Nexus (Nexus ▸ Accedi) con un account Premium per scaricare automaticamente gli elementi Nexus."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "Accedi a Nexus (Nexus ▸ Accedi a Nexus) con un account Premium per scaricare automaticamente gli elementi Nexus."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10203,8 +10203,8 @@ msgstr "È già in corso un controllo degli aggiornamenti."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "Accedi a Nexus (Nexus ▸ Accedi) o imposta una chiave API mod.io (Procedura guidata ▸ Chiave API mod.io) per verificare gli aggiornamenti."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "Accedi a Nexus (Nexus ▸ Accedi a Nexus) o imposta una chiave API mod.io (Procedura guidata ▸ Chiave API mod.io) per verificare gli aggiornamenti."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -14058,7 +14058,7 @@ msgstr "Groundcover: scritto in openmw.cfg come groundcover=, non come normale f
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "Questo plugin ha un ciclo rotto. Dettagli: clic destro ▸ \"Mostra il ciclo…\"."
+msgstr "Questo plugin fa parte di un ciclo nell’ordine di caricamento. Fai clic con il tasto destro e scegli «Mostra il ciclo…» per vedere i dettagli."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -17897,7 +17897,7 @@ msgstr "Passo 5: Avvia {0}"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Output: {0}"
-msgstr "Output: {0}"
+msgstr "Cartella di destinazione: {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"

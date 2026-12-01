@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"Escolha que opções ficam ativas. Os grupos «Escolha uma» só permitem uma escolha; os extras opcionais podem combinar-se.\n"
-"Quando extras opcionais se sobrepõem, ganha o que está mais abaixo na lista — use ▲/▼ para reordenar.  Marcar um extra desativa qualquer um mais abaixo que ele substitua por completo, para que a sua escolha ganhe."
+"Escolha as opções que pretende ativar. Nos grupos «Escolha uma», só pode selecionar uma opção. Os extras opcionais podem ser combinados.\n"
+"Se os extras se sobrepuserem, tem prioridade o que estiver mais abaixo na lista. Use ▲/▼ para alterar a ordem. Ao selecionar um extra, são desativados os que estiverem mais abaixo e que ele substitua por completo."
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -8700,8 +8700,8 @@ msgstr "Este loadout é para outro jogo ({0})."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "Inicie sessão no Nexus (Nexus ▸ Iniciar sessão) com uma conta Premium para transferir os itens do Nexus automaticamente."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "Inicie sessão no Nexus (Nexus ▸ Iniciar sessão no Nexus) com uma conta Premium para transferir os itens do Nexus automaticamente."
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10203,8 +10203,8 @@ msgstr "Já está a decorrer uma verificação de atualizações."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "Inicie sessão no Nexus (Nexus ▸ Iniciar sessão) ou defina uma chave API do mod.io (Assistente ▸ Chave API do mod.io) para procurar atualizações."
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "Inicie sessão no Nexus (Nexus ▸ Iniciar sessão no Nexus) ou defina uma chave API do mod.io (Assistente ▸ Chave API do mod.io) para procurar atualizações."
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -12991,7 +12991,7 @@ msgstr "Malha + texturas (no jogo)"
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
 msgid "Wireframe"
-msgstr "Wireframe"
+msgstr "Malha de arame"
 
 #: gui_qt/nif_viewer/nif_viewer_view.py
 msgctxt "NifViewerView"
@@ -14058,7 +14058,7 @@ msgstr "Groundcover: escrito no openmw.cfg como groundcover=, não como ficheiro
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "Este plugin tem um ciclo com erro. Detalhes: botão direito ▸ «Mostrar o ciclo…»."
+msgstr "Este plugin faz parte de um ciclo na ordem de carregamento. Para ver os detalhes, clique com o botão direito e escolha «Mostrar o ciclo…»."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"

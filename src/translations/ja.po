@@ -1509,8 +1509,8 @@ msgid ""
 "Choose which options are active. “Select one” groups allow a single choice; optional add-ons can be combined.\n"
 "When optional add-ons overlap, the one lower in the list wins — use ▲/▼ to reorder.  Checking an add-on turns off any lower one it fully replaces, so your choice wins."
 msgstr ""
-"有効にするオプションを選びます。「1 つ選択」グループでは 1 つだけ選べ、任意のアドオンは組み合わせられます。\n"
-"任意のアドオンが重なる場合はリストの下にあるものが優先されます。▲/▼ で並べ替えてください。  アドオンにチェックを入れると、それが完全に置き換える下のアドオンはオフになり、選んだものが優先されます。"
+"有効にするオプションを選んでください。「1 つを選択」のグループでは 1 つだけ選べます。オプションのアドオンは組み合わせて使えます。\n"
+"アドオンが重複する場合は、一覧で下にある方が優先されます。▲/▼ で順序を変えられます。アドオンにチェックを入れると、そのアドオンで完全に置き換えられる下位のアドオンは無効になります。"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -5451,7 +5451,7 @@ msgstr "Proton のバージョン"
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
 msgid "Game default"
-msgstr "ゲームの既定"
+msgstr "ゲームの既定値"
 
 #: gui_qt/views/exe_settings_view.py
 msgctxt "ExeSettingsView"
@@ -8701,8 +8701,8 @@ msgstr "このロードアウトは別のゲーム用です（{0}）。"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) with a Premium account to download the Nexus items automatically."
-msgstr "Nexus の項目を自動でダウンロードするには、Premium アカウントで Nexus にログインしてください（Nexus ▸ ログイン）。"
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) with a Premium account to download the Nexus items automatically."
+msgstr "Nexus の項目を自動でダウンロードするには、Premium アカウントで Nexus にログインしてください（Nexus ▸ Nexus にログイン）。"
 
 #: gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -10204,8 +10204,8 @@ msgstr "更新の確認はすでに実行中です。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
-msgid "Log in to Nexus (Nexus ▸ Login) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
-msgstr "更新を確認するには、Nexus にログインする（Nexus ▸ ログイン）か、mod.io API キーを設定してください（ウィザード ▸ mod.io API キー）。"
+msgid "Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key (Wizard ▸ mod.io API Key) to check for updates."
+msgstr "更新を確認するには、Nexus にログインする（Nexus ▸ Nexus にログイン）か、mod.io API キーを設定してください（ウィザード ▸ mod.io API キー）。"
 
 #: gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -14059,7 +14059,7 @@ msgstr "Groundcover: 通常のコンテンツファイルではなく、groundco
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "This plugin has a broken cycle. Right-click ▸ Show cycle… for details."
-msgstr "このプラグインには循環の不具合があります。詳細は右クリック ▸ 「循環を表示…」。"
+msgstr "このプラグインはロード順の循環に含まれています。詳しくは、右クリックして「循環を表示…」を選んでください。"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
@@ -16459,7 +16459,7 @@ msgstr "自動バックアップの上限"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "How many automated backups (created before every deploy) to keep per profile before the oldest are pruned. 0 = keep them all. Manual backups and ones marked “Keep” are never pruned. Lowering this doesn't remove anything immediately — use “Purge” in a profile's Backups view to apply the new limit right away."
-msgstr "プロフィールごとに保持する自動バックアップ（デプロイの前に毎回作成）の数で、超えると古いものから削除されます。0 = すべて保持。手動バックアップと「保持」に設定したものは削除されません。値を下げてもすぐには何も削除されません。新しい上限をすぐに適用するには、プロフィールのバックアップ画面で「整理」を使ってください。"
+msgstr "プロフィールごとに保持する自動バックアップ（デプロイの前に毎回作成）の数で、超えると古いものから削除されます。0 = すべて保持。手動バックアップと「残す」を選んだバックアップは削除されません。値を下げてもすぐには何も削除されません。新しい上限をすぐに適用するには、プロフィールのバックアップ画面で「整理」を使ってください。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"

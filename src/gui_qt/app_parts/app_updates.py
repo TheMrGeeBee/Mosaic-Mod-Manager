@@ -217,7 +217,7 @@ class MainWindow:
         if not have_nexus and not have_modio and not have_modhold and not wj_gallery_info:
             if getattr(game, "game_id", "") == "baldurs_gate_3":
                 self._notify(
-                    self.tr("Log in to Nexus (Nexus ▸ Login) or set a mod.io API key "
+                    self.tr("Log in to Nexus (Nexus ▸ Login to Nexus) or set a mod.io API key "
                     "(Wizard ▸ mod.io API Key) to check for updates."), "warning")
             elif not domain:
                 self._notify(self.tr("'{0}' has no Nexus Mods page.").format(game.name), "warning")
