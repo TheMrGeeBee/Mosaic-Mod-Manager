@@ -2413,12 +2413,12 @@ msgstr "使用共享设置"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile has its own saved paths/options. Remove them so it follows the shared (default profile) settings again."
-msgstr "该配置文件有其自身保存的路径/选项。请将其删除，以便它再次遵循共享（默认配置文件）设置。"
+msgstr "此个人资料有自己保存的路径/选项。删除它们，使其重新遵循共享（默认个人资料）设置。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Remove Instance"
-msgstr "删除实例"
+msgstr "移除实例"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2448,7 +2448,7 @@ msgstr "游戏安装文件夹"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning Steam libraries…"
-msgstr "正在扫描 Steam 游戏库……"
+msgstr "正在扫描 Steam 库…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2458,7 +2458,7 @@ msgstr "请选择游戏的安装文件夹——对于 OpenMW，请选择 Morrowi
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Browse manually…"
-msgstr "手动浏览……"
+msgstr "手动浏览…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2498,7 +2498,7 @@ msgstr "Proton 前缀（compatdata/pfx）"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for prefix…"
-msgstr "正在扫描前缀……"
+msgstr "正在搜索前缀…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2518,7 +2518,7 @@ msgstr "将使用默认位置。"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset to default"
-msgstr "恢复默认设置"
+msgstr "恢复默认"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2528,7 +2528,7 @@ msgstr "选项"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Deploy Method"
-msgstr "部署方法"
+msgstr "部署方式"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2553,27 +2553,27 @@ msgstr "硬链接"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Swap launcher with script extender on deploy"
-msgstr "部署时使用脚本扩展器的交换发射器"
+msgstr "部署时用 Script Extender 替换启动器"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Auto deploy (deploy automatically on enable/disable/reorder)"
-msgstr "自动部署(在启用/残疾/重排时自动部署)"
+msgstr "自动部署（启用/禁用/重新排序时自动部署）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "自动归档无效( 比 BSAs 优先松开文件)"
+msgstr "自动归档失效（散装文件优先于 BSA）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific INI files"
-msgstr "使用特定配置文件 INI 文件"
+msgstr "使用个人资料专用的 INI 文件"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific saves"
-msgstr "使用特定配置文件保存"
+msgstr "使用个人资料专用的存档"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2588,7 +2588,7 @@ msgstr "在 Wine 下快速查找文件（像 MO2 的虚拟文件系统一样为�
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "在 Mod 文件夹中预置负载顺序号"
+msgstr "在模组文件夹名前加上加载顺序编号"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2608,7 +2608,7 @@ msgstr "补丁 {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Plugins file name"
-msgstr "插件文件名"
+msgstr "插件列表文件名"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2618,12 +2618,12 @@ msgstr "已配置自定义暂存文件夹。"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot reset to shared settings while mods are deployed. Restore the game first."
-msgstr "在模组已部署的情况下无法重置为共享设置。请先恢复游戏。"
+msgstr "模组已部署时无法恢复为共享设置。请先还原游戏。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use Shared Settings?"
-msgstr "使用共享设置吗？"
+msgstr "使用共享设置？"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2632,9 +2632,9 @@ msgid ""
 "\n"
 "The default profile's settings are not affected."
 msgstr ""
-"删除此配置文件中的自定义路径和选项，使其再次遵循共享（默认配置文件）设置？\n"
+"删除此个人资料自己的路径和选项，使其重新遵循共享（默认个人资料）设置吗？\n"
 "\n"
-"默认配置文件的设置不会受到影响。"
+"默认个人资料的设置不受影响。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2644,17 +2644,17 @@ msgstr "重置"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Profile now follows the shared (default profile) settings."
-msgstr "该配置文件现在遵循共享（默认配置文件）设置。"
+msgstr "个人资料现在遵循共享（默认个人资料）设置。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved to profile: {0} (this profile only)"
-msgstr "已保存至个人资料的设置：{0}（仅限此个人资料）"
+msgstr "设置已保存到个人资料 {0}（仅此个人资料）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Editing shared settings (default profile)"
-msgstr "编辑共享设置（默认配置文件）"
+msgstr "正在编辑共享设置（默认个人资料）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2664,7 +2664,7 @@ msgstr "设置已保存。"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via Lutris."
-msgstr "通过Lutris找到的."
+msgstr "已通过 Lutris 找到。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2684,7 +2684,7 @@ msgstr "检测到的版本：{0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Executable found."
-msgstr "找到可执行文件 ."
+msgstr "已找到可执行文件。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2694,42 +2694,42 @@ msgstr "已选择自定义暂存文件夹。"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Not found automatically. Browse manually to locate the game folder."
-msgstr "未自动找到。请手动浏览以定位游戏文件夹。"
+msgstr "未能自动找到。请手动浏览以找到游戏文件夹。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "No executable name configured for this game."
-msgstr "未为此游戏配置可执行文件名称。"
+msgstr "此游戏未配置可执行文件名。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning all drives…"
-msgstr "正在扫描所有驱动器……"
+msgstr "正在扫描所有驱动器…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via drive scan."
-msgstr "通过磁盘扫描发现。"
+msgstr "已通过扫描驱动器找到。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game executable not found on any drive."
-msgstr "在任何驱动器上均未找到游戏可执行文件。"
+msgstr "在所有驱动器上都找不到游戏可执行文件。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for Proton prefix…"
-msgstr "正在扫描 Proton 前缀……"
+msgstr "正在搜索 Proton 前缀…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prefix not found automatically. Not needed if game is Linux native."
-msgstr "未自动找到前缀。如果游戏是原生 Linux 游戏，则无需此前缀。"
+msgstr "未能自动找到前缀。如果游戏是 Linux 原生的则不需要。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Set the game installation folder first."
-msgstr "请先设置游戏的安装文件夹。"
+msgstr "请先设置游戏安装文件夹。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2739,12 +2739,12 @@ msgstr "此路径在 Flatpak 沙盒中不可见。请在 Flatseal 中授予访�
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot change the game/prefix path while mods are deployed. Restore the game first."
-msgstr "在模组已部署的情况下，无法更改游戏/前缀路径。请先还原游戏。"
+msgstr "模组已部署时无法更改游戏/前缀路径。请先还原游戏。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot use hardlinks: the staging folder and {0} are on different drives or filesystems. Switch to Symlink instead."
-msgstr "无法使用硬链接：staging 文件夹和 {0} 位于不同的磁盘或文件系统上。请改用符号链接。"
+msgstr "无法使用硬链接：暂存文件夹和 {0} 位于不同的驱动器或文件系统上。请改用“符号链接”。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2877,7 +2877,7 @@ msgstr "已删除 {0}。"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Checking existing staging files…"
-msgstr "正在检查现有的暂存文件……"
+msgstr "正在检查现有的暂存文件…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2892,17 +2892,17 @@ msgstr "跳过"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving staging files…"
-msgstr "正在移动暂存文件……"
+msgstr "正在移动暂存文件…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving Mod Staging Files"
-msgstr "移动模式显示文件"
+msgstr "移动模组暂存文件"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Yes"
-msgstr "对"
+msgstr "是"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2914,12 +2914,12 @@ msgid ""
 "\n"
 "This cannot be undone."
 msgstr ""
-"删除 {0} 的实例配置吗 ?\n"
+"要删除 {0} 的实例配置吗？\n"
 "\n"
-"删除: 游戏配置 + 生成缓存; 游戏被恢复为香草.\n"
-"隐藏:您的模式,配置文件,并覆盖文件夹 。\n"
+"将删除：游戏配置和生成的缓存；游戏会还原为原版状态。\n"
+"将保留：你的模组、个人资料和 Overwrite 文件夹。\n"
 "\n"
-"这一点是无法消除的."
+"此操作无法撤销。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2929,7 +2929,7 @@ msgstr "删除实例 — {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Removing instance…"
-msgstr "正在删除实例……"
+msgstr "正在移除实例…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2950,7 +2950,7 @@ msgstr "清理游戏文件夹 — {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cleaning game folder…"
-msgstr "正在清理游戏文件夹……"
+msgstr "正在清理游戏文件夹…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -15438,12 +15438,12 @@ msgstr "选择颜色…"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Reset to default"
-msgstr "恢复默认设置"
+msgstr "恢复默认"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "此分隔符行的自定义背景色。“恢复默认设置”会使用主题的默认颜色。"
+msgstr "此分隔符行的自定义背景色。“恢复默认”会使用主题的默认颜色。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15483,7 +15483,7 @@ msgstr "文件传输方式"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "覆盖全局部署模式。如果不支持 硬链接，则回退为 符号链接。"
+msgstr "覆盖全局部署模式。如果不支持“硬链接”，则使用“符号链接”。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"

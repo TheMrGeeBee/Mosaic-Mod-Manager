@@ -2413,7 +2413,7 @@ msgstr "Gedeelde instellingen gebruiken"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile has its own saved paths/options. Remove them so it follows the shared (default profile) settings again."
-msgstr "Dit profiel heeft zijn eigen opgeslagen paden/opties. Verwijder deze, zodat het weer de gedeelde instellingen (standaardprofiel) volgt."
+msgstr "Dit profiel heeft eigen opgeslagen paden/opties. Verwijdert ze, zodat het weer de gedeelde instellingen (van het standaardprofiel) volgt."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2423,12 +2423,12 @@ msgstr "Instantie verwijderen"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Clean Game Folder"
-msgstr "De map ‘Game’ opschonen"
+msgstr "Gamemap opschonen"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset Locations"
-msgstr "Locaties resetten"
+msgstr "Locaties herstellen"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2448,7 +2448,7 @@ msgstr "Installatiemap van het spel"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning Steam libraries…"
-msgstr "Steam-bibliotheken worden gescand…"
+msgstr "Steam-bibliotheken scannen…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2458,7 +2458,7 @@ msgstr "Kies de installatiemap van het spel — voor OpenMW je Morrowind-map (di
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Browse manually…"
-msgstr "Handmatig doorbladeren…"
+msgstr "Handmatig bladeren…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2498,7 +2498,7 @@ msgstr "Proton-prefix (compatdata/pfx)"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for prefix…"
-msgstr "Op zoek naar voorvoegsel…"
+msgstr "Prefix zoeken…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2513,12 +2513,12 @@ msgstr "Stagingmap voor mods"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Default location will be used."
-msgstr "Er wordt de standaardlocatie gebruikt."
+msgstr "De standaardlocatie wordt gebruikt."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset to default"
-msgstr "Terugzetten naar standaardinstellingen"
+msgstr "Standaardwaarde herstellen"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2553,17 +2553,17 @@ msgstr "Hardlink"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Swap launcher with script extender on deploy"
-msgstr "Swap launcher met script extender op implementatie"
+msgstr "Launcher bij implementeren vervangen door de script extender"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Auto deploy (deploy automatically on enable/disable/reorder)"
-msgstr "Automatisch inzetten (automatisch inschakelen bij inschakelen/deactiveren/herschikken)"
+msgstr "Automatisch implementeren (bij in-/uitschakelen/herordenen)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "Automatisch archief ongeldig maken (voorkeur losse bestanden over BSA's)"
+msgstr "Automatische archiefinvalidatie (losse bestanden boven BSA's verkiezen)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2573,7 +2573,7 @@ msgstr "Profielspecifieke INI-bestanden gebruiken"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific saves"
-msgstr "Profielspecifieke opslaan gebruiken"
+msgstr "Profielspecifieke savegames gebruiken"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2588,7 +2588,7 @@ msgstr "Snel bestanden opzoeken onder Wine (indexeert de spelmap, zoals het virt
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "Laadvolgordenummers invoegen naar gewijzigde mappen"
+msgstr "Laadvolgordenummers vóór modmappen zetten"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2598,27 +2598,27 @@ msgstr "{0} wordt extern beheerd (niet als mod geïnstalleerd)"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game Patch Version"
-msgstr "Versie van de game-patch"
+msgstr "Patchversie van de game"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Patch {0}"
-msgstr "{0} patchen"
+msgstr "Patch {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Plugins file name"
-msgstr "Bestandsnaam van de plug-ins"
+msgstr "Bestandsnaam van pluginlijst"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Custom staging folder configured."
-msgstr "Aangepaste stagingmap geconfigureerd."
+msgstr "Eigen stagingmap ingesteld."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot reset to shared settings while mods are deployed. Restore the game first."
-msgstr "Je kunt niet terugkeren naar de gedeelde instellingen zolang er mods zijn geïnstalleerd. Herstel het spel eerst."
+msgstr "Kan niet terug naar gedeelde instellingen zolang er mods geïmplementeerd zijn. Herstel eerst de game."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2632,24 +2632,24 @@ msgid ""
 "\n"
 "The default profile's settings are not affected."
 msgstr ""
-"Moeten de eigen paden en opties van dit profiel worden verwijderd, zodat het weer de gedeelde (standaardprofiel)instellingen volgt?\n"
+"De eigen paden en opties van dit profiel verwijderen, zodat het weer de gedeelde instellingen (van het standaardprofiel) volgt?\n"
 "\n"
-"De instellingen van het standaardprofiel blijven ongewijzigd."
+"De instellingen van het standaardprofiel veranderen niet."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset"
-msgstr "Opnieuw instellen"
+msgstr "Herstellen"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Profile now follows the shared (default profile) settings."
-msgstr "Het profiel volgt nu de gedeelde instellingen (standaardprofiel)."
+msgstr "Het profiel volgt nu de gedeelde instellingen (van het standaardprofiel)."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved to profile: {0} (this profile only)"
-msgstr "Instellingen opgeslagen in profiel: {0} (alleen dit profiel)"
+msgstr "Instellingen opgeslagen in profiel {0} (alleen dit profiel)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2684,52 +2684,52 @@ msgstr "Gevonden versie: {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Executable found."
-msgstr "Uitvoerbaar gevonden."
+msgstr "Uitvoerbaar bestand gevonden."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Custom staging folder selected."
-msgstr "Aangepaste stagingmap geselecteerd."
+msgstr "Eigen stagingmap geselecteerd."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Not found automatically. Browse manually to locate the game folder."
-msgstr "Niet automatisch gevonden. Blader handmatig om de map met het spel te vinden."
+msgstr "Niet automatisch gevonden. Zoek de gamemap handmatig."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "No executable name configured for this game."
-msgstr "Geen uitvoerbare naam ingesteld voor dit spel."
+msgstr "Voor deze game is geen naam van het uitvoerbare bestand ingesteld."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning all drives…"
-msgstr "Scannen van alle schijven.."
+msgstr "Alle schijven scannen…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via drive scan."
-msgstr "Gevonden via drive scan."
+msgstr "Gevonden via schijfscan."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game executable not found on any drive."
-msgstr "Spel uitvoerbaar niet gevonden op een schijf."
+msgstr "Uitvoerbaar bestand van de game op geen enkele schijf gevonden."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for Proton prefix…"
-msgstr "Zoeken naar het voorvoegsel 'Proton'…"
+msgstr "Proton-prefix zoeken…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prefix not found automatically. Not needed if game is Linux native."
-msgstr "Voorvoegsel niet automatisch gevonden. Niet nodig als het spel native op Linux draait."
+msgstr "Prefix niet automatisch gevonden. Niet nodig als de game native op Linux draait."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Set the game installation folder first."
-msgstr "Stel eerst de installatiemap van het spel in."
+msgstr "Stel eerst de installatiemap van de game in."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2739,12 +2739,12 @@ msgstr "Dit pad is niet zichtbaar in de Flatpak-sandbox. Geef toegang in Flatsea
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot change the game/prefix path while mods are deployed. Restore the game first."
-msgstr "Het pad naar het spel of het voorvoegsel kan niet worden gewijzigd terwijl er mods zijn geïnstalleerd. Herstel het spel eerst."
+msgstr "Het pad van de game/prefix kan niet worden gewijzigd zolang er mods geïmplementeerd zijn. Herstel eerst de game."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot use hardlinks: the staging folder and {0} are on different drives or filesystems. Switch to Symlink instead."
-msgstr "Hardlinks kunnen niet worden gebruikt: de map ‘staging’ en {0} staan op verschillende schijven of bestandssystemen. Gebruik in plaats daarvan een symlink."
+msgstr "Hardlinks zijn niet mogelijk: de stagingmap en {0} staan op verschillende schijven of bestandssystemen. Schakel in plaats daarvan over naar 'Symlink'."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2877,7 +2877,7 @@ msgstr "{0} verwijderd."
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Checking existing staging files…"
-msgstr "Bestaande staging-bestanden worden gecontroleerd…"
+msgstr "Bestaande stagingbestanden controleren…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2892,12 +2892,12 @@ msgstr "Overslaan"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving staging files…"
-msgstr "Stagingbestanden worden verplaatst…"
+msgstr "Stagingbestanden verplaatsen…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving Mod Staging Files"
-msgstr "Mod-stagingbestanden verplaatsen"
+msgstr "Stagingbestanden van mods verplaatsen"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2914,10 +2914,10 @@ msgid ""
 "\n"
 "This cannot be undone."
 msgstr ""
-"De instantieconfiguratie voor {0} verwijderen?\n"
+"Instantieconfiguratie voor {0} verwijderen?\n"
 "\n"
-"Verwijderd: game config + gegenereerde caches; het spel wordt hersteld naar vanille.\n"
-"Houdt: uw mods, profielen en overschrijven mappen.\n"
+"Verwijderd: gameconfiguratie en gegenereerde caches; de game wordt teruggezet naar vanilla.\n"
+"Behouden: je mods, profielen en Overwrite-mappen.\n"
 "\n"
 "Dit kan niet ongedaan worden gemaakt."
 
@@ -2929,7 +2929,7 @@ msgstr "Instantie verwijderen — {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Removing instance…"
-msgstr "Instantie wordt verwijderd…"
+msgstr "Instantie verwijderen…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2950,7 +2950,7 @@ msgstr "Spelmap opschonen — {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cleaning game folder…"
-msgstr "De map met games wordt opgeschoond…"
+msgstr "Gamemap opschonen…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -15438,12 +15438,12 @@ msgstr "Kleur kiezen…"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Reset to default"
-msgstr "Terugzetten naar standaardinstellingen"
+msgstr "Standaardwaarde herstellen"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "Eigen achtergrondkleur voor deze scheidingsrij. 'Terugzetten naar standaardinstellingen' gebruikt de standaardkleur van het thema."
+msgstr "Eigen achtergrondkleur voor deze scheidingsrij. 'Standaardwaarde herstellen' gebruikt de standaardkleur van het thema."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15483,7 +15483,7 @@ msgstr "Methode voor bestandsoverdracht"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "Overschrijft de globale implementatiemodus. Hardlink valt terug op Symlink als het niet wordt ondersteund."
+msgstr "Overschrijft de globale implementatiemodus. Als 'Hardlink' niet wordt ondersteund, wordt 'Symlink' gebruikt."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"

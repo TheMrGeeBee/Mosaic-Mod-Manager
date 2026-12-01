@@ -2408,12 +2408,12 @@ msgstr "{0} ゲーム — {1}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use Shared Settings"
-msgstr "共有設定を使用する"
+msgstr "共有設定を使用"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile has its own saved paths/options. Remove them so it follows the shared (default profile) settings again."
-msgstr "このプロファイルには、独自の保存済みパスやオプションがあります。それらを削除して、共有（デフォルト）プロファイルの設定に従うようにしてください。"
+msgstr "このプロフィールには独自に保存したパスやオプションがあります。それらを削除して、共有（既定のプロフィール）の設定に戻します。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2423,7 +2423,7 @@ msgstr "インスタンスを削除"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Clean Game Folder"
-msgstr "ゲームフォルダをクリーンアップする"
+msgstr "ゲームフォルダーを整理"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2448,7 +2448,7 @@ msgstr "ゲームのインストールフォルダ"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning Steam libraries…"
-msgstr "Steamライブラリをスキャン中…"
+msgstr "Steam ライブラリをスキャン中…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2458,7 +2458,7 @@ msgstr "ゲームのインストールフォルダを選択してください。
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Browse manually…"
-msgstr "手動で閲覧する…"
+msgstr "手動で参照…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2498,7 +2498,7 @@ msgstr "Proton プレフィックス（compatdata/pfx）"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for prefix…"
-msgstr "接頭辞を検索中…"
+msgstr "プレフィックスを検索中…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2513,12 +2513,12 @@ msgstr "MOD ステージングフォルダ"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Default location will be used."
-msgstr "デフォルトの場所が使用されます。"
+msgstr "既定の場所が使われます。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset to default"
-msgstr "デフォルト設定に戻す"
+msgstr "既定値に戻す"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2553,27 +2553,27 @@ msgstr "ハードリンク"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Swap launcher with script extender on deploy"
-msgstr "スワップランチャーとスクリプトエクステンダーをデプロイ"
+msgstr "デプロイ時にランチャーを Script Extender に置き換える"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Auto deploy (deploy automatically on enable/disable/reorder)"
-msgstr "自動デプロイ(有効/無効/予約時に自動デプロイ)"
+msgstr "自動デプロイ（有効化・無効化・並べ替え時に自動でデプロイ）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "自動アーカイブの無効化(BSA上のプレッダーの緩いファイル)"
+msgstr "アーカイブの自動無効化（BSA よりルーズファイルを優先）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific INI files"
-msgstr "プロファイル固有のINIファイルを使用する"
+msgstr "プロフィールごとの INI ファイルを使用"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific saves"
-msgstr "プロファイル固有の保存を使用する"
+msgstr "プロフィールごとのセーブデータを使用"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2588,7 +2588,7 @@ msgstr "Wine での高速ファイル検索（MO2 の仮想ファイルシステ
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "読み込み順の数値を mod フォルダーに送信します"
+msgstr "MOD フォルダー名の先頭にロード順の番号を付ける"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2608,22 +2608,22 @@ msgstr "パッチ {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Plugins file name"
-msgstr "プラグインのファイル名"
+msgstr "プラグイン一覧のファイル名"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Custom staging folder configured."
-msgstr "カスタムステージングフォルダが設定されました。"
+msgstr "カスタムのステージングフォルダが設定されています。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot reset to shared settings while mods are deployed. Restore the game first."
-msgstr "MODが展開されている間は、共有設定にリセットできません。まずゲームを復元してください。"
+msgstr "MOD をデプロイしている間は共有設定に戻せません。先にゲームを復元してください。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use Shared Settings?"
-msgstr "「共有設定」を使用しますか？"
+msgstr "共有設定を使用？"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2632,9 +2632,9 @@ msgid ""
 "\n"
 "The default profile's settings are not affected."
 msgstr ""
-"このプロファイル独自のパスやオプションを削除して、再び共有（デフォルト）プロファイルの設定に従うようにしますか？\n"
+"このプロフィール独自のパスとオプションを削除して、共有（既定のプロフィール）の設定に戻しますか？\n"
 "\n"
-"デフォルトプロファイルの設定には影響しません。"
+"既定のプロフィールの設定は変わりません。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2644,27 +2644,27 @@ msgstr "リセット"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Profile now follows the shared (default profile) settings."
-msgstr "プロファイルは、共有（デフォルトのプロファイル）設定に従うようになりました。"
+msgstr "このプロフィールは共有（既定のプロフィール）の設定に従うようになりました。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved to profile: {0} (this profile only)"
-msgstr "プロファイルに保存された設定：{0}（このプロファイルのみ）"
+msgstr "プロフィール {0} に設定を保存しました（このプロフィールのみ）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Editing shared settings (default profile)"
-msgstr "共有設定（デフォルトのプロファイル）の編集"
+msgstr "共有設定を編集中（既定のプロフィール）"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved."
-msgstr "設定が保存されました。"
+msgstr "設定を保存しました。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via Lutris."
-msgstr "Lutris によって見つけられる."
+msgstr "Lutris から見つかりました。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2684,17 +2684,17 @@ msgstr "検出されたバージョン: {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Executable found."
-msgstr "実行可能が見つかりました."
+msgstr "実行ファイルが見つかりました。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Custom staging folder selected."
-msgstr "カスタムステージングフォルダが選択されました。"
+msgstr "カスタムのステージングフォルダが選択されています。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Not found automatically. Browse manually to locate the game folder."
-msgstr "自動的に見つかりませんでした。手動でゲームフォルダを探してください。"
+msgstr "自動では見つかりませんでした。ゲームフォルダーを手動で指定してください。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2709,7 +2709,7 @@ msgstr "すべてのドライブをスキャン中…"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via drive scan."
-msgstr "ドライブスキャンで発見されました。"
+msgstr "ドライブのスキャンで見つかりました。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2719,17 +2719,17 @@ msgstr "どのドライブにもゲームの実行ファイルが見つかりま
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for Proton prefix…"
-msgstr "「Proton」という接頭辞を検索中…"
+msgstr "Proton プレフィックスを検索中…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prefix not found automatically. Not needed if game is Linux native."
-msgstr "プレフィックスが自動的に検出されませんでした。ゲームがLinuxネイティブの場合は不要です。"
+msgstr "プレフィックスは自動では見つかりませんでした。Linux ネイティブのゲームでは不要です。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Set the game installation folder first."
-msgstr "まず、ゲームのインストールフォルダを設定してください。"
+msgstr "先にゲームのインストールフォルダーを設定してください。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2739,12 +2739,12 @@ msgstr "このパスは Flatpak のサンドボックス内から見えません
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot change the game/prefix path while mods are deployed. Restore the game first."
-msgstr "MODが展開されている間は、ゲームのパスやプレフィックスを変更できません。まずゲームを復元してください。"
+msgstr "MOD をデプロイしている間は、ゲームやプレフィックスのパスを変更できません。先にゲームを復元してください。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot use hardlinks: the staging folder and {0} are on different drives or filesystems. Switch to Symlink instead."
-msgstr "ハードリンクは使用できません：staging フォルダと {0} は異なるドライブまたはファイルシステム上にあります。代わりにシンボリックリンクを使用してください。"
+msgstr "ハードリンクは使えません: ステージングフォルダと {0} が別のドライブまたはファイルシステムにあります。代わりに「シンボリックリンク」に切り替えてください。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2882,7 +2882,7 @@ msgstr "既存のステージングファイルを確認中…"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Move"
-msgstr "交通アクセス"
+msgstr "移動"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2892,17 +2892,17 @@ msgstr "スキップ"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving staging files…"
-msgstr "ステージングファイルの移動中…"
+msgstr "ステージングファイルを移動中…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving Mod Staging Files"
-msgstr "移動 Mod のステージング ファイル"
+msgstr "MOD のステージングファイルを移動"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Yes"
-msgstr "お問い合わせ"
+msgstr "はい"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2914,12 +2914,12 @@ msgid ""
 "\n"
 "This cannot be undone."
 msgstr ""
-"{0} のインスタンス構成を削除しますか?\n"
+"{0} のインスタンス設定を削除しますか？\n"
 "\n"
-"Deleted: ゲームコンフィグ + 生成されたキャッシュ; ゲームはバニラに復元されます。\n"
-"Kept: mods、プロファイル、および上書きフォルダ。\n"
+"削除されるもの: ゲームの設定と生成されたキャッシュ。ゲームはバニラの状態に戻ります。\n"
+"残るもの: MOD、プロフィール、Overwrite フォルダー。\n"
 "\n"
-"これは元に戻すことができません."
+"元に戻すことはできません。"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2950,12 +2950,12 @@ msgstr "ゲームフォルダをクリーンアップ — {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cleaning game folder…"
-msgstr "ゲームフォルダのクリーンアップ中…"
+msgstr "ゲームフォルダーを整理中…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Clean failed: {0}"
-msgstr "クリーン処理に失敗しました：{0}"
+msgstr "整理に失敗しました: {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -15438,12 +15438,12 @@ msgstr "色を選択…"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Reset to default"
-msgstr "デフォルト設定に戻す"
+msgstr "既定値に戻す"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "このセパレーター行の背景色です。「デフォルト設定に戻す」でテーマの既定の色に戻ります。"
+msgstr "このセパレーター行の背景色です。「既定値に戻す」でテーマの既定の色に戻ります。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15483,7 +15483,7 @@ msgstr "ファイルの転送方法"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "全体のデプロイモードを上書きします。ハードリンク が使えない場合は シンボリックリンク になります。"
+msgstr "全体のデプロイモードを上書きします。「ハードリンク」が使えない場合は「シンボリックリンク」になります。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"

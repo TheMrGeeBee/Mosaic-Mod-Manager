@@ -2408,17 +2408,17 @@ msgstr "Jogo {0} — {1}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use Shared Settings"
-msgstr "Utilizar definições partilhadas"
+msgstr "Usar definições partilhadas"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile has its own saved paths/options. Remove them so it follows the shared (default profile) settings again."
-msgstr "Este perfil tem os seus próprios percursos/opções guardados. Elimine-os para que volte a seguir as definições partilhadas (perfil predefinido)."
+msgstr "Este perfil tem caminhos e opções próprios guardados. Remove-os para que volte a seguir as definições partilhadas (do perfil predefinido)."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Remove Instance"
-msgstr "Remover instância"
+msgstr "Remover a instância"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2468,7 +2468,7 @@ msgstr "Abrir"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scan"
-msgstr "Digitalizar"
+msgstr "Analisar"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2513,12 +2513,12 @@ msgstr "Pasta de preparação de mods"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Default location will be used."
-msgstr "Será utilizada a localização predefinida."
+msgstr "Será usada a localização predefinida."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset to default"
-msgstr "Redefinir para os valores predefinidos"
+msgstr "Repor a predefinição"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2553,27 +2553,27 @@ msgstr "Ligação física"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Swap launcher with script extender on deploy"
-msgstr "Trocar o lançador com o extensor de script ao implantar"
+msgstr "Substituir o iniciador pelo script extender ao implementar"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Auto deploy (deploy automatically on enable/disable/reorder)"
-msgstr "Implantação automática (decolar automaticamente na ativação/desativação/reordenação)"
+msgstr "Implementação automática (ao ativar/desativar/reordenar)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "Invalidação automática do arquivo (prefere arquivos soltos sobre BSAs)"
+msgstr "Invalidação automática de arquivos (preferir ficheiros soltos aos BSA)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific INI files"
-msgstr "Usar ficheiros INI específicos do perfil"
+msgstr "Usar ficheiros INI próprios do perfil"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific saves"
-msgstr "Usar salvações específicas do perfil"
+msgstr "Usar gravações próprias do perfil"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2588,7 +2588,7 @@ msgstr "Pesquisa rápida de ficheiros no Wine (indexa a pasta do jogo, como o si
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "Prepender números de ordem de carga para modificar pastas"
+msgstr "Antepor números de ordem de carregamento às pastas de mods"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2598,17 +2598,17 @@ msgstr "{0} é gerido externamente (não está instalado como mod)"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game Patch Version"
-msgstr "Versão da atualização do jogo"
+msgstr "Versão do patch do jogo"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Patch {0}"
-msgstr "Atualização {0}"
+msgstr "Patch {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Plugins file name"
-msgstr "Nome do ficheiro dos plugins"
+msgstr "Nome do ficheiro de plugins"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2618,12 +2618,12 @@ msgstr "Pasta de preparação personalizada configurada."
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot reset to shared settings while mods are deployed. Restore the game first."
-msgstr "Não é possível repor as definições partilhadas enquanto os mods estiverem instalados. Reponha primeiro o jogo."
+msgstr "Não é possível voltar às definições partilhadas com mods implementados. Restaure primeiro o jogo."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use Shared Settings?"
-msgstr "Utilizar definições partilhadas?"
+msgstr "Usar definições partilhadas?"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2632,39 +2632,39 @@ msgid ""
 "\n"
 "The default profile's settings are not affected."
 msgstr ""
-"Remover os caminhos e as opções próprias deste perfil para que volte a seguir as definições partilhadas (do perfil predefinido)?\n"
+"Remover os caminhos e opções próprios deste perfil para que volte a seguir as definições partilhadas (do perfil predefinido)?\n"
 "\n"
-"As definições do perfil predefinido não são afetadas."
+"As definições do perfil predefinido não mudam."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset"
-msgstr "Reiniciar"
+msgstr "Repor"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Profile now follows the shared (default profile) settings."
-msgstr "O perfil segue agora as definições partilhadas (perfil predefinido)."
+msgstr "O perfil segue agora as definições partilhadas (do perfil predefinido)."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved to profile: {0} (this profile only)"
-msgstr "Definições guardadas no perfil: {0} (apenas neste perfil)"
+msgstr "Definições guardadas no perfil {0} (só este perfil)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Editing shared settings (default profile)"
-msgstr "Editar definições partilhadas (perfil predefinido)"
+msgstr "A editar definições partilhadas (perfil predefinido)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved."
-msgstr "As definições foram guardadas."
+msgstr "Definições guardadas."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via Lutris."
-msgstr "Encontrado através de Lutris."
+msgstr "Encontrado através do Lutris."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2694,12 +2694,12 @@ msgstr "Pasta de preparação personalizada selecionada."
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Not found automatically. Browse manually to locate the game folder."
-msgstr "Não foi encontrado automaticamente. Navegue manualmente para localizar a pasta do jogo."
+msgstr "Não encontrado automaticamente. Procure a pasta do jogo manualmente."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "No executable name configured for this game."
-msgstr "Não foi configurado nenhum nome de ficheiro executável para este jogo."
+msgstr "Não há nome de executável configurado para este jogo."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2709,22 +2709,22 @@ msgstr "A analisar todas as unidades…"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via drive scan."
-msgstr "Encontrado através de uma verificação do disco."
+msgstr "Encontrado ao analisar as unidades."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game executable not found on any drive."
-msgstr "Não foi encontrado o ficheiro executável do jogo em nenhuma unidade."
+msgstr "O executável do jogo não foi encontrado em nenhuma unidade."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for Proton prefix…"
-msgstr "A procurar o prefixo «Proton»…"
+msgstr "A procurar o prefixo do Proton…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prefix not found automatically. Not needed if game is Linux native."
-msgstr "O prefixo não foi encontrado automaticamente. Não é necessário se o jogo for nativo do Linux."
+msgstr "Prefixo não encontrado automaticamente. Não é necessário se o jogo for nativo de Linux."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2739,12 +2739,12 @@ msgstr "Este caminho não é visível dentro da sandbox do Flatpak. Conceda aces
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot change the game/prefix path while mods are deployed. Restore the game first."
-msgstr "Não é possível alterar o caminho do jogo/prefixo enquanto os mods estiverem instalados. Reponha primeiro o jogo."
+msgstr "Não é possível mudar o caminho do jogo/prefixo com mods implementados. Restaure primeiro o jogo."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot use hardlinks: the staging folder and {0} are on different drives or filesystems. Switch to Symlink instead."
-msgstr "Não é possível utilizar ligações físicas: a pasta «staging» e «{0}» encontram-se em unidades ou sistemas de ficheiros diferentes. Opte por utilizar ligações simbólicas em vez disso."
+msgstr "Não é possível usar ligações físicas: a pasta de preparação e {0} estão em unidades ou sistemas de ficheiros diferentes. Mude para «Ligação simbólica»."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2867,7 +2867,7 @@ msgstr ""
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Delete"
-msgstr "Apagar"
+msgstr "Eliminar"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2892,12 +2892,12 @@ msgstr "Ignorar"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving staging files…"
-msgstr "A transferir ficheiros de preparação…"
+msgstr "A mover os ficheiros de preparação…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving Mod Staging Files"
-msgstr "Movendo Mod Staging Arquivos"
+msgstr "Mover os ficheiros de preparação de mods"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2914,12 +2914,12 @@ msgid ""
 "\n"
 "This cannot be undone."
 msgstr ""
-"Remover a configuração da instância para o {0}?\n"
+"Remover a configuração da instância de {0}?\n"
 "\n"
-"Excluído: jogo config + caches gerados; o jogo é restaurado à baunilha.\n"
-"Mantido: seus mods, perfis e pastas de substituição.\n"
+"Eliminado: configuração do jogo e caches geradas; o jogo é restaurado para vanilla.\n"
+"Mantido: os seus mods, perfis e pastas Overwrite.\n"
 "\n"
-"Isto não pode ser desfeito."
+"Esta ação não pode ser anulada."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2955,7 +2955,7 @@ msgstr "A limpar a pasta do jogo…"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Clean failed: {0}"
-msgstr "Falha na limpeza: {0}"
+msgstr "A limpeza falhou: {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -15438,12 +15438,12 @@ msgstr "Escolher cor…"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Reset to default"
-msgstr "Redefinir para os valores predefinidos"
+msgstr "Repor a predefinição"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "Cor de fundo personalizada para esta linha de separador. «Redefinir para os valores predefinidos» usa a cor predefinida do tema."
+msgstr "Cor de fundo personalizada para esta linha de separador. «Repor a predefinição» usa a cor predefinida do tema."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15483,7 +15483,7 @@ msgstr "Método de transferência de ficheiros"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "Substitui o modo de implementação global. Ligação física recorre a Ligação simbólica se não for suportado."
+msgstr "Substitui o modo de implementação global. Se «Ligação física» não for suportado, é usado «Ligação simbólica»."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"

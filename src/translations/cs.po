@@ -2408,17 +2408,17 @@ msgstr "Hra {0} — {1}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use Shared Settings"
-msgstr "Použít sdílená nastavení"
+msgstr "Použít sdílené nastavení"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "This profile has its own saved paths/options. Remove them so it follows the shared (default profile) settings again."
-msgstr "Tento profil má uložené vlastní cesty a nastavení. Odstraňte je, aby se profil opět řídil sdíleným nastavením (výchozím profilem)."
+msgstr "Tento profil má vlastní uložené cesty a volby. Odebere je, aby se profil znovu řídil sdíleným nastavením (výchozího profilu)."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Remove Instance"
-msgstr "Odstranit instanci"
+msgstr "Odebrat instanci"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2448,7 +2448,7 @@ msgstr "Instalační složka hry"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning Steam libraries…"
-msgstr "Probíhá prohledávání knihoven služby Steam…"
+msgstr "Prohledávání knihoven Steamu…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2468,7 +2468,7 @@ msgstr "Otevřít"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scan"
-msgstr "Skenovat"
+msgstr "Prohledat"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2498,7 +2498,7 @@ msgstr "Prefix Protonu (compatdata/pfx)"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for prefix…"
-msgstr "Vyhledávání předpony…"
+msgstr "Hledání prefixu…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2513,12 +2513,12 @@ msgstr "Složka staging modů"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Default location will be used."
-msgstr "Bude použito výchozí umístění."
+msgstr "Použije se výchozí umístění."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Reset to default"
-msgstr "Obnovit výchozí nastavení"
+msgstr "Obnovit výchozí"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2528,52 +2528,52 @@ msgstr "Možnosti"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Deploy Method"
-msgstr "Metoda nasazení"
+msgstr "Způsob nasazení"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Symlink (Recommended)"
-msgstr "Symbolický odkaz (doporučeno)"
+msgstr "Symlink (doporučeno)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Symlink"
-msgstr "Symbolický odkaz"
+msgstr "Symlink"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Hardlink (Recommended)"
-msgstr "Pevný odkaz (doporučeno)"
+msgstr "Hardlink (doporučeno)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Hardlink"
-msgstr "Pevný odkaz"
+msgstr "Hardlink"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Swap launcher with script extender on deploy"
-msgstr "Swap launcher s prodloužením skriptu při nasazení"
+msgstr "Při nasazení nahradit spouštěč script extenderem"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Auto deploy (deploy automatically on enable/disable/reorder)"
-msgstr "Automatické nasazení (automaticky aktivovat / vypnout / přeobjednat)"
+msgstr "Automatické nasazení (nasadit automaticky při zapnutí/vypnutí/změně pořadí)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "Automatické zrušení archivu (preferovat volné soubory nad BSA)"
+msgstr "Automatická invalidace archivů (upřednostnit volné soubory před BSA)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific INI files"
-msgstr "Použít profile- specifické soubory INI"
+msgstr "Používat INI soubory pro jednotlivé profily"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use profile-specific saves"
-msgstr "Použít profile- specifické uložení"
+msgstr "Používat uložené hry pro jednotlivé profily"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2588,7 +2588,7 @@ msgstr "Rychlé vyhledávání souborů pod Wine (indexuje složku hry podobně 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "Prepend nakladatel- order numbers to mod složkyName"
+msgstr "Přidat čísla pořadí načítání před složky modů"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2598,32 +2598,32 @@ msgstr "{0} je spravován externě (není nainstalován jako mod)"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game Patch Version"
-msgstr "Verze herní aktualizace"
+msgstr "Verze patche hry"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Patch {0}"
-msgstr "Záplata {0}"
+msgstr "Patch {0}"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Plugins file name"
-msgstr "Název souboru pluginu"
+msgstr "Název souboru pluginů"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Custom staging folder configured."
-msgstr "Byla nakonfigurována vlastní dočasná složka."
+msgstr "Vlastní složka staging je nastavena."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot reset to shared settings while mods are deployed. Restore the game first."
-msgstr "Pokud jsou nainstalovány mody, nelze obnovit sdílená nastavení. Nejprve hru obnovte."
+msgstr "Dokud jsou mody nasazené, nelze se vrátit ke sdílenému nastavení. Nejdřív hru obnovte."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Use Shared Settings?"
-msgstr "Použít sdílená nastavení?"
+msgstr "Použít sdílené nastavení?"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2632,9 +2632,9 @@ msgid ""
 "\n"
 "The default profile's settings are not affected."
 msgstr ""
-"Mám odstranit vlastní cesty a možnosti tohoto profilu, aby se opět řídil sdíleným nastavením (výchozím profilem)?\n"
+"Odebrat vlastní cesty a volby tohoto profilu, aby se znovu řídil sdíleným nastavením (výchozího profilu)?\n"
 "\n"
-"Nastavení výchozího profilu tím nebude ovlivněno."
+"Nastavení výchozího profilu se nezmění."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2644,22 +2644,22 @@ msgstr "Obnovit"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Profile now follows the shared (default profile) settings."
-msgstr "Profil nyní používá nastavení sdíleného profilu (výchozího profilu)."
+msgstr "Profil se teď řídí sdíleným nastavením (výchozího profilu)."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved to profile: {0} (this profile only)"
-msgstr "Nastavení uložená v profilu: {0} (pouze tento profil)"
+msgstr "Nastavení uloženo do profilu {0} (jen tento profil)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Editing shared settings (default profile)"
-msgstr "Úprava sdílených nastavení (výchozí profil)"
+msgstr "Upravuje se sdílené nastavení (výchozí profil)"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Settings saved."
-msgstr "Nastavení bylo uloženo."
+msgstr "Nastavení uloženo."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2684,52 +2684,52 @@ msgstr "Zjištěná verze: {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Executable found."
-msgstr "Spustitelný nalezen."
+msgstr "Spustitelný soubor nalezen."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Custom staging folder selected."
-msgstr "Byla vybrána vlastní dočasná složka."
+msgstr "Vlastní složka staging je vybrána."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Not found automatically. Browse manually to locate the game folder."
-msgstr "Nebylo nalezeno automaticky. Vyhledejte složku s hrou ručně."
+msgstr "Automaticky nenalezeno. Složku hry vyhledejte ručně."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "No executable name configured for this game."
-msgstr "Pro tuto hru není nakonfigurován žádný spustitelný název."
+msgstr "Pro tuto hru není nastaven název spustitelného souboru."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning all drives…"
-msgstr "Skenuji všechny disky.."
+msgstr "Prohledávání všech disků…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Found via drive scan."
-msgstr "Nalezeno přes drive scan."
+msgstr "Nalezeno prohledáním disků."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Game executable not found on any drive."
-msgstr "Hra spustitelná nebyla nalezena na žádném disku."
+msgstr "Spustitelný soubor hry nebyl nalezen na žádném disku."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Scanning for Proton prefix…"
-msgstr "Vyhledávání předpony „Proton“…"
+msgstr "Hledání prefixu Protonu…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Prefix not found automatically. Not needed if game is Linux native."
-msgstr "Předpona nebyla nalezena automaticky. Není nutná, pokud je hra nativní pro Linux."
+msgstr "Prefix nebyl nalezen automaticky. Není potřeba, pokud je hra nativní pro Linux."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Set the game installation folder first."
-msgstr "Nejprve nastavte instalační složku hry."
+msgstr "Nejdřív nastavte instalační složku hry."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2739,12 +2739,12 @@ msgstr "Tato cesta není uvnitř sandboxu Flatpaku viditelná. Udělte přístup
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot change the game/prefix path while mods are deployed. Restore the game first."
-msgstr "Cestu ke hře/předponu nelze změnit, dokud jsou nainstalovány mody. Nejprve hru obnovte."
+msgstr "Dokud jsou mody nasazené, nelze měnit cestu ke hře ani k prefixu. Nejdřív hru obnovte."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cannot use hardlinks: the staging folder and {0} are on different drives or filesystems. Switch to Symlink instead."
-msgstr "Nelze použít pevné odkazy: složka staging a adresář {0} se nacházejí na různých discích nebo v různých souborových systémech. Místo toho použijte symbolický odkaz."
+msgstr "Hardlinky nelze použít: složka staging a {0} jsou na různých discích nebo souborových systémech. Přepněte na „Symlink“."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2867,7 +2867,7 @@ msgstr ""
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Delete"
-msgstr "Odstranit"
+msgstr "Smazat"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2877,12 +2877,12 @@ msgstr "Smazáno: {0}."
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Checking existing staging files…"
-msgstr "Kontrola existujících souborů pro přípravu…"
+msgstr "Kontrolují se stávající soubory staging…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Move"
-msgstr "Pohyb"
+msgstr "Přesunout"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2892,12 +2892,12 @@ msgstr "Přeskočit"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving staging files…"
-msgstr "Přesouvání dočasných souborů…"
+msgstr "Přesouvání souborů staging…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Moving Mod Staging Files"
-msgstr "Name"
+msgstr "Přesun souborů staging modů"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2914,12 +2914,12 @@ msgid ""
 "\n"
 "This cannot be undone."
 msgstr ""
-"Odstranit konfiguraci instance pro {0}?\n"
+"Odebrat konfiguraci instance pro {0}?\n"
 "\n"
-"Smazáno: herní config + generované cache; hra je obnovena na vanilku.\n"
-"Kept: vaše módy, profily, a přepsat složky.\n"
+"Smaže se: konfigurace hry + vygenerované mezipaměti; hra se vrátí do původního stavu.\n"
+"Zůstane: vaše mody, profily a složky Overwrite.\n"
 "\n"
-"To se nedá odčinit."
+"Tuto akci nelze vrátit zpět."
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2929,7 +2929,7 @@ msgstr "Odstranit instanci — {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Removing instance…"
-msgstr "Odstraňování instance…"
+msgstr "Odebírání instance…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -2950,7 +2950,7 @@ msgstr "Vyčistit složku hry — {0}"
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
 msgid "Cleaning game folder…"
-msgstr "Vymazání složky s hrou…"
+msgstr "Čištění složky hry…"
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
@@ -15437,12 +15437,12 @@ msgstr "Vybrat barvu…"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Reset to default"
-msgstr "Obnovit výchozí nastavení"
+msgstr "Obnovit výchozí"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "Vlastní barva pozadí pro tento řádek oddělovače. „Obnovit výchozí nastavení“ použije výchozí barvu motivu."
+msgstr "Vlastní barva pozadí pro tento řádek oddělovače. „Obnovit výchozí“ použije výchozí barvu motivu."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15482,7 +15482,7 @@ msgstr "Způsob přenosu souborů"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "Přepíše globální režim nasazení. Pevný odkaz se přepne na Symbolický odkaz, pokud není podporován."
+msgstr "Přepíše globální režim nasazení. Pokud „Hardlink“ není podporován, použije se „Symlink“."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
