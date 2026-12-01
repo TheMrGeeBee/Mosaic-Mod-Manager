@@ -2198,12 +2198,12 @@ msgstr "{0} — en cola"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Manual Download Required"
-msgstr "Es necesario descargar el manual"
+msgstr "Se necesita descarga manual"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Non-premium users must download each mod manually."
-msgstr "Los usuarios que no tengan la suscripción premium deben descargar cada mod manualmente."
+msgstr "Los usuarios sin Premium deben descargar cada mod manualmente."
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2218,7 +2218,7 @@ msgstr "Preparando…"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open Download Page"
-msgstr "Abrir la página de descargas"
+msgstr "Abrir la página de descarga"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2243,12 +2243,12 @@ msgstr "Abrir automáticamente el siguiente mod"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "0 of {0} mods installed"
-msgstr "0 mods de «{0}» instalados"
+msgstr "Mods instalados: 0 de {0}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Pause"
-msgstr "Pausa"
+msgstr "Pausar"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2258,7 +2258,7 @@ msgstr "Cancelar"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Pausing…"
-msgstr "Haciendo una pausa…"
+msgstr "Pausando…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2278,17 +2278,17 @@ msgstr "Archivo esperado: {0}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Mod {0}/{1} — download this file, then it will be auto-detected…"
-msgstr ""
+msgstr "Mod {0}/{1}: descarga este archivo y se detectará automáticamente…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open next {0}"
-msgstr "Próxima apertura{0}"
+msgstr "Abrir los {0} siguientes"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "{0} of {1} mods installed"
-msgstr "{0} de mods de «{1}» instalados"
+msgstr "Mods instalados: {0} de {1}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -6869,12 +6869,12 @@ msgstr "Se cambió a {0}. Inicia el juego desde Mosaic (en Fallout 4: la entrada
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK tools — {0}"
-msgstr ""
+msgstr "Herramientas GPAK — {0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK unpack / repack"
-msgstr "Desempaquetado y reempaquetado de GPAK"
+msgstr "Desempaquetar / reempaquetar GPAK"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
@@ -6884,42 +6884,42 @@ msgstr "La ruta del juego no está configurada o no es válida."
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Game root: {0}"
-msgstr "Directorio raíz del juego: {0}"
+msgstr "Carpeta del juego: {0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack resources.gpak"
-msgstr "Descomprimir el archivo resources.gpak"
+msgstr "Desempaquetar resources.gpak"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack Unpacked folder"
-msgstr "Volver a comprimir la carpeta «Unpacked»"
+msgstr "Reempaquetar la carpeta Unpacked"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Log:"
-msgstr "Registro:"
+msgstr "Log:"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' not found in game root."
-msgstr "\"{0}\" no se encuentra en la raíz del juego."
+msgstr "No se encontró «{0}» en la carpeta del juego."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpacking resources.gpak…"
-msgstr "Desempacar recursos.gpak.."
+msgstr "Desempaquetando resources.gpak…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Removing previous Unpacked folder…"
-msgstr "Eliminación de la carpeta anterior Desempaquetada.."
+msgstr "Eliminando la carpeta Unpacked anterior…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack complete."
-msgstr "Desempaque completo."
+msgstr "Desempaquetado completado."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
@@ -6929,17 +6929,17 @@ msgstr "Error: {0}"
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' folder not found. Unpack first."
-msgstr "\"{0}\" carpeta no encontrada. Desempaqueta primero."
+msgstr "No se encontró la carpeta «{0}». Desempaqueta primero."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repacking to resources.gpak…"
-msgstr "Reembalaje a recursos.gpak.."
+msgstr "Reempaquetando en resources.gpak…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack complete."
-msgstr "Reembolso completo."
+msgstr "Reempaquetado completado."
 
 #: gui_qt/userlist_bars.py
 msgctxt "GroupBar"
@@ -13866,12 +13866,12 @@ msgstr "Mostrar las reglas de la userlist…"
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Plugin Name"
-msgstr "Nombre del complemento"
+msgstr "Nombre del plugin"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Flags"
-msgstr "Banderas"
+msgstr "Indicadores"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
@@ -15423,7 +15423,7 @@ msgstr "{0}   ✓ implementado"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Separator Settings — {0}"
-msgstr ""
+msgstr "Ajustes del separador — {0}"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15438,7 +15438,7 @@ msgstr "#rrggbb"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Choose colour…"
-msgstr "Elige un color…"
+msgstr "Elegir color…"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15448,12 +15448,12 @@ msgstr "Restablecer los valores predeterminados"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "Color de fondo personalizado para esta fila separadora. Al pulsar «Restablecer», se aplica el valor predeterminado del tema."
+msgstr "Color de fondo propio para esta fila de separador. «Restablecer los valores predeterminados» usa el color predeterminado del tema."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Deployment Location"
-msgstr "Lugar de despliegue"
+msgstr "Ubicación de implementación"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15468,7 +15468,7 @@ msgstr "Borrar"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Deploy this separator's mods here instead of the game directory."
-msgstr "Instala los mods de este separador aquí, en lugar de en el directorio del juego."
+msgstr "Implementa aquí los mods de este separador en lugar de en la carpeta del juego."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15478,7 +15478,7 @@ msgstr "Ignorar las reglas de implementación"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Skip routing rules; deploy files as-is."
-msgstr "Omitir las reglas de enrutamiento; implementar los archivos tal cual."
+msgstr "Omite las reglas de enrutamiento; los archivos se implementan tal cual."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15488,17 +15488,17 @@ msgstr "Método de transferencia de archivos"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "Anular el modo de implementación global. Si no se admite el enlace físico, se recurre al enlace simbólico."
+msgstr "Sustituye el modo de implementación global. Enlace físico recurre a Enlace simbólico si no es compatible."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Merge folders with target"
-msgstr "Combinar carpetas con el destino"
+msgstr "Fusionar carpetas con el destino"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Merge mod folders into existing ones instead of replacing them."
-msgstr "Combina las carpetas de mods con las ya existentes en lugar de sustituirlas."
+msgstr "Fusiona las carpetas de mods con las existentes en lugar de sustituirlas."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -16159,7 +16159,7 @@ msgstr "{0}  ({1})"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen — Patch Generator — {0}"
-msgstr ""
+msgstr "SkyGen — generador de parches — {0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16169,7 +16169,7 @@ msgstr "Paso 1: Analizar los plugins activos"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen scans your active load order to find plugins that add objects/records eligible for Base Object Swapper or SkyPatcher patches, and flags those already patched."
-msgstr "SkyGen analiza tu orden de carga activa para encontrar complementos que añadan objetos o registros aptos para los parches de Base Object Swapper o SkyPatcher, y marca aquellos que ya hayan sido parcheados."
+msgstr "SkyGen analiza tu orden de carga activo para encontrar plugins que añaden objetos/registros aptos para parches de Base Object Swapper o SkyPatcher, y marca los que ya tienen parche."
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16179,12 +16179,12 @@ msgstr "Cancelar"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Scan →"
-msgstr "Escanear →"
+msgstr "Analizar →"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Scanning…"
-msgstr "Escaneando…"
+msgstr "Analizando…"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16197,13 +16197,13 @@ msgid ""
 "No active plugins found.\n"
 "Make sure a profile is loaded and has an active load order."
 msgstr ""
-"No se han encontrado plugins activos.\n"
-"Asegúrate de que haya un perfil cargado y de que tenga un orden de carga activo."
+"No se encontraron plugins activos.\n"
+"Comprueba que hay un perfil cargado con un orden de carga activo."
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Step 2: Generate Patches"
-msgstr "Paso 2: Generar parches"
+msgstr "Paso 2: Generar los parches"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16213,7 +16213,7 @@ msgstr "Modo:"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Base Object Swapper"
-msgstr "Intercambiador de objetos base"
+msgstr "Base Object Swapper"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16243,7 +16243,7 @@ msgstr "Generar →"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "{0} eligible plugin(s)"
-msgstr "{0} complementos compatibles"
+msgstr "Plugins aptos: {0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16258,18 +16258,15 @@ msgid ""
 "Output mod: {2}\n"
 "{3}"
 msgstr ""
-"Se han generado los archivos INI de parche «{0}\n"
-"» y «{1}\n"
-"».\n"
+"INI de parche generados ({1}): {0}.\n"
 "\n"
-"Módulo de salida:{2}\n"
-"\n"
+"Mod de salida: {2}\n"
 "{3}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Patch generation complete"
-msgstr "Generación del parche completada"
+msgstr "Generación de parches completada"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -17319,27 +17316,27 @@ msgstr "Cancelar"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select an optimisation preset, then click Run."
-msgstr "Seleccione un preset de optimización, luego haga clic en Ejecutar."
+msgstr "Elige un preajuste de optimización y pulsa ▶."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes normal maps: BSA extract → filter → parallax prep → bend normals → BC7 compress"
-msgstr "Procesos mapas normales: BSA extracto → filtro → parallax prep → curva normales → Compress BC7"
+msgstr "Procesa mapas de normales: extracción de BSA → filtro → preparación de parallax → curvado de normales → compresión BC7"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes parallax textures: BSA extract → filter pairs → height maps → output QC"
-msgstr "Procesamientos paralaje texturas: extracto BSA → pares de filtro → mapas de altura → salida QC"
+msgstr "Procesa texturas de parallax: extracción de BSA → filtro de pares → mapas de altura → control del resultado"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Run {0} — {1}"
-msgstr ""
+msgstr "Ejecutar {0} — {1}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 1: Download {0}"
-msgstr "Paso 1: Descarga {0}"
+msgstr "Paso 1: Descargar {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17348,24 +17345,24 @@ msgid ""
 "\n"
 "Once downloaded, click Next."
 msgstr ""
-"Haga clic en el botón de abajo para abrir la página {0} en Nexus Mods, y luego descargar el archivo.\n"
+"Pulsa el botón de abajo para abrir la página de {0} en Nexus Mods y descarga el archivo comprimido.\n"
 "\n"
-"Una vez descargado, haga clic en Siguiente."
+"Cuando termine, pulsa «Siguiente»."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 2: Locate the Archive"
-msgstr "Paso 2: Localiza el archivo"
+msgstr "Paso 2: Localizar el archivo comprimido"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 3: Extract {0}"
-msgstr "Paso 3: Extraer «{0}»"
+msgstr "Paso 3: Extraer {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 4: Deploy Modlist"
-msgstr "Paso 4: Implementar Modlist"
+msgstr "Paso 4: Implementar la lista de mods"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17374,24 +17371,24 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} lee sus mods de la carpeta de datos desplegada.\n"
+"{0} lee tus mods de la carpeta Data implementada.\n"
 "\n"
-"Implemente su modlist primero, luego haga clic en Ejecutar."
+"Implementa primero tu lista de mods y pulsa «Ejecutar {0}»."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 5: Run {0}"
-msgstr "Paso 5: Ejecuta «{0}»"
+msgstr "Paso 5: Ejecutar {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Output: {0}"
-msgstr "Resultado: {0}"
+msgstr "Salida: {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "▶  Run {0}"
-msgstr "▶  Ejecuta {0}"
+msgstr "▶  Ejecutar {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17401,7 +17398,7 @@ msgstr "Hecho"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select the {0} archive"
-msgstr "Seleccione el archivo {0}"
+msgstr "Selecciona el archivo comprimido de {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17410,34 +17407,34 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} No se ha encontrado el archivo en «Descargas».\n"
-"Asegúrate de que lo has descargado y, a continuación, pulsa «Intentarlo de nuevo»,\n"
-"o utiliza «Examinar» para seleccionarlo manualmente."
+"No se ha encontrado el archivo comprimido de {0} en Descargas.\n"
+"Comprueba que lo has descargado y pulsa «Reintentar»,\n"
+"o selecciónalo manualmente con «Explorar…»."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} not found. Please restart the wizard."
-msgstr "{0} No se ha encontrado. Reinicia el asistente."
+msgstr "No se encontró {0}. Reinicia el asistente."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Game Data folder not found. Deploy first."
-msgstr "No se ha encontrado la carpeta «Game Data». Realiza primero la instalación."
+msgstr "No se encontró la carpeta Data del juego. Implementa primero."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0} ({1})… This may take a while."
-msgstr "Corriendo {0} ({1})... Esto puede tardar un tiempo."
+msgstr "Ejecutando {0} ({1})… Puede tardar un rato."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0}… This may take a while."
-msgstr "Corriendo {0}... Esto puede tardar un tiempo."
+msgstr "Ejecutando {0}… Puede tardar un rato."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} complete! Output is ready as a mod."
-msgstr "{0} completo! La salida está lista como mod."
+msgstr "¡{0} completado! El resultado está listo como mod."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"

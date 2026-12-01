@@ -2198,12 +2198,12 @@ msgstr "{0} — ve frontě"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Manual Download Required"
-msgstr "Je nutné stáhnout příručku"
+msgstr "Je nutné ruční stažení"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Non-premium users must download each mod manually."
-msgstr "Uživatelé bez prémiového účtu si musí každý mod stáhnout ručně."
+msgstr "Uživatelé bez Premium musí každý mod stáhnout ručně."
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2213,12 +2213,12 @@ msgstr "Profil: {0}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Preparing…"
-msgstr "Připravuje se…"
+msgstr "Příprava…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open Download Page"
-msgstr "Otevřít stránku ke stažení"
+msgstr "Otevřít stránku stažení"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2243,12 +2243,12 @@ msgstr "Automaticky otevřít další mod"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "0 of {0} mods installed"
-msgstr "Nainstalováno 0 modů pro hru „{0}“"
+msgstr "Nainstalováno modů: 0 z {0}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Pause"
-msgstr "Pauza"
+msgstr "Pozastavit"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2258,7 +2258,7 @@ msgstr "Zrušit"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Pausing…"
-msgstr "Pauza…"
+msgstr "Pozastavuje se…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2278,17 +2278,17 @@ msgstr "Očekávaný soubor: {0}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Mod {0}/{1} — download this file, then it will be auto-detected…"
-msgstr ""
+msgstr "Mod {0}/{1} — stáhněte tento soubor, pak bude automaticky rozpoznán…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open next {0}"
-msgstr "Otevřít další{0}"
+msgstr "Otevřít dalších {0}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "{0} of {1} mods installed"
-msgstr "{0} z nainstalovaných modů pro hru „{1}“"
+msgstr "Nainstalováno modů: {0} z {1}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -6869,32 +6869,32 @@ msgstr "Přepnuto na {0}. Spouštějte hru z Mosaicu (u Falloutu 4 položkou f4s
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK tools — {0}"
-msgstr ""
+msgstr "Nástroje GPAK — {0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK unpack / repack"
-msgstr "Rozbalení / zabalení GPAK"
+msgstr "Rozbalení / přebalení GPAK"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Game path is not set or invalid."
-msgstr "Cesta ke hře není nastavena nebo je neplatná."
+msgstr "Cesta ke hře není nastavená nebo je neplatná."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Game root: {0}"
-msgstr "Kořenový adresář hry: {0}"
+msgstr "Složka hry: {0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack resources.gpak"
-msgstr "Rozbalit soubor resources.gpak"
+msgstr "Rozbalit resources.gpak"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack Unpacked folder"
-msgstr "Znovu zabalit složku „Unpacked“"
+msgstr "Přebalit složku Unpacked"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
@@ -6904,22 +6904,22 @@ msgstr "Protokol:"
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' not found in game root."
-msgstr "{0} není nalezen v kořenu hry."
+msgstr "„{0}“ nebyl ve složce hry nalezen."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpacking resources.gpak…"
-msgstr "Vybalování zdrojů"
+msgstr "Rozbalování resources.gpak…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Removing previous Unpacked folder…"
-msgstr "Odstranění předchozí složky Unpacked.."
+msgstr "Odstraňování předchozí složky Unpacked…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack complete."
-msgstr "Vybalte kompletní."
+msgstr "Rozbalení dokončeno."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
@@ -6929,17 +6929,17 @@ msgstr "Chyba: {0}"
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' folder not found. Unpack first."
-msgstr "Složka '{0}' nenalezena. Nejdřív vybalte."
+msgstr "Složka „{0}“ nebyla nalezena. Nejdřív rozbalte."
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repacking to resources.gpak…"
-msgstr "Repacking to funguces.gpak.."
+msgstr "Přebalování do resources.gpak…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack complete."
-msgstr "Repack kompletní."
+msgstr "Přebalení dokončeno."
 
 #: gui_qt/userlist_bars.py
 msgctxt "GroupBar"
@@ -13871,17 +13871,17 @@ msgstr "Název pluginu"
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Flags"
-msgstr "Vlajky"
+msgstr "Příznaky"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "P"
-msgstr "PR"
+msgstr "P"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Index"
-msgstr "Obsah"
+msgstr "Index"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -15422,7 +15422,7 @@ msgstr "{0}   ✓ nasazeno"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Separator Settings — {0}"
-msgstr ""
+msgstr "Nastavení oddělovače — {0}"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15437,7 +15437,7 @@ msgstr "#rrggbb"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Choose colour…"
-msgstr "Vyberte barvu…"
+msgstr "Vybrat barvu…"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15447,12 +15447,12 @@ msgstr "Obnovit výchozí nastavení"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "Vlastní barva pozadí pro tento oddělovací řádek. Tlačítko „Obnovit“ nastaví výchozí barvu motivu."
+msgstr "Vlastní barva pozadí pro tento řádek oddělovače. „Obnovit výchozí nastavení“ použije výchozí barvu motivu."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Deployment Location"
-msgstr "Místo nasazení"
+msgstr "Umístění nasazení"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15467,7 +15467,7 @@ msgstr "Vymazat"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Deploy this separator's mods here instead of the game directory."
-msgstr "Modifikace tohoto separátoru nainstalujte sem, nikoli do adresáře hry."
+msgstr "Mody tohoto oddělovače se nasadí sem místo do složky hry."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15477,7 +15477,7 @@ msgstr "Ignorovat pravidla nasazení"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Skip routing rules; deploy files as-is."
-msgstr "Přeskočit pravidla směrování; nasadit soubory v původní podobě."
+msgstr "Přeskočí pravidla směrování; soubory se nasadí tak, jak jsou."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15487,17 +15487,17 @@ msgstr "Způsob přenosu souborů"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "Přepsat globální režim nasazení. Pokud není hardlink podporován, použije se místo něj symbolický odkaz."
+msgstr "Přepíše globální režim nasazení. Pevný odkaz se přepne na Symbolický odkaz, pokud není podporován."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Merge folders with target"
-msgstr "Sloučit složky s cílovou složkou"
+msgstr "Sloučit složky s cílem"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Merge mod folders into existing ones instead of replacing them."
-msgstr "Sloučte složky modů do stávajících složek, místo abyste je nahrazovali."
+msgstr "Sloučí složky modů s existujícími, místo aby je nahradil."
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -16158,17 +16158,17 @@ msgstr "{0}  ({1})"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen — Patch Generator — {0}"
-msgstr ""
+msgstr "SkyGen — generátor patchů — {0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Step 1: Scan Active Plugins"
-msgstr "Krok 1: Zkontrolujte aktivní pluginy"
+msgstr "Krok 1: Prohledání aktivních pluginů"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen scans your active load order to find plugins that add objects/records eligible for Base Object Swapper or SkyPatcher patches, and flags those already patched."
-msgstr "SkyGen prohledá váš aktivní seznam načtených souborů, aby našel pluginy, které přidávají objekty/záznamy vhodné pro opravy pomocí Base Object Swapperu nebo SkyPatcheru, a označí ty, které již byly opraveny."
+msgstr "SkyGen prohledá aktivní pořadí načítání a najde pluginy, které přidávají objekty/záznamy vhodné pro patche Base Object Swapper nebo SkyPatcher, a označí ty, které už opravené jsou."
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16178,12 +16178,12 @@ msgstr "Zrušit"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Scan →"
-msgstr "Skenovat →"
+msgstr "Prohledat →"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Scanning…"
-msgstr "Skenování…"
+msgstr "Kontroluje se…"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16197,12 +16197,12 @@ msgid ""
 "Make sure a profile is loaded and has an active load order."
 msgstr ""
 "Nebyly nalezeny žádné aktivní pluginy.\n"
-"Ujistěte se, že je načten profil a že má aktivní pořadí načítání."
+"Zkontrolujte, zda je načtený profil a má aktivní pořadí načítání."
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Step 2: Generate Patches"
-msgstr "Krok 2: Vytvoření záplat"
+msgstr "Krok 2: Vytvoření patchů"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16212,7 +16212,7 @@ msgstr "Režim:"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Base Object Swapper"
-msgstr "Nástroj pro výměnu základních objektů"
+msgstr "Base Object Swapper"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16227,7 +16227,7 @@ msgstr "Vybrat vše"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Deselect All"
-msgstr "Zrušit výběr všeho"
+msgstr "Zrušit výběr všech"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16242,7 +16242,7 @@ msgstr "Vytvořit →"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "{0} eligible plugin(s)"
-msgstr "{0} podporované pluginy"
+msgstr "Vhodné pluginy: {0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16257,18 +16257,15 @@ msgid ""
 "Output mod: {2}\n"
 "{3}"
 msgstr ""
-"Byly vygenerovány soubory INI pro patch{0}\n"
-"{1}\n"
-".\n"
+"Vytvořené INI patche ({1}): {0}.\n"
 "\n"
-"Modifikace výstupu:{2}\n"
-"\n"
+"Výstupní mod: {2}\n"
 "{3}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Patch generation complete"
-msgstr "Vytvoření záplaty dokončeno"
+msgstr "Vytváření patchů dokončeno"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -17318,27 +17315,27 @@ msgstr "Zrušit"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select an optimisation preset, then click Run."
-msgstr "Vyberte přednastavený optimalizační systém a potom klikněte na Run."
+msgstr "Vyberte předvolbu optimalizace a pak klikněte na ▶."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes normal maps: BSA extract → filter → parallax prep → bend normals → BC7 compress"
-msgstr "Zpracovává normální mapy: BSA extrakt → filtr → paralax prep → ohyb normals → BC7 compress"
+msgstr "Zpracuje normálové mapy: rozbalení BSA → filtr → příprava parallaxu → ohnutí normál → komprese BC7"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes parallax textures: BSA extract → filter pairs → height maps → output QC"
-msgstr "Processes paralax textures: BSA extract → filtrační páry → výškové mapy → výstup QC"
+msgstr "Zpracuje parallax textury: rozbalení BSA → filtrování párů → výškové mapy → kontrola výstupu"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Run {0} — {1}"
-msgstr ""
+msgstr "Spuštění {0} — {1}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 1: Download {0}"
-msgstr "Krok 1: Stáhněte si soubor „{0}“"
+msgstr "Krok 1: Stažení {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17347,24 +17344,24 @@ msgid ""
 "\n"
 "Once downloaded, click Next."
 msgstr ""
-"Kliknutím na tlačítko níže otevřete stránku {0} na Nexus Mods a pak si stáhnete archiv.\n"
+"Kliknutím na tlačítko níže otevřete stránku {0} na Nexus Mods a stáhněte archiv.\n"
 "\n"
-"Po stažení klepněte na tlačítko Další."
+"Po stažení klikněte na „Další“."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 2: Locate the Archive"
-msgstr "Krok 2: Vyhledejte archiv"
+msgstr "Krok 2: Vyhledání archivu"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 3: Extract {0}"
-msgstr "Krok 3: Rozbalte soubor „{0}“"
+msgstr "Krok 3: Rozbalení {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 4: Deploy Modlist"
-msgstr "Krok 4: Nasazení seznamu modulů"
+msgstr "Krok 4: Nasazení seznamu modů"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17373,14 +17370,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} čte vaše mody z nasazené datové složky.\n"
+"{0} čte vaše mody z nasazené složky Data.\n"
 "\n"
-"Nejprve nasaďte svůj seznam, pak klikněte na Run."
+"Nejdřív nasaďte seznam modů a pak klikněte na „Spustit {0}“."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 5: Run {0}"
-msgstr "Krok 5: Spusťte příkaz „{0}“"
+msgstr "Krok 5: Spuštění {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17390,7 +17387,7 @@ msgstr "Výstup: {0}"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "▶  Run {0}"
-msgstr "▶  Spustit příkaz „{0}“"
+msgstr "▶  Spustit {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17400,7 +17397,7 @@ msgstr "Hotovo"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select the {0} archive"
-msgstr "Vybrat archiv {0}"
+msgstr "Vyberte archiv {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17409,34 +17406,34 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} Archiv nebyl nalezen ve složce „Downloads“.\n"
-"Zkontrolujte, zda jste soubor stáhli, a poté klikněte na „Zkusit znovu“,\n"
-"nebo použijte tlačítko „Procházet“ a vyberte jej ručně."
+"Archiv {0} nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste ho stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně tlačítkem „Procházet…“."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} not found. Please restart the wizard."
-msgstr "{0} Nenalezeno. Restartujte prosím průvodce."
+msgstr "{0} nebyl nalezen. Spusťte průvodce znovu."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Game Data folder not found. Deploy first."
-msgstr "Složka „Game Data“ nebyla nalezena. Nejprve proveďte nasazení."
+msgstr "Složka Data hry nebyla nalezena. Nejdřív nasaďte."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0} ({1})… This may take a while."
-msgstr "Běžící {0} ({1})... Může to chvíli trvat."
+msgstr "Spouští se {0} ({1})… Může to chvíli trvat."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0}… This may take a while."
-msgstr "Spouštím {0}... Může to chvíli trvat."
+msgstr "Spouští se {0}… Může to chvíli trvat."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} complete! Output is ready as a mod."
-msgstr "{0} kompletní! Výstup je připraven jako mod."
+msgstr "{0} dokončen! Výstup je připraven jako mod."
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"

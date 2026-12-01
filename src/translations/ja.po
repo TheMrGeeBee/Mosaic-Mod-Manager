@@ -2198,17 +2198,17 @@ msgstr "{0} — 待機中"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Manual Download Required"
-msgstr "マニュアルのダウンロードが必要です"
+msgstr "手動ダウンロードが必要です"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Non-premium users must download each mod manually."
-msgstr "プレミアム会員でないユーザーは、各MODを手動でダウンロードする必要があります。"
+msgstr "プレミアム会員でない場合は、各 MOD を手動でダウンロードする必要があります。"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Profile: {0}"
-msgstr "プロフィール：{0}"
+msgstr "プロフィール: {0}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2223,12 +2223,12 @@ msgstr "ダウンロードページを開く"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open next 5"
-msgstr "次の5件を表示"
+msgstr "次の 5 件を開く"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Select File…"
-msgstr "「ファイルを選択…」"
+msgstr "ファイルを選択…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2238,12 +2238,12 @@ msgstr "スキップ"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Auto open next mod"
-msgstr "次のMODを自動で開く"
+msgstr "次の MOD を自動で開く"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "0 of {0} mods installed"
-msgstr "{0}のMODは0個がインストールされています"
+msgstr "インストール済みの MOD: 0 / {0}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2273,22 +2273,22 @@ msgstr "必須"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Expected file: {0}"
-msgstr "期待されるファイル：{0}"
+msgstr "想定されるファイル: {0}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Mod {0}/{1} — download this file, then it will be auto-detected…"
-msgstr ""
+msgstr "MOD {0}/{1} — このファイルをダウンロードすると自動的に検出されます…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open next {0}"
-msgstr "次の記事はこちら {0}"
+msgstr "次の {0} 件を開く"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "{0} of {1} mods installed"
-msgstr "{0} {1}のMODがインストールされています"
+msgstr "インストール済みの MOD: {0} / {1}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -6869,57 +6869,57 @@ msgstr "{0} に切り替えました。ゲームは Steam の「プレイ」で�
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK tools — {0}"
-msgstr ""
+msgstr "GPAK ツール — {0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK unpack / repack"
-msgstr "GPAKの解凍／再圧縮"
+msgstr "GPAK の展開 / 再パック"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Game path is not set or invalid."
-msgstr "ゲームパスが設定されていないか、無効です。"
+msgstr "ゲームのパスが設定されていないか、無効です。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Game root: {0}"
-msgstr "ゲームのルートディレクトリ：{0}"
+msgstr "ゲームフォルダー: {0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack resources.gpak"
-msgstr "resources.gpak を解凍する"
+msgstr "resources.gpak を展開"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack Unpacked folder"
-msgstr "「Unpacked」フォルダを再パッケージ化する"
+msgstr "Unpacked フォルダーを再パック"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Log:"
-msgstr "ログ："
+msgstr "ログ:"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' not found in game root."
-msgstr "'{0}' はゲームルートに見つかりません."
+msgstr "ゲームフォルダーに「{0}」が見つかりません。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpacking resources.gpak…"
-msgstr "リソースの解凍.gpak.."
+msgstr "resources.gpak を展開中…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Removing previous Unpacked folder…"
-msgstr "以前のUnpackedフォルダを削除.."
+msgstr "以前の Unpacked フォルダーを削除中…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack complete."
-msgstr "解凍完了."
+msgstr "展開が完了しました。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
@@ -6929,17 +6929,17 @@ msgstr "エラー: {0}"
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' folder not found. Unpack first."
-msgstr "'{0}' フォルダが見つかりません。 最初に解凍して下さい."
+msgstr "フォルダー「{0}」が見つかりません。先に展開してください。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repacking to resources.gpak…"
-msgstr "リソースにリパック.gpak.."
+msgstr "resources.gpak に再パック中…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack complete."
-msgstr "再梱包完了."
+msgstr "再パックが完了しました。"
 
 #: gui_qt/userlist_bars.py
 msgctxt "GroupBar"
@@ -13871,17 +13871,17 @@ msgstr "プラグイン名"
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Flags"
-msgstr "国旗"
+msgstr "フラグ"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "P"
-msgstr "ツイート"
+msgstr "優先"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Index"
-msgstr "目次"
+msgstr "インデックス"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -15423,12 +15423,12 @@ msgstr "{0}   ✓ デプロイ済み"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Separator Settings — {0}"
-msgstr ""
+msgstr "セパレーターの設定 — {0}"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Separator Color"
-msgstr "区切り線の色"
+msgstr "セパレーターの色"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15438,7 +15438,7 @@ msgstr "#rrggbb"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Choose colour…"
-msgstr "色を選んでください…"
+msgstr "色を選択…"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15448,17 +15448,17 @@ msgstr "デフォルト設定に戻す"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "この区切り行の背景色をカスタマイズします。「リセット」を選択すると、テーマのデフォルト設定が適用されます。"
+msgstr "このセパレーター行の背景色です。「デフォルト設定に戻す」でテーマの既定の色に戻ります。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Deployment Location"
-msgstr "展開場所"
+msgstr "デプロイ先"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Browse"
-msgstr "閲覧する"
+msgstr "参照"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15468,37 +15468,37 @@ msgstr "クリア"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Deploy this separator's mods here instead of the game directory."
-msgstr "このセパレーターのMODは、ゲームディレクトリではなく、ここに配置してください。"
+msgstr "このセパレーターの MOD を、ゲームフォルダーではなくここにデプロイします。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Ignore deployment rules"
-msgstr "デプロイメントルールを無視する"
+msgstr "デプロイのルールを無視"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Skip routing rules; deploy files as-is."
-msgstr "ルーティングルールをスキップし、ファイルをそのままデプロイします。"
+msgstr "振り分けルールをスキップし、ファイルをそのままデプロイします。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "File Transfer Method"
-msgstr "ファイル転送方法"
+msgstr "ファイルの転送方法"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "グローバルなデプロイモードを上書きします。ハードリンクがサポートされていない場合は、シンボリックリンクにフォールバックします。"
+msgstr "全体のデプロイモードを上書きします。ハードリンク が使えない場合は シンボリックリンク になります。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Merge folders with target"
-msgstr "フォルダを「target」と統合する"
+msgstr "フォルダーを対象と統合"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Merge mod folders into existing ones instead of replacing them."
-msgstr "modフォルダを上書きするのではなく、既存のフォルダに統合してください。"
+msgstr "MOD のフォルダーを置き換えずに、既存のフォルダーと統合します。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -16159,17 +16159,17 @@ msgstr "{0}  ({1})"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen — Patch Generator — {0}"
-msgstr ""
+msgstr "SkyGen — パッチジェネレーター — {0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Step 1: Scan Active Plugins"
-msgstr "ステップ 1：有効なプラグインをスキャンする"
+msgstr "ステップ 1: 有効なプラグインをスキャン"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen scans your active load order to find plugins that add objects/records eligible for Base Object Swapper or SkyPatcher patches, and flags those already patched."
-msgstr "SkyGenは、アクティブなロードオーダーをスキャンして、「Base Object Swapper」や「SkyPatcher」のパッチ適用対象となるオブジェクトやレコードを追加するプラグインを特定し、すでにパッチが適用されているものにはフラグを立てます。"
+msgstr "SkyGen は有効なロード順をスキャンし、Base Object Swapper または SkyPatcher のパッチの対象になるオブジェクト / レコードを追加するプラグインを見つけ、パッチ済みのものに印を付けます。"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16197,23 +16197,23 @@ msgid ""
 "No active plugins found.\n"
 "Make sure a profile is loaded and has an active load order."
 msgstr ""
-"有効なプラグインが見つかりませんでした。\n"
-"プロファイルが読み込まれており、有効な読み込み順序が設定されていることを確認してください。"
+"有効なプラグインが見つかりません。\n"
+"プロフィールが読み込まれ、有効なロード順があるか確認してください。"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Step 2: Generate Patches"
-msgstr "ステップ 2：パッチを生成する"
+msgstr "ステップ 2: パッチを生成"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Mode:"
-msgstr "モード："
+msgstr "モード:"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Base Object Swapper"
-msgstr "ベースオブジェクトスワッパー"
+msgstr "Base Object Swapper"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16228,7 +16228,7 @@ msgstr "すべて選択"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Deselect All"
-msgstr "すべて選択解除"
+msgstr "すべての選択を解除"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16243,7 +16243,7 @@ msgstr "生成 →"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "{0} eligible plugin(s)"
-msgstr "{0} 対象となるプラグイン"
+msgstr "対象プラグイン: {0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16258,12 +16258,9 @@ msgid ""
 "Output mod: {2}\n"
 "{3}"
 msgstr ""
-"{0}\n"
-"{1}\n"
-"のパッチINIファイルを生成しました。\n"
+"生成したパッチ INI（{1}）: {0}。\n"
 "\n"
-"出力mod：{2}\n"
-"\n"
+"出力 MOD: {2}\n"
 "{3}"
 
 #: wizards_qt/skygen_view.py
@@ -16274,7 +16271,7 @@ msgstr "パッチの生成が完了しました"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Open output folder"
-msgstr "出力フォルダを開く"
+msgstr "出力フォルダーを開く"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -17319,27 +17316,27 @@ msgstr "キャンセル"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select an optimisation preset, then click Run."
-msgstr "最適化プリセットを選択し、[実行] をクリックします."
+msgstr "最適化のプリセットを選んでから ▶ をクリックしてください。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes normal maps: BSA extract → filter → parallax prep → bend normals → BC7 compress"
-msgstr "プロセス 通常のマップ: BSA 抽出 → フィルター → パララックス プレップ → ベンド ノーマル → BC7 圧縮"
+msgstr "法線マップを処理します: BSA の展開 → フィルター → パララックスの準備 → 法線の曲げ → BC7 圧縮"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes parallax textures: BSA extract → filter pairs → height maps → output QC"
-msgstr "プロセスパララックステクスチャ:BSA抽出→フィルタペア→高さマップ→出力QC"
+msgstr "パララックステクスチャを処理します: BSA の展開 → ペアのフィルター → ハイトマップ → 出力の検査"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Run {0} — {1}"
-msgstr ""
+msgstr "{0} を実行 — {1}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 1: Download {0}"
-msgstr "手順 1：{0} をダウンロードする"
+msgstr "ステップ 1: {0} をダウンロード"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17348,24 +17345,24 @@ msgid ""
 "\n"
 "Once downloaded, click Next."
 msgstr ""
-"下のボタンをクリックして、Nexus Mods の {0} ページを開き、アーカイブをダウンロードします。\n"
+"下のボタンで Nexus Mods の {0} のページを開き、アーカイブをダウンロードしてください。\n"
 "\n"
-"ダウンロードしたら、[次へ] をクリックします."
+"ダウンロードしたら「次へ」をクリックしてください。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 2: Locate the Archive"
-msgstr "ステップ 2：アーカイブの場所を確認する"
+msgstr "ステップ 2: アーカイブの場所を指定"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 3: Extract {0}"
-msgstr "ステップ 3：{0} を抽出する"
+msgstr "ステップ 3: {0} を展開"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 4: Deploy Modlist"
-msgstr "ステップ 4: Modlist のデプロイ"
+msgstr "ステップ 4: MOD リストをデプロイ"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17374,24 +17371,24 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} は、デプロイされたデータフォルダーからモジュールを読み込みます。\n"
+"{0} はデプロイ済みの Data フォルダーから MOD を読み込みます。\n"
 "\n"
-"modlist を最初にデプロイし、実行をクリックします."
+"先に MOD リストをデプロイしてから「{0} を実行」をクリックしてください。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 5: Run {0}"
-msgstr "ステップ 5：{0} を実行する"
+msgstr "ステップ 5: {0} を実行"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Output: {0}"
-msgstr "出力：{0}"
+msgstr "出力: {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "▶  Run {0}"
-msgstr "▶  {0} を実行する"
+msgstr "▶  {0} を実行"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17401,7 +17398,7 @@ msgstr "完了"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select the {0} archive"
-msgstr "{0} アーカイブを選択"
+msgstr "{0} のアーカイブを選択"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17410,34 +17407,34 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} 「ダウンロード」フォルダにアーカイブが見つかりません。\n"
-"ダウンロードが完了していることを確認してから、「再試行」をクリックするか、\n"
-"「参照」を使用して手動でファイルを選択してください。"
+"ダウンロードフォルダーに {0} のアーカイブが見つかりません。\n"
+"ダウンロード済みか確認してから「再試行」を押すか、\n"
+"「参照…」で手動で選択してください。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} not found. Please restart the wizard."
-msgstr "{0} 見つかりませんでした。ウィザードを再起動してください。"
+msgstr "{0} が見つかりません。ウィザードをやり直してください。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Game Data folder not found. Deploy first."
-msgstr "「Game Data」フォルダが見つかりません。まずデプロイを行ってください。"
+msgstr "ゲームの Data フォルダーが見つかりません。先にデプロイしてください。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0} ({1})… This may take a while."
-msgstr "{0}({1})を実行... しばらくお待ちください."
+msgstr "{0} を実行中（{1}）… しばらくかかることがあります。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0}… This may take a while."
-msgstr "実行{0} ... しばらくお待ちください."
+msgstr "{0} を実行中… しばらくかかることがあります。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} complete! Output is ready as a mod."
-msgstr "{0} 完了! 出力はmodとして準備されます."
+msgstr "{0} が完了しました！出力は MOD として用意されています。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"

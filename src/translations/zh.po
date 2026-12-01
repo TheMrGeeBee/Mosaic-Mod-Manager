@@ -2203,7 +2203,7 @@ msgstr "需要手动下载"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Non-premium users must download each mod manually."
-msgstr "非付费用户必须手动下载每个模组。"
+msgstr "非高级用户必须手动下载每个模组。"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2213,7 +2213,7 @@ msgstr "个人资料：{0}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Preparing…"
-msgstr "正在准备……"
+msgstr "正在准备…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2223,7 +2223,7 @@ msgstr "打开下载页面"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open next 5"
-msgstr "打开接下来的5个"
+msgstr "打开接下来的 5 个"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2243,7 +2243,7 @@ msgstr "自动打开下一个模组"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "0 of {0} mods installed"
-msgstr "已安装的{0}模组为0个"
+msgstr "已安装模组：0 / {0}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2258,7 +2258,7 @@ msgstr "取消"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Pausing…"
-msgstr "暂停……"
+msgstr "正在暂停…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2268,7 +2268,7 @@ msgstr "可选"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Required"
-msgstr "必填"
+msgstr "必需"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -2278,17 +2278,17 @@ msgstr "预期文件：{0}"
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Mod {0}/{1} — download this file, then it will be auto-detected…"
-msgstr ""
+msgstr "模组 {0}/{1} — 下载此文件后会自动检测…"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "Open next {0}"
-msgstr "下一期请访问 {0}"
+msgstr "打开接下来的 {0} 个"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
 msgid "{0} of {1} mods installed"
-msgstr "{0} 已安装的{1}模组"
+msgstr "已安装模组：{0} / {1}"
 
 #: gui_qt/collections/collection_manual_overlay.py
 msgctxt "CollectionManualOverlay"
@@ -6869,32 +6869,32 @@ msgstr "已切换到 {0}。请从 Mosaic 启动游戏（Fallout 4：使用 f4se_
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK tools — {0}"
-msgstr ""
+msgstr "GPAK 工具 — {0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "GPAK unpack / repack"
-msgstr "GPAK 解压/重新打包"
+msgstr "GPAK 解包 / 重新打包"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Game path is not set or invalid."
-msgstr "未设置游戏路径或路径无效。"
+msgstr "游戏路径未设置或无效。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Game root: {0}"
-msgstr "游戏根目录：{0}"
+msgstr "游戏文件夹：{0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack resources.gpak"
-msgstr "解压 resources.gpak 文件"
+msgstr "解包 resources.gpak"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack Unpacked folder"
-msgstr "重新打包“Unpacked”文件夹"
+msgstr "重新打包 Unpacked 文件夹"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
@@ -6904,42 +6904,42 @@ msgstr "日志："
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' not found in game root."
-msgstr "'{0}'在游戏根中找不到."
+msgstr "在游戏文件夹中找不到“{0}”。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpacking resources.gpak…"
-msgstr "解包资源. gpak"
+msgstr "正在解包 resources.gpak…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Removing previous Unpacked folder…"
-msgstr "删除上一个未包装的文件夹.."
+msgstr "正在删除之前的 Unpacked 文件夹…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Unpack complete."
-msgstr "完全解开."
+msgstr "解包完成。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "'{0}' folder not found. Unpack first."
-msgstr "找不到“ {0}” 文件夹 。 先解开包."
+msgstr "找不到文件夹“{0}”。请先解包。"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repacking to resources.gpak…"
-msgstr "重新包装到资源. gpak.."
+msgstr "正在重新打包为 resources.gpak…"
 
 #: wizards_qt/gpak_view.py
 msgctxt "GpakView"
 msgid "Repack complete."
-msgstr "重新包装完成."
+msgstr "重新打包完成。"
 
 #: gui_qt/userlist_bars.py
 msgctxt "GroupBar"
@@ -13871,17 +13871,17 @@ msgstr "插件名称"
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Flags"
-msgstr "国旗"
+msgstr "标记"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "P"
-msgstr "页:1"
+msgstr "优先"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"
 msgid "Index"
-msgstr "目录"
+msgstr "索引"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -15423,12 +15423,12 @@ msgstr "{0}   ✓ 已部署"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Separator Settings — {0}"
-msgstr ""
+msgstr "分隔符设置 — {0}"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Separator Color"
-msgstr "分隔线颜色"
+msgstr "分隔符颜色"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15438,7 +15438,7 @@ msgstr "#rrggbb"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Choose colour…"
-msgstr "选择颜色……"
+msgstr "选择颜色…"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15448,7 +15448,7 @@ msgstr "恢复默认设置"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Custom background colour for this separator row. Reset uses the theme default."
-msgstr "为该分隔行自定义背景色。点击“重置”将恢复为主题默认设置。"
+msgstr "此分隔符行的自定义背景色。“恢复默认设置”会使用主题的默认颜色。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15468,7 +15468,7 @@ msgstr "清除"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Deploy this separator's mods here instead of the game directory."
-msgstr "请将此分隔器的模组部署到此处，而非游戏目录中。"
+msgstr "将此分隔符中的模组部署到这里，而不是游戏文件夹。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -15478,17 +15478,17 @@ msgstr "忽略部署规则"
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Skip routing rules; deploy files as-is."
-msgstr "跳过路由规则；按原样部署文件。"
+msgstr "跳过路由规则，按原样部署文件。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "File Transfer Method"
-msgstr "文件传输方法"
+msgstr "文件传输方式"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
 msgid "Override the global deploy mode. Hardlink falls back to symlink if unsupported."
-msgstr "覆盖全局部署模式。如果不支持硬链接，则回退为符号链接。"
+msgstr "覆盖全局部署模式。如果不支持 硬链接，则回退为 符号链接。"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -16159,17 +16159,17 @@ msgstr "{0}  ({1})"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen — Patch Generator — {0}"
-msgstr ""
+msgstr "SkyGen — 补丁生成器 — {0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Step 1: Scan Active Plugins"
-msgstr "步骤 1：扫描已启用的插件"
+msgstr "第 1 步：扫描已启用的插件"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "SkyGen scans your active load order to find plugins that add objects/records eligible for Base Object Swapper or SkyPatcher patches, and flags those already patched."
-msgstr "SkyGen 会扫描您的当前加载顺序，查找那些添加了符合“Base Object Swapper”或“SkyPatcher”补丁条件的对象/记录的插件，并标记出已打补丁的插件。"
+msgstr "SkyGen 会扫描当前加载顺序，找出添加了适用于 Base Object Swapper 或 SkyPatcher 补丁的对象/记录的插件，并标记已修补的插件。"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16184,12 +16184,12 @@ msgstr "扫描 →"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Scanning…"
-msgstr "正在扫描……"
+msgstr "正在扫描…"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16197,13 +16197,13 @@ msgid ""
 "No active plugins found.\n"
 "Make sure a profile is loaded and has an active load order."
 msgstr ""
-"未找到任何已启用的插件。\n"
-"请确保已加载配置文件，且该配置文件具有有效的加载顺序。"
+"未找到已启用的插件。\n"
+"请确认已加载个人资料且其有活动的加载顺序。"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Step 2: Generate Patches"
-msgstr "步骤 2：生成补丁"
+msgstr "第 2 步：生成补丁"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16213,7 +16213,7 @@ msgstr "模式："
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Base Object Swapper"
-msgstr "基础对象替换器"
+msgstr "Base Object Swapper"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16228,12 +16228,12 @@ msgstr "全选"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Deselect All"
-msgstr "取消全选"
+msgstr "全部取消选择"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "← Back"
-msgstr "← 返回"
+msgstr "← 上一步"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16243,12 +16243,12 @@ msgstr "生成 →"
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "{0} eligible plugin(s)"
-msgstr "{0} 符合条件的插件"
+msgstr "符合条件的插件：{0}"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
 msgid "Generating…"
-msgstr "正在生成……"
+msgstr "正在生成…"
 
 #: wizards_qt/skygen_view.py
 msgctxt "SkyGenView"
@@ -16258,12 +16258,9 @@ msgid ""
 "Output mod: {2}\n"
 "{3}"
 msgstr ""
-"已生成{0}\n"
-"{1}\n"
-"的 INI 补丁文件。\n"
+"已生成补丁 INI（{1}）：{0}。\n"
 "\n"
 "输出模组：{2}\n"
-"\n"
 "{3}"
 
 #: wizards_qt/skygen_view.py
@@ -17319,27 +17316,27 @@ msgstr "取消"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select an optimisation preset, then click Run."
-msgstr "选择优化预设,然后单击“运行”."
+msgstr "选择一个优化预设，然后点击 ▶。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes normal maps: BSA extract → filter → parallax prep → bend normals → BC7 compress"
-msgstr "处理普通地图: BSA 提取 → 过滤 → parallax 准备 → 弯曲正常 → BC7 压缩"
+msgstr "处理法线贴图：解压 BSA → 筛选 → 视差准备 → 法线弯曲 → BC7 压缩"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Processes parallax textures: BSA extract → filter pairs → height maps → output QC"
-msgstr "工艺平面纹理: BSA取出 → 过滤对 → 高地图 → 输出 QC"
+msgstr "处理视差纹理：解压 BSA → 筛选成对文件 → 高度图 → 输出检查"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Run {0} — {1}"
-msgstr ""
+msgstr "运行 {0} — {1}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 1: Download {0}"
-msgstr "步骤 1：下载 {0}"
+msgstr "第 1 步：下载 {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17348,24 +17345,24 @@ msgid ""
 "\n"
 "Once downloaded, click Next."
 msgstr ""
-"点击下面的按钮打开Nexus Mods上的{0}页面,再下载归档.\n"
+"点击下方按钮打开 Nexus Mods 上的 {0} 页面，然后下载压缩包。\n"
 "\n"
-"一旦下载,请点击 Next."
+"下载完成后点击“下一步”。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 2: Locate the Archive"
-msgstr "步骤 2：找到存档"
+msgstr "第 2 步：找到压缩包"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 3: Extract {0}"
-msgstr "步骤 3：解压{0}"
+msgstr "第 3 步：解压 {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 4: Deploy Modlist"
-msgstr "第 4 步：部署 Modlist"
+msgstr "第 4 步：部署模组列表"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17374,14 +17371,14 @@ msgid ""
 "\n"
 "Deploy your modlist first, then click Run."
 msgstr ""
-"{0} 从已部署的数据文件夹读取您的模式 。\n"
+"{0} 会从已部署的 Data 文件夹读取模组。\n"
 "\n"
-"先部署您的调制解调器, 然后点击 Run ."
+"请先部署模组列表，然后点击“运行 {0}”。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Step 5: Run {0}"
-msgstr "第 5 步：运行{0}"
+msgstr "第 5 步：运行 {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17391,7 +17388,7 @@ msgstr "输出：{0}"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "▶  Run {0}"
-msgstr "▶  运行{0}"
+msgstr "▶  运行 {0}"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17401,7 +17398,7 @@ msgstr "完成"
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Select the {0} archive"
-msgstr "选择 {0} 归档"
+msgstr "选择 {0} 的压缩包"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
@@ -17410,39 +17407,39 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} 在“下载”中未找到该存档。\n"
-"请确认您已下载该文件，然后点击“重试”，\n"
-"或使用“浏览”手动选择该文件。"
+"在下载文件夹中未找到 {0} 的压缩包。\n"
+"请确认已下载，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} not found. Please restart the wizard."
-msgstr "{0} 未找到。请重新启动向导。"
+msgstr "找不到 {0}。请重新启动向导。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Game Data folder not found. Deploy first."
-msgstr "未找到“Game Data”文件夹。请先部署。"
+msgstr "找不到游戏的 Data 文件夹。请先部署。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0} ({1})… This may take a while."
-msgstr "运行 {0}({1})... 这可能需要一段时间."
+msgstr "正在运行 {0}（{1}）… 这可能需要一些时间。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Running {0}… This may take a while."
-msgstr "运行 {0}... 这可能需要一段时间."
+msgstr "正在运行 {0}… 这可能需要一些时间。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "{0} complete! Output is ready as a mod."
-msgstr "{0}完毕! 输出已经准备好了."
+msgstr "{0} 已完成！输出已作为模组就绪。"
 
 #: wizards_qt/texture_tool_view.py
 msgctxt "TextureToolView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: gui_qt/theme/theme_editor_view.py
 msgctxt "ThemeEditorView"
