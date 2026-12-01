@@ -7184,7 +7184,7 @@ msgstr "错误: {0}"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Deploy Method"
-msgstr "部署方法"
+msgstr "部署方式"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7209,32 +7209,32 @@ msgstr "硬链接（推荐）"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Swap launcher with script extender on deploy"
-msgstr "部署时使用脚本扩展器的交换发射器"
+msgstr "部署时用 Script Extender 替换启动器"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Auto deploy (on enable/disable/reorder)"
-msgstr "自动部署(启用/残疾/重排)"
+msgstr "自动部署（启用/禁用/重新排序时）"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "自动归档无效( 比 BSAs 优先松开文件)"
+msgstr "自动归档失效（散装文件优先于 BSA）"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Use profile-specific INI files"
-msgstr "使用特定配置文件 INI 文件"
+msgstr "使用个人资料专用的 INI 文件"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Use profile-specific saves"
-msgstr "使用特定配置文件保存"
+msgstr "使用个人资料专用的存档"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "在 Mod 文件夹中预置负载顺序号"
+msgstr "在模组文件夹名前加上加载顺序编号"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7259,7 +7259,7 @@ msgstr "补丁 6"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Plugins file name"
-msgstr "插件文件名"
+msgstr "插件列表文件名"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7279,7 +7279,7 @@ msgstr "模组"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "{0} and {1} more"
-msgstr "增加{0}和{1}"
+msgstr "{0} 等 {1} 个"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7289,7 +7289,7 @@ msgstr "游戏处理程序加载失败（{0}）。受影响的游戏已隐藏，
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Installing 32-bit support (needed to run Windows tools) …"
-msgstr "安装32位支持(运行Windows工具需要).."
+msgstr "正在安装 32 位支持（运行 Windows 工具所需）…"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7299,7 +7299,7 @@ msgstr "已安装 32 位支持——运行 Windows 工具前请重启应用。"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "32-bit support could not be installed"
-msgstr "无法安装32位支持"
+msgstr "无法安装 32 位支持"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7315,12 +7315,12 @@ msgstr ""
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Don't show again"
-msgstr "别再来了"
+msgstr "不再显示"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "OK"
-msgstr "好的"
+msgstr "确定"
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -7345,22 +7345,22 @@ msgstr "在 Resources 分支中找不到处理程序。"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler is already up to date."
-msgstr "汉德勒已经更新了."
+msgstr "处理程序已是最新。"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler updated."
-msgstr "汉德勒更新了."
+msgstr "处理程序已更新。"
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_deploy.py gui_qt/app_parts/app_install.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_play.py gui_qt/app_parts/app_plugins.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_proton.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No configured game selected."
-msgstr "未选择任何已配置的游戏。"
+msgstr "未选择已配置的游戏。"
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "'{0}' has no Nexus Mods page."
-msgstr "《{0}》在 Nexus Mods 上没有页面。"
+msgstr "“{0}”在 Nexus Mods 上没有页面。"
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
@@ -7375,7 +7375,7 @@ msgstr "Nexus"
 #: gui_qt/app.py gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "…and {0} more"
-msgstr "...还有{0}"
+msgstr "…还有 {0} 个"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7425,7 +7425,7 @@ msgstr "安装已完成，但有警告"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Off-site mods to install"
-msgstr "要安装的场外模型"
+msgstr "待安装的 Nexus 外模组"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7445,7 +7445,7 @@ msgstr ""
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Load order reset failed: {0}"
-msgstr "加载顺序重置失败：{0}"
+msgstr "重置加载顺序失败：{0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7495,7 +7495,7 @@ msgstr "正在切换个人资料"
 #: gui_qt/app.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "An install is already in progress."
-msgstr "安装正在进行中。"
+msgstr "已有安装正在进行。"
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
@@ -7550,7 +7550,7 @@ msgstr "已从 {1} 个压缩包中解包 {0} 个文件"
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
 msgid "Collections"
-msgstr "系列"
+msgstr "合集"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7587,7 +7587,7 @@ msgstr ""
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Remove appended collection"
-msgstr "删除附加的集合"
+msgstr "移除附加的合集"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7597,7 +7597,7 @@ msgstr "删除"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Removed appended collection '{0}'."
-msgstr "已删除附加集合“{0}”。"
+msgstr "已移除附加的合集“{0}”。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7607,7 +7607,7 @@ msgstr "无法移除“{0}”——请查看日志。"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "The active profile isn't a collection profile."
-msgstr "当前配置文件不是集合配置文件。"
+msgstr "当前个人资料不是合集个人资料。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7617,7 +7617,7 @@ msgstr "无法从此个人资料读取合集。"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A collection install is already running."
-msgstr "集合安装正在运行。"
+msgstr "已有合集正在安装。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7632,12 +7632,12 @@ msgstr "请先登录：Nexus ▸ 登录 Nexus。"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This collection has no installable mods."
-msgstr "该合集不包含可安装的模组。"
+msgstr "此合集中没有可安装的模组。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Checking Nexus account…"
-msgstr "正在验证 Nexus 账户……"
+msgstr "正在检查 Nexus 账户…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7667,7 +7667,7 @@ msgstr "无法验证游戏版本：{0}"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Collection install cancelled."
-msgstr "集合安装已取消。"
+msgstr "合集安装已取消。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7712,17 +7712,17 @@ msgstr "暂时无法开始恢复（可能有部署或恢复正在运行）。请
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not find the paused profile."
-msgstr "找不到已暂停的配置文件。"
+msgstr "找不到已暂停的个人资料。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not find the installed collection profile."
-msgstr "无法找到已安装的集合配置文件。"
+msgstr "找不到已安装合集的个人资料。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Switch to profile '{0}' first, then Update."
-msgstr "请先切换到“{0}”配置文件，然后点击“更新”。"
+msgstr "请先切换到个人资料“{0}”，然后点击“更新合集”。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7732,7 +7732,7 @@ msgstr "无法计算更新差异：{0}"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Collection update cancelled."
-msgstr "收款更新已取消。"
+msgstr "合集更新已取消。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7747,7 +7747,7 @@ msgstr "无法创建个人资料：{0}"
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Profile '{0}' not found."
-msgstr "未找到用户“{0}”。"
+msgstr "找不到个人资料“{0}”。"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -7757,22 +7757,22 @@ msgstr "安装：{0}"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Cancelling…"
-msgstr "正在取消.."
+msgstr "正在取消…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This will stop the install and delete the new profile '{0}'."
-msgstr "这将停止安装并删除新配置文件\"{0}\"."
+msgstr "这将停止安装并删除新的个人资料“{0}”。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This will stop the install. Profile '{0}' and its already-installed mods will be kept."
-msgstr "这将停止安装。 配置文件“ {0}” 及其已安装的 Mods 将被保留 ."
+msgstr "这将停止安装。个人资料“{0}”及其已安装的模组将保留。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Cancel install?"
-msgstr "取消安装吗 ?"
+msgstr "要取消安装吗？"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7782,12 +7782,12 @@ msgstr "取消安装"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Keep Going"
-msgstr "继续前进"
+msgstr "继续"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't download the Wabbajack list {0} — see the log."
-msgstr "无法下载 Wabbajack 列表 {0} — 请查看日志。"
+msgstr "无法下载 Wabbajack 列表 {0}——请查看日志。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7837,22 +7837,22 @@ msgstr "合集已安装——{0}/{1} 个模组"
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid " ({0} skipped)"
-msgstr "({0}跳过)"
+msgstr "（已跳过：{0}）"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A load-order reset is already running."
-msgstr "加载顺序重置操作正在进行中。"
+msgstr "已有加载顺序重置正在进行。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Resetting collection load order…"
-msgstr "正在重置集合的加载顺序……"
+msgstr "正在重置合集加载顺序…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Could not build launch command: {0}"
-msgstr "无法构建发射命令: {0}"
+msgstr "无法生成启动命令：{0}"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7862,7 +7862,7 @@ msgstr "正在部署 {0}…"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "'{0}' does not support deployment."
-msgstr "“{0}” 不支持部署。"
+msgstr "“{0}”不支持部署。"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7877,7 +7877,7 @@ msgstr "恢复已排队——将在当前安装完成后运行。"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Restoring {0}…"
-msgstr "正在恢复 {0}…"
+msgstr "正在还原 {0}…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7892,7 +7892,7 @@ msgstr "{0} 已部署"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "{0} Restored"
-msgstr "{0} 已恢复"
+msgstr "{0} 已还原"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"

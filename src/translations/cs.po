@@ -7184,82 +7184,82 @@ msgstr "Chyba: {0}"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Deploy Method"
-msgstr "Metoda nasazení"
+msgstr "Způsob nasazení"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Symlink"
-msgstr "Symbolický odkaz"
+msgstr "Symlink"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Symlink (Recommended)"
-msgstr "Symbolický odkaz (doporučeno)"
+msgstr "Symlink (doporučeno)"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Hardlink"
-msgstr "Pevný odkaz"
+msgstr "Hardlink"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Hardlink (Recommended)"
-msgstr "Pevný odkaz (doporučeno)"
+msgstr "Hardlink (doporučeno)"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Swap launcher with script extender on deploy"
-msgstr "Swap launcher s prodloužením skriptu při nasazení"
+msgstr "Při nasazení nahradit spouštěč script extenderem"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Auto deploy (on enable/disable/reorder)"
-msgstr "Automatické nasazení (zapnuto / vypnuto / přeobjednat)"
+msgstr "Automatické nasazení (při zapnutí/vypnutí/změně pořadí)"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "Automatické zrušení archivu (preferovat volné soubory nad BSA)"
+msgstr "Automatická invalidace archivů (upřednostnit volné soubory před BSA)"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Use profile-specific INI files"
-msgstr "Použít profile- specifické soubory INI"
+msgstr "Používat INI soubory pro jednotlivé profily"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Use profile-specific saves"
-msgstr "Použít profile- specifické uložení"
+msgstr "Používat uložené hry pro jednotlivé profily"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "Prepend nakladatel- order numbers to mod složkyName"
+msgstr "Přidat čísla pořadí načítání před složky modů"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Game Patch Version"
-msgstr "Verze herní aktualizace"
+msgstr "Verze patche hry"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Patch 8"
-msgstr "Záplata 8"
+msgstr "Patch 8"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Patch 7"
-msgstr "Záplata 7"
+msgstr "Patch 7"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Patch 6"
-msgstr "Záplata 6"
+msgstr "Patch 6"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Plugins file name"
-msgstr "Název souboru pluginu"
+msgstr "Název souboru pluginů"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7279,7 +7279,7 @@ msgstr "Modifikace"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "{0} and {1} more"
-msgstr "{0} a {1} více"
+msgstr "{0} a další: {1}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7289,7 +7289,7 @@ msgstr "Nepodařilo se načíst obsluhu hry ({0}). Dotčené hry jsou skryté, a
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Installing 32-bit support (needed to run Windows tools) …"
-msgstr "Instalace 32bitové podpory (potřebné pro spuštění Windows nástrojů).."
+msgstr "Instaluje se 32bitová podpora (potřebná pro nástroje pro Windows)…"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7299,7 +7299,7 @@ msgstr "Podpora 32 bitů je nainstalována — před spuštěním nástrojů pro
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "32-bit support could not be installed"
-msgstr "32bitová podpora nemohla být nainstalována"
+msgstr "32bitovou podporu se nepodařilo nainstalovat"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7315,12 +7315,12 @@ msgstr ""
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Don't show again"
-msgstr "Už se neukazuj"
+msgstr "Znovu nezobrazovat"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "OK"
-msgstr "Dobře"
+msgstr "OK"
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -7345,27 +7345,27 @@ msgstr "Obsluha nebyla ve větvi Resources nalezena."
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler is already up to date."
-msgstr "Handler je již aktuální."
+msgstr "Obslužný modul je už aktuální."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler updated."
-msgstr "Správce aktualizován."
+msgstr "Obslužný modul aktualizován."
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_deploy.py gui_qt/app_parts/app_install.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_play.py gui_qt/app_parts/app_plugins.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_proton.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No configured game selected."
-msgstr "Není vybrána žádná nakonfigurovaná hra."
+msgstr "Není vybrána žádná nastavená hra."
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "'{0}' has no Nexus Mods page."
-msgstr "Hra „{0}“ nemá stránku na Nexus Mods."
+msgstr "„{0}“ nemá stránku na Nexus Mods."
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus ▸ Login via SSO."
-msgstr "Přihlaste se jako první: Nexus ΆLogin do Nexus ΆLogin přes SSO."
+msgstr "Nejdřív se přihlaste: Nexus ▸ Přihlásit se do Nexusu ▸ Přihlásit se přes SSO."
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7375,7 +7375,7 @@ msgstr "Nexus"
 #: gui_qt/app.py gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "…and {0} more"
-msgstr "... a {0} více"
+msgstr "…a další: {0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7425,7 +7425,7 @@ msgstr "Instalace skončila s varováním"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Off-site mods to install"
-msgstr "Off- site mods pro instalaci"
+msgstr "Mody mimo Nexus k instalaci"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7495,7 +7495,7 @@ msgstr "Přepínání profilu"
 #: gui_qt/app.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "An install is already in progress."
-msgstr "Instalace již probíhá."
+msgstr "Instalace už probíhá."
 
 #: gui_qt/app_parts/app_bsa.py
 msgctxt "MainWindow"
@@ -7587,7 +7587,7 @@ msgstr ""
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Remove appended collection"
-msgstr "Odstranit připojenou sbírku"
+msgstr "Odebrat připojenou kolekci"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7597,7 +7597,7 @@ msgstr "Odstranit"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Removed appended collection '{0}'."
-msgstr "Byla odstraněna připojená kolekce „{0}“."
+msgstr "Připojená kolekce „{0}“ byla odebrána."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7607,7 +7607,7 @@ msgstr "„{0}“ se nepodařilo odebrat — viz protokol."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "The active profile isn't a collection profile."
-msgstr "Aktivní profil není profilem sbírky."
+msgstr "Aktivní profil není profil kolekce."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7617,7 +7617,7 @@ msgstr "Kolekci z tohoto profilu se nepodařilo načíst."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A collection install is already running."
-msgstr "Instalace kolekce již probíhá."
+msgstr "Instalace kolekce už běží."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7627,22 +7627,22 @@ msgstr "Instalace se dokončuje — zkuste kolekci znovu za chvíli."
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus."
-msgstr "Nejprve se přihlaste: Nexus ▸ Přihlásit se do Nexusu."
+msgstr "Nejdřív se přihlaste: Nexus ▸ Přihlásit se do Nexusu."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This collection has no installable mods."
-msgstr "Tato kolekce neobsahuje žádné mody, které by bylo možné nainstalovat."
+msgstr "Tato kolekce neobsahuje žádné instalovatelné mody."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Checking Nexus account…"
-msgstr "Ověřování účtu Nexus…"
+msgstr "Kontroluje se účet Nexus…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "No download link for this Wabbajack list."
-msgstr "Pro tento seznam Wabbajack není odkaz ke stažení."
+msgstr "Tento seznam Wabbajack nemá odkaz ke stažení."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7712,27 +7712,27 @@ msgstr "Obnovení teď nelze spustit (může probíhat nasazení nebo obnovení)
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not find the paused profile."
-msgstr "Nepodařilo se najít pozastavený profil."
+msgstr "Pozastavený profil se nepodařilo najít."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not find the installed collection profile."
-msgstr "Nedařilo se najít nainstalovaný profil kolekce."
+msgstr "Profil nainstalované kolekce se nepodařilo najít."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Switch to profile '{0}' first, then Update."
-msgstr "Nejprve přepněte na profil „{0}“ a poté proveďte aktualizaci."
+msgstr "Nejdřív přepněte na profil „{0}“ a pak klikněte na „Aktualizovat kolekci“."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not compute update diff: {0}"
-msgstr "Nepodařilo se vypočítat rozdíl aktualizace: {0}"
+msgstr "Rozdíly aktualizace se nepodařilo spočítat: {0}"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Collection update cancelled."
-msgstr "Aktualizace sbírky byla zrušena."
+msgstr "Aktualizace kolekce byla zrušena."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7742,7 +7742,7 @@ msgstr "Aktualizace selhala při odebírání: {0}"
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid "Could not create profile: {0}"
-msgstr "Nepodařilo se vytvořit profil: {0}"
+msgstr "Profil se nepodařilo vytvořit: {0}"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
@@ -7757,17 +7757,17 @@ msgstr "Instalace: {0}"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Cancelling…"
-msgstr "Zrušit.."
+msgstr "Ruší se…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This will stop the install and delete the new profile '{0}'."
-msgstr "Tím zastavíte instalaci a smažete nový profil '{0}'."
+msgstr "Tím se instalace zastaví a nový profil „{0}“ se smaže."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This will stop the install. Profile '{0}' and its already-installed mods will be kept."
-msgstr "To zastaví instalaci. Bude zachován profil '{0}' a jeho already- instalovaný mods."
+msgstr "Tím se instalace zastaví. Profil „{0}“ a jeho už nainstalované mody zůstanou zachovány."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7782,12 +7782,12 @@ msgstr "Zrušit instalaci"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Keep Going"
-msgstr "Pokračuj"
+msgstr "Pokračovat"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Couldn't download the Wabbajack list {0} — see the log."
-msgstr "Seznam Wabbajack {0} se nepodařilo stáhnout — podrobnosti v protokolu."
+msgstr "Seznam Wabbajack {0} se nepodařilo stáhnout — viz protokol."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7837,27 +7837,27 @@ msgstr "Kolekce nainstalována — {0}/{1} modů"
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid " ({0} skipped)"
-msgstr "({0} přeskočil)"
+msgstr " (přeskočeno: {0})"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A load-order reset is already running."
-msgstr "Právě probíhá resetování pořadí načítání."
+msgstr "Obnovení pořadí načítání už běží."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Resetting collection load order…"
-msgstr "Obnovuje se pořadí načítání sbírek…"
+msgstr "Obnovuje se pořadí načítání kolekce…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Could not build launch command: {0}"
-msgstr "Nelze sestavit spouštěcí příkaz: {0}"
+msgstr "Příkaz ke spuštění se nepodařilo sestavit: {0}"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Deploying {0}…"
-msgstr "Spouštím {0}…"
+msgstr "Nasazování {0}…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7877,7 +7877,7 @@ msgstr "Obnovení zařazeno do fronty — spustí se po dokončení aktuální i
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Restoring {0}…"
-msgstr "Obnovení stránky {0}…"
+msgstr "Obnovování {0}…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7887,12 +7887,12 @@ msgstr "Hra"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "{0} Deployed"
-msgstr "{0} Nasazeno"
+msgstr "{0}: nasazeno"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "{0} Restored"
-msgstr "{0} Obnovený"
+msgstr "{0}: obnoveno"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"

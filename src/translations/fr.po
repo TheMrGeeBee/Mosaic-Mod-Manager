@@ -7209,32 +7209,32 @@ msgstr "Lien physique (recommandé)"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Swap launcher with script extender on deploy"
-msgstr "Déploiement du lanceur avec l'extension de script"
+msgstr "Remplacer le lanceur par le script extender au déploiement"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Auto deploy (on enable/disable/reorder)"
-msgstr "Déploiement automatique (sur activer/désactiver/commander)"
+msgstr "Déploiement automatique (à l'activation/désactivation/réorganisation)"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Automatic archive invalidation (prefer loose files over BSAs)"
-msgstr "Invalidation automatique des archives (préférez les fichiers libres sur les BSA)"
+msgstr "Invalidation automatique des archives (préférer les fichiers libres aux BSA)"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Use profile-specific INI files"
-msgstr "Utiliser des fichiers INI spécifiques au profil"
+msgstr "Utiliser des fichiers INI propres au profil"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Use profile-specific saves"
-msgstr "Utiliser des sauvegardes spécifiques au profil"
+msgstr "Utiliser des sauvegardes de jeu propres au profil"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Prepend load-order numbers to mod folders"
-msgstr "Numéros d'ordre de chargement prépendus vers les dossiers mod"
+msgstr "Préfixer les dossiers de mods par leur numéro d'ordre de chargement"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7244,17 +7244,17 @@ msgstr "Version du patch du jeu"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Patch 8"
-msgstr "Lot 8"
+msgstr "Patch 8"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Patch 7"
-msgstr "Lot 7"
+msgstr "Patch 7"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Patch 6"
-msgstr "Lot 6"
+msgstr "Patch 6"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7279,7 +7279,7 @@ msgstr "Mods"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "{0} and {1} more"
-msgstr "{0} et {1} plus"
+msgstr "{0} et {1} autres"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7289,7 +7289,7 @@ msgstr "Un gestionnaire de jeu n'a pas pu être chargé ({0}). Les jeux concern�
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Installing 32-bit support (needed to run Windows tools) …"
-msgstr "Installation du support 32 bits (nécessaire pour exécuter des outils Windows) .."
+msgstr "Installation de la prise en charge 32 bits (nécessaire aux outils Windows)…"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7299,7 +7299,7 @@ msgstr "Prise en charge 32 bits installée — redémarrez l'application avant d
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "32-bit support could not be installed"
-msgstr "la prise en charge 32 bits n'a pas pu être installée"
+msgstr "Impossible d'installer la prise en charge 32 bits"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7315,12 +7315,12 @@ msgstr ""
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Don't show again"
-msgstr "Ne recommence pas"
+msgstr "Ne plus afficher"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py gui_qt/app_parts/app_tabs.py
 msgctxt "MainWindow"
@@ -7345,7 +7345,7 @@ msgstr "Gestionnaire introuvable sur la branche Resources."
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Handler is already up to date."
-msgstr "Handler est déjà à jour."
+msgstr "Le handler est déjà à jour."
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7355,17 +7355,17 @@ msgstr "Handler mis à jour."
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_deploy.py gui_qt/app_parts/app_install.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_play.py gui_qt/app_parts/app_plugins.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_proton.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "No configured game selected."
-msgstr "Aucun jeu configuré n'a été sélectionné."
+msgstr "Aucun jeu configuré sélectionné."
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "'{0}' has no Nexus Mods page."
-msgstr "« {0} » ne dispose pas d'une page sur Nexus Mods."
+msgstr "« {0} » n'a pas de page sur Nexus Mods."
 
 #: gui_qt/app.py gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modlist_actions.py gui_qt/app_parts/app_nexus.py gui_qt/app_parts/app_profiles.py gui_qt/app_parts/app_tabs.py gui_qt/app_parts/app_updates.py
 msgctxt "MainWindow"
 msgid "Log in first: Nexus ▸ Login to Nexus ▸ Login via SSO."
-msgstr "Connectez-vous d'abord: Nexus - Connectez-vous à Nexus - Connectez-vous via SSO."
+msgstr "Connectez-vous d'abord : Nexus ▸ Se connecter à Nexus ▸ Se connecter via SSO."
 
 #: gui_qt/app.py gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
@@ -7375,7 +7375,7 @@ msgstr "Nexus"
 #: gui_qt/app.py gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "…and {0} more"
-msgstr "...et {0} plus"
+msgstr "…et {0} de plus"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7425,7 +7425,7 @@ msgstr "L'installation s'est terminée avec un avertissement"
 #: gui_qt/app.py
 msgctxt "MainWindow"
 msgid "Off-site mods to install"
-msgstr "Mods hors site à installer"
+msgstr "Mods hors Nexus à installer"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
@@ -7587,7 +7587,7 @@ msgstr ""
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Remove appended collection"
-msgstr "Supprimer la collection associée"
+msgstr "Retirer la collection ajoutée"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7597,7 +7597,7 @@ msgstr "Supprimer"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Removed appended collection '{0}'."
-msgstr "La collection « {0} » a été supprimée."
+msgstr "Collection ajoutée « {0} » retirée."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7607,7 +7607,7 @@ msgstr "Impossible de retirer « {0} » — voir le journal."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "The active profile isn't a collection profile."
-msgstr "Le profil actif n'est pas un profil de collecte."
+msgstr "Le profil actif n'est pas un profil de collection."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7617,7 +7617,7 @@ msgstr "Impossible de lire la collection depuis ce profil."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "A collection install is already running."
-msgstr "Une installation de collection est déjà en cours."
+msgstr "L'installation d'une collection est déjà en cours."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7667,7 +7667,7 @@ msgstr "Impossible de vérifier la version du jeu : {0}"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Collection install cancelled."
-msgstr "L'installation de la collection a été annulée."
+msgstr "Installation de la collection annulée."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7712,22 +7712,22 @@ msgstr "Impossible de lancer Restaurer pour l'instant (un déploiement ou une re
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not find the paused profile."
-msgstr "Impossible de trouver le profil mis en pause."
+msgstr "Profil en pause introuvable."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not find the installed collection profile."
-msgstr "Impossible de trouver le profil de collection installé."
+msgstr "Profil de la collection installée introuvable."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Switch to profile '{0}' first, then Update."
-msgstr "Passez d'abord sur le profil « {0} », puis cliquez sur « Mettre à jour »."
+msgstr "Passez d'abord au profil « {0} », puis cliquez sur « Mettre à jour la collection »."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Could not compute update diff: {0}"
-msgstr "Impossible de calculer la différence de mise à jour : {0}"
+msgstr "Impossible de calculer les différences de la mise à jour : {0}"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7747,7 +7747,7 @@ msgstr "Impossible de créer le profil : {0}"
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py
 msgctxt "MainWindow"
 msgid "Profile '{0}' not found."
-msgstr "Le profil « {0} » est introuvable."
+msgstr "Profil « {0} » introuvable."
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
@@ -7757,17 +7757,17 @@ msgstr "Installation : {0}"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Cancelling…"
-msgstr "Annulation.."
+msgstr "Annulation…"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This will stop the install and delete the new profile '{0}'."
-msgstr "Cela arrêtera l'installation et supprimera le nouveau profil '{0}'."
+msgstr "Cela arrêtera l'installation et supprimera le nouveau profil « {0} »."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "This will stop the install. Profile '{0}' and its already-installed mods will be kept."
-msgstr "Cela arrêtera l'installation. Profil '{0}' et ses mods déjà installés seront conservés."
+msgstr "Cela arrêtera l'installation. Le profil « {0} » et ses mods déjà installés seront conservés."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7782,7 +7782,7 @@ msgstr "Annuler l'installation"
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Keep Going"
-msgstr "Continuez"
+msgstr "Continuer"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7837,7 +7837,7 @@ msgstr "Collection installée — {0}/{1} mod(s)"
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
 msgid " ({0} skipped)"
-msgstr "({0} sauté)"
+msgstr " (ignorés : {0})"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
@@ -7847,7 +7847,7 @@ msgstr "Une réinitialisation de l'ordre de chargement est déjà en cours."
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "Resetting collection load order…"
-msgstr "Réinitialisation de l'ordre de chargement des collections…"
+msgstr "Réinitialisation de l'ordre de chargement de la collection…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7857,7 +7857,7 @@ msgstr "Impossible de construire la commande de lancement : {0}"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Deploying {0}…"
-msgstr "Déploiement d'{0}…"
+msgstr "Déploiement de {0}…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7877,7 +7877,7 @@ msgstr "Restauration en file d'attente — elle s'exécutera après l'installati
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "Restoring {0}…"
-msgstr "Restauration de l'{0}…"
+msgstr "Restauration de {0}…"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -7887,12 +7887,12 @@ msgstr "Jeu"
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "{0} Deployed"
-msgstr "{0} Déployé"
+msgstr "{0} déployé"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
 msgid "{0} Restored"
-msgstr "{0} Restauré"
+msgstr "{0} restauré"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
