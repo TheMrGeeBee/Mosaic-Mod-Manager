@@ -10591,12 +10591,12 @@ msgstr "（未选择版）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
-msgstr "不表态"
+msgstr "放弃推荐"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain selected ({0})"
-msgstr "已选中“弃权”（{0}）"
+msgstr "对所选项放弃推荐（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10626,7 +10626,7 @@ msgstr "添加分隔符"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Add separator above"
-msgstr "在上面添加分隔符"
+msgstr "在上方添加分隔符"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10636,7 +10636,7 @@ msgstr "在下方添加分隔符"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Bundle options…"
-msgstr "捆绑选项……"
+msgstr "捆绑包选项…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10666,7 +10666,7 @@ msgstr "折叠"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Collapse all"
-msgstr "折叠全部"
+msgstr "全部折叠"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10681,7 +10681,7 @@ msgstr "展开"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Expand all"
-msgstr "展开全部"
+msgstr "全部展开"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10696,7 +10696,7 @@ msgstr "复制到个人资料"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Copy to profile ({0})"
-msgstr "复制到个人资料 ({0})"
+msgstr "复制到个人资料（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10704,8 +10704,8 @@ msgid ""
 "Could not create the mod folder:\n"
 "{0}"
 msgstr ""
-"无法创建 Mod 文件夹 :\n"
-"第{0}号"
+"无法创建模组文件夹：\n"
+"{0}"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10720,32 +10720,32 @@ msgstr "自定义 URL（留空即删除）："
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create an empty mod below"
-msgstr "在下面创建空模式"
+msgstr "在下方创建空模组"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod"
-msgstr "创建空模式"
+msgstr "创建空模组"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod below"
-msgstr "在下面创建一个空模组"
+msgstr "在下方创建空模组"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable Root Folder install"
-msgstr "禁用根目录安装"
+msgstr "禁用根文件夹安装"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable Root Folder install ({0})"
-msgstr "禁用根目录安装（{0}）"
+msgstr "禁用根文件夹安装（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable selected ({0})"
-msgstr "禁用所选内容（{0}）"
+msgstr "禁用所选项（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10755,17 +10755,17 @@ msgstr "编辑自定义 URL…"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Edit note"
-msgstr "编辑说明"
+msgstr "编辑备注"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable Root Folder install"
-msgstr "启用根目录安装"
+msgstr "启用根文件夹安装"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable Root Folder install ({0})"
-msgstr "启用根目录安装（{0}）"
+msgstr "启用根文件夹安装（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10775,12 +10775,12 @@ msgstr "启用所选项（{0}）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse Mod"
-msgstr "支持该模组"
+msgstr "推荐模组"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse selected ({0})"
-msgstr "推荐选定内容（{0}）"
+msgstr "推荐所选项（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10845,7 +10845,7 @@ msgstr "查看要求"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Mod name:"
-msgstr "模式名称 :"
+msgstr "模组名称："
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10875,32 +10875,32 @@ msgstr "在 Modhold 上打开 ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile"
-msgstr "转到个人资料"
+msgstr "移动到个人资料"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile ({0})"
-msgstr "跳转至个人资料 ({0})"
+msgstr "移动到个人资料（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator"
-msgstr "移至分隔符"
+msgstr "移动到分隔符"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator ({0})"
-msgstr "移至分隔符（{0}）"
+msgstr "移动到分隔符（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Nexus Actions"
-msgstr "Nexus 动作"
+msgstr "Nexus 操作"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "New name:"
-msgstr "新名称 :"
+msgstr "新名称："
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10965,7 +10965,7 @@ msgstr "重新安装（{0}）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall (Redownload)"
-msgstr "Reinstall( 重新下载)"
+msgstr "重新安装（重新下载）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10985,17 +10985,17 @@ msgstr "移除模组（{0}）"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove note ({0})"
-msgstr "删除注释（{0}）"
+msgstr "删除备注（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove separator"
-msgstr "删除分隔符"
+msgstr "移除分隔符"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove separators ({0})"
-msgstr "删除分隔符（{0}）"
+msgstr "移除分隔符（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11020,27 +11020,27 @@ msgstr "保存"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Separator name:"
-msgstr "分隔符名称 :"
+msgstr "分隔符名称："
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Separator settings…"
-msgstr "分隔符设置……"
+msgstr "分隔符设置…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Set priority"
-msgstr "设定优先级"
+msgstr "设置优先级"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Set priority…"
-msgstr "设置优先级……"
+msgstr "设置优先级…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Priority for {0}:"
-msgstr "{0}优先级:"
+msgstr "{0} 的优先级："
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11050,17 +11050,17 @@ msgstr "显示冲突"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Sort Alphabetically ({0})"
-msgstr "按字母顺序排序（{0}）"
+msgstr "按字母排序（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod"
-msgstr "音轨模式"
+msgstr "跟踪模组"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod ({0})"
-msgstr "轨迹模式( {0})"
+msgstr "跟踪模组（{0}）"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"

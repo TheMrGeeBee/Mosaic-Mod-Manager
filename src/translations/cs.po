@@ -10591,12 +10591,12 @@ msgstr "(není vybrán žádný moderátor)"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
-msgstr "Zdržení se vyjádření podpory"
+msgstr "Zdržet se doporučení"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain selected ({0})"
-msgstr "Zvolena možnost „zdržet se hlasování“ ({0})"
+msgstr "Zdržet se u vybraných ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10626,17 +10626,17 @@ msgstr "Přidat oddělovač"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Add separator above"
-msgstr "Vložit oddělovač nad tento text"
+msgstr "Přidat oddělovač nad"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Add separator below"
-msgstr "Vložit oddělovač níže"
+msgstr "Přidat oddělovač pod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Bundle options…"
-msgstr "Možnosti balíčků…"
+msgstr "Možnosti balíčku…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10704,7 +10704,7 @@ msgid ""
 "Could not create the mod folder:\n"
 "{0}"
 msgstr ""
-"Nelze vytvořit složku mod:\n"
+"Složku modu se nepodařilo vytvořit:\n"
 "{0}"
 
 #: gui_qt/modlist/modlist_menu.py
@@ -10720,32 +10720,32 @@ msgstr "Vlastní URL (prázdné pole ji odstraní):"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create an empty mod below"
-msgstr "Vytvořit prázdný mod níže"
+msgstr "Vytvořit prázdný mod pod tímto"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod"
-msgstr "Vytvořit prázdné mod"
+msgstr "Vytvořit prázdný mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod below"
-msgstr "Vytvořte níže prázdný mod"
+msgstr "Vytvořit prázdný mod pod tímto"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable Root Folder install"
-msgstr "Zakázat instalaci do kořenového adresáře"
+msgstr "Vypnout instalaci do kořenové složky"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable Root Folder install ({0})"
-msgstr "Zakázat instalaci do kořenového adresáře ({0})"
+msgstr "Vypnout instalaci do kořenové složky ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable selected ({0})"
-msgstr "Zrušit výběr ({0})"
+msgstr "Vypnout vybrané ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10755,32 +10755,32 @@ msgstr "Upravit vlastní URL…"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Edit note"
-msgstr "Poznámka k úpravě"
+msgstr "Upravit poznámku"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable Root Folder install"
-msgstr "Povolit instalaci do kořenového adresáře"
+msgstr "Zapnout instalaci do kořenové složky"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable Root Folder install ({0})"
-msgstr "Povolit instalaci do kořenového adresáře ({0})"
+msgstr "Zapnout instalaci do kořenové složky ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable selected ({0})"
-msgstr "Povolit vybrané ({0})"
+msgstr "Zapnout vybrané ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse Mod"
-msgstr "Podpořit mod"
+msgstr "Doporučit mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse selected ({0})"
-msgstr "Podpořit vybrané ({0})"
+msgstr "Doporučit vybrané ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10875,22 +10875,22 @@ msgstr "Otevřít na Modhold ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile"
-msgstr "Přejít na profil"
+msgstr "Přesunout do profilu"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile ({0})"
-msgstr "Přejít na profil ({0})"
+msgstr "Přesunout do profilu ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator"
-msgstr "Přesunout na oddělovač"
+msgstr "Přesunout pod oddělovač"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator ({0})"
-msgstr "Přejít na oddělovač ({0})"
+msgstr "Přesunout pod oddělovač ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10915,12 +10915,12 @@ msgstr "Otevřít složku"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open on Nexus"
-msgstr "Otevřít v Nexus"
+msgstr "Otevřít na Nexusu"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open on Nexus ({0})"
-msgstr "Otevřít na Nexus ({0})"
+msgstr "Otevřít na Nexusu ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10965,7 +10965,7 @@ msgstr "Přeinstalovat ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall (Redownload)"
-msgstr "Znovu nainstalovat (Stáhnout)"
+msgstr "Přeinstalovat (stáhnout znovu)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10975,12 +10975,12 @@ msgstr "Přeinstalovat mod"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove mod"
-msgstr "Odstranit mod"
+msgstr "Odebrat mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove mod ({0})"
-msgstr "Odstranit mod ({0})"
+msgstr "Odebrat mod ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10990,12 +10990,12 @@ msgstr "Odstranit poznámku ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove separator"
-msgstr "Odstranit oddělovač"
+msgstr "Odebrat oddělovač"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove separators ({0})"
-msgstr "Odstranit oddělovače ({0})"
+msgstr "Odebrat oddělovače ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11005,12 +11005,12 @@ msgstr "Přejmenovat"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename mod"
-msgstr "Mod „Přejmenovat“"
+msgstr "Přejmenovat mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename separator"
-msgstr "Označte oddělovač"
+msgstr "Přejmenovat oddělovač"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11055,12 +11055,12 @@ msgstr "Seřadit abecedně ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod"
-msgstr "Skladba módu"
+msgstr "Sledovat mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod ({0})"
-msgstr "Skladba módu ({0})"
+msgstr "Sledovat mod ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"

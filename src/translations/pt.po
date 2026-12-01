@@ -10591,12 +10591,12 @@ msgstr "(nenhum módulo selecionado)"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
-msgstr "Abstenção de apoio"
+msgstr "Abster-se de apoiar"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain selected ({0})"
-msgstr "Selecionado «Abstenção» ({0})"
+msgstr "Abster-se na seleção ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10636,12 +10636,12 @@ msgstr "Adicionar separador abaixo"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Bundle options…"
-msgstr "Opções de pacotes…"
+msgstr "Opções do pacote…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Change Version"
-msgstr "Alterar versão"
+msgstr "Mudar de versão"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10666,7 +10666,7 @@ msgstr "Recolher"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Collapse all"
-msgstr "Ocultar tudo"
+msgstr "Recolher tudo"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10691,12 +10691,12 @@ msgstr "Expandir selecionados ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Copy to profile"
-msgstr "Copiar para o perfil"
+msgstr "Copiar para um perfil"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Copy to profile ({0})"
-msgstr "Copiar para o perfil ({0})"
+msgstr "Copiar para um perfil ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10704,7 +10704,7 @@ msgid ""
 "Could not create the mod folder:\n"
 "{0}"
 msgstr ""
-"Não foi possível criar a pasta mod:\n"
+"Não foi possível criar a pasta do mod:\n"
 "{0}"
 
 #: gui_qt/modlist/modlist_menu.py
@@ -10725,12 +10725,12 @@ msgstr "Criar um mod vazio abaixo"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod"
-msgstr "Criar um mod vazio"
+msgstr "Criar mod vazio"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod below"
-msgstr "Crie o mod vazio abaixo"
+msgstr "Criar um mod vazio abaixo"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10745,7 +10745,7 @@ msgstr "Desativar a instalação na pasta raiz ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable selected ({0})"
-msgstr "Desativar os elementos selecionados ({0})"
+msgstr "Desativar a seleção ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10755,7 +10755,7 @@ msgstr "Editar URL personalizado…"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Edit note"
-msgstr "Nota do editor"
+msgstr "Editar nota"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10770,17 +10770,17 @@ msgstr "Ativar a instalação na pasta raiz ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable selected ({0})"
-msgstr "Ativar os selecionados ({0})"
+msgstr "Ativar a seleção ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse Mod"
-msgstr "Apoiar Mod"
+msgstr "Apoiar o mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse selected ({0})"
-msgstr "Aprovar selecionado ({0})"
+msgstr "Apoiar a seleção ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10825,7 +10825,7 @@ msgstr "Desbloquear mods"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Log"
-msgstr "Registo"
+msgstr "Log"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10840,12 +10840,12 @@ msgstr "Requisitos em falta ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "View Requirements"
-msgstr "Ver os Requisitos"
+msgstr "Ver requisitos"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Mod name:"
-msgstr "Nome do módulo:"
+msgstr "Nome do mod:"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10875,27 +10875,27 @@ msgstr "Abrir no Modhold ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile"
-msgstr "Ir para o perfil"
+msgstr "Mover para um perfil"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile ({0})"
-msgstr "Ir para o perfil ({0})"
+msgstr "Mover para um perfil ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator"
-msgstr "Ir para o separador"
+msgstr "Mover para um separador"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator ({0})"
-msgstr "Ir para o separador ({0})"
+msgstr "Mover para um separador ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Nexus Actions"
-msgstr "Acções de Nexus"
+msgstr "Ações do Nexus"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10965,17 +10965,17 @@ msgstr "Reinstalar ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall (Redownload)"
-msgstr "Reinstalar (Redownload)"
+msgstr "Reinstalar (transferir de novo)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall Mod"
-msgstr "Reinstalar o Mod"
+msgstr "Reinstalar o mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove mod"
-msgstr "Remover mod"
+msgstr "Remover o mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10985,7 +10985,7 @@ msgstr "Remover o mod ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove note ({0})"
-msgstr "Remover nota ({0})"
+msgstr "Remover a nota ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10995,22 +10995,22 @@ msgstr "Remover o separador"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove separators ({0})"
-msgstr "Remover separadores ({0})"
+msgstr "Remover os separadores ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename"
-msgstr "Renomear"
+msgstr "Mudar o nome"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename mod"
-msgstr "Mod «Renomear»"
+msgstr "Mudar o nome do mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename separator"
-msgstr "Separador de renomeação"
+msgstr "Mudar o nome do separador"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11040,7 +11040,7 @@ msgstr "Definir prioridade…"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Priority for {0}:"
-msgstr "Prioridade para {0}:"
+msgstr "Prioridade de {0}:"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11055,12 +11055,12 @@ msgstr "Ordenar alfabeticamente ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod"
-msgstr "Mod da Faixa"
+msgstr "Acompanhar o mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod ({0})"
-msgstr "Mod da Faixa ({0})"
+msgstr "Acompanhar o mod ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"

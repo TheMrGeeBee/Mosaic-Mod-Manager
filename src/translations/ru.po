@@ -10596,7 +10596,7 @@ msgstr "Воздержаться от одобрения"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain selected ({0})"
-msgstr "Выбран вариант «Воздержаться» ({0})"
+msgstr "Воздержаться для выбранных ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10636,12 +10636,12 @@ msgstr "Добавить разделитель ниже"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Bundle options…"
-msgstr "Варианты комплектации…"
+msgstr "Параметры набора…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Change Version"
-msgstr "Изменить версию"
+msgstr "Сменить версию"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10666,7 +10666,7 @@ msgstr "Свернуть"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Collapse all"
-msgstr "Свернуть всё"
+msgstr "Свернуть все"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10681,7 +10681,7 @@ msgstr "Развернуть"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Expand all"
-msgstr "Развернуть всё"
+msgstr "Развернуть все"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10704,8 +10704,8 @@ msgid ""
 "Could not create the mod folder:\n"
 "{0}"
 msgstr ""
-"Не удалось создать папку мод:\n"
-"{0}X"
+"Не удалось создать папку мода:\n"
+"{0}"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10720,17 +10720,17 @@ msgstr "Свой URL (оставьте пустым, чтобы удалить):
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create an empty mod below"
-msgstr "Создайте пустой мод ниже"
+msgstr "Создать пустой мод ниже"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod"
-msgstr "Создание пустых модов"
+msgstr "Создать пустой мод"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod below"
-msgstr "Создайте пустой мод ниже"
+msgstr "Создать пустой мод ниже"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10745,7 +10745,7 @@ msgstr "Отключить установку в корневую папку ({0
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable selected ({0})"
-msgstr "Отключить выделенное ({0})"
+msgstr "Отключить выбранные ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10755,7 +10755,7 @@ msgstr "Изменить свой URL…"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Edit note"
-msgstr "Примечание редактора"
+msgstr "Изменить заметку"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10770,17 +10770,17 @@ msgstr "Включить установку в корневую папку ({0})
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable selected ({0})"
-msgstr "Включить выбранное ({0})"
+msgstr "Включить выбранные ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse Mod"
-msgstr "Поддержать мод"
+msgstr "Одобрить мод"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse selected ({0})"
-msgstr "Подтвердить выбор ({0})"
+msgstr "Одобрить выбранные ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10840,12 +10840,12 @@ msgstr "Отсутствующие требования ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "View Requirements"
-msgstr "Посмотреть Требования"
+msgstr "Показать требования"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Mod name:"
-msgstr "Название мод:"
+msgstr "Имя мода:"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10875,22 +10875,22 @@ msgstr "Открыть на Modhold ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile"
-msgstr "Перейти к профилю"
+msgstr "Переместить в профиль"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile ({0})"
-msgstr "Перейти к профилю ({0})"
+msgstr "Переместить в профиль ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator"
-msgstr "Перейти к разделителю"
+msgstr "Переместить в разделитель"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator ({0})"
-msgstr "Перейти к разделителю ({0})"
+msgstr "Переместить в разделитель ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10915,7 +10915,7 @@ msgstr "Открыть папку"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open on Nexus"
-msgstr "Открыть в Nexus"
+msgstr "Открыть на Nexus"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10965,7 +10965,7 @@ msgstr "Переустановить ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall (Redownload)"
-msgstr "Переустановить (Redownload)"
+msgstr "Переустановить (скачать заново)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11005,12 +11005,12 @@ msgstr "Переименовать"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename mod"
-msgstr "Модификация «Переименование»"
+msgstr "Переименовать мод"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename separator"
-msgstr "Разделитель переименования"
+msgstr "Переименовать разделитель"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11020,22 +11020,22 @@ msgstr "Сохранить"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Separator name:"
-msgstr "Название разделителя:"
+msgstr "Имя разделителя:"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Separator settings…"
-msgstr "Настройки сепаратора…"
+msgstr "Настройки разделителя…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Set priority"
-msgstr "Установить приоритет"
+msgstr "Задать приоритет"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Set priority…"
-msgstr "Установить приоритет…"
+msgstr "Задать приоритет…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11055,12 +11055,12 @@ msgstr "Сортировать по алфавиту ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod"
-msgstr "Трек мод"
+msgstr "Отслеживать мод"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod ({0})"
-msgstr "Трек мод ({0})"
+msgstr "Отслеживать мод ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"

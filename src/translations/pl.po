@@ -10591,7 +10591,7 @@ msgstr "(nie wybrano modułu)"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
-msgstr "Wstrzymanie się od poparcia"
+msgstr "Wstrzymaj się od poparcia"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10636,7 +10636,7 @@ msgstr "Dodaj separator poniżej"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Bundle options…"
-msgstr "Opcje pakietów…"
+msgstr "Opcje pakietu…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10704,7 +10704,7 @@ msgid ""
 "Could not create the mod folder:\n"
 "{0}"
 msgstr ""
-"Nie można utworzyć folderu mod:\n"
+"Nie udało się utworzyć folderu moda:\n"
 "{0}"
 
 #: gui_qt/modlist/modlist_menu.py
@@ -10730,17 +10730,17 @@ msgstr "Utwórz pusty mod"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod below"
-msgstr "Utwórz poniżej pusty mod"
+msgstr "Utwórz pusty mod poniżej"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable Root Folder install"
-msgstr "Wyłącz instalację w folderze głównym"
+msgstr "Wyłącz instalację do folderu głównego"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable Root Folder install ({0})"
-msgstr "Wyłącz instalację w folderze głównym ({0})"
+msgstr "Wyłącz instalację do folderu głównego ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10755,17 +10755,17 @@ msgstr "Edytuj własny URL…"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Edit note"
-msgstr "Uwaga redakcyjna"
+msgstr "Edytuj notatkę"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable Root Folder install"
-msgstr "Włącz instalację w katalogu głównym"
+msgstr "Włącz instalację do folderu głównego"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable Root Folder install ({0})"
-msgstr "Włącz instalację w katalogu głównym ({0})"
+msgstr "Włącz instalację do folderu głównego ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10780,7 +10780,7 @@ msgstr "Poprzyj mod"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse selected ({0})"
-msgstr "Poprzyj wybrane ({0})"
+msgstr "Poprzyj zaznaczone ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10840,7 +10840,7 @@ msgstr "Brakujące wymagania ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "View Requirements"
-msgstr "Zobacz wymagania"
+msgstr "Pokaż wymagania"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10875,27 +10875,27 @@ msgstr "Otwórz w Modhold ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile"
-msgstr "Przejdź do profilu"
+msgstr "Przenieś do profilu"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile ({0})"
-msgstr "Przejdź do profilu ({0})"
+msgstr "Przenieś do profilu ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator"
-msgstr "Przejdź do separatora"
+msgstr "Przenieś do separatora"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator ({0})"
-msgstr "Przejdź do separatora ({0})"
+msgstr "Przenieś do separatora ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Nexus Actions"
-msgstr "Działania Nexus"
+msgstr "Akcje Nexus"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10915,12 +10915,12 @@ msgstr "Otwórz folder"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open on Nexus"
-msgstr "Otwórz na Nexus"
+msgstr "Otwórz na Nexusie"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Open on Nexus ({0})"
-msgstr "Otwórz w serwisie Nexus ({0})"
+msgstr "Otwórz na Nexusie ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10960,17 +10960,17 @@ msgstr "Szybka aktualizacja (Modhold) ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall ({0})"
-msgstr "Ponowna instalacja ({0})"
+msgstr "Zainstaluj ponownie ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall (Redownload)"
-msgstr "Ponowna instalacja (ponownie pobierz)"
+msgstr "Zainstaluj ponownie (pobierz ponownie)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall Mod"
-msgstr "Ponowna instalacja modyfikacji"
+msgstr "Zainstaluj ponownie moda"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11055,12 +11055,12 @@ msgstr "Sortuj alfabetycznie ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod"
-msgstr "Obserwuj Mod"
+msgstr "Śledź mod"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod ({0})"
-msgstr "Obserwuj Mod ({0})"
+msgstr "Śledź mod ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"

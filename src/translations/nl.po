@@ -10591,12 +10591,12 @@ msgstr "(geen mod geselecteerd)"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain from Endorsement"
-msgstr "Zich onthouden van steunbetuiging"
+msgstr "Afzien van aanbeveling"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Abstain selected ({0})"
-msgstr "'Onthouding' geselecteerd ({0})"
+msgstr "Afzien voor selectie ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10621,17 +10621,17 @@ msgstr "Toevoegen"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Add separator"
-msgstr "Scheidingsteken toevoegen"
+msgstr "Scheidingsrij toevoegen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Add separator above"
-msgstr "Scheidingsteken hierboven toevoegen"
+msgstr "Scheidingsrij erboven toevoegen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Add separator below"
-msgstr "Voeg hieronder een scheidingsteken toe"
+msgstr "Scheidingsrij eronder toevoegen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10704,13 +10704,13 @@ msgid ""
 "Could not create the mod folder:\n"
 "{0}"
 msgstr ""
-"Kon de huidige map niet aanmaken:\n"
+"Kan de modmap niet maken:\n"
 "{0}"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create"
-msgstr "Aanmaken"
+msgstr "Maken"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10720,17 +10720,17 @@ msgstr "Eigen URL (leeg laten om te verwijderen):"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create an empty mod below"
-msgstr "Een lege mod aanmaken"
+msgstr "Lege mod eronder maken"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod"
-msgstr "Lege mod aanmaken"
+msgstr "Lege mod maken"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Create empty mod below"
-msgstr "Maak hieronder een lege mod aan"
+msgstr "Lege mod eronder maken"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10740,12 +10740,12 @@ msgstr "Installatie in de hoofdmap uitschakelen"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable Root Folder install ({0})"
-msgstr "Installatie vanuit de hoofdmap uitschakelen ({0})"
+msgstr "Installatie in de hoofdmap uitschakelen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Disable selected ({0})"
-msgstr "Geselecteerde optie uitschakelen ({0})"
+msgstr "Selectie uitschakelen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10755,7 +10755,7 @@ msgstr "Eigen URL bewerken…"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Edit note"
-msgstr "Bewerkingsopmerking"
+msgstr "Notitie bewerken"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10765,22 +10765,22 @@ msgstr "Installatie in de hoofdmap inschakelen"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable Root Folder install ({0})"
-msgstr "Installatie vanuit de hoofdmap inschakelen ({0})"
+msgstr "Installatie in de hoofdmap inschakelen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Enable selected ({0})"
-msgstr "Geselecteerde optie inschakelen ({0})"
+msgstr "Selectie inschakelen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse Mod"
-msgstr "Mod goedkeuren"
+msgstr "Mod aanbevelen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Endorse selected ({0})"
-msgstr "Geselecteerd aanbevelen ({0})"
+msgstr "Selectie aanbevelen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10840,12 +10840,12 @@ msgstr "Ontbrekende vereisten ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "View Requirements"
-msgstr "Bekijken Vereisten"
+msgstr "Vereisten bekijken"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Mod name:"
-msgstr "Mod naam:"
+msgstr "Modnaam:"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10875,22 +10875,22 @@ msgstr "Openen op Modhold ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile"
-msgstr "Ga naar profiel"
+msgstr "Naar profiel verplaatsen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to profile ({0})"
-msgstr "Ga naar het profiel ({0})"
+msgstr "Naar profiel verplaatsen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator"
-msgstr "Ga naar scheidingsteken"
+msgstr "Naar scheidingsrij verplaatsen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Move to separator ({0})"
-msgstr "Ga naar de scheidingsteken ({0})"
+msgstr "Naar scheidingsrij verplaatsen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10965,7 +10965,7 @@ msgstr "Opnieuw installeren ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Reinstall (Redownload)"
-msgstr "Herinstalleren (herdownloaden)"
+msgstr "Opnieuw installeren (opnieuw downloaden)"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -10990,17 +10990,17 @@ msgstr "Notitie verwijderen ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove separator"
-msgstr "Scheidingsteken verwijderen"
+msgstr "Scheidingsrij verwijderen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Remove separators ({0})"
-msgstr "Scheidingstekens verwijderen ({0})"
+msgstr "Scheidingsrijen verwijderen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename"
-msgstr "Naam wijzigen"
+msgstr "Hernoemen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11010,7 +11010,7 @@ msgstr "Mod hernoemen"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Rename separator"
-msgstr "Scheidingsteken hernoemen"
+msgstr "Scheidingsrij hernoemen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11020,12 +11020,12 @@ msgstr "Opslaan"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Separator name:"
-msgstr "Scheidingsnaam:"
+msgstr "Naam van scheidingsrij:"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Separator settings…"
-msgstr "Instellingen voor de scheider…"
+msgstr "Instellingen van scheidingsrij…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11035,7 +11035,7 @@ msgstr "Prioriteit instellen"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Set priority…"
-msgstr "Stel prioriteit in…"
+msgstr "Prioriteit instellen…"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11045,7 +11045,7 @@ msgstr "Prioriteit voor {0}:"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Show Conflicts"
-msgstr "Conflicten weergeven"
+msgstr "Conflicten tonen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11055,12 +11055,12 @@ msgstr "Alfabetisch sorteren ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod"
-msgstr "Nummermodus"
+msgstr "Mod volgen"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Track Mod ({0})"
-msgstr "Nummermod ({0})"
+msgstr "Mod volgen ({0})"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
