@@ -36,12 +36,12 @@ msgstr "Není nainstalováno"
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Choose a variant"
-msgstr ""
+msgstr "Vyberte variantu"
 
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Search by name, editor ID, or form ID…"
-msgstr ""
+msgstr "Hledat podle názvu, Editor ID nebo Form ID…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -1406,22 +1406,22 @@ msgstr "Chyba spuštění: {0}"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Pack {0}"
-msgstr "Balení{0}"
+msgstr "Zabalit {0}"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "⚠  {0} already exists in this mod and will be overwritten."
-msgstr ""
+msgstr "⚠  {0} už v tomto modu existuje a bude přepsán."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Delete loose files after packing"
-msgstr "Po zabalení smazat volně ležící soubory"
+msgstr "Po zabalení smazat volné soubory"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files that get packed will be removed from the mod folder. Files outside the packable filter (plugins, readmes, .bik videos) and files you've disabled in the Mod Files tab are left alone."
-msgstr "Soubory, které budou zabaleny, budou ze složky modů odstraněny. Soubory, které nespadají pod filtr pro balení (pluginy, soubory readme, videa ve formátu .bik), a soubory, které jste deaktivovali na záložce „Mod Files“, zůstanou nedotčeny."
+msgstr "Zabalené soubory se odstraní ze složky modu. Soubory mimo filtr pro balení (pluginy, readme, videa .bik) a soubory vypnuté na kartě „Soubory modu“ zůstanou na místě."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
@@ -1431,17 +1431,17 @@ msgstr "Samostatný archiv textur"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Writes textures to a sibling “… - Textures.bsa” instead of bundling them with the main archive. Optional for Skyrim / FNV / Oblivion; mostly useful for very large texture packs."
-msgstr "Zápis textur do souboru stejného úrovně „… - Textures.bsa“ namísto jejich zahrnutí do hlavního archivu. Volitelná funkce pro Skyrim / FNV / Oblivion; užitečná zejména u velmi rozsáhlých balíčků textur."
+msgstr "Zapíše textury do vedlejšího „… - Textures.bsa“ místo jejich přibalení do hlavního archivu. Volitelné pro Skyrim / FNV / Oblivion; užitečné hlavně u velmi velkých balíčků textur."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Keep winning conflict files loose"
-msgstr "Uchovávejte spisy týkající se sporů volně přístupné"
+msgstr "Vítězné konfliktní soubory ponechat volné"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files this mod currently wins as loose are left out of the archive so deploy still picks them. Files this mod already loses, or that have no conflict, are packed normally."
-msgstr "Soubory, u nichž tento mod v současné době vyhrává jako „loose“, nejsou do archivu zahrnuty, takže je nástroj Deploy stále vybírá. Soubory, u nichž tento mod již prohrál, nebo u nichž nedochází ke konfliktu, jsou zabaleny běžným způsobem."
+msgstr "Soubory, ve kterých tento mod teď jako volné vyhrává, se do archivu nedají, takže je nasazení dál použije. Soubory, ve kterých mod už prohrává nebo které nemají konflikt, se zabalí normálně."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
@@ -1451,7 +1451,7 @@ msgstr "Zrušit"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Pack"
-msgstr "Balení"
+msgstr "Zabalit"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -4263,22 +4263,22 @@ msgstr "Dobře"
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Modlist Panel"
-msgstr "Připnout na panel Modlist"
+msgstr "Připnout k panelu seznamu modů"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Plugins Panel"
-msgstr "Připnout na panel pluginů"
+msgstr "Připnout k panelu pluginů"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Full Screen"
-msgstr "Přepnout na celou obrazovku"
+msgstr "Připnout na celou obrazovku"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Drop to redock"
-msgstr ""
+msgstr "Pusťte pro opětovné ukotvení"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -10354,27 +10354,27 @@ msgstr "Tento soubor neodpovídá tomu, co modlist očekává — zkontrolujte, 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Mewgenics — Deploy method"
-msgstr ""
+msgstr "Mewgenics — způsob nasazení"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Steam launch command  (Safer / Recommended)"
-msgstr "Příkaz spuštění služby Steam (Safer / Doporučeno)"
+msgstr "Příkaz ke spuštění ve Steamu  (bezpečnější / doporučeno)"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Generates a launch script for Steam. Set it once in Launch Options (no repack)."
-msgstr "Vygeneruje spouštěcí skript pro Steam. Nastavte jej jednou v Možnosti spuštění (bez repack)."
+msgstr "Vytvoří spouštěcí skript pro Steam. Nastavte ho jednou v Možnostech spuštění (bez přebalování)."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Repack gpak  (No command needed / not recommended)"
-msgstr "Repack gpak (Není potřeba žádný příkaz / není doporučeno)"
+msgstr "Přebalit gpak  (bez příkazu / nedoporučeno)"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Unpack resources.gpak, merge mods, repack."
-msgstr "Vybalit zdroje. Gpak, sloučit mods, repack."
+msgstr "Rozbalí resources.gpak, sloučí mody a znovu zabalí."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
@@ -10795,12 +10795,12 @@ msgstr "Dát To se mi líbí vybraným ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock Separator"
-msgstr "Oddělovač zámků"
+msgstr "Zamknout oddělovač"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock Separators"
-msgstr "Oddělovače zámků"
+msgstr "Zamknout oddělovače"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11090,7 +11090,7 @@ msgstr "{0} ({1})"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Mod Name"
-msgstr "Název modifikace"
+msgstr "Název modu"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11100,7 +11100,7 @@ msgstr "Kategorie"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Flags"
-msgstr "Vlajky"
+msgstr "Příznaky"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11110,7 +11110,7 @@ msgstr "Konflikty"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Installed"
-msgstr "Nainstalováno"
+msgstr "Instalováno"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11135,12 +11135,12 @@ msgstr "Velikost"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Locked"
-msgstr ""
+msgstr "Zamčeno"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Show / Hide columns"
-msgstr "Zobrazit / Skrýt sloupce"
+msgstr "Zobrazit / skrýt sloupce"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
@@ -11160,12 +11160,12 @@ msgstr "Skrýt oddělovače"
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "More status filters"
-msgstr ""
+msgstr "Další filtry stavu"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Lock Separator - Mods in this separator are attached to it"
-msgstr "Lock Separator - Modus v tomto separátoru jsou připojeny k němu"
+msgstr "Zamčený oddělovač — mody v tomto oddělovači jsou k němu připojené"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -13666,22 +13666,22 @@ msgstr "(pravidlo skupiny — upravte ho v okně Skupiny)"
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Missing masters:"
-msgstr "Chybějící mistři:"
+msgstr "Chybějící mastery:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Masters loaded after this plugin:"
-msgstr "Masters načíst po tomto pluginu:"
+msgstr "Mastery načtené až po tomto pluginu:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Version mismatched masters:"
-msgstr "Verze neshody mistrů:"
+msgstr "Mastery s nesouhlasnou verzí:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
-msgstr ""
+msgstr "Groundcover: zapsáno do openmw.cfg jako groundcover=, ne jako běžný obsahový soubor"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -14084,12 +14084,12 @@ msgstr "Odstranit"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "Rename '{0}' to:"
-msgstr "Přejmenujte soubor „{0}“ na:"
+msgstr "Přejmenovat „{0}“ na:"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "OK"
-msgstr "Dobře"
+msgstr "OK"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -14099,7 +14099,7 @@ msgstr "Zrušit"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "A deploy is in progress — try again shortly."
-msgstr ""
+msgstr "Probíhá nasazení — zkuste to za chvíli znovu."
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -15412,7 +15412,7 @@ msgstr "Obnovují se soubory hry (zachraňují se sloučení)…"
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
 msgid "{0}{1}"
-msgstr ""
+msgstr "{0}{1}"
 
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
@@ -16063,17 +16063,17 @@ msgstr "Name"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Import code"
-msgstr "Dovozní kód"
+msgstr "Importovat kód"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Paste a share code below to build a new profile from someone else's load order."
-msgstr ""
+msgstr "Vložte níže kód pro sdílení a vytvořte nový profil podle pořadí načítání někoho jiného."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Paste from clipboard"
-msgstr "Vložit z schránky"
+msgstr "Vložit ze schránky"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16088,12 +16088,17 @@ msgstr "Importovat"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Not a valid share code."
-msgstr "Není platný kód sdílení."
+msgstr "Neplatný kód pro sdílení."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
-msgid ", ~{0} to download"
-msgstr ", ~ {0} ke stažení"
+msgid "Mods: {0}, ~{1} to download"
+msgstr "Mody: {0}, ke stažení ~{1}"
+
+#: gui_qt/overlays/share_code_overlay.py
+msgctxt "ShareCodeImportOverlay"
+msgid "Mods: {0}"
+msgstr "Mody: {0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16108,7 +16113,7 @@ msgstr "Konflikty: {0}"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Files overriding others"
-msgstr "Soubory, které přepisují jiné soubory"
+msgstr "Soubory, které přepisují jiné"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16118,12 +16123,12 @@ msgstr "Cesta k souboru"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Mod(s) beaten"
-msgstr "Porazil(i) mod(y)"
+msgstr "Přepsané mody"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Files overridden by others"
-msgstr "Soubory přepsané jinými soubory"
+msgstr "Soubory přepsané jinými"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16138,12 +16143,12 @@ msgstr "Soubory bez konfliktů"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Computing conflicts…"
-msgstr "Vyhodnocování konfliktů…"
+msgstr "Zjišťování konfliktů…"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Could not compute conflicts — see the log."
-msgstr ""
+msgstr "Konflikty se nepodařilo zjistit — viz protokol."
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16621,7 +16626,7 @@ msgstr "Použít"
 #: gui_qt/splash.py
 msgctxt "Splash"
 msgid "Starting Mosaic…"
-msgstr ""
+msgstr "Spouští se Mosaic…"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -19280,12 +19285,12 @@ msgstr "Discord"
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
 msgid "Show details and install"
-msgstr ""
+msgstr "Zobrazit podrobnosti a nainstalovat"
 
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
 msgid "by {0}"
-msgstr "od {0}"
+msgstr "Autor: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"

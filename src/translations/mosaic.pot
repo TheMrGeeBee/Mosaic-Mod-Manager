@@ -15656,7 +15656,12 @@ msgstr ""
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
-msgid ", ~{0} to download"
+msgid "Mods: {0}, ~{1} to download"
+msgstr ""
+
+#: gui_qt/overlays/share_code_overlay.py
+msgctxt "ShareCodeImportOverlay"
+msgid "Mods: {0}"
 msgstr ""
 
 #: gui_qt/overlays/share_code_overlay.py

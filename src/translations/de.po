@@ -36,12 +36,12 @@ msgstr "Nicht installiert"
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Choose a variant"
-msgstr ""
+msgstr "Variante wählen"
 
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Search by name, editor ID, or form ID…"
-msgstr ""
+msgstr "Nach Name, Editor-ID oder Form-ID suchen…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -1406,42 +1406,42 @@ msgstr "Fehler beim Starten: {0}"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Pack {0}"
-msgstr "Pack-{0}"
+msgstr "{0} packen"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "⚠  {0} already exists in this mod and will be overwritten."
-msgstr ""
+msgstr "⚠  {0} existiert in diesem Mod bereits und wird überschrieben."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Delete loose files after packing"
-msgstr "Lose Dateien nach dem Verpacken löschen"
+msgstr "Lose Dateien nach dem Packen löschen"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files that get packed will be removed from the mod folder. Files outside the packable filter (plugins, readmes, .bik videos) and files you've disabled in the Mod Files tab are left alone."
-msgstr "Dateien, die gepackt werden, werden aus dem Mod-Ordner entfernt. Dateien, die nicht unter den Filter für packbare Dateien fallen (Plugins, Readme-Dateien, .bik-Videos), sowie Dateien, die Sie auf der Registerkarte „Mod-Dateien“ deaktiviert haben, bleiben unberührt."
+msgstr "Gepackte Dateien werden aus dem Mod-Ordner entfernt. Dateien außerhalb des Packfilters (Plugins, Readmes, .bik-Videos) und Dateien, die du im Tab „Mod-Dateien“ deaktiviert hast, bleiben unberührt."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Separate textures archive"
-msgstr "Separates Textur-Archiv"
+msgstr "Separates Texturarchiv"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Writes textures to a sibling “… - Textures.bsa” instead of bundling them with the main archive. Optional for Skyrim / FNV / Oblivion; mostly useful for very large texture packs."
-msgstr "Schreibt Texturen in eine gleichrangige Datei „… - Textures.bsa“, anstatt sie mit dem Hauptarchiv zu bündeln. Optional für Skyrim / FNV / Oblivion; vor allem bei sehr großen Texturpaketen nützlich."
+msgstr "Schreibt Texturen in ein danebenliegendes „… - Textures.bsa“, statt sie ins Hauptarchiv zu packen. Optional für Skyrim / FNV / Oblivion; vor allem bei sehr großen Texturpaketen nützlich."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Keep winning conflict files loose"
-msgstr "Bewahren Sie die Akten zu gewonnenen Rechtsstreitigkeiten separat auf"
+msgstr "Gewinnende Konfliktdateien lose lassen"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files this mod currently wins as loose are left out of the archive so deploy still picks them. Files this mod already loses, or that have no conflict, are packed normally."
-msgstr "Dateien, bei denen dieser Mod derzeit als „loose“ gilt, werden aus dem Archiv ausgeschlossen, sodass „deploy“ sie weiterhin auswählt. Dateien, bei denen dieser Mod bereits als „lost“ gilt oder bei denen kein Konflikt vorliegt, werden normal gepackt."
+msgstr "Dateien, bei denen dieser Mod als lose Datei derzeit gewinnt, bleiben außerhalb des Archivs, damit die Bereitstellung sie weiter nimmt. Dateien, bei denen der Mod schon verliert oder die keinen Konflikt haben, werden normal gepackt."
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
@@ -1451,7 +1451,7 @@ msgstr "Abbrechen"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Pack"
-msgstr "Packung"
+msgstr "Packen"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -4263,22 +4263,22 @@ msgstr "Ok"
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Modlist Panel"
-msgstr "An das Modlist-Panel anheften"
+msgstr "An den Modlisten-Bereich anheften"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Plugins Panel"
-msgstr "An das Plugin-Panel anheften"
+msgstr "An den Plugin-Bereich anheften"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Full Screen"
-msgstr "An Vollbild anheften"
+msgstr "Im Vollbild anheften"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Drop to redock"
-msgstr ""
+msgstr "Zum Wiederandocken loslassen"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -10354,27 +10354,27 @@ msgstr "Diese Datei passt nicht zu dem, was die Modlist erwartet — prüfe, ob 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Mewgenics — Deploy method"
-msgstr ""
+msgstr "Mewgenics — Bereitstellungsmethode"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Steam launch command  (Safer / Recommended)"
-msgstr "Steam Startbefehl (Safer / Empfohlen)"
+msgstr "Steam-Startbefehl  (sicherer / empfohlen)"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Generates a launch script for Steam. Set it once in Launch Options (no repack)."
-msgstr "Generiert ein Launch-Script für Steam. Setzen Sie es einmal in Startoptionen (kein Repack)."
+msgstr "Erstellt ein Startskript für Steam. Einmal in den Startoptionen eintragen (kein Neupacken)."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Repack gpak  (No command needed / not recommended)"
-msgstr "Repack gpak (Kein Befehl erforderlich / nicht empfohlen)"
+msgstr "gpak neu packen  (kein Befehl nötig / nicht empfohlen)"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Unpack resources.gpak, merge mods, repack."
-msgstr "Ressourcen.gpak, Mods zusammenführen, neu packen."
+msgstr "Entpackt resources.gpak, führt die Mods zusammen und packt neu."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
@@ -10795,12 +10795,12 @@ msgstr "Auswahl liken ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock Separator"
-msgstr "Sperrtrennzeichen"
+msgstr "Trenner sperren"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock Separators"
-msgstr "Trennzeichen für Sperren"
+msgstr "Trenner sperren"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11075,12 +11075,12 @@ msgstr "Like bei Auswahl entfernen ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlock Separator"
-msgstr "Trennzeichen entsperren"
+msgstr "Trenner entsperren"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlock Separators"
-msgstr "Trennzeichen entsperren"
+msgstr "Trenner entsperren"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11100,7 +11100,7 @@ msgstr "Kategorie"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Flags"
-msgstr "Flaggen"
+msgstr "Markierungen"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11135,12 +11135,12 @@ msgstr "Größe"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Locked"
-msgstr ""
+msgstr "Gesperrt"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Show / Hide columns"
-msgstr "Show/ Decksäulen"
+msgstr "Spalten ein-/ausblenden"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
@@ -11155,17 +11155,17 @@ msgstr "Deaktiviert"
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Hide separators"
-msgstr "Trennzeichen ausblenden"
+msgstr "Trenner ausblenden"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "More status filters"
-msgstr ""
+msgstr "Weitere Statusfilter"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Lock Separator - Mods in this separator are attached to it"
-msgstr "Lock Separator - Mods in diesem Separator sind daran befestigt"
+msgstr "Gesperrter Trenner — die Mods in diesem Trenner sind an ihn gebunden"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -13666,22 +13666,22 @@ msgstr "(Gruppenregel — im Fenster „Gruppen“ bearbeiten)"
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Missing masters:"
-msgstr "Fehlende Kapitäne:"
+msgstr "Fehlende Master:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Masters loaded after this plugin:"
-msgstr "Masters nach diesem Plugin geladen:"
+msgstr "Master, die nach diesem Plugin geladen werden:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Version mismatched masters:"
-msgstr "Fehlgeschlagene Masters:"
+msgstr "Master mit abweichender Version:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
-msgstr ""
+msgstr "Groundcover: als groundcover= in openmw.cfg eingetragen, nicht als normale Inhaltsdatei"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -14084,12 +14084,12 @@ msgstr "Entfernen"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "Rename '{0}' to:"
-msgstr "Benenne „{0}“ um in:"
+msgstr "„{0}“ umbenennen in:"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -14099,12 +14099,12 @@ msgstr "Abbrechen"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "A deploy is in progress — try again shortly."
-msgstr ""
+msgstr "Eine Bereitstellung läuft — versuche es gleich noch einmal."
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "Profile '{0}' removed"
-msgstr "Profil „{0}“ wurde gelöscht"
+msgstr "Profil „{0}“ entfernt"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -15413,7 +15413,7 @@ msgstr "Spieldateien werden wiederhergestellt (Zusammenführungen werden gesiche
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
 msgid "{0}{1}"
-msgstr ""
+msgstr "{0}{1}"
 
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
@@ -16069,7 +16069,7 @@ msgstr "Code importieren"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Paste a share code below to build a new profile from someone else's load order."
-msgstr ""
+msgstr "Füge unten einen Freigabecode ein, um aus der Ladereihenfolge einer anderen Person ein neues Profil zu erstellen."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16089,17 +16089,22 @@ msgstr "Importieren"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Not a valid share code."
-msgstr "Kein gültiger Share Code."
+msgstr "Kein gültiger Freigabecode."
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
-msgid ", ~{0} to download"
-msgstr ", ~ {0} zum Download"
+msgid "Mods: {0}, ~{1} to download"
+msgstr "Mods: {0}, ~{1} herunterzuladen"
+
+#: gui_qt/overlays/share_code_overlay.py
+msgctxt "ShareCodeImportOverlay"
+msgid "Mods: {0}"
+msgstr "Mods: {0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "exported {0}"
-msgstr "ausgeführt {0}"
+msgstr "exportiert am {0}"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16119,17 +16124,17 @@ msgstr "Dateipfad"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Mod(s) beaten"
-msgstr "Besiegte Mod(s)"
+msgstr "Übertroffene Mods"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Files overridden by others"
-msgstr "Dateien, die von anderen überschrieben wurden"
+msgstr "Von anderen überschriebene Dateien"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Winning mod"
-msgstr "Sieg-Mod"
+msgstr "Gewinnender Mod"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16139,12 +16144,12 @@ msgstr "Dateien ohne Konflikte"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Computing conflicts…"
-msgstr "Konflikte berechnen…"
+msgstr "Konflikte werden ermittelt…"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Could not compute conflicts — see the log."
-msgstr ""
+msgstr "Konflikte konnten nicht ermittelt werden — siehe Protokoll."
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16622,7 +16627,7 @@ msgstr "Anwenden"
 #: gui_qt/splash.py
 msgctxt "Splash"
 msgid "Starting Mosaic…"
-msgstr ""
+msgstr "Mosaic wird gestartet…"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -19281,7 +19286,7 @@ msgstr "Discord"
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
 msgid "Show details and install"
-msgstr ""
+msgstr "Details anzeigen und installieren"
 
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"

@@ -178,12 +178,13 @@ class ShareCodeImportOverlay(_CodeOverlayBase):
         game = (info.get("gameName") or info.get("domainName") or "").strip()
         if game:
             parts.append(game)
-        noun = "mod" if len(mods) == 1 else "mods"
-        counts = f"{len(mods)} {noun}"
+        # Whole phrases ("Mods: n"), so no English noun is glued to a translated count.
         total = int(info.get("totalSize") or 0)
         if total:
             from Utils.collections.collection_manifest import fmt_size
-            counts += self.tr(", ~{0} to download").format(fmt_size(total))
+            counts = self.tr("Mods: {0}, ~{1} to download").format(len(mods), fmt_size(total))
+        else:
+            counts = self.tr("Mods: {0}").format(len(mods))
         parts.append(counts)
         exported = (info.get("exported") or "")[:10]
         if exported:

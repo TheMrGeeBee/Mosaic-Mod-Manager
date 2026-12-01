@@ -36,12 +36,12 @@ msgstr "未安装"
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Choose a variant"
-msgstr ""
+msgstr "选择变体"
 
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Search by name, editor ID, or form ID…"
-msgstr ""
+msgstr "按名称、Editor ID 或 Form ID 搜索…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -1406,42 +1406,42 @@ msgstr "启动错误：{0}"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Pack {0}"
-msgstr "{0} 包"
+msgstr "打包 {0}"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "⚠  {0} already exists in this mod and will be overwritten."
-msgstr ""
+msgstr "⚠  {0} 已存在于此模组中，将被覆盖。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Delete loose files after packing"
-msgstr "打包后删除零散文件"
+msgstr "打包后删除散装文件"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files that get packed will be removed from the mod folder. Files outside the packable filter (plugins, readmes, .bik videos) and files you've disabled in the Mod Files tab are left alone."
-msgstr "被打包的文件将从模组文件夹中移除。不符合打包条件（如插件、读我文件、.bik 视频）的文件，以及你在“模组文件”选项卡中已禁用的文件，将保持原样。"
+msgstr "已打包的文件会从模组文件夹中删除。不在打包筛选范围内的文件（插件、readme、.bik 视频）以及你在“模组文件”标签页中禁用的文件保持不变。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Separate textures archive"
-msgstr "单独的纹理压缩包"
+msgstr "单独的纹理归档"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Writes textures to a sibling “… - Textures.bsa” instead of bundling them with the main archive. Optional for Skyrim / FNV / Oblivion; mostly useful for very large texture packs."
-msgstr "将纹理写入同级文件“… - Textures.bsa”，而非将其打包到主存档中。对于《上古卷轴5：天际》/《上古卷轴：新维加斯》/《上古卷轴4：湮没》而言，此选项为可选；主要适用于体积非常大的纹理包。"
+msgstr "将纹理写入同级的“… - Textures.bsa”，而不是打包进主归档。对 Skyrim / FNV / Oblivion 可选；主要适用于非常大的纹理包。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Keep winning conflict files loose"
-msgstr "将已解决的争议文件单独存放"
+msgstr "保留在冲突中胜出的散装文件"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files this mod currently wins as loose are left out of the archive so deploy still picks them. Files this mod already loses, or that have no conflict, are packed normally."
-msgstr "该模组当前被判定为“松散”的文件未被包含在压缩包中，因此部署时仍会选中它们。该模组已被判定为“失败”的文件，或不存在冲突的文件，则按常规方式打包。"
+msgstr "此模组当前以散装文件胜出的文件不会放入归档，因此部署时仍会使用它们。已落败或没有冲突的文件则照常打包。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
@@ -1451,7 +1451,7 @@ msgstr "取消"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Pack"
-msgstr "包"
+msgstr "打包"
 
 #: gui_qt/bsa/bsa_preview.py
 msgctxt "BsaPreview"
@@ -4263,7 +4263,7 @@ msgstr "好的"
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Modlist Panel"
-msgstr "固定到“模组列表”面板"
+msgstr "固定到模组列表面板"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
@@ -4278,7 +4278,7 @@ msgstr "固定为全屏"
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Drop to redock"
-msgstr ""
+msgstr "放下以重新停靠"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -10354,27 +10354,27 @@ msgstr "该文件与模组列表的要求不符——请确认选择了正确的
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Mewgenics — Deploy method"
-msgstr ""
+msgstr "Mewgenics — 部署方式"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Steam launch command  (Safer / Recommended)"
-msgstr "Steam 发射命令( Safer / 建议)"
+msgstr "Steam 启动命令  （更安全 / 推荐）"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Generates a launch script for Steam. Set it once in Launch Options (no repack)."
-msgstr "为Steam生成一个发射脚本. 在发射选项中设定一次( 不重新包装) ."
+msgstr "为 Steam 生成启动脚本。只需在启动选项中设置一次（无需重新打包）。"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Repack gpak  (No command needed / not recommended)"
-msgstr "重新包装 gpak (不需要命令/ 不建议)"
+msgstr "重新打包 gpak  （无需命令 / 不推荐）"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Unpack resources.gpak, merge mods, repack."
-msgstr "解包资源. gpak, 合并 Mods, 重新包装."
+msgstr "解包 resources.gpak，合并模组，再重新打包。"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
@@ -11095,12 +11095,12 @@ msgstr "模组名称"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Category"
-msgstr "分类"
+msgstr "类别"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Flags"
-msgstr "国旗"
+msgstr "标记"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11110,7 +11110,7 @@ msgstr "冲突"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Installed"
-msgstr "已安装"
+msgstr "安装时间"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11130,12 +11130,12 @@ msgstr "优先级"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Size"
-msgstr "尺寸"
+msgstr "大小"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Locked"
-msgstr ""
+msgstr "已锁定"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
@@ -11160,12 +11160,12 @@ msgstr "隐藏分隔符"
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "More status filters"
-msgstr ""
+msgstr "更多状态筛选"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Lock Separator - Mods in this separator are attached to it"
-msgstr "锁定分隔符 - 此分隔符中的 Mods 附加在它上"
+msgstr "已锁定的分隔符——此分隔符中的模组已附加到它"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -13666,22 +13666,22 @@ msgstr "（组规则——请在“组”窗口中编辑）"
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Missing masters:"
-msgstr "缺少主 :"
+msgstr "缺少的主文件："
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Masters loaded after this plugin:"
-msgstr "在此插件后装入主机 :"
+msgstr "在此插件之后加载的主文件："
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Version mismatched masters:"
-msgstr "版本不匹配的主机 :"
+msgstr "版本不匹配的主文件："
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
-msgstr ""
+msgstr "Groundcover：作为 groundcover= 写入 openmw.cfg，而不是普通内容文件"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -14089,7 +14089,7 @@ msgstr "将“{0}”重命名为："
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "OK"
-msgstr "好的"
+msgstr "确定"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -14099,12 +14099,12 @@ msgstr "取消"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "A deploy is in progress — try again shortly."
-msgstr ""
+msgstr "正在部署——请稍后再试。"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "Profile '{0}' removed"
-msgstr "用户“{0}”已被删除"
+msgstr "已删除个人资料“{0}”"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -15413,7 +15413,7 @@ msgstr "正在恢复游戏文件（保全合并）…"
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
 msgid "{0}{1}"
-msgstr ""
+msgstr "{0}{1}"
 
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
@@ -16069,7 +16069,7 @@ msgstr "导入代码"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Paste a share code below to build a new profile from someone else's load order."
-msgstr ""
+msgstr "在下方粘贴分享代码，即可根据他人的加载顺序创建新的个人资料。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16089,17 +16089,22 @@ msgstr "导入"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Not a valid share code."
-msgstr "无效的共享代码 ."
+msgstr "不是有效的分享代码。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
-msgid ", ~{0} to download"
-msgstr "，约 {0} 待下载"
+msgid "Mods: {0}, ~{1} to download"
+msgstr "模组：{0}，需下载约 {1}"
+
+#: gui_qt/overlays/share_code_overlay.py
+msgctxt "ShareCodeImportOverlay"
+msgid "Mods: {0}"
+msgstr "模组：{0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "exported {0}"
-msgstr "导出 {0}"
+msgstr "导出于 {0}"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16109,7 +16114,7 @@ msgstr "冲突：{0}"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Files overriding others"
-msgstr "文件覆盖其他文件"
+msgstr "覆盖其他文件的文件"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16119,7 +16124,7 @@ msgstr "文件路径"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Mod(s) beaten"
-msgstr "已通关的模组"
+msgstr "被覆盖的模组"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16129,22 +16134,22 @@ msgstr "被其他文件覆盖的文件"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Winning mod"
-msgstr "获胜模组"
+msgstr "胜出的模组"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Files with no conflicts"
-msgstr "无冲突的文件"
+msgstr "没有冲突的文件"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Computing conflicts…"
-msgstr "正在计算冲突……"
+msgstr "正在计算冲突…"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Could not compute conflicts — see the log."
-msgstr ""
+msgstr "无法计算冲突——请查看日志。"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16622,7 +16627,7 @@ msgstr "应用"
 #: gui_qt/splash.py
 msgctxt "Splash"
 msgid "Starting Mosaic…"
-msgstr ""
+msgstr "正在启动 Mosaic…"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -19281,12 +19286,12 @@ msgstr "Discord"
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
 msgid "Show details and install"
-msgstr ""
+msgstr "查看详情并安装"
 
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
 msgid "by {0}"
-msgstr "由 {0}"
+msgstr "作者：{0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"

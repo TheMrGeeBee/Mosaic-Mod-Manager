@@ -36,12 +36,12 @@ msgstr "インストールされていません"
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Choose a variant"
-msgstr ""
+msgstr "バリアントを選択"
 
 #: gui_qt/nif_viewer/armor_variant_picker.py
 msgctxt "ArmorVariantPickerDialog"
 msgid "Search by name, editor ID, or form ID…"
-msgstr ""
+msgstr "名前、Editor ID、Form ID で検索…"
 
 #: wizards_qt/bg3_import_view.py
 msgctxt "BG3ImportView"
@@ -1406,42 +1406,42 @@ msgstr "起動エラー: {0}"
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Pack {0}"
-msgstr "{0} パック"
+msgstr "{0} をパック"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "⚠  {0} already exists in this mod and will be overwritten."
-msgstr ""
+msgstr "⚠  {0} はこの MOD にすでにあり、上書きされます。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Delete loose files after packing"
-msgstr "梱包後に余分なファイルを削除する"
+msgstr "パック後にルーズファイルを削除"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files that get packed will be removed from the mod folder. Files outside the packable filter (plugins, readmes, .bik videos) and files you've disabled in the Mod Files tab are left alone."
-msgstr "パックされるファイルは、modフォルダから削除されます。パック対象外のフィルターに該当するファイル（プラグイン、readmeファイル、.bik動画）や、「Mod Files」タブで無効にしたファイルは、そのまま残されます。"
+msgstr "パックされたファイルは MOD のフォルダーから削除されます。パック対象外のファイル（プラグイン、readme、.bik 動画）と、「MOD のファイル」タブで無効にしたファイルはそのまま残ります。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Separate textures archive"
-msgstr "テクスチャの個別アーカイブ"
+msgstr "テクスチャを別アーカイブにする"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Writes textures to a sibling “… - Textures.bsa” instead of bundling them with the main archive. Optional for Skyrim / FNV / Oblivion; mostly useful for very large texture packs."
-msgstr "テクスチャをメインのアーカイブに同梱するのではなく、同階層の「… - Textures.bsa」に書き込みます。Skyrim / FNV / Oblivion ではオプション機能ですが、主に非常に大規模なテクスチャパックで役立ちます。"
+msgstr "テクスチャをメインのアーカイブに入れず、隣の「… - Textures.bsa」に書き込みます。Skyrim / FNV / Oblivion では任意で、主に非常に大きなテクスチャパックで役立ちます。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Keep winning conflict files loose"
-msgstr "紛争関連のファイルは、常に手元に置いておく"
+msgstr "競合で優先されるファイルはルーズのまま残す"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
 msgid "Files this mod currently wins as loose are left out of the archive so deploy still picks them. Files this mod already loses, or that have no conflict, are packed normally."
-msgstr "このMODが現在「loose」として勝っているファイルはアーカイブから除外されるため、デプロイでは引き続きそれらが選択されます。このMODがすでに負けているファイル、または競合がないファイルは、通常通りアーカイブに格納されます。"
+msgstr "この MOD が現在ルーズファイルとして優先されているファイルはアーカイブに入れないため、デプロイでも引き続き使われます。すでに負けているファイルや競合のないファイルは通常どおりパックされます。"
 
 #: gui_qt/bsa/bsa_pack_overlay.py
 msgctxt "BsaPackOverlay"
@@ -4263,22 +4263,22 @@ msgstr "OK"
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Modlist Panel"
-msgstr "「Modlist」パネルにピン留め"
+msgstr "MOD リストのパネルに固定"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Plugins Panel"
-msgstr "プラグインパネルにピン留めする"
+msgstr "プラグインのパネルに固定"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Pin to Full Screen"
-msgstr "全画面表示に固定"
+msgstr "全画面に固定"
 
 #: gui_qt/detachable_tabs.py
 msgctxt "DetachableTabWidget"
 msgid "Drop to redock"
-msgstr ""
+msgstr "ドロップしてドッキングし直す"
 
 #: gui_qt/views/dll_overrides_view.py
 msgctxt "DllOverridesView"
@@ -10354,27 +10354,27 @@ msgstr "そのファイルは Modlist が想定するものと一致しません
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Mewgenics — Deploy method"
-msgstr ""
+msgstr "Mewgenics — デプロイ方法"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Steam launch command  (Safer / Recommended)"
-msgstr "蒸気起動コマンド(安全・推奨)"
+msgstr "Steam の起動コマンド  （より安全 / 推奨）"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Generates a launch script for Steam. Set it once in Launch Options (no repack)."
-msgstr "Steam 用の起動スクリプトを生成します。 起動オプション(リパックなし)に一度設定します."
+msgstr "Steam 用の起動スクリプトを作成します。起動オプションに一度設定するだけです（再パックなし）。"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Repack gpak  (No command needed / not recommended)"
-msgstr "Repack gpak(コマンド不要/推奨しない)"
+msgstr "gpak を再パック  （コマンド不要 / 非推奨）"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
 msgid "Unpack resources.gpak, merge mods, repack."
-msgstr "Unpack Resource.gpak、mods をマージし、再パックします."
+msgstr "resources.gpak を展開し、MOD を統合して再パックします。"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"
@@ -10795,12 +10795,12 @@ msgstr "選択項目に「いいね」 ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock Separator"
-msgstr "ロックセパレーター"
+msgstr "セパレーターをロック"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Lock Separators"
-msgstr "ロックセパレーター"
+msgstr "セパレーターをロック"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11075,12 +11075,12 @@ msgstr "選択項目の「いいね」を取り消す ({0})"
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlock Separator"
-msgstr "区切り記号のロック解除"
+msgstr "セパレーターのロックを解除"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
 msgid "Unlock Separators"
-msgstr "区切り記号のロックを解除"
+msgstr "セパレーターのロックを解除"
 
 #: gui_qt/modlist/modlist_menu.py
 msgctxt "ModListMenu"
@@ -11090,7 +11090,7 @@ msgstr "{0} ({1})"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Mod Name"
-msgstr "MOD名"
+msgstr "MOD 名"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11100,17 +11100,17 @@ msgstr "カテゴリ"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Flags"
-msgstr "国旗"
+msgstr "フラグ"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Conflicts"
-msgstr "対立"
+msgstr "競合"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Installed"
-msgstr "インストール済み"
+msgstr "インストール日時"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11120,7 +11120,7 @@ msgstr "バージョン"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Author"
-msgstr "プロフィール"
+msgstr "作者"
 
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
@@ -11135,12 +11135,12 @@ msgstr "サイズ"
 #: gui_qt/modlist/modlist_model.py
 msgctxt "ModListModel"
 msgid "Locked"
-msgstr ""
+msgstr "ロック"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Show / Hide columns"
-msgstr "ショー / 列を隠す"
+msgstr "列の表示 / 非表示"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
@@ -11155,17 +11155,17 @@ msgstr "無効"
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Hide separators"
-msgstr "区切り記号を非表示にする"
+msgstr "セパレーターを隠す"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "More status filters"
-msgstr ""
+msgstr "その他の状態フィルター"
 
 #: gui_qt/modlist/modlist_view.py
 msgctxt "ModListView"
 msgid "Lock Separator - Mods in this separator are attached to it"
-msgstr "ロックセパレータ - このセパレータのモッズはそれに付されます"
+msgstr "ロックされたセパレーター — このセパレーター内の MOD はセパレーターに固定されます"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -13666,22 +13666,22 @@ msgstr "（グループのルール — 「グループ」画面で編集して�
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Missing masters:"
-msgstr "マスターを欠く:"
+msgstr "見つからないマスター:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Masters loaded after this plugin:"
-msgstr "このプラグインの後に読み込まれたマスター:"
+msgstr "このプラグインより後に読み込まれるマスター:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Version mismatched masters:"
-msgstr "バージョンの不一致のマスター:"
+msgstr "バージョンが一致しないマスター:"
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginDelegate"
 msgid "Groundcover: written to openmw.cfg as groundcover=, not as a normal content file"
-msgstr ""
+msgstr "Groundcover: 通常のコンテンツファイルではなく、groundcover= として openmw.cfg に書き込まれます"
 
 #: gui_qt/plugin/plugin_groups_view.py
 msgctxt "PluginGroupsView"
@@ -14064,7 +14064,7 @@ msgstr "閉じる"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "Profile Settings"
-msgstr "プロフィール設定"
+msgstr "プロフィールの設定"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -14084,7 +14084,7 @@ msgstr "削除"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "Rename '{0}' to:"
-msgstr "「{0}」の名前を次のように変更してください："
+msgstr "「{0}」の新しい名前:"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
@@ -14099,12 +14099,12 @@ msgstr "キャンセル"
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "A deploy is in progress — try again shortly."
-msgstr ""
+msgstr "デプロイ中です。少ししてからもう一度お試しください。"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "ProfileSettingsView"
 msgid "Profile '{0}' removed"
-msgstr "プロフィール「{0}」が削除されました"
+msgstr "プロフィール「{0}」を削除しました"
 
 #: gui_qt/notifications.py
 msgctxt "ProgressPopup"
@@ -15413,12 +15413,12 @@ msgstr "ゲームファイルを復元中（マージを退避しています）
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
 msgid "{0}{1}"
-msgstr ""
+msgstr "{0}{1}"
 
 #: gui_qt/selector_button.py
 msgctxt "SelectorButton"
 msgid "{0}   ✓ deployed"
-msgstr "{0}   ✓ 展開済み"
+msgstr "{0}   ✓ デプロイ済み"
 
 #: gui_qt/views/separator_settings_view.py
 msgctxt "SeparatorSettingsView"
@@ -16069,7 +16069,7 @@ msgstr "コードをインポート"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Paste a share code below to build a new profile from someone else's load order."
-msgstr ""
+msgstr "下に共有コードを貼り付けると、他の人のロード順から新しいプロフィールを作成します。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
@@ -16089,47 +16089,52 @@ msgstr "インポート"
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "Not a valid share code."
-msgstr "有効な共有コードではありません."
+msgstr "有効な共有コードではありません。"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
-msgid ", ~{0} to download"
-msgstr ", ~{0} をダウンロード"
+msgid "Mods: {0}, ~{1} to download"
+msgstr "MOD: {0}、ダウンロード約 {1}"
+
+#: gui_qt/overlays/share_code_overlay.py
+msgctxt "ShareCodeImportOverlay"
+msgid "Mods: {0}"
+msgstr "MOD: {0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeImportOverlay"
 msgid "exported {0}"
-msgstr "エクスポート {0}"
+msgstr "エクスポート日 {0}"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Conflicts: {0}"
-msgstr "対立：{0}"
+msgstr "競合: {0}"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Files overriding others"
-msgstr "他のファイルを上書きするファイル"
+msgstr "他を上書きしているファイル"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "File path"
-msgstr "ファイルパス"
+msgstr "ファイルのパス"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Mod(s) beaten"
-msgstr "クリアしたMOD"
+msgstr "負けている MOD"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Files overridden by others"
-msgstr "他のユーザーによって上書きされたファイル"
+msgstr "他に上書きされているファイル"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Winning mod"
-msgstr "優勝MOD"
+msgstr "優先される MOD"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16139,12 +16144,12 @@ msgstr "競合のないファイル"
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Computing conflicts…"
-msgstr "競合の処理……"
+msgstr "競合を計算中…"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
 msgid "Could not compute conflicts — see the log."
-msgstr ""
+msgstr "競合を計算できませんでした。ログを確認してください。"
 
 #: gui_qt/views/show_conflicts_view.py
 msgctxt "ShowConflictsView"
@@ -16622,7 +16627,7 @@ msgstr "適用"
 #: gui_qt/splash.py
 msgctxt "Splash"
 msgid "Starting Mosaic…"
-msgstr ""
+msgstr "Mosaic を起動中…"
 
 #: gui_qt/overlays/staging_exe_picker_overlay.py
 msgctxt "StagingExePickerOverlay"
@@ -19281,12 +19286,12 @@ msgstr "Discord"
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
 msgid "Show details and install"
-msgstr ""
+msgstr "詳細を表示してインストール"
 
 #: gui_qt/wabbajack/wabbajack_card.py
 msgctxt "WabbajackCard"
 msgid "by {0}"
-msgstr "作成者： {0}"
+msgstr "作者: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
