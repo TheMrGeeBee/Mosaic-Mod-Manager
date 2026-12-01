@@ -4423,12 +4423,12 @@ msgstr "尺寸"
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Patch Game (dtkit-patch) — {0}"
-msgstr ""
+msgstr "修补游戏（dtkit-patch）— {0}"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Step 1: Deploy mods"
-msgstr "步骤1:部署模式"
+msgstr "第 1 步：部署模组"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4437,14 +4437,14 @@ msgid ""
 "\n"
 "Your mods are deployed first so the patcher and the bundle database are present in the game folder."
 msgstr ""
-"dtkit-patch.exe 飞船装有\"暗红色摩德\"(Darktide Mod Loader)并运行在质子下,所以它总是与所安装的版本相匹配.\n"
+"dtkit-patch.exe 随 Darktide Mod Loader 提供，并在 Proton 下运行，因此始终与已安装的版本匹配。\n"
 "\n"
-"您的 Mods 首先被部署, 因此游戏文件夹中存在补丁和捆绑数据库 ."
+"会先部署你的模组，使 patcher 和捆绑包数据库位于游戏文件夹中。"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Step 2: Toggle bundle patch"
-msgstr "步骤2:切换捆绑补丁"
+msgstr "第 2 步：切换捆绑包补丁"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4457,13 +4457,13 @@ msgid ""
 "\n"
 "Toggle flips the patch on or off (same as the Mod Loader's toggle_darktide_mods.bat). Patch to enable mods; toggle again to disable. Re-run after every game update."
 msgstr ""
-"补丁 :\n"
-"第{0}号\n"
+"Patcher：\n"
+"{0}\n"
 "\n"
-"游戏文件夹 (cwd):\n"
-"第{1}号\n"
+"游戏文件夹（cwd）：\n"
+"{1}\n"
 "\n"
-"切换打开或关闭补丁( 和 Mod Loader's toggle  darktide  mods. bat 相同) 。 启用 Mods 的补丁; 再次切换到禁用 。 每次游戏更新后重新运行."
+"“切换补丁”可开启或关闭补丁（与 Mod Loader 的 toggle_darktide_mods.bat 相同）。打补丁以启用模组；再次切换以禁用。每次游戏更新后都需重新运行。"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4481,18 +4481,18 @@ msgid ""
 "Deploy finished, but tools/dtkit-patch.exe was not found in the game folder.\n"
 "Make sure the Darktide Mod Loader mod is enabled."
 msgstr ""
-"部署完成, 但游戏文件夹中没有工具/ dtkit- patch.exe 。\n"
-"确保启用了\"暗光\"(Darktide Mod Loader) Mod mod."
+"部署已完成，但在游戏文件夹中找不到 tools/dtkit-patch.exe。\n"
+"请确认 Darktide Mod Loader 模组已启用。"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Running dtkit-patch — toggle…"
-msgstr ""
+msgstr "正在运行 dtkit-patch — 切换…"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4500,8 +4500,8 @@ msgid ""
 "Done. The bundle patch state was toggled.\n"
 "Launch the game to verify mods load (toggle again to disable)."
 msgstr ""
-"结束了。 捆绑补丁状态已切换 。\n"
-"启动游戏以验证 Mods 负载( 再次切换到禁用) ."
+"完成。捆绑包补丁的状态已切换。\n"
+"启动游戏以确认模组已加载（再次切换可禁用）。"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4509,8 +4509,8 @@ msgid ""
 "dtkit-patch did not complete successfully.\n"
 "Check the output above and the log."
 msgstr ""
-"dtkit- patch 无法成功完成 。\n"
-"检查上面的输出和日志 ."
+"dtkit-patch 未成功完成。\n"
+"请检查上方的输出和日志。"
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -5747,9 +5747,9 @@ msgid ""
 "Make sure you downloaded the patch, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"在“下载”中未找到压缩包。\n"
-"请确认已下载补丁，然后点击“重试”，\n"
-"或使用“浏览”手动选择。"
+"在下载文件夹中未找到压缩包。\n"
+"请确认已下载该补丁，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5823,12 +5823,12 @@ msgstr ""
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Downgrade Fallout 3 — {0}"
-msgstr ""
+msgstr "降级 Fallout 3 — {0}"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 1: Download the Patcher"
-msgstr "第1步: 下载补丁"
+msgstr "第 1 步：下载 Patcher"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5839,31 +5839,31 @@ msgid ""
 "Click the button below to open the mod page,\n"
 "then download the main file."
 msgstr ""
-"要降级 降级 3,你需要\n"
-"Nexus Mods的倒下纪念补丁\n"
+"要降级 Fallout 3，你需要 Nexus Mods 上的\n"
+"Fallout Anniversary Patcher。\n"
 "\n"
-"点击下面的按钮打开 Mod 页,\n"
-"然后下载主文件."
+"点击下方按钮打开模组页面，\n"
+"然后下载主文件。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Open Nexus Mods Page"
-msgstr "打开 Nexus 模式页面"
+msgstr "打开 Nexus Mods 页面"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 2: Locate the Archive"
-msgstr "步骤 2：找到存档"
+msgstr "第 2 步：找到压缩包"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 3: Extract & Run Patcher"
-msgstr "步骤 3: 取出并运行补丁"
+msgstr "第 3 步：解压并运行 Patcher"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Select the Fallout Anniversary Patcher archive"
-msgstr "选择 Fallout 周年纪念补丁归档"
+msgstr "选择 Fallout Anniversary Patcher 压缩包"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5872,19 +5872,19 @@ msgid ""
 "Make sure you downloaded the mod, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"下载中找不到归档 。\n"
-"确定您下载了mod,然后按\"再次尝试\",\n"
-"或使用浏览来手工选择."
+"在下载文件夹中未找到压缩包。\n"
+"请确认已下载该模组，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Extracting archive to game folder…"
-msgstr "正在将压缩包解压到游戏文件夹中……"
+msgstr "正在将压缩包解压到游戏文件夹…"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5894,7 +5894,7 @@ msgstr "未配置游戏路径。"
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Archive not found."
-msgstr "未找到归档 ."
+msgstr "未找到压缩包。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5902,8 +5902,8 @@ msgid ""
 "Could not find Patcher.exe after extraction.\n"
 "Make sure you downloaded the correct mod."
 msgstr ""
-"提取后找不到 Patcher.exe 。\n"
-"确保您下载了正确的模式 ."
+"解压后找不到 Patcher.exe。\n"
+"请确认下载的是正确的模组。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5911,13 +5911,13 @@ msgid ""
 "Running {0} via Proton…\n"
 "This may take a moment."
 msgstr ""
-"通过质子运行 {0}...\n"
-"这可能需要一点时间."
+"正在通过 Proton 运行 {0}…\n"
+"这可能需要一点时间。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Could not determine Proton version for this game."
-msgstr "无法确定此游戏的质子版本 ."
+msgstr "无法确定此游戏的 Proton 版本。"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5926,6 +5926,9 @@ msgid ""
 "\n"
 "Click Done to clean up the extracted files and close."
 msgstr ""
+"Patcher 已完成。\n"
+"\n"
+"点击“完成”清理解压出的文件并关闭。"
 
 #: gui_qt/overlays/favourite_wizards_overlay.py
 msgctxt "FavouriteWizardsOverlay"
@@ -11167,17 +11170,17 @@ msgstr "锁定分隔符 - 此分隔符中的 Mods 附加在它上"
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Select the archive"
-msgstr "选择归档"
+msgstr "选择压缩包"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "安装 {0} — {1}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 1: Download {0}"
-msgstr "步骤 1：下载 {0}"
+msgstr "第 1 步：下载 {0}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11188,16 +11191,14 @@ msgid ""
 "Download the archive manually (do NOT use the Mod Manager\n"
 "download button), then click Next."
 msgstr ""
-"单击下面的按钮打开 {0}\n"
-"Nexus Mods上的下载页面.\n"
+"点击下方按钮，在 Nexus Mods 上打开 {0} 的页面。\n"
 "\n"
-"手动下载归档( 不使用 Mod 管理器)\n"
-"下载按钮,然后单击 Next."
+"请手动下载压缩包（不要使用“Mod Manager Download”按钮），然后点击“下一步”。"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 2: Locate the Archive"
-msgstr "步骤 2：找到存档"
+msgstr "第 2 步：找到压缩包"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11207,12 +11208,12 @@ msgstr "第 3 步：解压到游戏文件夹"
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step {0}: Run {1}"
-msgstr "步骤 {0}:运行 {1}"
+msgstr "第 {0} 步：运行 {1}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11221,19 +11222,19 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} 在“下载”中未找到该存档。\n"
-"请确认您已下载该文件，然后点击“重试”，\n"
-"或使用“浏览”手动选择该文件。"
+"在下载文件夹中未找到 {0} 的压缩包。\n"
+"请确认已下载，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Extracting archive to game folder…"
-msgstr "正在将压缩包解压到游戏文件夹中……"
+msgstr "正在将压缩包解压到游戏文件夹…"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Launching {0} via Proton…"
-msgstr "通过Proton发布{0}……"
+msgstr "正在通过 Proton 启动 {0}…"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11243,7 +11244,7 @@ msgstr "未配置游戏路径。"
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Archive not found."
-msgstr "未找到归档 ."
+msgstr "未找到压缩包。"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11252,14 +11253,14 @@ msgid ""
 "\n"
 "Click Next to continue."
 msgstr ""
-"已提取出 {0} 文件 。\n"
+"已解压文件：{0}。\n"
 "\n"
-"点击下一个继续 ."
+"点击“下一步”继续。"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11267,13 +11268,13 @@ msgid ""
 "{0} was not found in the game folder.\n"
 "Check that the archive extracted correctly."
 msgstr ""
-"{0} 在游戏文件夹中找不到.\n"
-"请检查access-date=中的日期值 (帮助)."
+"在游戏文件夹中找不到 {0}。\n"
+"请检查压缩包是否已正确解压。"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Could not find Proton — check that the prefix is configured."
-msgstr ""
+msgstr "找不到 Proton——请检查前缀是否已配置。"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11282,7 +11283,7 @@ msgid ""
 "Close it when you are done, then click Done."
 msgstr ""
 "{0} 正在运行。\n"
-"完成后请将其关闭，然后点击“完成”。"
+"完成后请关闭它，然后点击“完成”。"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11291,9 +11292,9 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
-"{0}完成了.\n"
+"{0} 已结束。\n"
 "\n"
-"点击完成以关闭 ."
+"点击“完成”关闭。"
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"

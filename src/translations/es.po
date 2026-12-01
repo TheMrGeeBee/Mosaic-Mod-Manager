@@ -4423,12 +4423,12 @@ msgstr "Tamaño"
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Patch Game (dtkit-patch) — {0}"
-msgstr ""
+msgstr "Parchear el juego (dtkit-patch) — {0}"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Step 1: Deploy mods"
-msgstr "Paso 1: Implementar mods"
+msgstr "Paso 1: Implementar los mods"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4437,14 +4437,14 @@ msgid ""
 "\n"
 "Your mods are deployed first so the patcher and the bundle database are present in the game folder."
 msgstr ""
-"dtkit-patch.exe barcos con el Darktide Mod Loader y funciona bajo Proton, por lo que siempre coincide con su versión instalada.\n"
+"dtkit-patch.exe viene con Darktide Mod Loader y se ejecuta con Proton, así que siempre coincide con tu versión instalada.\n"
 "\n"
-"Sus mods están desplegados primero para que el parcheador y la base de datos del paquete estén presentes en la carpeta del juego."
+"Primero se implementan tus mods para que el patcher y la base de datos de bundles estén en la carpeta del juego."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Step 2: Toggle bundle patch"
-msgstr "Paso 2: Toggle pack patch"
+msgstr "Paso 2: Alternar el parche de bundles"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4463,7 +4463,7 @@ msgstr ""
 "Carpeta del juego (cwd):\n"
 "{1}\n"
 "\n"
-"Toggle voltea el parche encendido o apagado (como el Mod Loader's toggle darktide mods.bat). Patch para habilitar mods; cambiar de nuevo para desactivar. Re-run después de cada actualización del juego."
+"«Alternar parche» activa o desactiva el parche (igual que toggle_darktide_mods.bat del Mod Loader). Parchea para activar los mods; vuelve a alternar para desactivarlos. Vuelve a ejecutarlo después de cada actualización del juego."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4473,7 +4473,7 @@ msgstr "Hecho"
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Toggle Patch"
-msgstr "Cambiar parche"
+msgstr "Alternar parche"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4481,13 +4481,13 @@ msgid ""
 "Deploy finished, but tools/dtkit-patch.exe was not found in the game folder.\n"
 "Make sure the Darktide Mod Loader mod is enabled."
 msgstr ""
-"Despliegue terminado, pero las herramientas/dtkit-patch.exe no se encontró en la carpeta del juego.\n"
-"Asegúrate de que el mod Loader de Darktide esté habilitado."
+"La implementación terminó, pero no se encontró tools/dtkit-patch.exe en la carpeta del juego.\n"
+"Comprueba que el mod Darktide Mod Loader esté activado."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Running dtkit-patch — toggle…"
-msgstr ""
+msgstr "Ejecutando dtkit-patch — alternar…"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4500,8 +4500,8 @@ msgid ""
 "Done. The bundle patch state was toggled.\n"
 "Launch the game to verify mods load (toggle again to disable)."
 msgstr ""
-"Hecho. El estado de parche del paquete estaba removido.\n"
-"Inicie el juego para verificar la carga de mods (de nuevo para desactivar)."
+"Hecho. Se alternó el estado del parche de bundles.\n"
+"Inicia el juego para comprobar que los mods cargan (vuelve a alternar para desactivarlos)."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4509,8 +4509,8 @@ msgid ""
 "dtkit-patch did not complete successfully.\n"
 "Check the output above and the log."
 msgstr ""
-"dtkit-patch no terminó con éxito.\n"
-"Compruebe la salida arriba y el registro."
+"dtkit-patch no terminó correctamente.\n"
+"Revisa la salida de arriba y el log."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -5747,9 +5747,9 @@ msgid ""
 "Make sure you downloaded the patch, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"No se encontró el archivo en Descargas.\n"
-"Asegúrate de haber descargado el parche y pulsa Inténtalo de nuevo,\n"
-"o usa Explorar para seleccionarlo manualmente."
+"No se ha encontrado el archivo comprimido en Descargas.\n"
+"Comprueba que descargaste el parche y pulsa «Reintentar»,\n"
+"o usa «Explorar…» para elegirlo manualmente."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5823,12 +5823,12 @@ msgstr ""
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Downgrade Fallout 3 — {0}"
-msgstr ""
+msgstr "Degradar Fallout 3: {0}"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 1: Download the Patcher"
-msgstr "Paso 1: Descargar el Patcher"
+msgstr "Paso 1: Descargar el patcher"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5839,11 +5839,11 @@ msgid ""
 "Click the button below to open the mod page,\n"
 "then download the main file."
 msgstr ""
-"Para rebajar Fallout 3 necesitas\n"
-"Aniversario de Fallout Patcher de Nexus Mods.\n"
+"Para hacer el downgrade de Fallout 3 necesitas el\n"
+"Fallout Anniversary Patcher de Nexus Mods.\n"
 "\n"
-"Haga clic en el botón de abajo para abrir la página mod,\n"
-"entonces descargar el archivo principal."
+"Pulsa el botón de abajo para abrir la página del mod\n"
+"y descarga el archivo principal."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5853,17 +5853,17 @@ msgstr "Abrir página de Nexus Mods"
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 2: Locate the Archive"
-msgstr "Paso 2: Localiza el archivo"
+msgstr "Paso 2: Localizar el archivo comprimido"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 3: Extract & Run Patcher"
-msgstr "Paso 3: Extraer \" Correr Patcher"
+msgstr "Paso 3: Extraer y ejecutar el patcher"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Select the Fallout Anniversary Patcher archive"
-msgstr "Seleccione el archivo Fallout Anniversary Patcher"
+msgstr "Selecciona el archivo comprimido de Fallout Anniversary Patcher"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5872,14 +5872,14 @@ msgid ""
 "Make sure you downloaded the mod, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"Archivo no encontrado en Descargas.\n"
-"Asegúrese de descargar el mod, luego pulse Try Again,\n"
-"o use Examinar para seleccionarlo manualmente."
+"No se ha encontrado el archivo comprimido en Descargas.\n"
+"Comprueba que descargaste el mod y pulsa «Reintentar»,\n"
+"o usa «Explorar…» para elegirlo manualmente."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Extracting archive to game folder…"
-msgstr "Descomprimiendo el archivo en la carpeta del juego…"
+msgstr "Extrayendo el archivo comprimido en la carpeta del juego…"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5894,7 +5894,7 @@ msgstr "La ruta del juego no está configurada."
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Archive not found."
-msgstr "Archivo no encontrado."
+msgstr "No se ha encontrado el archivo comprimido."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5902,8 +5902,8 @@ msgid ""
 "Could not find Patcher.exe after extraction.\n"
 "Make sure you downloaded the correct mod."
 msgstr ""
-"No podía encontrar Patcher.exe después de la extracción.\n"
-"Asegúrese de descargar el mod correcto."
+"No se encontró Patcher.exe tras extraer.\n"
+"Comprueba que descargaste el mod correcto."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5911,13 +5911,13 @@ msgid ""
 "Running {0} via Proton…\n"
 "This may take a moment."
 msgstr ""
-"Corriendo {0} vía Proton...\n"
-"Esto puede tomar un momento."
+"Ejecutando {0} con Proton…\n"
+"Puede tardar un momento."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Could not determine Proton version for this game."
-msgstr "No podría determinar la versión Proton para este juego."
+msgstr "No se pudo determinar la versión de Proton de este juego."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5926,6 +5926,9 @@ msgid ""
 "\n"
 "Click Done to clean up the extracted files and close."
 msgstr ""
+"El patcher ha terminado.\n"
+"\n"
+"Pulsa «Hecho» para borrar los archivos extraídos y cerrar."
 
 #: gui_qt/overlays/favourite_wizards_overlay.py
 msgctxt "FavouriteWizardsOverlay"
@@ -11167,17 +11170,17 @@ msgstr "Separador de bloqueo - Mods en este separador se adjuntan a él"
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Select the archive"
-msgstr "Seleccione el archivo"
+msgstr "Selecciona el archivo comprimido"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "Instalar {0} — {1}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 1: Download {0}"
-msgstr "Paso 1: Descarga {0}"
+msgstr "Paso 1: Descargar {0}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11188,21 +11191,19 @@ msgid ""
 "Download the archive manually (do NOT use the Mod Manager\n"
 "download button), then click Next."
 msgstr ""
-"Haga clic en el botón de abajo para abrir el {0}\n"
-"página de descarga en Nexus Mods.\n"
+"Haz clic en el botón de abajo para abrir la página de {0} en Nexus Mods.\n"
 "\n"
-"Descargar el archivo manualmente (NO utilice el Mod Manager\n"
-"botón de descarga), luego haga clic en Siguiente."
+"Descarga el archivo comprimido manualmente (NO uses el botón «Mod Manager Download») y luego haz clic en «Siguiente»."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 2: Locate the Archive"
-msgstr "Paso 2: Localiza el archivo"
+msgstr "Paso 2: Localizar el archivo comprimido"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 3: Extract to Game Folder"
-msgstr "Paso 3: Descomprimir en la carpeta del juego"
+msgstr "Paso 3: Extraer en la carpeta del juego"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11221,19 +11222,19 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} No se ha encontrado el archivo en «Descargas».\n"
-"Asegúrate de que lo has descargado y, a continuación, pulsa «Intentarlo de nuevo»,\n"
-"o utiliza «Examinar» para seleccionarlo manualmente."
+"No se ha encontrado el archivo comprimido de {0} en Descargas.\n"
+"Comprueba que lo has descargado y pulsa «Reintentar»,\n"
+"o selecciónalo manualmente con «Explorar…»."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Extracting archive to game folder…"
-msgstr "Descomprimiendo el archivo en la carpeta del juego…"
+msgstr "Extrayendo el archivo comprimido en la carpeta del juego…"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Launching {0} via Proton…"
-msgstr "Lanzamiento de «{0}» a través de Proton…"
+msgstr "Iniciando {0} con Proton…"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11243,7 +11244,7 @@ msgstr "La ruta del juego no está configurada."
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Archive not found."
-msgstr "Archivo no encontrado."
+msgstr "No se ha encontrado el archivo comprimido."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11252,9 +11253,9 @@ msgid ""
 "\n"
 "Click Next to continue."
 msgstr ""
-"Extracto archivo {0}(s).\n"
+"Archivos extraídos: {0}.\n"
 "\n"
-"Haga clic en Siguiente para continuar."
+"Pulsa «Siguiente» para continuar."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11267,13 +11268,13 @@ msgid ""
 "{0} was not found in the game folder.\n"
 "Check that the archive extracted correctly."
 msgstr ""
-"{0} no se encontró en la carpeta del juego.\n"
-"Compruebe que el archivo extraído correctamente."
+"No se encontró {0} en la carpeta del juego.\n"
+"Comprueba que el archivo comprimido se extrajo correctamente."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Could not find Proton — check that the prefix is configured."
-msgstr ""
+msgstr "No se encontró Proton; comprueba que el prefijo esté configurado."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11281,8 +11282,8 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done, then click Done."
 msgstr ""
-"{0} se está ejecutando.\n"
-"Ciérralo cuando hayas terminado y, a continuación, haz clic en «Hecho»."
+"{0} está en ejecución.\n"
+"Ciérralo cuando termines y pulsa «Hecho»."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11291,9 +11292,9 @@ msgid ""
 "\n"
 "Click Done to close."
 msgstr ""
-"{0} terminó.\n"
+"{0} ha terminado.\n"
 "\n"
-"Haga clic en Hecho para cerrar."
+"Pulsa «Hecho» para cerrar."
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"

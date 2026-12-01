@@ -4423,12 +4423,12 @@ msgstr "Velikost"
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Patch Game (dtkit-patch) — {0}"
-msgstr ""
+msgstr "Patch hry (dtkit-patch) — {0}"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Step 1: Deploy mods"
-msgstr "Krok 1: Rozmísťovací módy"
+msgstr "Krok 1: Nasazení modů"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4437,14 +4437,14 @@ msgid ""
 "\n"
 "Your mods are deployed first so the patcher and the bundle database are present in the game folder."
 msgstr ""
-"dtkit- patch.exe lodě s Darktide Mod Loader a běží pod Proton, takže to vždy odpovídá nainstalované verzi.\n"
+"dtkit-patch.exe je součástí Darktide Mod Loaderu a běží pod Protonem, takže vždy odpovídá vaší nainstalované verzi.\n"
 "\n"
-"Vaše módy jsou nasazeny jako první, takže patcher a databáze balíků jsou ve složce hry."
+"Nejdřív se nasadí vaše mody, aby byl patcher i databáze balíčků ve složce hry."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Step 2: Toggle bundle patch"
-msgstr "Krok 2: Zapnout záplatu"
+msgstr "Krok 2: Přepnutí patche balíčků"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4463,7 +4463,7 @@ msgstr ""
 "Složka hry (cwd):\n"
 "{1}\n"
 "\n"
-"Přepnout přepne náplast na nebo off (stejně jako Mod Loader je přepnout _ darctide _ mods.bat). Záplata pro zapnutí mods; přepnout znovu vypnout. Znovu spustit po každé aktualizaci hry."
+"„Přepnout patch“ patch zapne nebo vypne (stejně jako toggle_darktide_mods.bat z Mod Loaderu). Zapnutím povolíte mody, dalším přepnutím je zakážete. Po každé aktualizaci hry spusťte znovu."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4473,7 +4473,7 @@ msgstr "Hotovo"
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Toggle Patch"
-msgstr "Zapnout záplatu"
+msgstr "Přepnout patch"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4481,13 +4481,13 @@ msgid ""
 "Deploy finished, but tools/dtkit-patch.exe was not found in the game folder.\n"
 "Make sure the Darktide Mod Loader mod is enabled."
 msgstr ""
-"Rozmístění dokončeno, ale nástroje / dtkit- patch.exe nebyly nalezeny ve složce hry.\n"
-"Ujistěte se, že je zapnutý Darktide Mod Loader Mod."
+"Nasazení skončilo, ale ve složce hry nebyl nalezen tools/dtkit-patch.exe.\n"
+"Zkontrolujte, zda je mod Darktide Mod Loader zapnutý."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
 msgid "Running dtkit-patch — toggle…"
-msgstr ""
+msgstr "Spouští se dtkit-patch — přepnutí…"
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4500,8 +4500,8 @@ msgid ""
 "Done. The bundle patch state was toggled.\n"
 "Launch the game to verify mods load (toggle again to disable)."
 msgstr ""
-"Hotovo. Stav svazku byl uchycen.\n"
-"Spusťte hru pro ověření zatížení modů (přepnout znovu vypnout)."
+"Hotovo. Stav patche balíčků byl přepnut.\n"
+"Spusťte hru a ověřte, že se mody načítají (dalším přepnutím je zakážete)."
 
 #: wizards_qt/dtkit_patch_view.py
 msgctxt "DtkitPatchView"
@@ -4509,8 +4509,8 @@ msgid ""
 "dtkit-patch did not complete successfully.\n"
 "Check the output above and the log."
 msgstr ""
-"dtkit- patch nebyl úspěšně dokončen.\n"
-"Zkontrolujte výstup nahoře a záznam."
+"dtkit-patch neskončil úspěšně.\n"
+"Zkontrolujte výstup výše a protokol."
 
 #: wizards_qt/dyndolod_view.py
 msgctxt "DynDOLODView"
@@ -5747,9 +5747,9 @@ msgid ""
 "Make sure you downloaded the patch, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"Archiv nebyl nalezen ve složce Stažené.\n"
-"Ověřte, že jste patch stáhli, a stiskněte Zkus to znovu,\n"
-"nebo ho vyberte ručně přes Procházet."
+"Archiv nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste patch stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně přes „Procházet…“."
 
 #: wizards_qt/fallout4_downgrade_view.py
 msgctxt "Fallout4DowngradeView"
@@ -5823,12 +5823,12 @@ msgstr ""
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Downgrade Fallout 3 — {0}"
-msgstr ""
+msgstr "Downgrade Falloutu 4 — {0}"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 1: Download the Patcher"
-msgstr "Krok 1: Stáhnout Patcher"
+msgstr "Krok 1: Stažení patcheru"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5839,11 +5839,11 @@ msgid ""
 "Click the button below to open the mod page,\n"
 "then download the main file."
 msgstr ""
-"Chcete-li snížit stupeň Fallout 3 potřebujete\n"
-"Fallout výročí Patcher z Nexus Mods.\n"
+"K downgradu Fallout 3 potřebujete\n"
+"Fallout Anniversary Patcher z Nexus Mods.\n"
 "\n"
-"Kliknutím na tlačítko níže otevřete stránku mod,\n"
-"pak stáhnout hlavní soubor."
+"Kliknutím na tlačítko níže otevřete stránku modu,\n"
+"pak stáhněte hlavní soubor."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5853,17 +5853,17 @@ msgstr "Otevřít stránku Nexus Mods"
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 2: Locate the Archive"
-msgstr "Krok 2: Vyhledejte archiv"
+msgstr "Krok 2: Vyhledání archivu"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Step 3: Extract & Run Patcher"
-msgstr "Krok 3: Extract & Run Patcher"
+msgstr "Krok 3: Rozbalení a spuštění patcheru"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Select the Fallout Anniversary Patcher archive"
-msgstr "Vyberte archiv Pallout výročí Patcher"
+msgstr "Vyberte archiv Fallout Anniversary Patcheru"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5872,14 +5872,14 @@ msgid ""
 "Make sure you downloaded the mod, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"Archiv není nalezen ve stažení.\n"
-"Ujistěte se, že jste stáhli mod, pak stiskněte Zkuste to znovu,\n"
-"nebo použít Procházet pro výběr ručně."
+"Archiv nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste mod stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně přes „Procházet…“."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Extracting archive to game folder…"
-msgstr "Rozbalování archivu do složky s hrou…"
+msgstr "Rozbalování archivu do složky hry…"
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5889,12 +5889,12 @@ msgstr "Chyba: {0}"
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Game path is not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Archive not found."
-msgstr "Archiv nenalezen."
+msgstr "Archiv nebyl nalezen."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5902,8 +5902,8 @@ msgid ""
 "Could not find Patcher.exe after extraction.\n"
 "Make sure you downloaded the correct mod."
 msgstr ""
-"Po extrakci jsme nenašli Patcher.exe.\n"
-"Ujistěte se, že jste stáhli správnou modu."
+"Po rozbalení nebyl nalezen Patcher.exe.\n"
+"Ověřte, že jste stáhli správný mod."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5911,13 +5911,13 @@ msgid ""
 "Running {0} via Proton…\n"
 "This may take a moment."
 msgstr ""
-"Projíždím {0} přes Proton...\n"
+"Spouští se {0} přes Proton…\n"
 "Může to chvíli trvat."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
 msgid "Could not determine Proton version for this game."
-msgstr "Nelze určit verzi Proton pro tuto hru."
+msgstr "Nepodařilo se zjistit verzi Protonu pro tuto hru."
 
 #: wizards_qt/fallout_downgrade_view.py
 msgctxt "FalloutDowngradeView"
@@ -5926,6 +5926,9 @@ msgid ""
 "\n"
 "Click Done to clean up the extracted files and close."
 msgstr ""
+"Patcher skončil.\n"
+"\n"
+"Kliknutím na „Hotovo“ uklidíte rozbalené soubory a zavřete okno."
 
 #: gui_qt/overlays/favourite_wizards_overlay.py
 msgctxt "FavouriteWizardsOverlay"
@@ -11167,17 +11170,17 @@ msgstr "Lock Separator - Modus v tomto separátoru jsou připojeny k němu"
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Select the archive"
-msgstr "Vybrat archiv"
+msgstr "Vyberte archiv"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Install {0} — {1}"
-msgstr ""
+msgstr "Instalace: {0} — {1}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 1: Download {0}"
-msgstr "Krok 1: Stáhněte si soubor „{0}“"
+msgstr "Krok 1: Stažení {0}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11188,21 +11191,19 @@ msgid ""
 "Download the archive manually (do NOT use the Mod Manager\n"
 "download button), then click Next."
 msgstr ""
-"Kliknutím na tlačítko {0} otevřete\n"
-"stáhnout stránku na Nexus Mods.\n"
+"Kliknutím na tlačítko níže otevřete stránku {0} na Nexus Mods.\n"
 "\n"
-"Automaticky archiv manuálně (NEPOUŽÍVEJTE Mod Manager\n"
-"stahovat tlačítko), pak klepněte na tlačítko Next."
+"Stáhněte archiv ručně (NEPOUŽÍVEJTE tlačítko „Mod Manager Download“), pak klikněte na „Další“."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 2: Locate the Archive"
-msgstr "Krok 2: Vyhledejte archiv"
+msgstr "Krok 2: Vyhledání archivu"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step 3: Extract to Game Folder"
-msgstr "Krok 3: Rozbalte do složky s hrou"
+msgstr "Krok 3: Rozbalení do složky hry"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11212,7 +11213,7 @@ msgstr "Další →"
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Step {0}: Run {1}"
-msgstr "Krok {0}: Spustit {1}"
+msgstr "Krok {0}: Spuštění {1}"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11221,29 +11222,29 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"{0} Archiv nebyl nalezen ve složce „Downloads“.\n"
-"Zkontrolujte, zda jste soubor stáhli, a poté klikněte na „Zkusit znovu“,\n"
-"nebo použijte tlačítko „Procházet“ a vyberte jej ručně."
+"Archiv {0} nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste ho stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně tlačítkem „Procházet…“."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Extracting archive to game folder…"
-msgstr "Rozbalování archivu do složky s hrou…"
+msgstr "Rozbalování archivu do složky hry…"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Launching {0} via Proton…"
-msgstr "Vypuštění družice „{0}“ pomocí rakety Proton…"
+msgstr "Spouští se {0} přes Proton…"
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Game path is not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Archive not found."
-msgstr "Archiv nenalezen."
+msgstr "Archiv nebyl nalezen."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11252,9 +11253,9 @@ msgid ""
 "\n"
 "Click Next to continue."
 msgstr ""
-"Extrahovaný soubor (soubory) {0}.\n"
+"Rozbalené soubory: {0}.\n"
 "\n"
-"Klikněte na Další pokračovat."
+"Pokračujte kliknutím na „Další“."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11267,13 +11268,13 @@ msgid ""
 "{0} was not found in the game folder.\n"
 "Check that the archive extracted correctly."
 msgstr ""
-"{0} nebyl nalezen ve složce hry.\n"
-"Zkontrolujte, zda archiv byl správně extrahován."
+"{0} nebyl ve složce hry nalezen.\n"
+"Zkontrolujte, zda se archiv rozbalil správně."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
 msgid "Could not find Proton — check that the prefix is configured."
-msgstr ""
+msgstr "Proton nebyl nalezen — zkontrolujte, zda je prefix nastavený."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11281,8 +11282,8 @@ msgid ""
 "{0} is running.\n"
 "Close it when you are done, then click Done."
 msgstr ""
-"{0} je spuštěno.\n"
-"Až skončíte, zavřete jej a poté klikněte na tlačítko Hotovo."
+"{0} běží.\n"
+"Až budete hotovi, zavřete ho a klikněte na „Hotovo“."
 
 #: wizards_qt/_mod_loader_installer_view.py
 msgctxt "ModLoaderInstallerView"
@@ -11293,7 +11294,7 @@ msgid ""
 msgstr ""
 "{0} skončil.\n"
 "\n"
-"Klepněte na tlačítko Hotovo pro uzavření."
+"Zavřete kliknutím na „Hotovo“."
 
 #: gui_qt/modlist/modlist_delegate.py
 msgctxt "ModRowDelegate"
