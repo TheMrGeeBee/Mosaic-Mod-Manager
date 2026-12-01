@@ -2308,12 +2308,12 @@ msgstr "Meest gedownload"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Sort: "
-msgstr "Sorteer:"
+msgstr "Sorteren: "
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Show adult"
-msgstr "Weergeven voor volwassenen"
+msgstr "Inhoud voor volwassenen tonen"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2328,12 +2328,12 @@ msgstr "Vernieuwen"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections appended to this profile"
-msgstr "Collecties die aan dit profiel zijn toegevoegd"
+msgstr "Collecties toegevoegd aan dit profiel"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search collections…"
-msgstr "Zoek in collecties…"
+msgstr "Collecties zoeken…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2358,17 +2358,17 @@ msgstr "Pagina"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "Er is geen Nexus-domein voor dit spel."
+msgstr "Deze game heeft geen Nexus-domein."
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search '{0}': page {1} ({2} result(s))"
-msgstr "Zoeken '{0}': pagina {1} ({2} resultaat(s))"
+msgstr "Zoeken naar '{0}': pagina {1} (resultaten: {2})"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections: page {0}"
-msgstr "Verzamelingen: pagina {0}"
+msgstr "Collecties: pagina {0}"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2378,7 +2378,7 @@ msgstr "Geen collecties gevonden."
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No matches for '{0}'."
-msgstr "Geen overeenkomsten voor '{0}'."
+msgstr "Geen resultaten voor '{0}'."
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2388,7 +2388,7 @@ msgstr "Fout: {0}"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Loading…"
-msgstr "Bezig met laden…"
+msgstr "Laden…"
 
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
@@ -12259,7 +12259,7 @@ msgstr "Selecteer een bestand om de beschrijving te zien."
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "Cancel"
-msgstr "annuleren"
+msgstr "Annuleren"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
@@ -12294,7 +12294,7 @@ msgstr "{0} mod(s)"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "No description provided."
-msgstr "Geen beschrijving opgegeven."
+msgstr "Geen beschrijving."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12304,12 +12304,12 @@ msgstr "☰ Categorieën"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Custom…"
-msgstr "Aangepast"
+msgstr "Aangepast…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Show adult"
-msgstr "Weergeven voor volwassenen"
+msgstr "Inhoud voor volwassenen tonen"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12324,7 +12324,7 @@ msgstr "Categorieën"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Loading…"
-msgstr "Bezig met laden…"
+msgstr "Laden…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12349,7 +12349,7 @@ msgstr "Auteur"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search mods…"
-msgstr "Zoek mods…"
+msgstr "Mods zoeken…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12384,7 +12384,7 @@ msgstr "Geen categorieën"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Uploaded since…"
-msgstr "Geüpload sinds .."
+msgstr "Geüpload sinds…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12394,12 +12394,12 @@ msgstr "Sinds {0}"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search by author…"
-msgstr "Zoeken op auteur.."
+msgstr "Zoeken op auteur…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "Er is geen Nexus-domein voor dit spel."
+msgstr "Deze game heeft geen Nexus-domein."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12419,22 +12419,22 @@ msgstr "Installeren"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Mods by this author"
-msgstr "Mods door deze auteur"
+msgstr "Mods van deze auteur"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Untrack"
-msgstr "Niet bijhouden"
+msgstr "Niet meer volgen"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Track Mod"
-msgstr "Nummermodus"
+msgstr "Mod volgen"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Abstain"
-msgstr "Onthouding"
+msgstr "Afzien"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12454,7 +12454,7 @@ msgstr "Download voorbereiden…"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Stop after this file"
-msgstr "Stop na dit bestand"
+msgstr "Stoppen na dit bestand"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12474,12 +12474,12 @@ msgstr "Optioneel"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Misc"
-msgstr "Diversen"
+msgstr "Overig"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Main files"
-msgstr "Voornaamste bestanden"
+msgstr "Hoofdbestanden"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12489,7 +12489,7 @@ msgstr "Optionele bestanden"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Miscellaneous files"
-msgstr "Diverse bestanden"
+msgstr "Overige bestanden"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12519,12 +12519,12 @@ msgstr "Installeren"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Install {0} files"
-msgstr "Installeer {0} bestanden"
+msgstr "Bestanden installeren: {0}"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "No description provided."
-msgstr "Geen beschrijving gegeven."
+msgstr "Geen beschrijving."
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"

@@ -2308,7 +2308,7 @@ msgstr "Najczęściej pobierane"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Sort: "
-msgstr "Sortuj:"
+msgstr "Sortuj: "
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2318,7 +2318,7 @@ msgstr "Pokaż treści dla dorosłych"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Open on Nexus"
-msgstr "Otwórz na Nexus"
+msgstr "Otwórz na Nexusie"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2333,12 +2333,12 @@ msgstr "Kolekcje dołączone do tego profilu"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search collections…"
-msgstr "Przeszukaj zbiory…"
+msgstr "Szukaj kolekcji…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search"
-msgstr "Wyszukiwanie"
+msgstr "Szukaj"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2348,7 +2348,7 @@ msgstr "◂ Poprzednia"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Next ▸"
-msgstr "Dalej ▸"
+msgstr "Następna ▸"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2358,12 +2358,12 @@ msgstr "Strona"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "Dla tej gry nie ma domeny Nexus."
+msgstr "Ta gra nie ma domeny Nexus."
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search '{0}': page {1} ({2} result(s))"
-msgstr "Wyszukaj '{0}': strona {1} (wynik (y) {2})"
+msgstr "Wyszukiwanie „{0}”: strona {1} (wyniki: {2})"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2378,7 +2378,7 @@ msgstr "Nie znaleziono kolekcji."
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No matches for '{0}'."
-msgstr "Brak dopasowania do '{0}'."
+msgstr "Brak wyników dla „{0}”."
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2388,7 +2388,7 @@ msgstr "Błąd: {0}"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Loading…"
-msgstr "Ładowanie…"
+msgstr "Wczytywanie…"
 
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
@@ -12294,7 +12294,7 @@ msgstr "Mody: {0}"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "No description provided."
-msgstr "Nie podano opisu."
+msgstr "Brak opisu."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12304,7 +12304,7 @@ msgstr "☰ Kategorie"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Custom…"
-msgstr "Własny.."
+msgstr "Własny…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12324,7 +12324,7 @@ msgstr "Kategorie"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Loading…"
-msgstr "Ładowanie…"
+msgstr "Wczytywanie…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12349,12 +12349,12 @@ msgstr "Autor"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search mods…"
-msgstr "Wyszukaj modyfikacje…"
+msgstr "Szukaj modów…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search"
-msgstr "Wyszukiwanie"
+msgstr "Szukaj"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12369,7 +12369,7 @@ msgstr "◂ Poprzednia"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Next ▸"
-msgstr "Dalej ▸"
+msgstr "Następna ▸"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12384,7 +12384,7 @@ msgstr "Brak kategorii"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Uploaded since…"
-msgstr "Wysłany od.."
+msgstr "Przesłane od…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12394,17 +12394,17 @@ msgstr "Od {0}"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search by author…"
-msgstr "Szukaj autora.."
+msgstr "Szukaj według autora…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "Dla tej gry nie ma domeny Nexus."
+msgstr "Ta gra nie ma domeny Nexus."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Open on Nexus"
-msgstr "Otwórz na Nexus"
+msgstr "Otwórz na Nexusie"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12424,17 +12424,17 @@ msgstr "Mody tego autora"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Untrack"
-msgstr "Odśledź"
+msgstr "Przestań śledzić"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Track Mod"
-msgstr "Tor Mod"
+msgstr "Śledź mod"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Abstain"
-msgstr "Wstrzymał się od głosu"
+msgstr "Wstrzymaj się"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12464,12 +12464,12 @@ msgstr "Pobierz wybrane"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Main"
-msgstr "Główne"
+msgstr "Główny"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Optional"
-msgstr "Opcjonalnie"
+msgstr "Opcjonalne"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12479,7 +12479,7 @@ msgstr "Różne"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Main files"
-msgstr "Główne pliki"
+msgstr "Pliki główne"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12494,7 +12494,7 @@ msgstr "Różne pliki"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "'{0}' has multiple files."
-msgstr "'{0}' ma wiele plików."
+msgstr "„{0}” ma kilka plików."
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12519,7 +12519,7 @@ msgstr "Zainstaluj"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Install {0} files"
-msgstr "Zainstaluj pliki {0}"
+msgstr "Zainstaluj pliki: {0}"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12539,7 +12539,7 @@ msgstr "NexusMods"
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
 msgid "Not logged in"
-msgstr "Nie jesteś zalogowany"
+msgstr "Niezalogowano"
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
@@ -12569,12 +12569,12 @@ msgstr "Zaznacz do „Pobierz wybrane”"
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
 msgid "by {0}"
-msgstr "autor: {0}"
+msgstr "Autor: {0}"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
 msgid "View"
-msgstr "Wyświetl"
+msgstr "Pokaż"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
@@ -12584,7 +12584,7 @@ msgstr "Anuluj"
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
 msgid "Reinstall"
-msgstr "Ponowna instalacja"
+msgstr "Zainstaluj ponownie"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"

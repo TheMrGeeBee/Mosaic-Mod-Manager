@@ -2298,17 +2298,17 @@ msgstr "正在安装{0}……"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections"
-msgstr "系列"
+msgstr "合集"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Most downloaded"
-msgstr "大部分下载"
+msgstr "下载最多"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Sort: "
-msgstr "排序 :"
+msgstr "排序："
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2328,12 +2328,12 @@ msgstr "刷新"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections appended to this profile"
-msgstr "附加到此个人资料的收藏集"
+msgstr "已附加到此个人资料的合集"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search collections…"
-msgstr "搜索馆藏……"
+msgstr "搜索合集…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2358,37 +2358,37 @@ msgstr "页"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "该游戏没有Nexus域名。Simplified Chinese (Mainland)"
+msgstr "此游戏没有 Nexus 域名。"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search '{0}': page {1} ({2} result(s))"
-msgstr "搜索'{0}': 第{1}页({2}结果)"
+msgstr "搜索“{0}”：第 {1} 页（{2} 个结果）"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections: page {0}"
-msgstr "收藏: 第{0}页"
+msgstr "合集：第 {0} 页"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No collections found."
-msgstr "没有找到收藏 ."
+msgstr "未找到合集。"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No matches for '{0}'."
-msgstr "没有匹配 '{0}' ."
+msgstr "没有与“{0}”匹配的结果。"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Loading…"
-msgstr "正在加载……"
+msgstr "正在加载…"
 
 #: gui_qt/overlays/color_picker_overlay.py
 msgctxt "ColorPickerOverlay"
@@ -12254,7 +12254,7 @@ msgstr "没有可下载的文件，已跳过"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "Select a file to see its description."
-msgstr "选择要查看描述的文件。"
+msgstr "选择一个文件以查看其描述。"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
@@ -12294,7 +12294,7 @@ msgstr "{0} 个模组"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "No description provided."
-msgstr "没有提供说明。"
+msgstr "未提供描述。"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12304,7 +12304,7 @@ msgstr "☰ 分类"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Custom…"
-msgstr "自定义.."
+msgstr "自定义…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12324,7 +12324,7 @@ msgstr "分类"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Loading…"
-msgstr "正在加载……"
+msgstr "正在加载…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12349,7 +12349,7 @@ msgstr "作者"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search mods…"
-msgstr "搜索模组……"
+msgstr "搜索模组…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12379,27 +12379,27 @@ msgstr "页"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "No categories"
-msgstr "无分类"
+msgstr "无类别"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Uploaded since…"
-msgstr "上传自.."
+msgstr "上传时间起始…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Since {0}"
-msgstr "自{0}以来"
+msgstr "{0} 起"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search by author…"
-msgstr "作者进行搜索.."
+msgstr "按作者搜索…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "该游戏没有Nexus域名。Simplified Chinese (Mainland)"
+msgstr "此游戏没有 Nexus 域名。"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12419,7 +12419,7 @@ msgstr "安装"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Mods by this author"
-msgstr "这个作者的模样"
+msgstr "该作者的模组"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12429,12 +12429,12 @@ msgstr "取消跟踪"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Track Mod"
-msgstr "音轨模式"
+msgstr "跟踪模组"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Abstain"
-msgstr "弃权"
+msgstr "放弃"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12454,7 +12454,7 @@ msgstr "正在准备下载…"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Stop after this file"
-msgstr "在此文件后停止"
+msgstr "此文件完成后停止"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12494,7 +12494,7 @@ msgstr "杂项文件"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "'{0}' has multiple files."
-msgstr "'{0}'有多个文件."
+msgstr "“{0}”有多个文件。"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12519,12 +12519,12 @@ msgstr "安装"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Install {0} files"
-msgstr "安装 {0} 文件"
+msgstr "安装文件：{0}"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "No description provided."
-msgstr "未提供说明."
+msgstr "未提供描述。"
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
@@ -12539,7 +12539,7 @@ msgstr "NexusMods"
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
 msgid "Not logged in"
-msgstr "尚未登录"
+msgstr "未登录"
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"

@@ -2303,12 +2303,12 @@ msgstr "コレクション"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Most downloaded"
-msgstr "ダウンロード"
+msgstr "ダウンロード数順"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Sort: "
-msgstr "ソート:"
+msgstr "並べ替え: "
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2318,7 +2318,7 @@ msgstr "成人向けを表示"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Open on Nexus"
-msgstr "Nexusで開く"
+msgstr "Nexus で開く"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2328,7 +2328,7 @@ msgstr "更新"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections appended to this profile"
-msgstr "このプロフィールに追加されたコレクション"
+msgstr "このプロフィールに追加したコレクション"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2358,27 +2358,27 @@ msgstr "ページ"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "このゲームにはNexusドメインがありません。"
+msgstr "このゲームには Nexus のドメインがありません。"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search '{0}': page {1} ({2} result(s))"
-msgstr "検索する '{0}': ページ {1} ({2} 結果)"
+msgstr "「{0}」の検索: {1} ページ（結果: {2}）"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections: page {0}"
-msgstr "コレクション: ページ {0}"
+msgstr "コレクション: {0} ページ"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No collections found."
-msgstr "コレクションが見つかりません."
+msgstr "コレクションが見つかりません。"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No matches for '{0}'."
-msgstr "'{0}' のマッチはありません."
+msgstr "「{0}」に一致するものはありません。"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -12254,7 +12254,7 @@ msgstr "ダウンロードできるファイルがないため、スキップ"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "Select a file to see its description."
-msgstr "説明を表示するファイルを選択します。"
+msgstr "ファイルを選ぶと説明が表示されます。"
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
@@ -12304,7 +12304,7 @@ msgstr "☰ カテゴリ"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Custom…"
-msgstr "カスタム.."
+msgstr "カスタム…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12334,22 +12334,22 @@ msgstr "言語"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Clear selection"
-msgstr "選択をクリア"
+msgstr "選択を解除"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Name"
-msgstr "お名前 (必須)"
+msgstr "名前"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Author"
-msgstr "プロフィール"
+msgstr "作者"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search mods…"
-msgstr "MODを検索…"
+msgstr "MOD を検索…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12384,32 +12384,32 @@ msgstr "カテゴリなし"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Uploaded since…"
-msgstr "アップロード以来.."
+msgstr "アップロード日（以降）…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Since {0}"
-msgstr "{0}以降"
+msgstr "{0} 以降"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search by author…"
-msgstr "著者から探す"
+msgstr "作者で検索…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "このゲームにはNexusドメインがありません。"
+msgstr "このゲームには Nexus のドメインがありません。"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Open on Nexus"
-msgstr "Nexusで開く"
+msgstr "Nexus で開く"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Cancel download detection"
-msgstr "ダウンロード解除"
+msgstr "ダウンロードの検出を取り消す"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12419,22 +12419,22 @@ msgstr "インストール"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Mods by this author"
-msgstr "この著者による変更"
+msgstr "この作者の MOD"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Untrack"
-msgstr "追跡解除"
+msgstr "トラッキングを解除"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Track Mod"
-msgstr "Mod を追跡する"
+msgstr "MOD をトラッキング"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Abstain"
-msgstr "棄権"
+msgstr "控える"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12454,7 +12454,7 @@ msgstr "ダウンロードを準備中…"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Stop after this file"
-msgstr "このファイルの後に停止"
+msgstr "このファイルの後で停止"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12464,7 +12464,7 @@ msgstr "選択したものをダウンロード"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Main"
-msgstr "メインページ"
+msgstr "メイン"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12474,7 +12474,7 @@ msgstr "任意"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Misc"
-msgstr "ミスク"
+msgstr "その他"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12484,7 +12484,7 @@ msgstr "メインファイル"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Optional files"
-msgstr "任意ファイル"
+msgstr "任意のファイル"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12494,7 +12494,7 @@ msgstr "その他のファイル"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "'{0}' has multiple files."
-msgstr "'{0}' には複数のファイルがあります."
+msgstr "「{0}」には複数のファイルがあります。"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12519,12 +12519,12 @@ msgstr "インストール"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Install {0} files"
-msgstr "{0} ファイルのインストール"
+msgstr "ファイルをインストール: {0}"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "No description provided."
-msgstr "説明はありません."
+msgstr "説明はありません。"
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
@@ -12569,7 +12569,7 @@ msgstr "「選択したものをダウンロード」の対象にする"
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
 msgid "by {0}"
-msgstr "{0} 著"
+msgstr "作者: {0}"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"

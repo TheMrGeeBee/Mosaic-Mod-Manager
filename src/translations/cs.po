@@ -2303,12 +2303,12 @@ msgstr "Kolekce"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Most downloaded"
-msgstr "Nejstaženější"
+msgstr "Nejstahovanější"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Sort: "
-msgstr "Třídit:"
+msgstr "Řazení: "
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2318,7 +2318,7 @@ msgstr "Zobrazit obsah pro dospělé"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Open on Nexus"
-msgstr "Otevřít v Nexus"
+msgstr "Otevřít na Nexusu"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2328,12 +2328,12 @@ msgstr "Obnovit"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections appended to this profile"
-msgstr "Sbírky připojené k tomuto profilu"
+msgstr "Kolekce připojené k tomuto profilu"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search collections…"
-msgstr "Prohledat sbírky…"
+msgstr "Hledat kolekce…"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -2353,32 +2353,32 @@ msgstr "Další ▸"
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Page"
-msgstr "Stránka"
+msgstr "Strana"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "Pro tuto hru neexistuje doména Nexus."
+msgstr "Tato hra nemá doménu na Nexusu."
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Search '{0}': page {1} ({2} result(s))"
-msgstr "Hledání „{0}“: strana {1} ({2} výsledků)"
+msgstr "Hledání „{0}“: strana {1} (výsledky: {2})"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "Collections: page {0}"
-msgstr "Sbírky: strana {0}"
+msgstr "Kolekce: strana {0}"
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No collections found."
-msgstr "Nenašly se žádné sbírky."
+msgstr "Nebyly nalezeny žádné kolekce."
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
 msgid "No matches for '{0}'."
-msgstr "Žádná shoda pro '{0}'."
+msgstr "Žádné shody pro „{0}“."
 
 #: gui_qt/collections/collections_browser_view.py
 msgctxt "CollectionsBrowserView"
@@ -12254,7 +12254,7 @@ msgstr "žádné soubory ke stažení, přeskočeno"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "Select a file to see its description."
-msgstr "Vyberte soubor pro zobrazení jeho popisu."
+msgstr "Vyberte soubor a zobrazí se jeho popis."
 
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
@@ -12294,7 +12294,7 @@ msgstr "Mody: {0}"
 #: gui_qt/nexus/nexus_batch_chooser.py
 msgctxt "NexusBatchChooser"
 msgid "No description provided."
-msgstr "Nebyl poskytnut žádný popis."
+msgstr "Bez popisu."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12304,7 +12304,7 @@ msgstr "☰ Kategorie"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Custom…"
-msgstr "Vlastní.."
+msgstr "Vlastní…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12334,7 +12334,7 @@ msgstr "Jazyky"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Clear selection"
-msgstr "Vymazat výběr"
+msgstr "Zrušit výběr"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12349,7 +12349,7 @@ msgstr "Autor"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search mods…"
-msgstr "Vyhledat mody…"
+msgstr "Hledat mody…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12374,7 +12374,7 @@ msgstr "Další ▸"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Page"
-msgstr "Stránka"
+msgstr "Strana"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12384,7 +12384,7 @@ msgstr "Žádné kategorie"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Uploaded since…"
-msgstr "Nahráno od.."
+msgstr "Nahráno od…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12394,22 +12394,22 @@ msgstr "Od {0}"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Search by author…"
-msgstr "Vyhledávání autorem.."
+msgstr "Hledat podle autora…"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "No Nexus domain for this game."
-msgstr "Pro tuto hru neexistuje doména Nexus."
+msgstr "Tato hra nemá doménu na Nexusu."
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Open on Nexus"
-msgstr "Otevřít v Nexus"
+msgstr "Otevřít na Nexusu"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Cancel download detection"
-msgstr "Zrušit detekci stahování"
+msgstr "Zrušit hlídání stahování"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12424,17 +12424,17 @@ msgstr "Mody tohoto autora"
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Untrack"
-msgstr "Zrušit sledování"
+msgstr "Přestat sledovat"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Track Mod"
-msgstr "Skladba módu"
+msgstr "Sledovat mod"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
 msgid "Abstain"
-msgstr "Zdržel se hlasování"
+msgstr "Zdržet se"
 
 #: gui_qt/nexus/nexus_browser_view.py
 msgctxt "NexusBrowserView"
@@ -12494,7 +12494,7 @@ msgstr "Různé soubory"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "'{0}' has multiple files."
-msgstr "{0} má několik souborů."
+msgstr "„{0}“ má více souborů."
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
@@ -12519,12 +12519,12 @@ msgstr "Nainstalovat"
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "Install {0} files"
-msgstr "Nainstalovat {0} soubory"
+msgstr "Instalovat soubory: {0}"
 
 #: gui_qt/nexus/nexus_file_chooser.py
 msgctxt "NexusFileChooser"
 msgid "No description provided."
-msgstr "Popis není uveden."
+msgstr "Bez popisu."
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
@@ -12539,7 +12539,7 @@ msgstr "NexusMods"
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
 msgid "Not logged in"
-msgstr "Nejste přihlášeni"
+msgstr "Nepřihlášeno"
 
 #: gui_qt/nexus/nexus_footer.py
 msgctxt "NexusFooterLabel"
@@ -12569,7 +12569,7 @@ msgstr "Vybrat pro „Stáhnout vybrané“"
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
 msgid "by {0}"
-msgstr "autor: {0}"
+msgstr "Autor: {0}"
 
 #: gui_qt/nexus/nexus_mod_card.py
 msgctxt "NexusModCard"
