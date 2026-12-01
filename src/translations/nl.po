@@ -9959,18 +9959,13 @@ msgstr "Kan niet op updates controleren — AUR is mogelijk onbereikbaar."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "beta"
-msgstr "bèta"
+msgid "The beta channel isn't published on the update remote yet — try again after the next beta release."
+msgstr "Het bètakanaal is nog niet gepubliceerd op de update-remote — probeer het opnieuw na de volgende bètarelease."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "stable"
-msgstr "stabiel"
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
-msgid "The {0} channel isn't published on the update remote yet — try again after the next {0} release."
-msgstr "Het kanaal {0} is nog niet gepubliceerd op de updateserver — probeer het opnieuw na de volgende {0}-release."
+msgid "The stable channel isn't published on the update remote yet — try again after the next stable release."
+msgstr "Het stabiele kanaal is nog niet gepubliceerd op de update-remote — probeer het opnieuw na de volgende stabiele release."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -15588,17 +15583,17 @@ msgstr "BSA-conflicten verbergen"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Hide BSA/BA2 archive conflict flags (also skips that conflict scan for a small speed-up)."
-msgstr "Conflictvlaggen van het BSA/BA2-archief verbergen (slaat ook die conflictscan over, wat een kleine snelheidswinst oplevert)."
+msgstr "Verbergt de conflictmarkeringen van BSA/BA2-archieven (en slaat die conflictscan over, iets sneller)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show mod description tooltips"
-msgstr "Tooltips voor de modbeschrijving weergeven"
+msgstr "Modbeschrijvingen als tooltip tonen"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a mod's Nexus description as a tooltip when you hover over its name in the mod list."
-msgstr "Geef de Nexus-beschrijving van een mod weer als tooltip wanneer je met de muis over de naam van de mod in de mod-lijst beweegt."
+msgstr "Toont de Nexus-beschrijving van een mod als tooltip wanneer je met de muis over de naam in de modlijst gaat."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15608,7 +15603,7 @@ msgstr "Thema"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Edit / Create Theme…"
-msgstr "Thema bewerken / aanmaken.."
+msgstr "Thema bewerken / maken…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15623,7 +15618,7 @@ msgstr "Automatisch (zoals scherm)"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Make the whole interface bigger or smaller. Changes take effect after a restart."
-msgstr "Maak de hele interface groter of kleiner. De wijzigingen worden pas van kracht na een herstart."
+msgstr "Maakt de hele interface groter of kleiner. Wijzigingen worden na een herstart van kracht."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15663,7 +15658,7 @@ msgstr "Downloads & collecties"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Clear archive after install"
-msgstr "Archief na installatie wissen"
+msgstr "Archief verwijderen na installatie"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15673,42 +15668,42 @@ msgstr "Verwijder het gedownloade archief van een mod na het uitpakken. Geldt al
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Keep FOMOD archives"
-msgstr "Bewaar de FOMOD-archieven"
+msgstr "FOMOD-archieven bewaren"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Mods installed via a FOMOD installer keep their archive even when 'Clear archive after install' is on."
-msgstr "Mods die via een FOMOD-installatieprogramma zijn geïnstalleerd, behouden hun archief, zelfs als de optie 'Archief na installatie wissen' is ingeschakeld."
+msgstr "Mods die via een FOMOD-installatieprogramma zijn geïnstalleerd, houden hun archief, ook als 'Archief verwijderen na installatie' aan staat."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Install new mods disabled"
-msgstr "Nieuwe mods installeren uitgeschakeld"
+msgstr "Nieuwe mods uitgeschakeld installeren"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Newly installed mods start disabled in the modlist instead of enabled. Applies to every install path except collection installs."
-msgstr "Nieuw geïnstalleerde mods starten uitgeschakeld in de modlist in plaats van ingeschakeld. Geldt voor elk installatiepad behalve collectie installaties."
+msgstr "Nieuw geïnstalleerde mods staan uitgeschakeld in de modlijst in plaats van ingeschakeld. Geldt voor elke installatiemethode behalve collecties."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max concurrent downloads"
-msgstr "Maximaal aantal gelijktijdige downloads"
+msgstr "Max. gelijktijdige downloads"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max extractions"
-msgstr "Maximaal aantal extracties"
+msgstr "Max. gelijktijdige uitpakacties"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extractions are gated by available memory; the effective number may be lower than set."
-msgstr "Het aantal extracties wordt beperkt door de beschikbare geheugencapaciteit; het werkelijke aantal kan lager zijn dan het ingestelde aantal."
+msgstr "Uitpakacties worden beperkt door het beschikbare geheugen; het werkelijke aantal kan lager zijn dan ingesteld."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Download speed limit"
-msgstr "Snelheidslimiet downloaden"
+msgstr "Limiet voor downloadsnelheid"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15728,22 +15723,22 @@ msgstr "Beperk de gezamenlijke snelheid van alle downloads (collecties, losse mo
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extraction CPU threads"
-msgstr "CPU-draden uitpakken"
+msgstr "CPU-threads voor uitpakken"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "All"
-msgstr "Alles"
+msgstr "Alle"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "CPU threads each extraction may use. 'All' is fastest; a lower value keeps the system responsive while large archives extract."
-msgstr "CPU draden elke extractie kan gebruiken. 'Alles' is het snelst; een lagere waarde houdt het systeem responsief terwijl grote archieven uitpakken."
+msgstr "Aantal CPU-threads dat elke uitpakactie mag gebruiken. 'Alle' is het snelst; een lagere waarde houdt het systeem responsief terwijl grote archieven worden uitgepakt."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Low priority extractions"
-msgstr "Extracten met lage prioriteit"
+msgstr "Uitpakken met lage prioriteit"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15788,27 +15783,27 @@ msgstr "Algemeen"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Normalise folder casing"
-msgstr "Hoofdletters en kleine letters in mapnamen normaliseren"
+msgstr "Hoofdletters van mappen gelijktrekken"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Unify folder names to a single casing across mods. Disable on case-insensitive filesystems."
-msgstr "Standaardiseer de namen van mappen in alle mods naar één schrijfwijze. Schakel deze optie uit op bestandssystemen die geen onderscheid maken tussen hoofdletters en kleine letters."
+msgstr "Trekt de hoofdletters van mapnamen gelijk over alle mods. Uitschakelen op bestandssystemen die geen onderscheid maken tussen hoofd- en kleine letters."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Rename mod after install"
-msgstr "De mod na de installatie een andere naam geven"
+msgstr "Mod hernoemen na installatie"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a rename prompt after installing a mod."
-msgstr "Geef een vraag om de naam te wijzigen weer na het installeren van een mod."
+msgstr "Toont na het installeren van een mod een vraag om te hernoemen."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Edit custom install-name rules…"
-msgstr "Aangepaste installatienaamregels bewerken.."
+msgstr "Eigen regels voor installatienamen bewerken…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15818,27 +15813,27 @@ msgstr "Voeg eigen regex-zoek-en-vervangregels toe om modnamen bij het installer
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Restore on close"
-msgstr "Terugzetten bij het sluiten"
+msgstr "Herstellen bij afsluiten"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Restore all deployed games to vanilla when the app is closed."
-msgstr "Zet alle geïnstalleerde spellen terug naar de standaardversie wanneer de app wordt gesloten."
+msgstr "Zet bij het afsluiten van de app alle geïmplementeerde games terug naar de vanilla-staat."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Use pre-release versions"
-msgstr "Gebruik bètaversies"
+msgstr "Pre-releaseversies gebruiken"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Also offer beta and release-candidate app builds when checking for updates."
-msgstr "Bied bij het controleren op updates ook bèta- en release-candidate-versies van de app aan."
+msgstr "Bij het zoeken naar updates ook bèta- en release-candidate-builds aanbieden."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Notify about new versions on startup"
-msgstr "Bericht over nieuwe versies bij opstarten"
+msgstr "Bij het opstarten nieuwe versies melden"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15868,7 +15863,7 @@ msgstr "Registreert Mosaic opnieuw als handler voor nxm://-links (de knop 'Downl
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Enable automatic updates…"
-msgstr "Automatische updates inschakelen.."
+msgstr "Automatische updates inschakelen…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15877,28 +15872,23 @@ msgstr "Zet deze Flatpak over op de updatebron van Mosaic, zodat toekomstige upd
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "beta"
-msgstr "bèta"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
-msgid "stable"
-msgstr "stabiel"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
 msgid "Channel not available"
 msgstr "Kanaal niet beschikbaar"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "The {0} channel isn't published on the update remote yet. Try again after the next {0} release (or change the pre-release setting)."
-msgstr "Het {0}-kanaal wordt nog niet op de update op afstand gepubliceerd. Probeer het opnieuw na de volgende {0} release (of wijzig de instelling voor de release)."
+msgid "The beta channel isn't published on the update remote yet. Try again after the next beta release (or change the pre-release setting)."
+msgstr "Het bètakanaal is nog niet gepubliceerd op de update-remote. Probeer het opnieuw na de volgende bètarelease (of wijzig de instelling voor pre-releases)."
+
+#: gui_qt/views/settings_view.py
+msgctxt "SettingsView"
+msgid "The stable channel isn't published on the update remote yet. Try again after the next stable release (or change the pre-release setting)."
+msgstr "Het stabiele kanaal is nog niet gepubliceerd op de update-remote. Probeer het opnieuw na de volgende stabiele release (of wijzig de instelling voor pre-releases)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Could not reach Flatpak"
-msgstr "Kon Flatpak niet bereiken"
+msgstr "Kan Flatpak niet bereiken"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15959,7 +15949,7 @@ msgstr "Standaard stagingmap voor mods"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "When set, games added after this point stage mods here. Blank = default ({0})."
-msgstr "Indien ingesteld, worden games die na dit moment worden toegevoegd hier gemodificeerd. Leeg = standaard ({0})."
+msgstr "Indien ingesteld, plaatsen games die vanaf nu worden toegevoegd hun mods hier in staging. Leeg = standaard ({0})."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15974,17 +15964,17 @@ msgstr "Map voor downloadcache"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Where downloaded mod archives are stored. Blank = default ({0})."
-msgstr "De locatie waar gedownloade mod-archieven worden opgeslagen. Leeg = standaard ({0})."
+msgstr "Waar gedownloade modarchieven worden opgeslagen. Leeg = standaard ({0})."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Heroic Config Location"
-msgstr "Locatie van Heroic Config"
+msgstr "Locatie van Heroic-configuratie"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Heroic's config.json. Blank = auto-detect (Flatpak and native locations)."
-msgstr "Map met het bestand config.json van Heroic. Leeg = automatisch detecteren (Flatpak en native locaties)."
+msgstr "Map met de config.json van Heroic. Leeg = automatisch detecteren (Flatpak- en native locaties)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15994,12 +15984,12 @@ msgstr "Locatie van Lutris-gegevens"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Lutris's pga.db. Blank = auto-detect (Flatpak and native locations)."
-msgstr "Map met de pga.db van Lutris. Blanco = automatisch detecteren (Flatpak en inheemse locaties)."
+msgstr "Map met de pga.db van Lutris. Leeg = automatisch detecteren (Flatpak- en native locaties)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Lutris AppImage"
-msgstr "Lutris-appAfbeelding"
+msgstr "Lutris-AppImage"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16009,12 +15999,12 @@ msgstr "Pad naar de Lutris-AppImage, zodat Spelen het direct kan starten. Alleen
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Steam libraryfolders.vdf"
-msgstr "Steam-bibliotheekmappen.vdf"
+msgstr "libraryfolders.vdf van Steam"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Path to libraryfolders.vdf (or its folder). Blank = auto-detect (standard, Flatpak and Snap locations)."
-msgstr "Pad naar libraryfolders.vdf (of de bijbehorende map). Leeg = automatisch detecteren (standaardlocaties, Flatpak- en Snap-locaties)."
+msgstr "Pad naar libraryfolders.vdf (of de map ervan). Leeg = automatisch detecteren (standaard-, Flatpak- en Snap-locaties)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16029,12 +16019,12 @@ msgstr "Registreren mislukt — xdg-mime niet gevonden?"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "NXM handler error: {0}"
-msgstr "NXM-handlerfout: {0}"
+msgstr "Fout in NXM-handler: {0}"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Failed to save setting: {0}"
-msgstr "Het opslaan van de instelling is mislukt: {0}"
+msgstr "Kan de instelling niet opslaan: {0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"

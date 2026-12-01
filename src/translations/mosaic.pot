@@ -9698,17 +9698,12 @@ msgstr ""
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "beta"
+msgid "The beta channel isn't published on the update remote yet — try again after the next beta release."
 msgstr ""
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "stable"
-msgstr ""
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
-msgid "The {0} channel isn't published on the update remote yet — try again after the next {0} release."
+msgid "The stable channel isn't published on the update remote yet — try again after the next stable release."
 msgstr ""
 
 #: gui_qt/app_parts/app_update.py
@@ -15443,22 +15438,17 @@ msgstr ""
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "beta"
-msgstr ""
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
-msgid "stable"
-msgstr ""
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
 msgid "Channel not available"
 msgstr ""
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "The {0} channel isn't published on the update remote yet. Try again after the next {0} release (or change the pre-release setting)."
+msgid "The beta channel isn't published on the update remote yet. Try again after the next beta release (or change the pre-release setting)."
+msgstr ""
+
+#: gui_qt/views/settings_view.py
+msgctxt "SettingsView"
+msgid "The stable channel isn't published on the update remote yet. Try again after the next stable release (or change the pre-release setting)."
 msgstr ""
 
 #: gui_qt/views/settings_view.py

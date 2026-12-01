@@ -805,14 +805,17 @@ class SettingsView(QWidget):
                 if win is not None:
                     win.close()  # the detached child relaunches from the remote
             elif status == "no-branch":
-                channel = self.tr("beta") if allow_pre else self.tr("stable")
+                # One whole message per channel, so no channel name is slotted in.
                 ConfirmOverlay.show_message(
                     self._window,
                     self.tr("Channel not available"),
-                    self.tr("The {0} channel isn't published on the update "
-                            "remote yet. Try again after the next {0} "
-                            "release (or change the pre-release setting)."
-                            ).format(channel))
+                    self.tr("The beta channel isn't published on the update "
+                            "remote yet. Try again after the next beta "
+                            "release (or change the pre-release setting).")
+                    if allow_pre else
+                    self.tr("The stable channel isn't published on the update "
+                            "remote yet. Try again after the next stable "
+                            "release (or change the pre-release setting)."))
             else:
                 ConfirmOverlay.show_message(
                     self._window,

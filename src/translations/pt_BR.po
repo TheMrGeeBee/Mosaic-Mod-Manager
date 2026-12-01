@@ -9959,18 +9959,13 @@ msgstr "Não foi possível verificar atualizações — o AUR pode estar inacess
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "beta"
-msgstr "beta"
+msgid "The beta channel isn't published on the update remote yet — try again after the next beta release."
+msgstr "O canal beta ainda não foi publicado no remoto de atualizações — tente novamente após a próxima versão beta."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "stable"
-msgstr "estável"
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
-msgid "The {0} channel isn't published on the update remote yet — try again after the next {0} release."
-msgstr "O canal {0} ainda não foi publicado no servidor de atualização — tente de novo após a próxima versão {0}."
+msgid "The stable channel isn't published on the update remote yet — try again after the next stable release."
+msgstr "O canal estável ainda não foi publicado no remoto de atualizações — tente novamente após a próxima versão estável."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -15583,22 +15578,22 @@ msgstr "Idioma"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Hide BSA conflicts"
-msgstr "Ocultar conflitos do BSA"
+msgstr "Ocultar conflitos de BSA"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Hide BSA/BA2 archive conflict flags (also skips that conflict scan for a small speed-up)."
-msgstr "Ocultar os flags de conflito de arquivos BSA/BA2 (também ignora essa verificação de conflitos, com um pequeno ganho de velocidade)."
+msgstr "Oculta as marcas de conflito dos arquivos BSA/BA2 (e pula essa análise, o que acelera um pouco)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show mod description tooltips"
-msgstr "Mostrar dicas de ferramenta com a descrição do mod"
+msgstr "Mostrar a descrição do mod nas dicas"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a mod's Nexus description as a tooltip when you hover over its name in the mod list."
-msgstr "Exibir a descrição do mod no Nexus como uma dica de ferramenta ao passar o mouse sobre o nome dele na lista de mods."
+msgstr "Mostra a descrição do Nexus de um mod como dica ao passar o mouse sobre o nome na lista de mods."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15608,12 +15603,12 @@ msgstr "Tema"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Edit / Create Theme…"
-msgstr "Editar / Criar tema…"
+msgstr "Editar / criar tema…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "UI Scale"
-msgstr "Escala da interface do usuário"
+msgstr "Escala da interface"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15623,7 +15618,7 @@ msgstr "Automático (de acordo com a tela)"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Make the whole interface bigger or smaller. Changes take effect after a restart."
-msgstr "Aumente ou diminua o tamanho de toda a interface. As alterações entram em vigor após a reinicialização."
+msgstr "Aumenta ou diminui toda a interface. As alterações valem depois de reiniciar."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15663,7 +15658,7 @@ msgstr "Downloads e coleções"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Clear archive after install"
-msgstr "Limpar o arquivo após a instalação"
+msgstr "Excluir o arquivo após a instalação"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15673,37 +15668,37 @@ msgstr "Excluir o arquivo baixado de um mod depois de extraído. Só vale para a
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Keep FOMOD archives"
-msgstr "Manter arquivos FOMOD"
+msgstr "Manter os arquivos FOMOD"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Mods installed via a FOMOD installer keep their archive even when 'Clear archive after install' is on."
-msgstr "Os mods instalados por meio do instalador FOMOD mantêm seu arquivo mesmo quando 'Limpar o arquivo após a instalação' está ativado."
+msgstr "Os mods instalados por um instalador FOMOD mantêm o arquivo mesmo com \"Excluir o arquivo após a instalação\" ativado."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Install new mods disabled"
-msgstr "Instalar novos mods desativados"
+msgstr "Instalar mods novos desativados"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Newly installed mods start disabled in the modlist instead of enabled. Applies to every install path except collection installs."
-msgstr "Mods recém-instalados começam desativados no modlist em vez de ativados. Aplica-se a todos os caminhos de instalação, exceto instalações de coleções."
+msgstr "Os mods recém-instalados ficam desativados na lista de mods em vez de ativados. Vale para todas as formas de instalação, exceto coleções."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max concurrent downloads"
-msgstr "Número máximo de downloads simultâneos"
+msgstr "Máximo de downloads simultâneos"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max extractions"
-msgstr "Número máximo de extrações"
+msgstr "Máximo de extrações simultâneas"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extractions are gated by available memory; the effective number may be lower than set."
-msgstr "As extrações são limitadas pela memória disponível; o número efetivo pode ser menor do que o definido."
+msgstr "As extrações são limitadas pela memória disponível; o número real pode ser menor que o definido."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15713,7 +15708,7 @@ msgstr "Limite de velocidade de download"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Unlimited"
-msgstr "Ilimitado"
+msgstr "Sem limite"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15728,7 +15723,7 @@ msgstr "Limitar a velocidade somada de todos os downloads (coleções, mods avul
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extraction CPU threads"
-msgstr "Threads de CPU na extração"
+msgstr "Threads de CPU para a extração"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15738,7 +15733,7 @@ msgstr "Todos"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "CPU threads each extraction may use. 'All' is fastest; a lower value keeps the system responsive while large archives extract."
-msgstr "Threads de CPU que cada extração pode usar. 'Todos' é o mais rápido; um valor menor mantém o sistema responsivo enquanto arquivos grandes são extraídos."
+msgstr "Threads de CPU que cada extração pode usar. \"Todos\" é o mais rápido; um valor menor mantém o sistema responsivo enquanto arquivos grandes são extraídos."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15778,7 +15773,7 @@ msgstr "Caches"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Manage Caches…"
-msgstr "Gerenciar Caches…"
+msgstr "Gerenciar caches…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15788,12 +15783,12 @@ msgstr "Geral"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Normalise folder casing"
-msgstr "Normalizar as maiúsculas e minúsculas dos nomes das pastas"
+msgstr "Uniformizar maiúsculas das pastas"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Unify folder names to a single casing across mods. Disable on case-insensitive filesystems."
-msgstr "Unificar os nomes das pastas para um único formato de maiúsculas e minúsculas em todos os mods. Desativar em sistemas de arquivos que não diferenciam maiúsculas de minúsculas."
+msgstr "Uniformiza as maiúsculas dos nomes de pastas em todos os mods. Desative em sistemas de arquivos que não diferenciam maiúsculas."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15803,7 +15798,7 @@ msgstr "Renomear o mod após a instalação"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a rename prompt after installing a mod."
-msgstr "Exibir uma solicitação para renomear após a instalação de um mod."
+msgstr "Mostra um aviso para renomear depois de instalar um mod."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15823,22 +15818,22 @@ msgstr "Restaurar ao fechar"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Restore all deployed games to vanilla when the app is closed."
-msgstr "Restaurar todos os jogos com deploy feito para vanilla ao fechar o aplicativo."
+msgstr "Ao fechar o app, restaura todos os jogos implantados para o estado vanilla."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Use pre-release versions"
-msgstr "Usar versões pré-lançamento"
+msgstr "Usar versões de pré-lançamento"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Also offer beta and release-candidate app builds when checking for updates."
-msgstr "Também oferecer versões beta e candidatas a lançamento do aplicativo ao verificar se há atualizações."
+msgstr "Ao procurar atualizações, oferecer também builds beta e release candidate."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Notify about new versions on startup"
-msgstr "Notificar sobre novas versões na inicialização"
+msgstr "Avisar sobre novas versões ao iniciar"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15877,28 +15872,23 @@ msgstr "Trocar este Flatpak para o repositório de atualizações do Mosaic, par
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "beta"
-msgstr "beta"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
-msgid "stable"
-msgstr "estável"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
 msgid "Channel not available"
-msgstr "Canal não disponível"
+msgstr "Canal indisponível"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "The {0} channel isn't published on the update remote yet. Try again after the next {0} release (or change the pre-release setting)."
-msgstr "O canal {0} ainda não foi publicado no remoto de atualização. Tente novamente após o próximo lançamento do {0} (ou altere a configuração de pré-lançamento)."
+msgid "The beta channel isn't published on the update remote yet. Try again after the next beta release (or change the pre-release setting)."
+msgstr "O canal beta ainda não foi publicado no remoto de atualizações. Tente novamente após a próxima versão beta (ou altere a configuração de pré-lançamento)."
+
+#: gui_qt/views/settings_view.py
+msgctxt "SettingsView"
+msgid "The stable channel isn't published on the update remote yet. Try again after the next stable release (or change the pre-release setting)."
+msgstr "O canal estável ainda não foi publicado no remoto de atualizações. Tente novamente após a próxima versão estável (ou altere a configuração de pré-lançamento)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Could not reach Flatpak"
-msgstr "Não foi possível alcançar o Flatpak"
+msgstr "Não foi possível acessar o Flatpak"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15959,12 +15949,12 @@ msgstr "Pasta padrão de staging dos mods"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "When set, games added after this point stage mods here. Blank = default ({0})."
-msgstr "Quando definido, os jogos adicionados a partir deste ponto usam esta pasta para staging dos mods. Em branco = padrão ({0})."
+msgstr "Se definida, os jogos adicionados a partir de agora fazem o staging dos mods aqui. Em branco = padrão ({0})."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "<game name>"
-msgstr "nome do jogo"
+msgstr "<nome do jogo>"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15979,27 +15969,27 @@ msgstr "Onde os arquivos de mods baixados são armazenados. Em branco = padrão 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Heroic Config Location"
-msgstr "Localização da configuração do Heroic"
+msgstr "Local da configuração do Heroic"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Heroic's config.json. Blank = auto-detect (Flatpak and native locations)."
-msgstr "Pasta que contém o config.json do Heroic. Vazio = detecção automática (locais do Flatpak e nativos)."
+msgstr "Pasta que contém o config.json do Heroic. Em branco = detecção automática (locais Flatpak e nativos)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Lutris Data Location"
-msgstr "Localização dos dados do Lutris"
+msgstr "Local dos dados do Lutris"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Lutris's pga.db. Blank = auto-detect (Flatpak and native locations)."
-msgstr "Pasta que contém o pga.db do Lutris. Em branco = detecção automática (locais do Flatpak e nativos)."
+msgstr "Pasta que contém o pga.db do Lutris. Em branco = detecção automática (locais Flatpak e nativos)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Lutris AppImage"
-msgstr "Lutris AppImage"
+msgstr "AppImage do Lutris"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16009,12 +15999,12 @@ msgstr "Caminho para o AppImage do Lutris, para que Jogar possa iniciá-lo diret
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Steam libraryfolders.vdf"
-msgstr "Bibliotecas do Steam.vdf"
+msgstr "libraryfolders.vdf do Steam"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Path to libraryfolders.vdf (or its folder). Blank = auto-detect (standard, Flatpak and Snap locations)."
-msgstr "Caminho para libraryfolders.vdf (ou sua pasta). Em branco = detecção automática (locais padrão, do Flatpak e do Snap)."
+msgstr "Caminho para o libraryfolders.vdf (ou sua pasta). Em branco = detecção automática (locais padrão, Flatpak e Snap)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16029,12 +16019,12 @@ msgstr "Falha ao registrar — xdg-mime não encontrado?"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "NXM handler error: {0}"
-msgstr "Erro do manipulador NXM: {0}"
+msgstr "Erro do manipulador de NXM: {0}"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Failed to save setting: {0}"
-msgstr "Falha ao salvar a configuração: {0}"
+msgstr "Não foi possível salvar a configuração: {0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"

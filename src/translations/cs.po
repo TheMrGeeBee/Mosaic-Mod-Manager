@@ -9959,18 +9959,13 @@ msgstr "Aktualizace nelze zkontrolovat — AUR možná není dostupný."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "beta"
-msgstr "beta"
+msgid "The beta channel isn't published on the update remote yet — try again after the next beta release."
+msgstr "Kanál beta zatím na serveru aktualizací není zveřejněn — zkuste to znovu po dalším vydání beta."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "stable"
-msgstr "stabilní"
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
-msgid "The {0} channel isn't published on the update remote yet — try again after the next {0} release."
-msgstr "Kanál {0} zatím není na serveru aktualizací zveřejněn — zkuste to znovu po příštím vydání {0}."
+msgid "The stable channel isn't published on the update remote yet — try again after the next stable release."
+msgstr "Stabilní kanál zatím na serveru aktualizací není zveřejněn — zkuste to znovu po dalším stabilním vydání."
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -15587,32 +15582,32 @@ msgstr "Skrýt konflikty BSA"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Hide BSA/BA2 archive conflict flags (also skips that conflict scan for a small speed-up)."
-msgstr "Skrýt příznaky konfliktů v archivu BSA/BA2 (zároveň se tím přeskočí kontrola konfliktů, což přinese mírné zrychlení)."
+msgstr "Skryje značky konfliktů archivů BSA/BA2 (a přeskočí jejich vyhledávání, což práci trochu zrychlí)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show mod description tooltips"
-msgstr "Zobrazit popisky nástrojových tipů k modulům"
+msgstr "Zobrazovat popis modu v popiscích"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a mod's Nexus description as a tooltip when you hover over its name in the mod list."
-msgstr "Zobrazit popis modu na Nexusu jako popisek, když najedete kurzorem myši na jeho název v seznamu modů."
+msgstr "Při najetí myší na název modu v seznamu modů zobrazí jeho popis z Nexusu jako popisek."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Theme"
-msgstr "Téma"
+msgstr "Motiv"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Edit / Create Theme…"
-msgstr "Upravit / vytvořit téma.."
+msgstr "Upravit / vytvořit motiv…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "UI Scale"
-msgstr "Měřítko uživatelského rozhraní"
+msgstr "Měřítko rozhraní"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15622,7 +15617,7 @@ msgstr "Automaticky (podle displeje)"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Make the whole interface bigger or smaller. Changes take effect after a restart."
-msgstr "Zvětšete nebo zmenšete celé rozhraní. Změny se projeví až po restartu."
+msgstr "Zvětší nebo zmenší celé rozhraní. Změny se projeví po restartu."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15662,7 +15657,7 @@ msgstr "Stahování a kolekce"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Clear archive after install"
-msgstr "Po instalaci vymazat archiv"
+msgstr "Po instalaci smazat archiv"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15672,37 +15667,37 @@ msgstr "Po rozbalení smazat stažený archiv modu. Platí jen pro archivy, kter
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Keep FOMOD archives"
-msgstr "Uchovávejte archivy FOMOD"
+msgstr "Ponechat archivy FOMOD"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Mods installed via a FOMOD installer keep their archive even when 'Clear archive after install' is on."
-msgstr "Moduly nainstalované prostřednictvím instalačního programu FOMOD si zachovají svůj archiv i v případě, že je zapnuta volba „Vymazat archiv po instalaci“."
+msgstr "Mody nainstalované instalátorem FOMOD si archiv ponechají, i když je zapnuto „Po instalaci smazat archiv“."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Install new mods disabled"
-msgstr "Nainstalovat vypnuté nové módy"
+msgstr "Instalovat nové mody vypnuté"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Newly installed mods start disabled in the modlist instead of enabled. Applies to every install path except collection installs."
-msgstr "Nově nainstalované módy začínají v modelovém seznamu zakázány místo zapnuté. Platí pro každou cestu instalace kromě montážních instalací."
+msgstr "Nově nainstalované mody se v seznamu modů objeví vypnuté místo zapnutých. Platí pro všechny způsoby instalace kromě instalace kolekcí."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max concurrent downloads"
-msgstr "Maximální počet souběžných stahování"
+msgstr "Max. souběžných stahování"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max extractions"
-msgstr "Maximální počet extrakcí"
+msgstr "Max. souběžných rozbalování"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extractions are gated by available memory; the effective number may be lower than set."
-msgstr "Extrakce jsou omezeny dostupnou pamětí; skutečný počet může být nižší než nastavený."
+msgstr "Počet rozbalování omezuje dostupná paměť; skutečný počet může být nižší než nastavený."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15717,7 +15712,7 @@ msgstr "Bez omezení"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "{0} MB/s"
-msgstr "{0} MB / s"
+msgstr "{0} MB/s"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15727,7 +15722,7 @@ msgstr "Omezit celkovou rychlost všech stahování (kolekce, jednotlivé mody, 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extraction CPU threads"
-msgstr "Extrakce CPU závitů"
+msgstr "Vlákna CPU pro rozbalování"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15737,12 +15732,12 @@ msgstr "Vše"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "CPU threads each extraction may use. 'All' is fastest; a lower value keeps the system responsive while large archives extract."
-msgstr "CPU závity každá extrakce může použít. 'Vše' je nejrychlejší; nižší hodnota udržuje systém v reakci, zatímco velký archiv extrahovat."
+msgstr "Kolik vláken CPU smí každé rozbalování použít. „Vše“ je nejrychlejší; nižší hodnota udrží systém svižný, zatímco se rozbalují velké archivy."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Low priority extractions"
-msgstr "Nízká priorita extrakce"
+msgstr "Rozbalování s nízkou prioritou"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15777,37 +15772,37 @@ msgstr "Mezipaměti"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Manage Caches…"
-msgstr "Správa mezipamětí…"
+msgstr "Spravovat mezipaměti…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "General"
-msgstr "Obecné informace"
+msgstr "Obecné"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Normalise folder casing"
-msgstr "Normalizovat velká a malá písmena ve jménech složek"
+msgstr "Sjednotit velikost písmen ve složkách"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Unify folder names to a single casing across mods. Disable on case-insensitive filesystems."
-msgstr "Sjednotit názvy složek tak, aby ve všech modech používaly jednotné psaní velkých a malých písmen. V souborových systémech, které nerozlišují velká a malá písmena, tuto funkci deaktivovat."
+msgstr "Sjednotí názvy složek napříč mody na jednu velikost písmen. Na souborových systémech nerozlišujících velikost písmen vypněte."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Rename mod after install"
-msgstr "Přejmenujte mod po instalaci"
+msgstr "Po instalaci přejmenovat mod"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a rename prompt after installing a mod."
-msgstr "Po instalaci modifikace zobrazit výzvu k přejmenování."
+msgstr "Po instalaci modu zobrazí výzvu k přejmenování."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Edit custom install-name rules…"
-msgstr "Upravit vlastní install-name pravidla.."
+msgstr "Upravit vlastní pravidla pro názvy instalací…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15822,22 +15817,22 @@ msgstr "Obnovit při zavření"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Restore all deployed games to vanilla when the app is closed."
-msgstr "Po zavření aplikace obnovit všechny nasazené hry do původního stavu."
+msgstr "Při zavření aplikace vrátí všechny nasazené hry do původního stavu."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Use pre-release versions"
-msgstr "Používejte předběžné verze"
+msgstr "Používat předběžné verze"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Also offer beta and release-candidate app builds when checking for updates."
-msgstr "Při kontrole dostupnosti aktualizací nabízejte také beta verze a verze „release candidate“ aplikací."
+msgstr "Při hledání aktualizací nabízet i beta verze a kandidáty na vydání."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Notify about new versions on startup"
-msgstr "Upozorňovat na nové verze při spuštění"
+msgstr "Při spuštění upozornit na nové verze"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15867,7 +15862,7 @@ msgstr "Znovu zaregistruje Mosaic jako obsluhu odkazů nxm:// (tlačítko „Dow
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Enable automatic updates…"
-msgstr "Povolit automatické aktualizace.."
+msgstr "Zapnout automatické aktualizace…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15876,28 +15871,23 @@ msgstr "Přepnout tento Flatpak na zdroj aktualizací Mosaicu, aby budoucí aktu
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "beta"
-msgstr "beta"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
-msgid "stable"
-msgstr "stabilní"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
 msgid "Channel not available"
 msgstr "Kanál není k dispozici"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "The {0} channel isn't published on the update remote yet. Try again after the next {0} release (or change the pre-release setting)."
-msgstr "{0} kanál ještě není zveřejněn na ovladači aktualizace. Zkuste to znovu po dalším {0} vydání (nebo změnit nastavení pre- release)."
+msgid "The beta channel isn't published on the update remote yet. Try again after the next beta release (or change the pre-release setting)."
+msgstr "Kanál beta zatím na serveru aktualizací není zveřejněn. Zkuste to znovu po dalším vydání beta (nebo změňte nastavení předběžných verzí)."
+
+#: gui_qt/views/settings_view.py
+msgctxt "SettingsView"
+msgid "The stable channel isn't published on the update remote yet. Try again after the next stable release (or change the pre-release setting)."
+msgstr "Stabilní kanál zatím na serveru aktualizací není zveřejněn. Zkuste to znovu po dalším stabilním vydání (nebo změňte nastavení předběžných verzí)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Could not reach Flatpak"
-msgstr "Nelze dosáhnout Flatpak"
+msgstr "Flatpak není dostupný"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15913,7 +15903,7 @@ msgstr ""
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Enable automatic updates?"
-msgstr "Povolit automatické aktualizace?"
+msgstr "Zapnout automatické aktualizace?"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15923,7 +15913,7 @@ msgstr "Mosaic přidá svůj zdroj aktualizací, jednou se z něj přeinstaluje 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Enable"
-msgstr "Povolit"
+msgstr "Zapnout"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15958,12 +15948,12 @@ msgstr "Výchozí složka staging modů"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "When set, games added after this point stage mods here. Blank = default ({0})."
-msgstr "Je-li tato možnost nastavena, hry přidané po tomto okamžiku se zde zařadí do modů. Prázdné pole = výchozí nastavení ({0})."
+msgstr "Pokud je nastaveno, hry přidané od této chvíle budou mít složku staging modů zde. Prázdné = výchozí ({0})."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "<game name>"
-msgstr "< název hry >"
+msgstr "<název hry>"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15973,32 +15963,32 @@ msgstr "Složka mezipaměti stahování"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Where downloaded mod archives are stored. Blank = default ({0})."
-msgstr "Umístění, kde jsou uloženy stažené archivy modů. Prázdné pole = výchozí nastavení ({0})."
+msgstr "Kam se ukládají stažené archivy modů. Prázdné = výchozí ({0})."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Heroic Config Location"
-msgstr "Umístění hrdinské konfigurace"
+msgstr "Umístění konfigurace Heroicu"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Heroic's config.json. Blank = auto-detect (Flatpak and native locations)."
-msgstr "Složka obsahující soubor config.json programu Heroic. Prázdné = automatická detekce (umístění Flatpak a nativní aplikace)."
+msgstr "Složka s config.json Heroicu. Prázdné = automatické zjištění (umístění pro Flatpak i nativní)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Lutris Data Location"
-msgstr "Umístění údajů Lutris"
+msgstr "Umístění dat Lutrisu"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Lutris's pga.db. Blank = auto-detect (Flatpak and native locations)."
-msgstr "Složka obsahující Lutrisův pga.db. Prázdné = autodetekce (Flatpak a místní lokality)."
+msgstr "Složka s pga.db Lutrisu. Prázdné = automatické zjištění (umístění pro Flatpak i nativní)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Lutris AppImage"
-msgstr "Name"
+msgstr "AppImage Lutrisu"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16008,12 +15998,12 @@ msgstr "Cesta k AppImage Lutrisu, aby ho mohlo Hrát spustit přímo. Potřeba j
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Steam libraryfolders.vdf"
-msgstr "Steam libraryfolders.vdf"
+msgstr "libraryfolders.vdf Steamu"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Path to libraryfolders.vdf (or its folder). Blank = auto-detect (standard, Flatpak and Snap locations)."
-msgstr "Cesta k souboru libraryfolders.vdf (nebo k jeho složce). Prázdné pole = automatická detekce (standardní umístění, umístění pro Flatpak a Snap)."
+msgstr "Cesta k libraryfolders.vdf (nebo k jeho složce). Prázdné = automatické zjištění (standardní umístění, Flatpak i Snap)."
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16028,12 +16018,12 @@ msgstr "Registrace selhala — chybí xdg-mime?"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "NXM handler error: {0}"
-msgstr "Chyba obslužné rutiny NXM: {0}"
+msgstr "Chyba obsluhy NXM: {0}"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Failed to save setting: {0}"
-msgstr "Nepodařilo se uložit nastavení: {0}"
+msgstr "Nastavení se nepodařilo uložit: {0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"

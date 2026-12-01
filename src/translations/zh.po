@@ -9959,18 +9959,13 @@ msgstr "无法检查更新——可能无法访问 AUR。"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "beta"
-msgstr "β 语录"
+msgid "The beta channel isn't published on the update remote yet — try again after the next beta release."
+msgstr "beta 频道尚未在更新远程仓库中发布——请在下一个 beta 版本发布后再试。"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
-msgid "stable"
-msgstr "稳定"
-
-#: gui_qt/app_parts/app_update.py
-msgctxt "MainWindow"
-msgid "The {0} channel isn't published on the update remote yet — try again after the next {0} release."
-msgstr "{0} 频道尚未在更新服务器上发布——请在下一个 {0} 版本发布后重试。"
+msgid "The stable channel isn't published on the update remote yet — try again after the next stable release."
+msgstr "稳定版频道尚未在更新远程仓库中发布——请在下一个稳定版发布后再试。"
 
 #: gui_qt/app_parts/app_update.py
 msgctxt "MainWindow"
@@ -15588,17 +15583,17 @@ msgstr "隐藏 BSA 冲突"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Hide BSA/BA2 archive conflict flags (also skips that conflict scan for a small speed-up)."
-msgstr "隐藏 BSA/BA2 归档冲突标记（同时跳过该冲突扫描，以略微提高速度）。"
+msgstr "隐藏 BSA/BA2 归档冲突标记（同时跳过该冲突扫描，速度稍快）。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show mod description tooltips"
-msgstr "显示模组描述的工具提示"
+msgstr "在提示中显示模组描述"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Show a mod's Nexus description as a tooltip when you hover over its name in the mod list."
-msgstr "当鼠标悬停在模组列表中的模组名称上时，显示该模组在Nexus上的描述作为工具提示。"
+msgstr "在模组列表中将鼠标悬停在模组名称上时，以提示形式显示其 Nexus 描述。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15608,12 +15603,12 @@ msgstr "主题"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Edit / Create Theme…"
-msgstr "编辑/创建主题…"
+msgstr "编辑 / 创建主题…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "UI Scale"
-msgstr "UI 比例"
+msgstr "界面缩放"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15623,7 +15618,7 @@ msgstr "自动（匹配显示器）"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Make the whole interface bigger or smaller. Changes take effect after a restart."
-msgstr "将整个界面放大或缩小。更改将在重启后生效。"
+msgstr "放大或缩小整个界面。更改在重启后生效。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15663,7 +15658,7 @@ msgstr "下载与合集"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Clear archive after install"
-msgstr "安装后清除存档"
+msgstr "安装后删除归档"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15673,37 +15668,37 @@ msgstr "解压后删除模组的已下载压缩包。仅适用于 Mosaic 自己�
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Keep FOMOD archives"
-msgstr "保留 FOMOD 档案"
+msgstr "保留 FOMOD 归档"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Mods installed via a FOMOD installer keep their archive even when 'Clear archive after install' is on."
-msgstr "通过 FOMOD 安装程序安装的模组，即使启用了“安装后清除存档”选项，其存档文件仍会保留。"
+msgstr "通过 FOMOD 安装程序安装的模组即使开启了“安装后删除归档”也会保留归档。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Install new mods disabled"
-msgstr "安装已禁用的新模式"
+msgstr "以禁用状态安装新模组"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Newly installed mods start disabled in the modlist instead of enabled. Applies to every install path except collection installs."
-msgstr "新安装的mods开始在modlist中被禁用,而不是启用. 适用于除收藏安装以外的每一个安装路径."
+msgstr "新安装的模组在模组列表中默认为禁用而非启用。适用于除合集安装外的所有安装方式。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max concurrent downloads"
-msgstr "最大并发下载数"
+msgstr "最大同时下载数"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Max extractions"
-msgstr "最大开采量"
+msgstr "最大同时解压数"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extractions are gated by available memory; the effective number may be lower than set."
-msgstr "提取操作受可用内存的限制；实际数量可能低于设定值。"
+msgstr "解压数量受可用内存限制；实际数量可能低于设置值。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15713,12 +15708,12 @@ msgstr "下载速度限制"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Unlimited"
-msgstr "无限制"
+msgstr "不限"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "{0} MB/s"
-msgstr "{0} 甲基溴/s"
+msgstr "{0} MB/秒"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15728,7 +15723,7 @@ msgstr "限制所有下载（合集、单个模组、nxm 链接）的总速度�
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Extraction CPU threads"
-msgstr "提取 CPU 线程"
+msgstr "解压所用 CPU 线程"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15738,12 +15733,12 @@ msgstr "全部"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "CPU threads each extraction may use. 'All' is fastest; a lower value keeps the system responsive while large archives extract."
-msgstr "CPU 线程每个提取可能使用. 'All'是最快的;一个更低的值在大型档案提取时保持系统响应."
+msgstr "每次解压可使用的 CPU 线程数。“全部”最快；较低的值可在解压大型归档时保持系统响应。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Low priority extractions"
-msgstr "低优先提取"
+msgstr "低优先级解压"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15778,22 +15773,22 @@ msgstr "缓存"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Manage Caches…"
-msgstr "管理缓存……"
+msgstr "管理缓存…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "General"
-msgstr "概述"
+msgstr "常规"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Normalise folder casing"
-msgstr "规范文件夹名称的大小写"
+msgstr "统一文件夹大小写"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Unify folder names to a single casing across mods. Disable on case-insensitive filesystems."
-msgstr "将所有模组的文件夹名称统一为单一大小写格式。在不区分大小写的文件系统上禁用此功能。"
+msgstr "将所有模组中的文件夹名称统一为同一种大小写。在不区分大小写的文件系统上请关闭。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15808,7 +15803,7 @@ msgstr "安装模组后显示重命名提示。"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Edit custom install-name rules…"
-msgstr "编辑自定义安装名称规则……"
+msgstr "编辑自定义安装名称规则…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15818,27 +15813,27 @@ msgstr "添加自定义正则搜索/替换规则，在安装时整理模组名�
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Restore on close"
-msgstr "关闭时恢复"
+msgstr "关闭时还原"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Restore all deployed games to vanilla when the app is closed."
-msgstr "关闭应用时，将所有已部署的游戏恢复为默认状态。"
+msgstr "关闭应用时，将所有已部署的游戏还原为原版状态。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Use pre-release versions"
-msgstr "使用预发布版本"
+msgstr "使用预发布版"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Also offer beta and release-candidate app builds when checking for updates."
-msgstr "在检查更新时，还应提供测试版和候选发布版应用构建。"
+msgstr "检查更新时也提供 beta 版和候选发布版。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Notify about new versions on startup"
-msgstr "启动时通知新版本"
+msgstr "启动时提醒新版本"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15868,7 +15863,7 @@ msgstr "将 Mosaic 重新注册为 nxm:// 链接（Nexus Mods 上的“Download 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Enable automatic updates…"
-msgstr "启用自动更新.."
+msgstr "启用自动更新…"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15877,28 +15872,23 @@ msgstr "将此 Flatpak 切换到 Mosaic 更新源，以后的更新会通过软�
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "beta"
-msgstr "β 语录"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
-msgid "stable"
-msgstr "稳定"
-
-#: gui_qt/views/settings_view.py
-msgctxt "SettingsView"
 msgid "Channel not available"
 msgstr "频道不可用"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
-msgid "The {0} channel isn't published on the update remote yet. Try again after the next {0} release (or change the pre-release setting)."
-msgstr "{0}频道尚未在更新远程上发布. 在下一次{0}发布后再次尝试(或更改发布前设置)."
+msgid "The beta channel isn't published on the update remote yet. Try again after the next beta release (or change the pre-release setting)."
+msgstr "beta 频道尚未在更新远程仓库中发布。请在下一个 beta 版本发布后再试（或更改预发布设置）。"
+
+#: gui_qt/views/settings_view.py
+msgctxt "SettingsView"
+msgid "The stable channel isn't published on the update remote yet. Try again after the next stable release (or change the pre-release setting)."
+msgstr "稳定版频道尚未在更新远程仓库中发布。请在下一个稳定版发布后再试（或更改预发布设置）。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Could not reach Flatpak"
-msgstr "无法到达平板电脑"
+msgstr "无法连接 Flatpak"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15914,7 +15904,7 @@ msgstr ""
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Enable automatic updates?"
-msgstr "启用自动更新吗 ?"
+msgstr "启用自动更新？"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15959,12 +15949,12 @@ msgstr "默认模组暂存文件夹"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "When set, games added after this point stage mods here. Blank = default ({0})."
-msgstr "设置后，此后添加的游戏将在此处应用此阶段的模组。留空即为默认设置（{0}）。"
+msgstr "设置后，此后添加的游戏会将模组暂存在这里。留空 = 默认（{0}）。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "<game name>"
-msgstr "< 游戏名称>"
+msgstr "<游戏名称>"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15974,17 +15964,17 @@ msgstr "下载缓存文件夹"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Where downloaded mod archives are stored. Blank = default ({0})."
-msgstr "下载的模组压缩包存储位置。留空即为默认位置（{0}）。"
+msgstr "下载的模组归档的存放位置。留空 = 默认（{0}）。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Heroic Config Location"
-msgstr "英雄配置位置"
+msgstr "Heroic 配置位置"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Heroic's config.json. Blank = auto-detect (Flatpak and native locations)."
-msgstr "包含 Heroic 的 config.json 文件的文件夹。为空表示自动检测（Flatpak 和原生安装路径）。"
+msgstr "包含 Heroic 的 config.json 的文件夹。留空 = 自动检测（Flatpak 和原生位置）。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -15994,12 +15984,12 @@ msgstr "Lutris 数据位置"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Folder containing Lutris's pga.db. Blank = auto-detect (Flatpak and native locations)."
-msgstr "包含Lutris的 pga.db.的文件夹. Blank = 自动检测(Flatpak和本地地点)."
+msgstr "包含 Lutris 的 pga.db 的文件夹。留空 = 自动检测（Flatpak 和原生位置）。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Lutris AppImage"
-msgstr "Lutris 应用程序"
+msgstr "Lutris AppImage"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16009,12 +15999,12 @@ msgstr "Lutris AppImage 的路径，以便“开始游戏”可以直接启动�
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Steam libraryfolders.vdf"
-msgstr "Steam 游戏库文件夹.vdf"
+msgstr "Steam libraryfolders.vdf"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Path to libraryfolders.vdf (or its folder). Blank = auto-detect (standard, Flatpak and Snap locations)."
-msgstr "libraryfolders.vdf（或其所在文件夹）的路径。留空表示自动检测（标准、Flatpak 和 Snap 位置）。"
+msgstr "libraryfolders.vdf（或其所在文件夹）的路径。留空 = 自动检测（标准、Flatpak 和 Snap 位置）。"
 
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
@@ -16034,7 +16024,7 @@ msgstr "NXM 处理程序错误：{0}"
 #: gui_qt/views/settings_view.py
 msgctxt "SettingsView"
 msgid "Failed to save setting: {0}"
-msgstr "保存设置失败：{0}"
+msgstr "无法保存设置：{0}"
 
 #: gui_qt/overlays/share_code_overlay.py
 msgctxt "ShareCodeExportOverlay"

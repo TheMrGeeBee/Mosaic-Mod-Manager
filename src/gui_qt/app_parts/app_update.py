@@ -230,11 +230,14 @@ class MainWindow:
                     # The requested channel isn't on the remote yet (e.g. beta
                     # before the first beta release is published). The detached
                     # install would fail silently — tell the user instead.
-                    channel = self.tr("beta") if allow_pre else self.tr("stable")
-                    self._notify(self.tr(
-                        "The {0} channel isn't published on the update remote "
-                        "yet — try again after the next {0} release.").format(
-                            channel), state="warning")
+                    # One whole message per channel, so no channel name is slotted in.
+                    self._notify(
+                        self.tr("The beta channel isn't published on the update remote "
+                                "yet — try again after the next beta release.")
+                        if allow_pre else
+                        self.tr("The stable channel isn't published on the update remote "
+                                "yet — try again after the next stable release."),
+                        state="warning")
                     return
                 if status != "launched":
                     # Host flatpak unreachable — fall back to the releases page
