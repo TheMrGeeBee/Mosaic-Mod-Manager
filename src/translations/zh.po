@@ -8032,8 +8032,73 @@ msgstr "{0} 缺少必需的模组：{1}"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
+msgid "{0} exceeds the engine's 255-character limit — some mod BSAs will not load."
+msgstr "{0} 超出了引擎的 255 字符限制，部分模组的 BSA 归档将无法加载。"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "{0} exceeds the engine's 255-character limit — some mod BSAs will not load. Install {1} to fix this."
+msgstr "{0} 超出了引擎的 255 字符限制，部分模组的 BSA 归档将无法加载。请安装 {1} 以解决此问题。"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "{0} is Steam's stock exe (no 4 GB patch) and tends to crash with mods. Run {1} to install the patched exe."
+msgstr "{0} 是 Steam 提供的原版可执行文件，未打上 4 GB 补丁，使用模组时容易崩溃。请选择“{1}”以安装已打补丁的可执行文件。"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Install Unofficial Patch"
+msgstr "安装非官方补丁"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "The Bloodlines Advanced EXE Loader (Loader.exe, Bin/loader) was not found. Stock Vampire.exe cannot be relied on to honour -game; install the Unofficial Patch (it bundles the Loader) or the standalone Loader."
+msgstr "未找到 Bloodlines Advanced EXE Loader（Loader.exe、Bin/loader）。原版 Vampire.exe 可能会忽略 -game 参数。请安装自带加载器的非官方补丁，或单独安装加载器。"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
 msgid "Mods with missing requirements ({0}): {1}"
 msgstr "缺少依赖项的模组（{0} 个）：{1}"
+
+#: gui_qt/app_parts/app_deploy.py gui_qt/app_parts/app_footers.py
+msgctxt "MainWindow"
+msgid "Wizard"
+msgstr "向导"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Could not switch the Proton prefix."
+msgstr "无法切换 Proton 前缀。"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Switch Proton prefix?"
+msgstr "切换 Proton 前缀？"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid ""
+"The saved Proton prefix for {0} points to another Steam library:\n"
+"{1}\n"
+"\n"
+"Switch to the prefix in the game's Steam library and deploy again?\n"
+"{2}"
+msgstr ""
+"为 {0} 保存的 Proton 前缀指向另一个 Steam 库：\n"
+"{1}\n"
+"\n"
+"要切换到该游戏所在 Steam 库中的前缀并重新部署吗？\n"
+"{2}"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Switch and redeploy"
+msgstr "切换并重新部署"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Keep"
+msgstr "保留"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -8294,11 +8359,6 @@ msgstr ".NET 运行时"
 msgctxt "MainWindow"
 msgid ".NET {0}"
 msgstr ".NET {0}"
-
-#: gui_qt/app_parts/app_footers.py
-msgctxt "MainWindow"
-msgid "Wizard"
-msgstr "向导"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"

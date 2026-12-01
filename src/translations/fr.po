@@ -8031,8 +8031,73 @@ msgstr "Mods requis manquants pour {0} : {1}"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
+msgid "{0} exceeds the engine's 255-character limit — some mod BSAs will not load."
+msgstr "{0} dépasse la limite de 255 caractères du moteur. Certaines archives BSA de mods ne seront pas chargées."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "{0} exceeds the engine's 255-character limit — some mod BSAs will not load. Install {1} to fix this."
+msgstr "{0} dépasse la limite de 255 caractères du moteur. Certaines archives BSA de mods ne seront pas chargées. Installez {1} pour résoudre ce problème."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "{0} is Steam's stock exe (no 4 GB patch) and tends to crash with mods. Run {1} to install the patched exe."
+msgstr "{0} est l’exécutable d’origine de Steam, sans le patch 4 Go, et risque de planter avec des mods. Choisissez {1} pour installer l’exécutable corrigé."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Install Unofficial Patch"
+msgstr "Installer le patch non officiel"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "The Bloodlines Advanced EXE Loader (Loader.exe, Bin/loader) was not found. Stock Vampire.exe cannot be relied on to honour -game; install the Unofficial Patch (it bundles the Loader) or the standalone Loader."
+msgstr "Bloodlines Advanced EXE Loader (Loader.exe, Bin/loader) est introuvable. L’exécutable Vampire.exe d’origine ne prend pas toujours en compte l’argument -game. Installez le patch non officiel, qui inclut le chargeur, ou le chargeur autonome."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
 msgid "Mods with missing requirements ({0}): {1}"
 msgstr "Mods dont les prérequis sont manquants ({0}) : {1}"
+
+#: gui_qt/app_parts/app_deploy.py gui_qt/app_parts/app_footers.py
+msgctxt "MainWindow"
+msgid "Wizard"
+msgstr "Assistant"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Could not switch the Proton prefix."
+msgstr "Impossible de changer le préfixe Proton."
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Switch Proton prefix?"
+msgstr "Changer de préfixe Proton ?"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid ""
+"The saved Proton prefix for {0} points to another Steam library:\n"
+"{1}\n"
+"\n"
+"Switch to the prefix in the game's Steam library and deploy again?\n"
+"{2}"
+msgstr ""
+"Le préfixe Proton enregistré pour {0} pointe vers une autre bibliothèque Steam :\n"
+"{1}\n"
+"\n"
+"Voulez-vous utiliser le préfixe de la bibliothèque Steam du jeu et relancer le déploiement ?\n"
+"{2}"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Switch and redeploy"
+msgstr "Changer et redéployer"
+
+#: gui_qt/app_parts/app_deploy.py
+msgctxt "MainWindow"
+msgid "Keep"
+msgstr "Conserver"
 
 #: gui_qt/app_parts/app_deploy.py
 msgctxt "MainWindow"
@@ -8293,11 +8358,6 @@ msgstr "Environnement d'exécution .NET"
 msgctxt "MainWindow"
 msgid ".NET {0}"
 msgstr ".NET {0}"
-
-#: gui_qt/app_parts/app_footers.py
-msgctxt "MainWindow"
-msgid "Wizard"
-msgstr "Assistant"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"

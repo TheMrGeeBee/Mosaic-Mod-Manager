@@ -209,7 +209,7 @@ class MainWindow(
     # Deploy/restore worker → UI thread (thread-safe queued connections).
     _op_progress = Signal(int, int, object)   # (done, total, phase|None)
     _op_log = Signal(str)
-    _op_done = Signal(str, bool, object)       # (kind, success, warnings-list)
+    _op_done = Signal(str, bool, object, object)  # kind, success, warnings, deploy target
     # Install worker → UI thread.
     _install_done = Signal(int, int, object)   # (ok_count, total, names-list)
     _prepared_ready = Signal(object)           # (PreparedInstall|None)

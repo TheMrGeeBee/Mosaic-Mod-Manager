@@ -198,6 +198,9 @@ def test_deploy_warnings_use_the_active_translation(app):
     from gui_qt.app_parts.app_deploy import MainWindow
 
     class Window:
+        _gs = type("GameState", (), {"game": None})()
+        _wizard_menu_path = MainWindow._wizard_menu_path
+
         def tr(self, source):
             return QCoreApplication.translate("MainWindow", source)
 
@@ -207,7 +210,7 @@ def test_deploy_warnings_use_the_active_translation(app):
     assert app.installTranslator(translator)
     try:
         prefix_warning = MainWindow._format_deploy_warning(
-            window, DeployWarning("steam_prefix_mismatch", ("Skyrim",))
+            window, DeployWarning("steam_prefix_mismatch", ("Skyrim", "/old/pfx", "/new/pfx"))
         )
         assert prefix_warning.startswith("Skyrim: Het opgeslagen Proton-prefix")
         assert "‘Spel instellen…’" in prefix_warning
@@ -217,6 +220,9 @@ def test_deploy_warnings_use_the_active_translation(app):
         assert MainWindow._format_deploy_warning(
             window, DeployWarning("missing_requirements", (2, "Mod A, Mod B"))
         ) == "Mods met ontbrekende vereisten (2): Mod A, Mod B"
+        assert "Wizards → Onofficiële patch installeren" in MainWindow._format_deploy_warning(
+            window, DeployWarning("bloodlines_stock_exe", ("vampire.exe",))
+        )
         assert MainWindow._format_deploy_warning(window, "Legacy warning") == "Legacy warning"
     finally:
         app.removeTranslator(translator)
