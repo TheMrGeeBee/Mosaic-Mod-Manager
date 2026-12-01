@@ -1476,17 +1476,17 @@ msgstr "(архив пуст или нечитаем)"
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpack {0} — {1}"
-msgstr ""
+msgstr "Распаковать {0} — {1}"
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "No archive files in this mod folder."
-msgstr "В этой папке с модом нет архивных файлов."
+msgstr "В папке этого мода нет архивов."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpacking extracts every archive under the selected plugin into this mod's folder, deletes those archives, removes the plugin if it was a generated stub, and re-enables the unpacked files in the Mod Files tab."
-msgstr ""
+msgstr "Распаковка извлекает все архивы выбранного плагина в папку этого мода, удаляет эти архивы, убирает плагин, если это была сгенерированная заглушка, и снова включает распакованные файлы на вкладке «Файлы мода»."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
@@ -1496,7 +1496,7 @@ msgstr "Закрыть"
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "  • {0}"
-msgstr "• {0}"
+msgstr "  • {0}"
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
@@ -1506,12 +1506,12 @@ msgstr "Распаковать"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
-msgstr ""
+msgstr "Параметры набора — {0}"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -1521,27 +1521,27 @@ msgstr "Сохранить"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Select one"
-msgstr "Выберите один вариант"
+msgstr "Выберите один"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Optional — any"
-msgstr ""
+msgstr "Необязательно — любые"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Move up"
-msgstr "Перейти вверх"
+msgstr "Переместить вверх"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Move down"
-msgstr "Перейти вниз"
+msgstr "Переместить вниз"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "(overridden)"
-msgstr "(переопределено)"
+msgstr "(перезаписан)"
 
 #: gui_qt/overlays/cache_manager_overlay.py
 msgctxt "CacheManagerOverlay"
@@ -4228,12 +4228,12 @@ msgstr "Загрузка…"
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files"
-msgstr ""
+msgstr "Развёрнутые файлы"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files - {0} files in {1} mods"
-msgstr ""
+msgstr "Развёрнутые файлы — файлов: {0}, модов: {1}"
 
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
@@ -7041,27 +7041,27 @@ msgstr "Результат: {0}"
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Launch settings — {0}"
-msgstr ""
+msgstr "Параметры запуска — {0}"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Launch via"
-msgstr "Запустить через"
+msgstr "Запускать через"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Auto detects Steam/Heroic/Lutris ownership. Force a specific launcher, or None to always launch the exe directly via Proton."
-msgstr ""
+msgstr "Auto определяет, через Steam/Heroic/Lutris ли куплена игра. Выберите конкретный лаунчер или None, чтобы всегда запускать exe напрямую через Proton."
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Deploy mods before launching"
-msgstr "Установите моды перед запуском"
+msgstr "Развернуть моды перед запуском"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -9319,7 +9319,7 @@ msgstr "Плагины"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Mod Files"
-msgstr "Файлы модификаций"
+msgstr "Файлы мода"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -10381,7 +10381,7 @@ msgstr "Отменить"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Mewgenics — Steam / Lutris launch command"
-msgstr ""
+msgstr "Mewgenics — команда запуска для Steam / Lutris"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10396,10 +10396,10 @@ msgid ""
 "\n"
 "Update this whenever you change your mod list."
 msgstr ""
-"Сценарий написан для:\n"
-"{0}X\n"
+"Скрипт записан в:\n"
+"{0}\n"
 "\n"
-"Обновляйте это каждый раз, когда вы меняете свой список модов."
+"Обновляйте его при каждом изменении списка модов."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10409,7 +10409,7 @@ msgstr "Закрыть"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copy to clipboard"
-msgstr "Скопировать в буфер обмена"
+msgstr "Копировать в буфер обмена"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10419,7 +10419,7 @@ msgstr "Скопировано ✓"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copy failed — copy it manually"
-msgstr ""
+msgstr "Не удалось скопировать — скопируйте вручную"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -12855,12 +12855,12 @@ msgstr "3D-вид недоступен: {0}"
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Note — {0}"
-msgstr ""
+msgstr "Заметка — {0}"
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Markdown is supported — it renders in the note tooltip."
-msgstr ""
+msgstr "Поддерживается Markdown — он отображается во всплывающей подсказке заметки."
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
@@ -12870,7 +12870,7 @@ msgstr "Удалить заметку"
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
@@ -13885,12 +13885,12 @@ msgstr "Указатель"
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "LOOT Plugin Rules - Select a plugin on the plugins panel"
-msgstr "Правила использования плагина LOOT — выберите плагин на панели плагинов"
+msgstr "Правила плагинов LOOT — выберите плагин на панели плагинов"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "Plugins  —  drag onto rules pane"
-msgstr ""
+msgstr "Плагины  —  перетащите на панель правил"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13900,7 +13900,7 @@ msgstr "Фильтр"
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "— no plugin selected —"
-msgstr ""
+msgstr "— плагин не выбран —"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13914,7 +13914,7 @@ msgid ""
 "Right-click a plugin and choose 'Plugin Rules'."
 msgstr ""
 "Плагин не выбран.\n"
-"Щелкните правой кнопкой мыши по плагину и выберите «Правила плагина»."
+"Щёлкните плагин правой кнопкой мыши и выберите «Правила плагинов»."
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13923,7 +13923,7 @@ msgid ""
 "Drag a plugin from the left pane to add a rule."
 msgstr ""
 "Правил пока нет.\n"
-"Перетащите плагин из левой панели, чтобы добавить правило."
+"Перетащите плагин с левой панели, чтобы добавить правило."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -18957,12 +18957,12 @@ msgstr "Разделите несколько плагинов символом 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Version — {0}"
-msgstr ""
+msgstr "Версия — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Preferred version (file id — version):"
-msgstr ""
+msgstr "Предпочитаемая версия (ID файла — версия):"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20307,12 +20307,12 @@ msgstr "Добавить"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Instructions — {0}"
-msgstr ""
+msgstr "Инструкции — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Shown to the user during install (e.g. \"install only if you have both X and Y\", or \"pick one of the resolution variants\") — Markdown supported:"
-msgstr ""
+msgstr "Показывается при установке (например, «устанавливайте, только если есть и X, и Y» или «выберите один из вариантов разрешения») — поддерживается Markdown:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
@@ -20337,12 +20337,12 @@ msgstr "Груз"
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid "by {0} · {1} mods · {2} installs · updated {3}"
-msgstr ""
+msgstr "Автор: {0} · модов: {1} · установок: {2} · обновлено {3}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid " · for game version {0}"
-msgstr ""
+msgstr " · для версии игры {0}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20387,22 +20387,22 @@ msgstr "Предварительный просмотр отсутствует"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Select for Install selected"
-msgstr ""
+msgstr "Выбрать для «Установить выбранные»"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Mod {0}"
-msgstr "Модификация {0}"
+msgstr "Мод {0}"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Listed by the author as an optional / off-site extra. It isn't counted as missing and Select all leaves it unticked."
-msgstr ""
+msgstr "Автор указал это как необязательное дополнение / дополнение вне Nexus. Оно не считается отсутствующим, и «Выбрать все» оставляет его неотмеченным."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "No description provided."
-msgstr "Никакого описания."
+msgstr "Описание отсутствует."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20412,12 +20412,12 @@ msgstr "Игнорировать"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Don't count this requirement towards the missing-requirements flag. It stays listed here so you can un-ignore it."
-msgstr "Не учитывайте это требование в отношении флага недостающих требований. Он остается в списке здесь, так что вы можете отказаться от него."
+msgstr "Это требование не учитывается в отметке об отсутствующих требованиях. Оно остаётся в списке, чтобы можно было снять игнорирование."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "View"
-msgstr "Просмотр"
+msgstr "Открыть"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20427,12 +20427,12 @@ msgstr "Установить"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Add variant files — {0}"
-msgstr ""
+msgstr "Добавить файлы-варианты — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Select one or more files to add as separate optional entries (e.g. offer several resolutions and let the installer choose):"
-msgstr ""
+msgstr "Выберите один или несколько файлов, чтобы добавить их как отдельные необязательные пункты (например, предложите несколько разрешений, и пусть выбирает устанавливающий):"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"

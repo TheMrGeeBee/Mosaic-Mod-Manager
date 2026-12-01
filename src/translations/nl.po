@@ -1476,17 +1476,17 @@ msgstr "(het archief is leeg of onleesbaar)"
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpack {0} — {1}"
-msgstr ""
+msgstr "{0} uitpakken — {1}"
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "No archive files in this mod folder."
-msgstr "Er bevinden zich geen archiefbestanden in deze mod-map."
+msgstr "Geen archieven in deze modmap."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpacking extracts every archive under the selected plugin into this mod's folder, deletes those archives, removes the plugin if it was a generated stub, and re-enables the unpacked files in the Mod Files tab."
-msgstr ""
+msgstr "Uitpakken haalt alle archieven onder de geselecteerde plugin uit naar de map van deze mod, verwijdert die archieven, verwijdert de plugin als het een gegenereerde stub was en schakelt de uitgepakte bestanden weer in op het tabblad 'Modbestanden'."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
@@ -1506,7 +1506,7 @@ msgstr "Uitpakken"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
-msgstr ""
+msgstr "Bundelopties — {0}"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -1526,7 +1526,7 @@ msgstr "Kies er één"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Optional — any"
-msgstr ""
+msgstr "Optioneel — naar keuze"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -1536,7 +1536,7 @@ msgstr "Omhoog"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Move down"
-msgstr "Naar beneden gaan"
+msgstr "Omlaag"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -4223,17 +4223,17 @@ msgstr "Winnende Mod"
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Loading…"
-msgstr "Bezig met laden…"
+msgstr "Laden…"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files"
-msgstr ""
+msgstr "Geïmplementeerde bestanden"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files - {0} files in {1} mods"
-msgstr ""
+msgstr "Geïmplementeerde bestanden — bestanden: {0}, mods: {1}"
 
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
@@ -7041,22 +7041,22 @@ msgstr "Resultaat: {0}"
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Launch settings — {0}"
-msgstr ""
+msgstr "Startinstellingen — {0}"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Launch via"
-msgstr "Lancering via"
+msgstr "Starten via"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Auto detects Steam/Heroic/Lutris ownership. Force a specific launcher, or None to always launch the exe directly via Proton."
-msgstr ""
+msgstr "Auto detecteert of de game via Steam/Heroic/Lutris is. Forceer een specifieke launcher, of None om de exe altijd direct via Proton te starten."
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Deploy mods before launching"
-msgstr "Installeer mods voordat je het spel start"
+msgstr "Mods implementeren vóór het starten"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -9319,7 +9319,7 @@ msgstr "Plug-ins"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Mod Files"
-msgstr "Mod-bestanden"
+msgstr "Modbestanden"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -10381,12 +10381,12 @@ msgstr "Annuleren"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Mewgenics — Steam / Lutris launch command"
-msgstr ""
+msgstr "Mewgenics — startopdracht voor Steam / Lutris"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Paste this into Steam Launch Options (Properties → General):"
-msgstr "Plak dit in Steam-startopties (Eigenschappen → Algemeen):"
+msgstr "Plak dit in de Startopties van Steam (Eigenschappen → Algemeen):"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10399,7 +10399,7 @@ msgstr ""
 "Script geschreven naar:\n"
 "{0}\n"
 "\n"
-"Update dit wanneer u uw mod lijst wijzigt."
+"Werk dit bij wanneer je je modlijst wijzigt."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10409,17 +10409,17 @@ msgstr "Sluiten"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copy to clipboard"
-msgstr "Kopiëren naar klembord"
+msgstr "Naar klembord kopiëren"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copied ✓"
-msgstr "Gekopiëerd"
+msgstr "Gekopieerd ✓"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copy failed — copy it manually"
-msgstr ""
+msgstr "Kopiëren mislukt — kopieer het handmatig"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -12855,12 +12855,12 @@ msgstr "3D-weergave niet beschikbaar: {0}"
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Note — {0}"
-msgstr ""
+msgstr "Notitie — {0}"
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Markdown is supported — it renders in the note tooltip."
-msgstr ""
+msgstr "Markdown wordt ondersteund — het wordt weergegeven in de tooltip van de notitie."
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
@@ -13885,12 +13885,12 @@ msgstr "Inhoudsopgave"
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "LOOT Plugin Rules - Select a plugin on the plugins panel"
-msgstr "Regels voor de LOOT-plug-in - Selecteer een plug-in in het plug-inpaneel"
+msgstr "LOOT-pluginregels — selecteer een plugin in het pluginpaneel"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "Plugins  —  drag onto rules pane"
-msgstr ""
+msgstr "Plugins  —  sleep naar het regelpaneel"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13900,7 +13900,7 @@ msgstr "Filteren"
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "— no plugin selected —"
-msgstr ""
+msgstr "— geen plugin geselecteerd —"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13913,8 +13913,8 @@ msgid ""
 "No plugin selected.\n"
 "Right-click a plugin and choose 'Plugin Rules'."
 msgstr ""
-"Er is geen plug-in geselecteerd.\n"
-"Klik met de rechtermuisknop op een plug-in en kies 'Plug-inregels'."
+"Geen plugin geselecteerd.\n"
+"Klik met de rechtermuisknop op een plugin en kies 'Pluginregels'."
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13922,8 +13922,8 @@ msgid ""
 "No rules yet.\n"
 "Drag a plugin from the left pane to add a rule."
 msgstr ""
-"Er zijn nog geen regels.\n"
-"Sleep een plug-in vanuit het linkerdeelvenster om een regel toe te voegen."
+"Nog geen regels.\n"
+"Sleep een plugin uit het linkerpaneel om een regel toe te voegen."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -18957,17 +18957,17 @@ msgstr "Scheid meerdere plug-ins met  |"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Version — {0}"
-msgstr ""
+msgstr "Versie — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Preferred version (file id — version):"
-msgstr ""
+msgstr "Voorkeursversie (bestands-ID — versie):"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Select"
-msgstr "Selecteer"
+msgstr "Selecteren"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
@@ -20307,12 +20307,12 @@ msgstr "Toevoegen"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Instructions — {0}"
-msgstr ""
+msgstr "Instructies — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Shown to the user during install (e.g. \"install only if you have both X and Y\", or \"pick one of the resolution variants\") — Markdown supported:"
-msgstr ""
+msgstr "Wordt tijdens de installatie getoond (bijv. 'alleen installeren als je zowel X als Y hebt' of 'kies een van de resolutievarianten') — Markdown wordt ondersteund:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
@@ -20337,12 +20337,12 @@ msgstr "Laden"
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid "by {0} · {1} mods · {2} installs · updated {3}"
-msgstr ""
+msgstr "door {0} · mods: {1} · installaties: {2} · bijgewerkt op {3}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid " · for game version {0}"
-msgstr ""
+msgstr " · voor gameversie {0}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20387,7 +20387,7 @@ msgstr "Geen voorbeeld"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Select for Install selected"
-msgstr ""
+msgstr "Selecteren voor 'Selectie installeren'"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20397,12 +20397,12 @@ msgstr "Mod {0}"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Listed by the author as an optional / off-site extra. It isn't counted as missing and Select all leaves it unticked."
-msgstr ""
+msgstr "Door de maker vermeld als optionele extra / extra buiten Nexus. Telt niet als ontbrekend en 'Alles selecteren' laat het uitgevinkt."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "No description provided."
-msgstr "Geen beschrijving gegeven."
+msgstr "Geen beschrijving."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20412,7 +20412,7 @@ msgstr "Negeren"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Don't count this requirement towards the missing-requirements flag. It stays listed here so you can un-ignore it."
-msgstr "Tel deze eis niet mee naar de ontbrekende vlag. Het blijft hier staan zodat je het kunt negeren."
+msgstr "Deze vereiste telt niet mee voor de markering van ontbrekende vereisten. Ze blijft hier vermeld, zodat je het negeren kunt opheffen."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20427,12 +20427,12 @@ msgstr "Installeren"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Add variant files — {0}"
-msgstr ""
+msgstr "Variantbestanden toevoegen — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Select one or more files to add as separate optional entries (e.g. offer several resolutions and let the installer choose):"
-msgstr ""
+msgstr "Selecteer een of meer bestanden om als aparte optionele items toe te voegen (bijv. bied meerdere resoluties aan en laat de installateur kiezen):"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"

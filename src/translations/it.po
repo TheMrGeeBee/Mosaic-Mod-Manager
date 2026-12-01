@@ -1476,17 +1476,17 @@ msgstr "(l'archivio è vuoto o illeggibile)"
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpack {0} — {1}"
-msgstr ""
+msgstr "Estrai {0} — {1}"
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "No archive files in this mod folder."
-msgstr "Non ci sono file di archivio in questa cartella della mod."
+msgstr "Nessun archivio nella cartella di questa mod."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpacking extracts every archive under the selected plugin into this mod's folder, deletes those archives, removes the plugin if it was a generated stub, and re-enables the unpacked files in the Mod Files tab."
-msgstr ""
+msgstr "L'estrazione estrae tutti gli archivi del plugin selezionato nella cartella di questa mod, elimina quegli archivi, rimuove il plugin se era uno stub generato e riattiva i file estratti nella scheda \"File della mod\"."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
@@ -1506,7 +1506,7 @@ msgstr "Estrai"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
-msgstr ""
+msgstr "Opzioni del bundle — {0}"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -1521,22 +1521,22 @@ msgstr "Salva"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Select one"
-msgstr "Seleziona una delle seguenti opzioni"
+msgstr "Scegline una"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Optional — any"
-msgstr ""
+msgstr "Facoltativo — a scelta"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Move up"
-msgstr "Vai su"
+msgstr "Sposta su"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Move down"
-msgstr "Scorri verso il basso"
+msgstr "Sposta giù"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -4223,17 +4223,17 @@ msgstr "Mod vincente"
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Loading…"
-msgstr "Caricamento in corso…"
+msgstr "Caricamento…"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files"
-msgstr ""
+msgstr "File implementati"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files - {0} files in {1} mods"
-msgstr ""
+msgstr "File implementati — file: {0}, mod: {1}"
 
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
@@ -7041,7 +7041,7 @@ msgstr "Risultato: {0}"
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Launch settings — {0}"
-msgstr ""
+msgstr "Impostazioni di avvio — {0}"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -7051,12 +7051,12 @@ msgstr "Avvia tramite"
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Auto detects Steam/Heroic/Lutris ownership. Force a specific launcher, or None to always launch the exe directly via Proton."
-msgstr ""
+msgstr "Auto rileva se il gioco è su Steam/Heroic/Lutris. Imponi un launcher specifico, oppure None per avviare sempre l'exe direttamente tramite Proton."
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Deploy mods before launching"
-msgstr "Installa le mod prima di avviare il gioco"
+msgstr "Implementa le mod prima dell'avvio"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -9319,7 +9319,7 @@ msgstr "Plugin"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Mod Files"
-msgstr "File Mod"
+msgstr "File della mod"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -10381,12 +10381,12 @@ msgstr "Annulla"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Mewgenics — Steam / Lutris launch command"
-msgstr ""
+msgstr "Mewgenics — comando di avvio per Steam / Lutris"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Paste this into Steam Launch Options (Properties → General):"
-msgstr "Incolla questo in Opzioni di lancio di Steam (Proprietà → Generale):"
+msgstr "Incolla questo nelle Opzioni di avvio di Steam (Proprietà → Generale):"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10396,10 +10396,10 @@ msgid ""
 "\n"
 "Update this whenever you change your mod list."
 msgstr ""
-"Script scritto a:\n"
+"Script scritto in:\n"
 "{0}\n"
 "\n"
-"Aggiorna questo ogni volta che cambi l'elenco mod."
+"Aggiornalo ogni volta che cambi il tuo elenco delle mod."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10419,7 +10419,7 @@ msgstr "Copiato ✓"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copy failed — copy it manually"
-msgstr ""
+msgstr "Copia non riuscita: copialo manualmente"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -12855,17 +12855,17 @@ msgstr "Vista 3D non disponibile: {0}"
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Note — {0}"
-msgstr ""
+msgstr "Nota — {0}"
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Markdown is supported — it renders in the note tooltip."
-msgstr ""
+msgstr "Il Markdown è supportato: viene mostrato nel tooltip della nota."
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Remove note"
-msgstr "Elimina nota"
+msgstr "Rimuovi la nota"
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
@@ -13885,27 +13885,27 @@ msgstr "Indice"
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "LOOT Plugin Rules - Select a plugin on the plugins panel"
-msgstr "Regole del plugin LOOT - Seleziona un plugin dal pannello dei plugin"
+msgstr "Regole dei plugin LOOT — seleziona un plugin nel pannello dei plugin"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "Plugins  —  drag onto rules pane"
-msgstr ""
+msgstr "Plugin  —  trascinali nel pannello delle regole"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "Filter"
-msgstr "Filtro"
+msgstr "Filtra"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "— no plugin selected —"
-msgstr ""
+msgstr "— nessun plugin selezionato —"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "Rules for: {0}"
-msgstr "Regole per: {0}"
+msgstr "Regole di: {0}"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13914,7 +13914,7 @@ msgid ""
 "Right-click a plugin and choose 'Plugin Rules'."
 msgstr ""
 "Nessun plugin selezionato.\n"
-"Fai clic con il tasto destro del mouse su un plugin e seleziona \"Regole plugin\"."
+"Fai clic destro su un plugin e scegli \"Regole dei plugin\"."
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13922,8 +13922,8 @@ msgid ""
 "No rules yet.\n"
 "Drag a plugin from the left pane to add a rule."
 msgstr ""
-"Non ci sono ancora regole.\n"
-"Trascina un plugin dal riquadro di sinistra per aggiungere una regola."
+"Ancora nessuna regola.\n"
+"Trascina un plugin dal pannello a sinistra per aggiungere una regola."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -18957,12 +18957,12 @@ msgstr "Separare più plugin con  |"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Version — {0}"
-msgstr ""
+msgstr "Versione — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Preferred version (file id — version):"
-msgstr ""
+msgstr "Versione preferita (ID del file — versione):"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20307,12 +20307,12 @@ msgstr "Aggiungi"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Instructions — {0}"
-msgstr ""
+msgstr "Istruzioni — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Shown to the user during install (e.g. \"install only if you have both X and Y\", or \"pick one of the resolution variants\") — Markdown supported:"
-msgstr ""
+msgstr "Mostrato durante l'installazione (ad es. \"installa solo se hai sia X sia Y\" oppure \"scegli una delle varianti di risoluzione\"); Markdown supportato:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
@@ -20337,12 +20337,12 @@ msgstr "Carico"
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid "by {0} · {1} mods · {2} installs · updated {3}"
-msgstr ""
+msgstr "di {0} · mod: {1} · installazioni: {2} · aggiornato il {3}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid " · for game version {0}"
-msgstr ""
+msgstr " · per la versione del gioco {0}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20352,7 +20352,7 @@ msgstr "Installa"
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid "Open page"
-msgstr "Apri pagina"
+msgstr "Apri la pagina"
 
 #: gui_qt/views/profile_settings_view.py
 msgctxt "_LockBox"
@@ -20387,7 +20387,7 @@ msgstr "Nessuna anteprima"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Select for Install selected"
-msgstr ""
+msgstr "Seleziona per \"Installa la selezione\""
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20397,12 +20397,12 @@ msgstr "Mod {0}"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Listed by the author as an optional / off-site extra. It isn't counted as missing and Select all leaves it unticked."
-msgstr ""
+msgstr "Indicato dall'autore come extra facoltativo / fuori da Nexus. Non conta come mancante e \"Seleziona tutto\" lo lascia deselezionato."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "No description provided."
-msgstr "Nessuna descrizione fornita."
+msgstr "Nessuna descrizione."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20412,7 +20412,7 @@ msgstr "Ignora"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Don't count this requirement towards the missing-requirements flag. It stays listed here so you can un-ignore it."
-msgstr "Non contare questo requisito verso la bandiera dei requisiti mancanti. Resta qui elencato in modo da poter ignorarlo."
+msgstr "Questo requisito non conta per il segnale di requisiti mancanti. Resta elencato qui così puoi smettere di ignorarlo."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20427,12 +20427,12 @@ msgstr "Installa"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Add variant files — {0}"
-msgstr ""
+msgstr "Aggiungi file variante — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Select one or more files to add as separate optional entries (e.g. offer several resolutions and let the installer choose):"
-msgstr ""
+msgstr "Seleziona uno o più file da aggiungere come voci facoltative separate (ad es. offri diverse risoluzioni e lascia scegliere a chi installa):"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"

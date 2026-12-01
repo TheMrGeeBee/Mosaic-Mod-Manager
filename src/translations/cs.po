@@ -1476,17 +1476,17 @@ msgstr "(archiv je prázdný nebo nečitelný)"
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpack {0} — {1}"
-msgstr ""
+msgstr "Rozbalit {0} — {1}"
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "No archive files in this mod folder."
-msgstr "V této složce s mody nejsou žádné archivní soubory."
+msgstr "V této složce modu nejsou žádné archivy."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
 msgid "Unpacking extracts every archive under the selected plugin into this mod's folder, deletes those archives, removes the plugin if it was a generated stub, and re-enables the unpacked files in the Mod Files tab."
-msgstr ""
+msgstr "Rozbalení vyjme všechny archivy pod vybraným pluginem do složky tohoto modu, tyto archivy smaže, odstraní plugin, pokud šlo o vygenerovaný zástupný plugin, a v kartě „Soubory modu“ znovu zapne rozbalené soubory."
 
 #: gui_qt/bsa/bsa_unpack_overlay.py
 msgctxt "BsaUnpackOverlay"
@@ -1506,7 +1506,7 @@ msgstr "Rozbalit"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Bundle Options — {0}"
-msgstr ""
+msgstr "Možnosti balíčku — {0}"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -1521,12 +1521,12 @@ msgstr "Uložit"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Select one"
-msgstr "Vyberte jednu možnost"
+msgstr "Vyberte jednu"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Optional — any"
-msgstr ""
+msgstr "Volitelné — libovolné"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -1536,7 +1536,7 @@ msgstr "Posunout nahoru"
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
 msgid "Move down"
-msgstr "Přejít dolů"
+msgstr "Posunout dolů"
 
 #: gui_qt/views/bundle_options_view.py
 msgctxt "BundleOptionsView"
@@ -4228,12 +4228,12 @@ msgstr "Načítání…"
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files"
-msgstr ""
+msgstr "Nasazené soubory"
 
 #: gui_qt/data_tab/data_view.py
 msgctxt "DataView"
 msgid "Deployed files - {0} files in {1} mods"
-msgstr ""
+msgstr "Nasazené soubory — soubory: {0}, mody: {1}"
 
 #: gui_qt/overlays/date_picker_overlay.py
 msgctxt "DatePickerOverlay"
@@ -7041,7 +7041,7 @@ msgstr "Výsledek: {0}"
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Launch settings — {0}"
-msgstr ""
+msgstr "Nastavení spuštění — {0}"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -7051,12 +7051,12 @@ msgstr "Spustit přes"
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Auto detects Steam/Heroic/Lutris ownership. Force a specific launcher, or None to always launch the exe directly via Proton."
-msgstr ""
+msgstr "Auto zjistí, zda hru vlastníte ve Steamu/Heroicu/Lutrisu. Vynuťte konkrétní spouštěč, nebo None pro spouštění exe vždy přímo přes Proton."
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Deploy mods before launching"
-msgstr "Nainstalujte mody před spuštěním"
+msgstr "Před spuštěním nasadit mody"
 
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
@@ -9319,7 +9319,7 @@ msgstr "Pluginy"
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
 msgid "Mod Files"
-msgstr "Soubory Mod"
+msgstr "Soubory modu"
 
 #: gui_qt/app_parts/app_plugins.py
 msgctxt "MainWindow"
@@ -10381,12 +10381,12 @@ msgstr "Zrušit"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Mewgenics — Steam / Lutris launch command"
-msgstr ""
+msgstr "Mewgenics — příkaz ke spuštění pro Steam / Lutris"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Paste this into Steam Launch Options (Properties → General):"
-msgstr "Vložte to do možností spuštění služby Steam (Vlastnosti → Obecné):"
+msgstr "Vložte to do Možností spuštění ve Steamu (Vlastnosti → Obecné):"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10396,10 +10396,10 @@ msgid ""
 "\n"
 "Update this whenever you change your mod list."
 msgstr ""
-"Scénář napsaný na:\n"
+"Skript zapsán do:\n"
 "{0}\n"
 "\n"
-"Aktualizujte to, kdykoliv změníte svůj seznam."
+"Aktualizujte ho pokaždé, když změníte seznam modů."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
@@ -10414,12 +10414,12 @@ msgstr "Kopírovat do schránky"
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copied ✓"
-msgstr "Name"
+msgstr "Zkopírováno ✓"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsLaunchCommandOverlay"
 msgid "Copy failed — copy it manually"
-msgstr ""
+msgstr "Kopírování se nezdařilo — zkopírujte ho ručně"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "MissingReqsView"
@@ -12855,12 +12855,12 @@ msgstr "3D zobrazení není k dispozici: {0}"
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Note — {0}"
-msgstr ""
+msgstr "Poznámka — {0}"
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
 msgid "Markdown is supported — it renders in the note tooltip."
-msgstr ""
+msgstr "Podporuje se Markdown — zobrazí se v popisku poznámky."
 
 #: gui_qt/overlays/note_editor_overlay.py
 msgctxt "NoteEditorOverlay"
@@ -13885,12 +13885,12 @@ msgstr "Obsah"
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "LOOT Plugin Rules - Select a plugin on the plugins panel"
-msgstr "Pravidla pluginu LOOT – Vyberte plugin na panelu pluginů"
+msgstr "Pravidla pluginů LOOT — vyberte plugin v panelu pluginů"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "Plugins  —  drag onto rules pane"
-msgstr ""
+msgstr "Pluginy  —  přetáhněte do panelu pravidel"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13900,7 +13900,7 @@ msgstr "Filtr"
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
 msgid "— no plugin selected —"
-msgstr ""
+msgstr "— není vybrán žádný plugin —"
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13914,7 +13914,7 @@ msgid ""
 "Right-click a plugin and choose 'Plugin Rules'."
 msgstr ""
 "Není vybrán žádný plugin.\n"
-"Klikněte pravým tlačítkem myši na plugin a vyberte možnost „Pravidla pluginu“."
+"Klikněte pravým tlačítkem na plugin a zvolte „Pravidla pluginů“."
 
 #: gui_qt/plugin/plugin_rules_view.py
 msgctxt "PluginRulesView"
@@ -13923,7 +13923,7 @@ msgid ""
 "Drag a plugin from the left pane to add a rule."
 msgstr ""
 "Zatím žádná pravidla.\n"
-"Chcete-li přidat pravidlo, přetáhněte plugin z levého panelu."
+"Pravidlo přidáte přetažením pluginu z levého panelu."
 
 #: gui_qt/plugin/plugin_view.py
 msgctxt "PluginView"
@@ -18956,12 +18956,12 @@ msgstr "Více pluginů oddělte znakem  |"
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Version — {0}"
-msgstr ""
+msgstr "Verze — {0}"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
 msgid "Preferred version (file id — version):"
-msgstr ""
+msgstr "Upřednostňovaná verze (ID souboru — verze):"
 
 #: gui_qt/views/mod_row_widgets.py
 msgctxt "VersionOverlay"
@@ -20306,12 +20306,12 @@ msgstr "Přidat"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Instructions — {0}"
-msgstr ""
+msgstr "Pokyny — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
 msgid "Shown to the user during install (e.g. \"install only if you have both X and Y\", or \"pick one of the resolution variants\") — Markdown supported:"
-msgstr ""
+msgstr "Zobrazí se uživateli během instalace (např. „instalujte jen, pokud máte X i Y“ nebo „vyberte jednu z variant rozlišení“) — podporuje se Markdown:"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_InstructionsOverlay"
@@ -20336,12 +20336,12 @@ msgstr "Načíst"
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid "by {0} · {1} mods · {2} installs · updated {3}"
-msgstr ""
+msgstr "Autor: {0} · mody: {1} · instalace: {2} · aktualizováno {3}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
 msgid " · for game version {0}"
-msgstr ""
+msgstr " · pro verzi hry {0}"
 
 #: gui_qt/modhold/modhold_loadouts_view.py
 msgctxt "_LoadoutCard"
@@ -20386,7 +20386,7 @@ msgstr "Žádný náhled"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Select for Install selected"
-msgstr ""
+msgstr "Vybrat pro „Instalovat vybrané“"
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20396,12 +20396,12 @@ msgstr "Mod {0}"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Listed by the author as an optional / off-site extra. It isn't counted as missing and Select all leaves it unticked."
-msgstr ""
+msgstr "Autor ho uvádí jako volitelný doplněk / doplněk mimo Nexus. Nepočítá se jako chybějící a „Vybrat vše“ ho nechá nezaškrtnutý."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "No description provided."
-msgstr "Popis není uveden."
+msgstr "Bez popisu."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20411,7 +20411,7 @@ msgstr "Ignorovat"
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
 msgid "Don't count this requirement towards the missing-requirements flag. It stays listed here so you can un-ignore it."
-msgstr "Nepočítejte tento požadavek s příznakem chybějících požadavků. Zůstane tady, takže to můžeš odignorovat."
+msgstr "Tento požadavek se nezapočítá do označení chybějících požadavků. Zůstane tu uvedený, abyste ho mohli zase přestat ignorovat."
 
 #: gui_qt/views/missing_reqs_view.py
 msgctxt "_ReqCard"
@@ -20426,12 +20426,12 @@ msgstr "Nainstalovat"
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Add variant files — {0}"
-msgstr ""
+msgstr "Přidat varianty souborů — {0}"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
 msgid "Select one or more files to add as separate optional entries (e.g. offer several resolutions and let the installer choose):"
-msgstr ""
+msgstr "Vyberte jeden nebo více souborů, které se přidají jako samostatné volitelné položky (např. nabídněte několik rozlišení a nechte volbu na instalujícím):"
 
 #: gui_qt/views/create_collection_view.py
 msgctxt "_VariantPickerOverlay"
