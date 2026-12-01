@@ -13387,11 +13387,6 @@ msgstr ""
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid " ({0} ineligible skipped)"
-msgstr ""
-
-#: gui_qt/plugin/plugin_menu.py
-msgctxt "PluginMenu"
 msgid "Add selected to group…"
 msgstr ""
 
@@ -13472,12 +13467,17 @@ msgstr ""
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid "Mark as Light (ESL) — none eligible "
+msgid "Mark as Light (ESL) — none eligible ({0} need xEdit compact)"
 msgstr ""
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as Light (ESL) ({0})"
+msgstr ""
+
+#: gui_qt/plugin/plugin_menu.py
+msgctxt "PluginMenu"
+msgid "Mark selected as Light (ESL) ({0}; {1} ineligible skipped)"
 msgstr ""
 
 #: gui_qt/plugin/plugin_menu.py

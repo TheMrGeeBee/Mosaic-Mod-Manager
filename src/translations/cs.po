@@ -6118,7 +6118,7 @@ msgstr "Deaktivované pluginy"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-flagged (light)"
-msgstr "označeno jako ESL (světlé)"
+msgstr "S příznakem ESL (light)"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6413,17 +6413,17 @@ msgstr "✘  {0}: chybí"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make a game copy for {0}"
-msgstr ""
+msgstr "Vytvořit kopii hry pro profil {0}"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "This profile will run on its own copy of the game, like MO2's Stock Game, so Steam updates and other profiles' versions never affect it. Mosaic clones the Steam install, which is instant and takes no extra space on btrfs/XFS."
-msgstr ""
+msgstr "Tento profil poběží na vlastní kopii hry, podobně jako Stock Game v MO2, takže ho aktualizace Steamu ani verze jiných profilů nikdy neovlivní. Mosaic naklonuje instalaci ze Steamu, což na btrfs/XFS proběhne okamžitě a nezabere žádné místo navíc."
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Modlist folder"
-msgstr ""
+msgstr "Složka seznamu modů"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -6433,17 +6433,17 @@ msgstr "Procházet…"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Game version"
-msgstr ""
+msgstr "Verze hry"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "{0} (what Steam has installed now)"
-msgstr ""
+msgstr "{0} (aktuálně nainstalovaná ve Steamu)"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Other versions appear here once Mosaic keeps them (switch the Steam install to one once with the Build menu)."
-msgstr ""
+msgstr "Další verze se tu objeví, jakmile je Mosaic uchová (jednou na některou z nich přepněte instalaci ze Steamu v nabídce „Sestavení“)."
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -6453,17 +6453,17 @@ msgstr "Zrušit"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make copy"
-msgstr ""
+msgstr "Vytvořit kopii"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "The copy goes to: {0}"
-msgstr ""
+msgstr "Kopie se uloží do: {0}"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Choose a folder."
-msgstr ""
+msgstr "Vyberte složku."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
@@ -13713,11 +13713,6 @@ msgstr "Není definováno žádné pravidlo."
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid " ({0} ineligible skipped)"
-msgstr " (Přehlédnuto: {0} – nesplňuje podmínky)"
-
-#: gui_qt/plugin/plugin_menu.py
-msgctxt "PluginMenu"
 msgid "Add selected to group…"
 msgstr "Přidat vybrané do skupiny…"
 
@@ -13729,27 +13724,27 @@ msgstr "Přidat do skupiny…"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Add to userlist…"
-msgstr "Přidat do seznamu uživatelů…"
+msgstr "Přidat do userlistu…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable plugin"
-msgstr "Deaktivovat plugin"
+msgstr "Vypnout plugin"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable selected ({0})"
-msgstr "Zrušit výběr ({0})"
+msgstr "Vypnout vybrané ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable {0} BOS/SP-patched (safe to disable)"
-msgstr "Zakázat {0} BOS/SP s opravou (lze bezpečně zakázat)"
+msgstr "Vypnout nahrazené přes BOS/SP: {0} (bezpečné)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable — {0} patch replaces it"
-msgstr ""
+msgstr "Vypnout — nahrazuje ho patch {0}"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13759,77 +13754,82 @@ msgstr "Zapnout plugin"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Enable selected ({0})"
-msgstr "Povolit vybrané ({0})"
+msgstr "Zapnout vybrané ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark all grass/groundcover plugins ({0})"
-msgstr ""
+msgstr "Označit všechny pluginy trávy/groundcover ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as Light (ESL)"
-msgstr "Označit jako „Light“ (ESL)"
+msgstr "Označit jako light (ESL)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "OpenMW settings…"
-msgstr ""
+msgstr "Nastavení OpenMW…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as groundcover (OpenMW)"
-msgstr ""
+msgstr "Označit jako groundcover (OpenMW)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as groundcover ({0})"
-msgstr ""
+msgstr "Označit vybrané jako groundcover ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark"
-msgstr ""
+msgstr "Odebrat označení groundcover"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark from selected ({0})"
-msgstr ""
+msgstr "Odebrat označení groundcover z vybraných ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid "Mark as Light (ESL) — none eligible "
-msgstr ""
+msgid "Mark as Light (ESL) — none eligible ({0} need xEdit compact)"
+msgstr "Označit jako light (ESL) — žádný nevyhovuje (ke zkompaktování v xEditu: {0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as Light (ESL) ({0})"
-msgstr "Mark byl vybrán jako Light (ESL) ({0})"
+msgstr "Označit vybrané jako light (ESL) ({0})"
+
+#: gui_qt/plugin/plugin_menu.py
+msgctxt "PluginMenu"
+msgid "Mark selected as Light (ESL) ({0}; {1} ineligible skipped)"
+msgstr "Označit vybrané jako light (ESL) ({0}; přeskočeno nevhodných: {1})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Not ESL-safe (per LOOT — compact in xEdit first)"
-msgstr ""
+msgstr "Není bezpečné pro ESL (podle LOOT — nejdřív zkompaktujte v xEditu)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag (un-light)"
-msgstr "Odstranit označení ESL (zhasnout)"
+msgstr "Odebrat příznak ESL (zrušit light)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag from selected ({0})"
-msgstr "Odstranit označení ESL z vybraného ({0})"
+msgstr "Odebrat příznak ESL z vybraných ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove from userlist"
-msgstr "Odstranit ze seznamu uživatelů"
+msgstr "Odebrat z userlistu"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove selected from userlist"
-msgstr "Odstranit vybrané položky ze seznamu uživatelů"
+msgstr "Odebrat vybrané z userlistu"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13844,7 +13844,7 @@ msgstr "Zobrazit překrývající se pluginy…"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show userlist rules…"
-msgstr "Zobrazit pravidla seznamu uživatelů…"
+msgstr "Zobrazit pravidla userlistu…"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"

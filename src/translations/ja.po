@@ -6118,7 +6118,7 @@ msgstr "無効化されたプラグイン"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-flagged (light)"
-msgstr "ESLフラグ付き（ライト）"
+msgstr "ESL フラグ付き（ライト）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6413,37 +6413,37 @@ msgstr "✘  {0} がありません"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make a game copy for {0}"
-msgstr ""
+msgstr "{0} 用のゲームのコピーを作成"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "This profile will run on its own copy of the game, like MO2's Stock Game, so Steam updates and other profiles' versions never affect it. Mosaic clones the Steam install, which is instant and takes no extra space on btrfs/XFS."
-msgstr ""
+msgstr "このプロフィールは MO2 の Stock Game のように専用のゲームのコピーで動作するため、Steam のアップデートや他のプロフィールのバージョンの影響を受けません。Mosaic は Steam のインストールを複製します。btrfs/XFS では一瞬で終わり、追加の容量も使いません。"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Modlist folder"
-msgstr ""
+msgstr "MOD リストのフォルダー"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Browse…"
-msgstr "閲覧…"
+msgstr "参照…"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Game version"
-msgstr ""
+msgstr "ゲームのバージョン"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "{0} (what Steam has installed now)"
-msgstr ""
+msgstr "{0}（現在 Steam にインストールされているもの）"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Other versions appear here once Mosaic keeps them (switch the Steam install to one once with the Build menu)."
-msgstr ""
+msgstr "他のバージョンは、Mosaic が保持するとここに表示されます（「ビルド」メニューで一度 Steam のインストールをそのバージョンに切り替えてください）。"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -6453,17 +6453,17 @@ msgstr "キャンセル"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make copy"
-msgstr ""
+msgstr "コピーを作成"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "The copy goes to: {0}"
-msgstr ""
+msgstr "コピー先: {0}"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Choose a folder."
-msgstr ""
+msgstr "フォルダーを選択してください。"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
@@ -13713,13 +13713,8 @@ msgstr "ルールは定義されていません。"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid " ({0} ineligible skipped)"
-msgstr " （{0}は条件を満たさないためスキップ）"
-
-#: gui_qt/plugin/plugin_menu.py
-msgctxt "PluginMenu"
 msgid "Add selected to group…"
-msgstr "選択した項目をグループに追加…"
+msgstr "選択項目をグループに追加…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13734,107 +13729,112 @@ msgstr "ユーザーリストに追加…"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable plugin"
-msgstr "プラグインを無効にする"
+msgstr "プラグインを無効化"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable selected ({0})"
-msgstr "選択した項目を無効にする（{0}）"
+msgstr "選択項目を無効化（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable {0} BOS/SP-patched (safe to disable)"
-msgstr "{0}の無効化 BOS/SPパッチ適用済み（無効化しても安全）"
+msgstr "BOS/SP でパッチ済みのものを無効化: {0}（無効化しても安全）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable — {0} patch replaces it"
-msgstr ""
+msgstr "無効化 — {0} パッチが代わりになります"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Enable plugin"
-msgstr "プラグインを有効にする"
+msgstr "プラグインを有効化"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Enable selected ({0})"
-msgstr "選択した項目を有効にする（{0}）"
+msgstr "選択項目を有効化（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark all grass/groundcover plugins ({0})"
-msgstr ""
+msgstr "草/groundcover のプラグインをすべてマーク（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as Light (ESL)"
-msgstr "「光として印をつける」（ESL）"
+msgstr "ライト（ESL）としてマーク"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "OpenMW settings…"
-msgstr ""
+msgstr "OpenMW の設定…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as groundcover (OpenMW)"
-msgstr ""
+msgstr "groundcover としてマーク（OpenMW）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as groundcover ({0})"
-msgstr ""
+msgstr "選択項目を groundcover としてマーク（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark"
-msgstr ""
+msgstr "groundcover のマークを解除"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark from selected ({0})"
-msgstr ""
+msgstr "選択項目の groundcover マークを解除（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid "Mark as Light (ESL) — none eligible "
-msgstr ""
+msgid "Mark as Light (ESL) — none eligible ({0} need xEdit compact)"
+msgstr "ライト（ESL）としてマーク — 対象なし（xEdit でのコンパクト化が必要: {0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as Light (ESL) ({0})"
-msgstr "マークが「Light (ESL)」に選出されました（{0}）"
+msgstr "選択項目をライト（ESL）としてマーク（{0}）"
+
+#: gui_qt/plugin/plugin_menu.py
+msgctxt "PluginMenu"
+msgid "Mark selected as Light (ESL) ({0}; {1} ineligible skipped)"
+msgstr "選択項目をライト（ESL）としてマーク（{0}、対象外のためスキップ: {1}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Not ESL-safe (per LOOT — compact in xEdit first)"
-msgstr ""
+msgstr "ESL として安全ではありません（LOOT による — 先に xEdit でコンパクト化してください）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag (un-light)"
-msgstr "ESLフラグを解除する（消灯）"
+msgstr "ESL フラグを解除（ライトをやめる）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag from selected ({0})"
-msgstr "選択した項目からESLフラグを削除する（{0}）"
+msgstr "選択項目の ESL フラグを解除（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove from userlist"
-msgstr "ユーザーリストから削除する"
+msgstr "ユーザーリストから削除"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove selected from userlist"
-msgstr "ユーザーリストから選択したユーザーを削除する"
+msgstr "選択項目をユーザーリストから削除"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show cycle…"
-msgstr "サイクルを表示…"
+msgstr "循環を表示…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"

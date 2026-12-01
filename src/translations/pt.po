@@ -6118,7 +6118,7 @@ msgstr "Plug-ins desativados"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-flagged (light)"
-msgstr "Com a indicação ESL (claro)"
+msgstr "Com a flag ESL (leve)"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6413,37 +6413,37 @@ msgstr "✘  {0} ausente"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make a game copy for {0}"
-msgstr ""
+msgstr "Criar uma cópia do jogo para {0}"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "This profile will run on its own copy of the game, like MO2's Stock Game, so Steam updates and other profiles' versions never affect it. Mosaic clones the Steam install, which is instant and takes no extra space on btrfs/XFS."
-msgstr ""
+msgstr "Este perfil vai correr na sua própria cópia do jogo, como o Stock Game do MO2, pelo que as atualizações do Steam e as versões de outros perfis nunca o afetam. O Mosaic clona a instalação do Steam, o que é instantâneo e não ocupa espaço extra em btrfs/XFS."
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Modlist folder"
-msgstr ""
+msgstr "Pasta da lista de mods"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Browse…"
-msgstr "Explorar…"
+msgstr "Procurar…"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Game version"
-msgstr ""
+msgstr "Versão do jogo"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "{0} (what Steam has installed now)"
-msgstr ""
+msgstr "{0} (a que o Steam tem instalada agora)"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Other versions appear here once Mosaic keeps them (switch the Steam install to one once with the Build menu)."
-msgstr ""
+msgstr "As outras versões aparecem aqui quando o Mosaic as guarda (mude uma vez a instalação do Steam para uma delas no menu «Compilação»)."
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -6453,17 +6453,17 @@ msgstr "Cancelar"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make copy"
-msgstr ""
+msgstr "Criar cópia"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "The copy goes to: {0}"
-msgstr ""
+msgstr "A cópia fica em: {0}"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Choose a folder."
-msgstr ""
+msgstr "Escolha uma pasta."
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
@@ -13713,23 +13713,18 @@ msgstr "Não foram definidas regras."
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid " ({0} ineligible skipped)"
-msgstr " (O {0}, não elegível, foi omitido)"
-
-#: gui_qt/plugin/plugin_menu.py
-msgctxt "PluginMenu"
 msgid "Add selected to group…"
-msgstr "Adicionar os elementos selecionados ao grupo…"
+msgstr "Adicionar a seleção a um grupo…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Add to group…"
-msgstr "Adicionar ao grupo…"
+msgstr "Adicionar a um grupo…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Add to userlist…"
-msgstr "Adicionar à lista de utilizadores…"
+msgstr "Adicionar à userlist…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13739,17 +13734,17 @@ msgstr "Desativar o plugin"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable selected ({0})"
-msgstr "Desativar os elementos selecionados ({0})"
+msgstr "Desativar a seleção ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable {0} BOS/SP-patched (safe to disable)"
-msgstr "Desativar o «{0}» com o patch BOS/SP (pode ser desativado com segurança)"
+msgstr "Desativar os corrigidos pelo BOS/SP: {0} (seguro)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable — {0} patch replaces it"
-msgstr ""
+msgstr "Desativar — um patch {0} substitui-o"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13759,92 +13754,97 @@ msgstr "Ativar o plugin"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Enable selected ({0})"
-msgstr "Ativar os selecionados ({0})"
+msgstr "Ativar a seleção ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark all grass/groundcover plugins ({0})"
-msgstr ""
+msgstr "Marcar todos os plugins de relva/groundcover ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as Light (ESL)"
-msgstr "Marcar como «Light» (ESL)"
+msgstr "Marcar como leve (ESL)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "OpenMW settings…"
-msgstr ""
+msgstr "Definições do OpenMW…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as groundcover (OpenMW)"
-msgstr ""
+msgstr "Marcar como groundcover (OpenMW)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as groundcover ({0})"
-msgstr ""
+msgstr "Marcar a seleção como groundcover ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark"
-msgstr ""
+msgstr "Remover a marca de groundcover"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark from selected ({0})"
-msgstr ""
+msgstr "Remover a marca de groundcover da seleção ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid "Mark as Light (ESL) — none eligible "
-msgstr ""
+msgid "Mark as Light (ESL) — none eligible ({0} need xEdit compact)"
+msgstr "Marcar como leve (ESL) — nenhum elegível (a compactar no xEdit: {0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as Light (ESL) ({0})"
-msgstr "Mark foi selecionado para o programa Light (ESL) ({0})"
+msgstr "Marcar a seleção como leve (ESL) ({0})"
+
+#: gui_qt/plugin/plugin_menu.py
+msgctxt "PluginMenu"
+msgid "Mark selected as Light (ESL) ({0}; {1} ineligible skipped)"
+msgstr "Marcar a seleção como leve (ESL) ({0}; não elegíveis ignorados: {1})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Not ESL-safe (per LOOT — compact in xEdit first)"
-msgstr ""
+msgstr "Não é seguro como ESL (segundo o LOOT — compacte primeiro no xEdit)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag (un-light)"
-msgstr "Remover o sinalizador ESL (desligar)"
+msgstr "Remover a flag ESL (deixa de ser leve)"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag from selected ({0})"
-msgstr "Remover o sinalizador ESL dos itens selecionados ({0})"
+msgstr "Remover a flag ESL da seleção ({0})"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove from userlist"
-msgstr "Remover da lista de utilizadores"
+msgstr "Remover da userlist"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove selected from userlist"
-msgstr "Remover o selecionado da lista de utilizadores"
+msgstr "Remover a seleção da userlist"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show cycle…"
-msgstr "Mostrar ciclo…"
+msgstr "Mostrar o ciclo…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show overlapping plugins…"
-msgstr "Mostrar plug-ins sobrepostos…"
+msgstr "Mostrar os plugins sobrepostos…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show userlist rules…"
-msgstr "Mostrar regras da lista de utilizadores…"
+msgstr "Mostrar as regras da userlist…"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"

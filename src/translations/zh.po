@@ -6118,7 +6118,7 @@ msgstr "已禁用的插件"
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
 msgid "ESL-flagged (light)"
-msgstr "标记为ESL（浅色）"
+msgstr "带 ESL 标记（轻量）"
 
 #: gui_qt/filter_panel.py
 msgctxt "FilterSidePanel"
@@ -6413,37 +6413,37 @@ msgstr "✘  {0} 不存在"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make a game copy for {0}"
-msgstr ""
+msgstr "为 {0} 创建游戏副本"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "This profile will run on its own copy of the game, like MO2's Stock Game, so Steam updates and other profiles' versions never affect it. Mosaic clones the Steam install, which is instant and takes no extra space on btrfs/XFS."
-msgstr ""
+msgstr "此个人资料将运行在自己的游戏副本上，类似 MO2 的 Stock Game，因此 Steam 更新和其他个人资料的版本都不会影响它。Mosaic 会克隆 Steam 安装，在 btrfs/XFS 上可瞬间完成，且不占用额外空间。"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Modlist folder"
-msgstr ""
+msgstr "模组列表文件夹"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Browse…"
-msgstr "浏览……"
+msgstr "浏览…"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Game version"
-msgstr ""
+msgstr "游戏版本"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "{0} (what Steam has installed now)"
-msgstr ""
+msgstr "{0}（Steam 当前安装的版本）"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Other versions appear here once Mosaic keeps them (switch the Steam install to one once with the Build menu)."
-msgstr ""
+msgstr "Mosaic 保存其他版本后，它们会显示在这里（先通过“版本”菜单将 Steam 安装切换到该版本一次）。"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
@@ -6453,17 +6453,17 @@ msgstr "取消"
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Make copy"
-msgstr ""
+msgstr "创建副本"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "The copy goes to: {0}"
-msgstr ""
+msgstr "副本将位于：{0}"
 
 #: gui_qt/overlays/game_copy_overlay.py
 msgctxt "GameCopyOverlay"
 msgid "Choose a folder."
-msgstr ""
+msgstr "请选择一个文件夹。"
 
 #: gui_qt/game_version_picker.py
 msgctxt "GameVersionPicker"
@@ -13713,23 +13713,18 @@ msgstr "未定义任何规则。"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid " ({0} ineligible skipped)"
-msgstr " （{0} 不符合条件，已跳过）"
-
-#: gui_qt/plugin/plugin_menu.py
-msgctxt "PluginMenu"
 msgid "Add selected to group…"
-msgstr "将所选内容添加到组中……"
+msgstr "将所选项添加到组…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Add to group…"
-msgstr "添加到群组……"
+msgstr "添加到组…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Add to userlist…"
-msgstr "添加到用户列表……"
+msgstr "添加到用户列表…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13739,17 +13734,17 @@ msgstr "禁用插件"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable selected ({0})"
-msgstr "禁用所选内容（{0}）"
+msgstr "禁用所选项（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable {0} BOS/SP-patched (safe to disable)"
-msgstr "禁用{0}（已应用BOS/SP补丁，可安全禁用）"
+msgstr "禁用已由 BOS/SP 修补的插件：{0}（可安全禁用）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Disable — {0} patch replaces it"
-msgstr ""
+msgstr "禁用 — 已由 {0} 补丁取代"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13764,62 +13759,67 @@ msgstr "启用所选项（{0}）"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark all grass/groundcover plugins ({0})"
-msgstr ""
+msgstr "标记所有草地/groundcover 插件（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as Light (ESL)"
-msgstr "《标记为光》（ESL）"
+msgstr "标记为轻量（ESL）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "OpenMW settings…"
-msgstr ""
+msgstr "OpenMW 设置…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark as groundcover (OpenMW)"
-msgstr ""
+msgstr "标记为 groundcover（OpenMW）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as groundcover ({0})"
-msgstr ""
+msgstr "将所选项标记为 groundcover（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark"
-msgstr ""
+msgstr "移除 groundcover 标记"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove groundcover mark from selected ({0})"
-msgstr ""
+msgstr "移除所选项的 groundcover 标记（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
-msgid "Mark as Light (ESL) — none eligible "
-msgstr ""
+msgid "Mark as Light (ESL) — none eligible ({0} need xEdit compact)"
+msgstr "标记为轻量（ESL）— 没有符合条件的（{0} 个需要在 xEdit 中压缩）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Mark selected as Light (ESL) ({0})"
-msgstr "马克入选“Light（ESL）”（{0}）"
+msgstr "将所选项标记为轻量（ESL）（{0}）"
+
+#: gui_qt/plugin/plugin_menu.py
+msgctxt "PluginMenu"
+msgid "Mark selected as Light (ESL) ({0}; {1} ineligible skipped)"
+msgstr "将所选项标记为轻量（ESL）（{0}；跳过 {1} 个不符合条件的）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Not ESL-safe (per LOOT — compact in xEdit first)"
-msgstr ""
+msgstr "不适合 ESL（据 LOOT — 请先在 xEdit 中压缩）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag (un-light)"
-msgstr "取消ESL标记（熄灭）"
+msgstr "移除 ESL 标记（取消轻量）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove ESL flag from selected ({0})"
-msgstr "从所选项目中移除 ESL 标记（{0}）"
+msgstr "移除所选项的 ESL 标记（{0}）"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
@@ -13829,22 +13829,22 @@ msgstr "从用户列表中移除"
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Remove selected from userlist"
-msgstr "从用户列表中移除所选用户"
+msgstr "从用户列表中移除所选项"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show cycle…"
-msgstr "显示周期……"
+msgstr "显示循环…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show overlapping plugins…"
-msgstr "显示重叠的插件……"
+msgstr "显示重叠的插件…"
 
 #: gui_qt/plugin/plugin_menu.py
 msgctxt "PluginMenu"
 msgid "Show userlist rules…"
-msgstr "显示用户列表规则……"
+msgstr "显示用户列表规则…"
 
 #: gui_qt/plugin/plugin_model.py
 msgctxt "PluginModel"

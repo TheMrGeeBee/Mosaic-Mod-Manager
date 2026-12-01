@@ -275,13 +275,15 @@ def _build_esl_items(view, model, esl_rows, multi, act, stub):
         else:
             ineligible += 1
     if not_esl:
-        suffix = (_mtf(" ({0} ineligible skipped)", ineligible)
-                  if ineligible else "")
-        act(_mtf("Mark selected as Light (ESL) ({0})", len(not_esl)) + suffix,
-            lambda: _toggle_esl(view, not_esl, True))
+        # Whole labels per case, so languages can reorder the counts.
+        label = (_mtf("Mark selected as Light (ESL) ({0}; {1} ineligible skipped)",
+                      len(not_esl), ineligible)
+                 if ineligible else
+                 _mtf("Mark selected as Light (ESL) ({0})", len(not_esl)))
+        act(label, lambda: _toggle_esl(view, not_esl, True))
     elif ineligible:
-        stub(_mtf("Mark as Light (ESL) — none eligible "
-                  "({0} need xEdit compact)", ineligible))
+        stub(_mtf("Mark as Light (ESL) — none eligible ({0} need xEdit compact)",
+                  ineligible))
     if already_esl:
         act(_mtf("Remove ESL flag from selected ({0})", len(already_esl)),
             lambda: _toggle_esl(view, already_esl, False))
@@ -392,7 +394,6 @@ def _loot_locations(view, name: str) -> list:
 # runtime via QCoreApplication.translate("PluginMenu", …) which lupdate
 # cannot see through.
 _TR_MARKERS = (
-    QT_TRANSLATE_NOOP("PluginMenu", " ({0} ineligible skipped)"),
     QT_TRANSLATE_NOOP("PluginMenu", "Add selected to group…"),
     QT_TRANSLATE_NOOP("PluginMenu", "Add to group…"),
     QT_TRANSLATE_NOOP("PluginMenu", "Add to userlist…"),
@@ -409,8 +410,9 @@ _TR_MARKERS = (
     QT_TRANSLATE_NOOP("PluginMenu", "Mark selected as groundcover ({0})"),
     QT_TRANSLATE_NOOP("PluginMenu", "Remove groundcover mark"),
     QT_TRANSLATE_NOOP("PluginMenu", "Remove groundcover mark from selected ({0})"),
-    QT_TRANSLATE_NOOP("PluginMenu", "Mark as Light (ESL) — none eligible "),
+    QT_TRANSLATE_NOOP("PluginMenu", "Mark as Light (ESL) — none eligible ({0} need xEdit compact)"),
     QT_TRANSLATE_NOOP("PluginMenu", "Mark selected as Light (ESL) ({0})"),
+    QT_TRANSLATE_NOOP("PluginMenu", "Mark selected as Light (ESL) ({0}; {1} ineligible skipped)"),
     QT_TRANSLATE_NOOP("PluginMenu", "Not ESL-safe (per LOOT — compact in xEdit first)"),
     QT_TRANSLATE_NOOP("PluginMenu", "Remove ESL flag (un-light)"),
     QT_TRANSLATE_NOOP("PluginMenu", "Remove ESL flag from selected ({0})"),
