@@ -1109,12 +1109,12 @@ msgstr "Použít tento balíček — vypne pozdější balíčky, které přepis
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Run BethINI Pie — {0}"
-msgstr ""
+msgstr "Spuštění BethINI Pie — {0}"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 1: Download BethINI Pie"
-msgstr "Krok 1: Stáhnout BethINI koláč"
+msgstr "Krok 1: Stažení BethINI Pie"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1125,22 +1125,22 @@ msgid ""
 msgstr ""
 "Kliknutím na tlačítko níže otevřete stránku BethINI Pie na Nexus Mods.\n"
 "\n"
-"Stáhněte si archiv manuálně (NEPOUŽÍVEJTE tlačítko Mod Manager ke stažení) a potom klikněte na Další."
+"Stáhněte archiv ručně (NEPOUŽÍVEJTE tlačítko „Mod Manager Download“), pak klikněte na „Další“."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 2: Locate the Archive"
-msgstr "Krok 2: Vyhledejte archiv"
+msgstr "Krok 2: Vyhledání archivu"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 3: Extract BethINI Pie"
-msgstr "Krok 3: Extrakt BethINI Pie"
+msgstr "Krok 3: Rozbalení BethINI Pie"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 5: Run BethINI Pie"
-msgstr "Krok 5: Běh Bettini Pie"
+msgstr "Krok 5: Spuštění BethINI Pie"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1154,14 +1154,14 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"Archiv BethINI nebyl nalezen ve stažení.\n"
-"Ujistěte se, že jste si to stáhli, pak stiskněte tlačítko Zkuste to znovu,\n"
-"nebo použít Procházet pro výběr ručně."
+"Archiv BethINI nebyl ve složce Stažené nalezen.\n"
+"Ověřte, že jste ho stáhli, a klikněte na „Zkusit znovu“,\n"
+"nebo ho vyberte ručně tlačítkem „Procházet…“."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 4: Choose Proton Version"
-msgstr "Krok 4: Vyberte verzi Proton"
+msgstr "Krok 4: Výběr verze Protonu"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1169,23 +1169,23 @@ msgid ""
 "'{0}' was not found.\n"
 "Please restart the wizard and install BethINI Pie first."
 msgstr ""
-"'{0}' nebyl nalezen.\n"
-"Prosím, restartujte průvodce a nainstalujte BethINI Pie."
+"„{0}“ nebyl nalezen.\n"
+"Spusťte průvodce znovu a nejdřív nainstalujte BethINI Pie."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "'{0}' was not found."
-msgstr "Soubor „{0}“ nebyl nalezen."
+msgstr "„{0}“ nebyl nalezen."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Preparing BethINI Pie's Wine prefix…"
-msgstr "Příprava předkrmu k vínu v restauraci BethINI Pie…"
+msgstr "Připravuje se prefix Wine pro BethINI Pie…"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton „{0}“ nebyl nalezen — zkontrolujte, že je nainstalovaný ve Steamu."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1193,11 +1193,13 @@ msgid ""
 "BethINI Pie is running.\n"
 "Configure your INI settings, then close it — this window closes by itself."
 msgstr ""
+"BethINI Pie běží.\n"
+"Nastavte INI a pak ho zavřete — toto okno se zavře samo."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "BethINI Pie finished."
-msgstr "BethINI Koláč skončil."
+msgstr "BethINI Pie skončil."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1703,7 +1705,7 @@ msgstr "Velikost"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Change Version — {0}"
-msgstr ""
+msgstr "Změnit verzi — {0}"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1713,7 +1715,7 @@ msgstr "Ignorovat aktualizaci"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Stop flagging this mod as having an update until a newer version than the current latest appears."
-msgstr "Přestaňte označovat tento mod jako aktualizovaný, dokud se neobjeví novější verze než ta aktuálně nejnovější."
+msgstr "Přestane u tohoto modu hlásit aktualizaci, dokud se neobjeví verze novější než současná nejnovější."
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1723,7 +1725,7 @@ msgstr "Načítání souborů…"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Could not load files: {0}"
-msgstr "Nelze načíst soubory: {0}"
+msgstr "Soubory se nepodařilo načíst: {0}"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1743,7 +1745,7 @@ msgstr "Nainstalovat"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Waiting for the browser download of '{0}' — click Cancel to stop."
-msgstr ""
+msgstr "Čeká se na stažení „{0}“ v prohlížeči — čekání ukončíte kliknutím na „Zrušit“."
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1753,7 +1755,7 @@ msgstr "Zrušit"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Waiting for the browser download — {0} / {1}"
-msgstr ""
+msgstr "Čeká se na stažení v prohlížeči — {0} / {1}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
@@ -14970,7 +14972,7 @@ msgstr "Vybrat archiv SRML"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Install Script Extender — {0}"
-msgstr ""
+msgstr "Instalace Script Extender — {0}"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -14980,22 +14982,22 @@ msgstr "✕ Zavřít"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Install destination"
-msgstr "Cílová instalace"
+msgstr "Cíl instalace"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Game folder (restores to vanilla first)"
-msgstr "Složka hry (obnovuje vanilkovou první)"
+msgstr "Složka hry (nejdřív obnoví původní stav)"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Root_Folder (staging)"
-msgstr "Root _ Složka (staging)"
+msgstr "Root_Folder (staging)"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "As a managed mod (root-flagged)"
-msgstr "Jako řízená mod (root- označená)"
+msgstr "Jako spravovaný mod (označený jako root)"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15005,7 +15007,7 @@ msgstr "Vyberte verzi"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Multiple builds are available for this game — pick the one that matches your game version."
-msgstr ""
+msgstr "Pro tuto hru je k dispozici více sestavení — vyberte to, které odpovídá vaší verzi hry."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15030,22 +15032,22 @@ msgstr "Další →"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Fetching release from GitHub…"
-msgstr "Schytávám vydání z GitHubu.."
+msgstr "Načítání vydání z GitHubu…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "selected version"
-msgstr "zvolená verze"
+msgstr "vybraná verze"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "No download URL configured."
-msgstr "Není nastavena URL ke stažení."
+msgstr "Není nastavena žádná adresa URL ke stažení."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Downloading {0}…"
-msgstr "Stahování souboru „{0}“…"
+msgstr "Stahuje se {0}…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15053,8 +15055,8 @@ msgid ""
 "Downloaded {0}.\n"
 "Choose the install destination, then click Next."
 msgstr ""
-"Stáhl jsem {0}.\n"
-"Vyberte si cíl instalace a pak klikněte na Další."
+"Staženo: {0}.\n"
+"Zvolte cíl instalace a klikněte na „Další“."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15064,30 +15066,30 @@ msgid ""
 "\n"
 "Use Browse… to pick an archive you downloaded manually."
 msgstr ""
-"Stáhnout selhalo:\n"
+"Stažení se nezdařilo:\n"
 "{0}\n"
 "\n"
-"Pomocí Procházení... vyberte archiv, který jste stáhli ručně."
+"Pomocí „Procházet…“ vyberte archiv, který jste stáhli ručně."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "This script extender must be downloaded manually. Click the button below to open the download page, save the archive to your Downloads folder, then click Next."
-msgstr "Tento doplněk skriptu je nutné stáhnout ručně. Kliknutím na tlačítko níže otevřete stránku pro stažení, uložte archiv do složky „Stažené soubory“ a poté klikněte na tlačítko „Další“."
+msgstr "Tento script extender je třeba stáhnout ručně. Kliknutím na tlačítko níže otevřete stránku ke stažení, uložte archiv do složky Stažené a pak klikněte na „Další“."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Open Download Page"
-msgstr "Otevřít stránku ke stažení"
+msgstr "Otevřít stránku stažení"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Locate the Archive"
-msgstr "Najít archiv"
+msgstr "Vyhledání archivu"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Try Again"
-msgstr "Zkus to znovu"
+msgstr "Zkusit znovu"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15096,7 +15098,7 @@ msgid ""
 "Click Next to install it."
 msgstr ""
 "Nalezeno: {0}\n"
-"Kliknutím na Next jej nainstalujete."
+"Kliknutím na „Další“ ho nainstalujete."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15104,11 +15106,13 @@ msgid ""
 "No archive matching '{0}' was found in your Downloads folder.\n"
 "Download it first, then Try Again — or Browse… to pick the file."
 msgstr ""
+"Ve složce Stažené nebyl nalezen žádný archiv odpovídající „{0}“.\n"
+"Nejdřív ho stáhněte a pak klikněte na „Zkusit znovu“ — nebo vyberte soubor přes „Procházet…“."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Select the script extender archive"
-msgstr "Vybrat archiv skriptu"
+msgstr "Vyberte archiv script extenderu"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15116,8 +15120,8 @@ msgid ""
 "Selected: {0}\n"
 "Choose the install destination, then click Next."
 msgstr ""
-"Vybraný: {0}\n"
-"Vyberte si cíl instalace a pak klikněte na Další."
+"Vybráno: {0}\n"
+"Zvolte cíl instalace a klikněte na „Další“."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15125,8 +15129,8 @@ msgid ""
 "Selected: {0}\n"
 "Click Next to install it."
 msgstr ""
-"Vybraný: {0}\n"
-"Kliknutím na Next jej nainstalujete."
+"Vybráno: {0}\n"
+"Kliknutím na „Další“ ho nainstalujete."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15141,25 +15145,51 @@ msgstr "Hotovo"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Extracting…"
-msgstr "Načítání…"
+msgstr "Rozbalování…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Restoring game to vanilla state…"
-msgstr "Obnovení hry na vanilkový stav.."
+msgstr "Obnovuje se původní stav hry…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid ""
 "Script extender installed successfully!\n"
-"{0} file(s) extracted to the {1}.\n"
+"Files extracted to the mod '{1}': {0}.\n"
 "\n"
 "Click Done to close."
 msgstr ""
-"Script extender úspěšně nainstalován!\n"
-"{0} soubor (soubory) extrahovaný do {1}.\n"
+"Script extender byl úspěšně nainstalován!\n"
+"Soubory rozbalené do modu „{1}“: {0}.\n"
 "\n"
-"Klepněte na tlačítko Hotovo pro uzavření."
+"Zavřete kliknutím na „Hotovo“."
+
+#: wizards_qt/script_extender_view.py
+msgctxt "ScriptExtenderView"
+msgid ""
+"Script extender installed successfully!\n"
+"Files extracted to Root_Folder (staging): {0}.\n"
+"\n"
+"Click Done to close."
+msgstr ""
+"Script extender byl úspěšně nainstalován!\n"
+"Soubory rozbalené do Root_Folder (staging): {0}.\n"
+"\n"
+"Zavřete kliknutím na „Hotovo“."
+
+#: wizards_qt/script_extender_view.py
+msgctxt "ScriptExtenderView"
+msgid ""
+"Script extender installed successfully!\n"
+"Files extracted to the game folder: {0}.\n"
+"\n"
+"Click Done to close."
+msgstr ""
+"Script extender byl úspěšně nainstalován!\n"
+"Soubory rozbalené do složky hry: {0}.\n"
+"\n"
+"Zavřete kliknutím na „Hotovo“."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"

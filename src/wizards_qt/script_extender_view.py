@@ -457,16 +457,25 @@ class ScriptExtenderView(QWidget):
                 if mode == "game":
                     safe_emit(self._ex_status_sig,
                         self.tr("Restoring game to vanilla state…"), "")
-                dest_label, file_count, _mod = install_archive_payload(
+                _label, file_count, mod_name = install_archive_payload(
                     game, archive, mode,
                     mod_fallback_name="Script Extender",
                     strip_top_dir=self._strip_top_dir,
                     log_fn=lambda m: self._log(str(m)))
-                safe_emit(self._ex_status_sig,
-                    self.tr("Script extender installed successfully!\n"
-                    "{0} file(s) extracted to the {1}.\n\n"
-                    "Click Done to close.").format(file_count, dest_label),
-                    ok_text())
+                # One whole message per destination (the returned label is English).
+                if mode == "mod":
+                    msg = self.tr("Script extender installed successfully!\n"
+                                  "Files extracted to the mod '{1}': {0}.\n\n"
+                                  "Click Done to close.").format(file_count, mod_name)
+                elif mode == "root":
+                    msg = self.tr("Script extender installed successfully!\n"
+                                  "Files extracted to Root_Folder (staging): {0}.\n\n"
+                                  "Click Done to close.").format(file_count)
+                else:
+                    msg = self.tr("Script extender installed successfully!\n"
+                                  "Files extracted to the game folder: {0}.\n\n"
+                                  "Click Done to close.").format(file_count)
+                safe_emit(self._ex_status_sig, msg, ok_text())
                 safe_emit(self._ex_done_sig, True)
             except Exception as exc:
                 self._log(f"Wizard error: {exc}")

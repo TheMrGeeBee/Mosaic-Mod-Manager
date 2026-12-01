@@ -1109,12 +1109,12 @@ msgstr "Dit pakket gebruiken — schakelt latere pakketten uit die de bestanden 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Run BethINI Pie — {0}"
-msgstr ""
+msgstr "BethINI Pie uitvoeren — {0}"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 1: Download BethINI Pie"
-msgstr "Stap 1: Download Bethini Pie"
+msgstr "Stap 1: BethINI Pie downloaden"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1123,29 +1123,29 @@ msgid ""
 "\n"
 "Download the archive manually (do NOT use the Mod Manager download button), then click Next."
 msgstr ""
-"Klik op de knop hieronder om de Bethini Pie pagina op Nexus Mods te openen.\n"
+"Klik op de knop hieronder om de pagina van BethINI Pie op Nexus Mods te openen.\n"
 "\n"
-"Download het archief handmatig (niet gebruik maken van de knop Mod Manager downloaden), klik vervolgens op Volgende."
+"Download het archief handmatig (gebruik NIET de knop 'Mod Manager Download') en klik daarna op 'Volgende'."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 2: Locate the Archive"
-msgstr "Stap 2: Zoek het archief"
+msgstr "Stap 2: Archief zoeken"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 3: Extract BethINI Pie"
-msgstr "Stap 3: Extract Bethini Pie"
+msgstr "Stap 3: BethINI Pie uitpakken"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 5: Run BethINI Pie"
-msgstr "Stap 5: Start Bethini Pie"
+msgstr "Stap 5: BethINI Pie uitvoeren"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Select the BethINI Pie archive"
-msgstr "Selecteer het BethINI Pie archief"
+msgstr "Selecteer het archief van BethINI Pie"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1154,14 +1154,14 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"BethINI archief niet gevonden in Downloads.\n"
-"Zorg ervoor dat je het hebt gedownload en druk op Opnieuw proberen,\n"
-"of gebruik Browse om het handmatig te selecteren."
+"Archief van BethINI niet gevonden in Downloads.\n"
+"Controleer of je het hebt gedownload en klik dan op 'Opnieuw proberen',\n"
+"of selecteer het handmatig met 'Bladeren…'."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 4: Choose Proton Version"
-msgstr "Stap 4: Kies Proton versie"
+msgstr "Stap 4: Proton-versie kiezen"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1170,7 +1170,7 @@ msgid ""
 "Please restart the wizard and install BethINI Pie first."
 msgstr ""
 "'{0}' is niet gevonden.\n"
-"Herstart de wizard en installeer BethINI Pie eerst."
+"Start de wizard opnieuw en installeer eerst BethINI Pie."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1180,12 +1180,12 @@ msgstr "'{0}' is niet gevonden."
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Preparing BethINI Pie's Wine prefix…"
-msgstr "De wijnselectie voor BethINI Pie voorbereiden…"
+msgstr "Wine-prefix voor BethINI Pie voorbereiden…"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "Proton '{0}' niet gevonden — controleer of het in Steam is geïnstalleerd."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1193,16 +1193,18 @@ msgid ""
 "BethINI Pie is running.\n"
 "Configure your INI settings, then close it — this window closes by itself."
 msgstr ""
+"BethINI Pie draait.\n"
+"Stel je INI-instellingen in en sluit het daarna — dit venster sluit vanzelf."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "BethINI Pie finished."
-msgstr "BETHINI De taart is klaar."
+msgstr "BethINI Pie is afgesloten."
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Launch error: {0}"
-msgstr "Startfout: {0}"
+msgstr "Fout bij starten: {0}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1698,12 +1700,12 @@ msgstr "Categorie"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Size"
-msgstr "Afmetingen"
+msgstr "Grootte"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Change Version — {0}"
-msgstr ""
+msgstr "Versie wijzigen — {0}"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1713,22 +1715,22 @@ msgstr "Update negeren"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Stop flagging this mod as having an update until a newer version than the current latest appears."
-msgstr "Geef niet langer aan dat deze mod een update heeft, totdat er een nieuwere versie verschijnt dan de huidige nieuwste versie."
+msgstr "Markeert deze mod niet meer als bij te werken totdat er een nieuwere versie dan de huidige nieuwste verschijnt."
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Loading files…"
-msgstr "Bestanden worden geladen…"
+msgstr "Bestanden laden…"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Could not load files: {0}"
-msgstr "Bestanden konden niet worden geladen: {0}"
+msgstr "Kan de bestanden niet laden: {0}"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "No files found."
-msgstr "Er zijn geen bestanden gevonden."
+msgstr "Geen bestanden gevonden."
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1743,7 +1745,7 @@ msgstr "Installeren"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Waiting for the browser download of '{0}' — click Cancel to stop."
-msgstr ""
+msgstr "Wachten op de browserdownload van '{0}' — klik op 'Annuleren' om te stoppen."
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1753,7 +1755,7 @@ msgstr "Annuleren"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Waiting for the browser download — {0} / {1}"
-msgstr ""
+msgstr "Wachten op de browserdownload — {0} / {1}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
@@ -14971,7 +14973,7 @@ msgstr "Selecteer het SRML-archief"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Install Script Extender — {0}"
-msgstr ""
+msgstr "Script Extender installeren — {0}"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -14986,17 +14988,17 @@ msgstr "Installatielocatie"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Game folder (restores to vanilla first)"
-msgstr "Spelmap (eerste herstelt naar vanille)"
+msgstr "Gamemap (zet eerst de vanilla-staat terug)"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Root_Folder (staging)"
-msgstr "Rootmap (staging)"
+msgstr "Root_Folder (staging)"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "As a managed mod (root-flagged)"
-msgstr "Als een beheerde mod (root-vlagged)"
+msgstr "Als beheerde mod (gemarkeerd als root)"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15006,12 +15008,12 @@ msgstr "Kies een versie"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Multiple builds are available for this game — pick the one that matches your game version."
-msgstr ""
+msgstr "Er zijn meerdere builds voor deze game — kies degene die bij je gameversie past."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Select"
-msgstr "Selecteer"
+msgstr "Selecteren"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15031,7 +15033,7 @@ msgstr "Volgende →"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Fetching release from GitHub…"
-msgstr "Vrijgave van GitHub ophalen.."
+msgstr "Release ophalen van GitHub…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15041,12 +15043,12 @@ msgstr "geselecteerde versie"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "No download URL configured."
-msgstr "Geen URL-adres ingesteld."
+msgstr "Geen download-URL ingesteld."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Downloading {0}…"
-msgstr "{0} wordt gedownload…"
+msgstr "{0} downloaden…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15055,7 +15057,7 @@ msgid ""
 "Choose the install destination, then click Next."
 msgstr ""
 "{0} gedownload.\n"
-"Kies de installatiebestemming en klik vervolgens op Volgende."
+"Kies de installatiebestemming en klik daarna op 'Volgende'."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15068,12 +15070,12 @@ msgstr ""
 "Downloaden mislukt:\n"
 "{0}\n"
 "\n"
-"Gebruik Bladeren... om een archief te kiezen dat je handmatig hebt gedownload."
+"Gebruik 'Bladeren…' om een handmatig gedownload archief te kiezen."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "This script extender must be downloaded manually. Click the button below to open the download page, save the archive to your Downloads folder, then click Next."
-msgstr "Deze script-extender moet handmatig worden gedownload. Klik op de onderstaande knop om de downloadpagina te openen, sla het archief op in je map ‘Downloads’ en klik vervolgens op ‘Volgende’."
+msgstr "Deze script extender moet handmatig worden gedownload. Klik op de knop hieronder om de downloadpagina te openen, sla het archief op in Downloads en klik daarna op 'Volgende'."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15083,12 +15085,12 @@ msgstr "Downloadpagina openen"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Locate the Archive"
-msgstr "Zoek het archief"
+msgstr "Archief zoeken"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Try Again"
-msgstr "Probeer het nog eens"
+msgstr "Opnieuw proberen"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15097,7 +15099,7 @@ msgid ""
 "Click Next to install it."
 msgstr ""
 "Gevonden: {0}\n"
-"Klik op Volgende om het te installeren."
+"Klik op 'Volgende' om het te installeren."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15105,11 +15107,13 @@ msgid ""
 "No archive matching '{0}' was found in your Downloads folder.\n"
 "Download it first, then Try Again — or Browse… to pick the file."
 msgstr ""
+"Geen archief gevonden dat overeenkomt met '{0}' in Downloads.\n"
+"Download het eerst en klik dan op 'Opnieuw proberen' — of kies het bestand via 'Bladeren…'."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Select the script extender archive"
-msgstr "Selecteer het script extender archief"
+msgstr "Selecteer het archief van de script extender"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15118,7 +15122,7 @@ msgid ""
 "Choose the install destination, then click Next."
 msgstr ""
 "Geselecteerd: {0}\n"
-"Kies de installatiebestemming en klik vervolgens op Volgende."
+"Kies de installatiebestemming en klik daarna op 'Volgende'."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15127,7 +15131,7 @@ msgid ""
 "Click Next to install it."
 msgstr ""
 "Geselecteerd: {0}\n"
-"Klik op Volgende om het te installeren."
+"Klik op 'Volgende' om het te installeren."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15142,25 +15146,51 @@ msgstr "Klaar"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Extracting…"
-msgstr "Bezig met uitpakken…"
+msgstr "Uitpakken…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Restoring game to vanilla state…"
-msgstr "Spel herstellen naar vanille staat.."
+msgstr "Game terugzetten naar de vanilla-staat…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid ""
 "Script extender installed successfully!\n"
-"{0} file(s) extracted to the {1}.\n"
+"Files extracted to the mod '{1}': {0}.\n"
 "\n"
 "Click Done to close."
 msgstr ""
-"Script extender succesvol geïnstalleerd!\n"
-"{0} bestand(s) uitgepakt naar de {1}.\n"
+"Script extender is geïnstalleerd!\n"
+"Bestanden uitgepakt naar de mod '{1}': {0}.\n"
 "\n"
-"Klik op Gereed om te sluiten."
+"Klik op 'Klaar' om te sluiten."
+
+#: wizards_qt/script_extender_view.py
+msgctxt "ScriptExtenderView"
+msgid ""
+"Script extender installed successfully!\n"
+"Files extracted to Root_Folder (staging): {0}.\n"
+"\n"
+"Click Done to close."
+msgstr ""
+"Script extender is geïnstalleerd!\n"
+"Bestanden uitgepakt naar Root_Folder (staging): {0}.\n"
+"\n"
+"Klik op 'Klaar' om te sluiten."
+
+#: wizards_qt/script_extender_view.py
+msgctxt "ScriptExtenderView"
+msgid ""
+"Script extender installed successfully!\n"
+"Files extracted to the game folder: {0}.\n"
+"\n"
+"Click Done to close."
+msgstr ""
+"Script extender is geïnstalleerd!\n"
+"Bestanden uitgepakt naar de gamemap: {0}.\n"
+"\n"
+"Klik op 'Klaar' om te sluiten."
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"

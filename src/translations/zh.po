@@ -1109,12 +1109,12 @@ msgstr "使用此包——关闭覆盖其文件的后续包"
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Run BethINI Pie — {0}"
-msgstr ""
+msgstr "运行 BethINI Pie — {0}"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 1: Download BethINI Pie"
-msgstr "第1步:下载 BethINI 派"
+msgstr "第 1 步：下载 BethINI Pie"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1123,29 +1123,29 @@ msgid ""
 "\n"
 "Download the archive manually (do NOT use the Mod Manager download button), then click Next."
 msgstr ""
-"点击下面的按钮打开 Nexus Mods 上的 BethINI Pie页面.\n"
+"点击下方按钮，在 Nexus Mods 上打开 BethINI Pie 的页面。\n"
 "\n"
-"手动下载归档( 不使用 Mod 管理器下载按钮), 然后单击 Next ."
+"请手动下载压缩包（不要使用“Mod Manager Download”按钮），然后点击“下一步”。"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 2: Locate the Archive"
-msgstr "步骤 2：找到存档"
+msgstr "第 2 步：找到压缩包"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 3: Extract BethINI Pie"
-msgstr "第3步:提取出贝蒂尼派"
+msgstr "第 3 步：解压 BethINI Pie"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 5: Run BethINI Pie"
-msgstr "第5步: 跑出贝西尼派"
+msgstr "第 5 步：运行 BethINI Pie"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Select the BethINI Pie archive"
-msgstr "选择 BethINI Pie 归档"
+msgstr "选择 BethINI Pie 的压缩包"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1154,14 +1154,14 @@ msgid ""
 "Make sure you downloaded it, then press Try Again,\n"
 "or use Browse to select it manually."
 msgstr ""
-"下载中找不到 BethINI 存档 。\n"
-"确保下载,然后按\"再试\",\n"
-"或使用浏览来手工选择."
+"在下载文件夹中未找到 BethINI 的压缩包。\n"
+"请确认已下载，然后点击“重试”，\n"
+"或使用“浏览…”手动选择。"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Step 4: Choose Proton Version"
-msgstr "第4步:选择Proton版本"
+msgstr "第 4 步：选择 Proton 版本"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1169,8 +1169,8 @@ msgid ""
 "'{0}' was not found.\n"
 "Please restart the wizard and install BethINI Pie first."
 msgstr ""
-"找不到“ {0} ” 。\n"
-"请重新启动向导并先安装 BethINI Pie."
+"未找到“{0}”。\n"
+"请重新启动向导，并先安装 BethINI Pie。"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1180,12 +1180,12 @@ msgstr "未找到“{0}”。"
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Preparing BethINI Pie's Wine prefix…"
-msgstr "正在准备 BethINI Pie 的“Wine”前缀……"
+msgstr "正在准备 BethINI Pie 的 Wine 前缀…"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Could not find Proton '{0}' — check that it is installed in Steam."
-msgstr ""
+msgstr "找不到 Proton“{0}”——请检查它是否已在 Steam 中安装。"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
@@ -1193,16 +1193,18 @@ msgid ""
 "BethINI Pie is running.\n"
 "Configure your INI settings, then close it — this window closes by itself."
 msgstr ""
+"BethINI Pie 正在运行。\n"
+"请配置 INI 设置，然后关闭它——此窗口会自动关闭。"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "BethINI Pie finished."
-msgstr "贝蒂尼 彼已毕."
+msgstr "BethINI Pie 已结束。"
 
 #: wizards_qt/bethini_view.py
 msgctxt "BethiniView"
 msgid "Launch error: {0}"
-msgstr "发射错误: {0}"
+msgstr "启动错误：{0}"
 
 #: wizards_qt/bodyslide_linux_view.py
 msgctxt "BodySlideLinuxView"
@@ -1693,17 +1695,17 @@ msgstr "版本"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Category"
-msgstr "分类"
+msgstr "类别"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Size"
-msgstr "尺寸"
+msgstr "大小"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Change Version — {0}"
-msgstr ""
+msgstr "更改版本 — {0}"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1713,12 +1715,12 @@ msgstr "忽略更新"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Stop flagging this mod as having an update until a newer version than the current latest appears."
-msgstr "在出现比当前最新版本更新的版本之前，请不要再将此模组标记为“有更新”。"
+msgstr "不再将此模组标记为有更新，直到出现比当前最新版本更新的版本。"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Loading files…"
-msgstr "正在加载文件……"
+msgstr "正在加载文件…"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1743,7 +1745,7 @@ msgstr "安装"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Waiting for the browser download of '{0}' — click Cancel to stop."
-msgstr ""
+msgstr "正在等待浏览器下载“{0}”——点击“取消”可停止。"
 
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
@@ -1753,7 +1755,7 @@ msgstr "取消"
 #: gui_qt/views/change_version_view.py
 msgctxt "ChangeVersionView"
 msgid "Waiting for the browser download — {0} / {1}"
-msgstr ""
+msgstr "正在等待浏览器下载 — {0} / {1}"
 
 #: gui_qt/nif_viewer/character_view.py
 msgctxt "CharacterView"
@@ -14971,7 +14973,7 @@ msgstr "选择 SRML 归档"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Install Script Extender — {0}"
-msgstr ""
+msgstr "安装 Script Extender — {0}"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -14981,22 +14983,22 @@ msgstr "✕ 关闭"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Install destination"
-msgstr "安装目标位置"
+msgstr "安装位置"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Game folder (restores to vanilla first)"
-msgstr "游戏文件夹( 先恢复到香草)"
+msgstr "游戏文件夹（先恢复到原版状态）"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Root_Folder (staging)"
-msgstr "Root folder (竖起)"
+msgstr "Root_Folder（暂存）"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "As a managed mod (root-flagged)"
-msgstr "作为管理模式( root- fllag)"
+msgstr "作为受管理的模组（标记为 root）"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15006,7 +15008,7 @@ msgstr "选择版本"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Multiple builds are available for this game — pick the one that matches your game version."
-msgstr ""
+msgstr "此游戏有多个构建版本——请选择与你的游戏版本匹配的那个。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15021,27 +15023,27 @@ msgstr "下载 Script Extender"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Browse…"
-msgstr "浏览……"
+msgstr "浏览…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Next →"
-msgstr "下一页 →"
+msgstr "下一步 →"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Fetching release from GitHub…"
-msgstr "从 GitHub 获取释放.."
+msgstr "正在从 GitHub 获取发布版本…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "selected version"
-msgstr "选中版本"
+msgstr "所选版本"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "No download URL configured."
-msgstr "未配置下载 URL ."
+msgstr "未配置下载链接。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15054,8 +15056,8 @@ msgid ""
 "Downloaded {0}.\n"
 "Choose the install destination, then click Next."
 msgstr ""
-"已下载{0}.\n"
-"选择安装目的地, 然后单击 Next ."
+"已下载 {0}。\n"
+"请选择安装位置，然后点击“下一步”。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15065,15 +15067,15 @@ msgid ""
 "\n"
 "Use Browse… to pick an archive you downloaded manually."
 msgstr ""
-"下载失败 :\n"
-"第{0}号\n"
+"下载失败：\n"
+"{0}\n"
 "\n"
-"使用浏览... 来选择您手动下载的归档 ."
+"请使用“浏览…”选择你手动下载的压缩包。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "This script extender must be downloaded manually. Click the button below to open the download page, save the archive to your Downloads folder, then click Next."
-msgstr "必须手动下载此脚本扩展程序。点击下方的按钮打开下载页面，将压缩包保存到“下载”文件夹中，然后点击“下一步”。"
+msgstr "此 Script Extender 需要手动下载。点击下方按钮打开下载页面，将压缩包保存到下载文件夹，然后点击“下一步”。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15083,7 +15085,7 @@ msgstr "打开下载页面"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Locate the Archive"
-msgstr "查找档案"
+msgstr "找到压缩包"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15096,8 +15098,8 @@ msgid ""
 "Found: {0}\n"
 "Click Next to install it."
 msgstr ""
-"发现: {0}\n"
-"点击下一位安装它 ."
+"已找到：{0}\n"
+"点击“下一步”进行安装。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15105,11 +15107,13 @@ msgid ""
 "No archive matching '{0}' was found in your Downloads folder.\n"
 "Download it first, then Try Again — or Browse… to pick the file."
 msgstr ""
+"在下载文件夹中找不到与“{0}”匹配的压缩包。\n"
+"请先下载，然后点击“重试”——或通过“浏览…”选择文件。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Select the script extender archive"
-msgstr "选择脚本扩展归档"
+msgstr "选择 Script Extender 压缩包"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15117,8 +15121,8 @@ msgid ""
 "Selected: {0}\n"
 "Choose the install destination, then click Next."
 msgstr ""
-"选中: {0}\n"
-"选择安装目的地, 然后单击 Next ."
+"已选择：{0}\n"
+"请选择安装位置，然后点击“下一步”。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15126,8 +15130,8 @@ msgid ""
 "Selected: {0}\n"
 "Click Next to install it."
 msgstr ""
-"选中: {0}\n"
-"点击下一位安装它 ."
+"已选择：{0}\n"
+"点击“下一步”进行安装。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
@@ -15142,30 +15146,56 @@ msgstr "完成"
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Extracting…"
-msgstr "正在提取……"
+msgstr "正在解压…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Restoring game to vanilla state…"
-msgstr "恢复到香草状态的游戏.."
+msgstr "正在将游戏恢复到原版状态…"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid ""
 "Script extender installed successfully!\n"
-"{0} file(s) extracted to the {1}.\n"
+"Files extracted to the mod '{1}': {0}.\n"
 "\n"
 "Click Done to close."
 msgstr ""
-"成功安装了脚本扩展器 !\n"
-"{0}文件被提取到{1}.\n"
+"Script Extender 安装成功！\n"
+"解压到模组“{1}”的文件：{0}。\n"
 "\n"
-"点击完成以关闭 ."
+"点击“完成”关闭。"
+
+#: wizards_qt/script_extender_view.py
+msgctxt "ScriptExtenderView"
+msgid ""
+"Script extender installed successfully!\n"
+"Files extracted to Root_Folder (staging): {0}.\n"
+"\n"
+"Click Done to close."
+msgstr ""
+"Script Extender 安装成功！\n"
+"解压到 Root_Folder（暂存）的文件：{0}。\n"
+"\n"
+"点击“完成”关闭。"
+
+#: wizards_qt/script_extender_view.py
+msgctxt "ScriptExtenderView"
+msgid ""
+"Script extender installed successfully!\n"
+"Files extracted to the game folder: {0}.\n"
+"\n"
+"Click Done to close."
+msgstr ""
+"Script Extender 安装成功！\n"
+"解压到游戏文件夹的文件：{0}。\n"
+"\n"
+"点击“完成”关闭。"
 
 #: wizards_qt/script_extender_view.py
 msgctxt "ScriptExtenderView"
 msgid "Error: {0}"
-msgstr "错误: {0}"
+msgstr "错误：{0}"
 
 #: wizards_qt/script_merger_view.py
 msgctxt "ScriptMergerView"
