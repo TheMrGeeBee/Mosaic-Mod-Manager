@@ -6205,12 +6205,12 @@ msgstr "(aucun)"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "4GB Patch — {0}"
-msgstr ""
+msgstr "4GB Patch — {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Fallout New Vegas 4GB Patch"
-msgstr "Patch de 4 Go pour Fallout New Vegas"
+msgstr "4GB Patch pour Fallout New Vegas"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6223,46 +6223,53 @@ msgid ""
 "\n"
 "The original exe is kept as {0}."
 msgstr ""
+"Patche FalloutNV.exe pour que le jeu puisse utiliser 4 Go de mémoire\n"
+"et charge NVSE automatiquement au démarrage.\n"
+"\n"
+"Sous Proton, cela fait surtout taire les avertissements en jeu des mods\n"
+"qui vérifient la présence du patch, mais c'est sûr et recommandé.\n"
+"\n"
+"L'exe d'origine est conservé sous {0}."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restore Backup"
-msgstr "Restaurer une sauvegarde"
+msgstr "Restaurer la sauvegarde"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Apply 4GB Patch"
-msgstr "Appliquer le correctif de 4 Go"
+msgstr "Appliquer le 4GB Patch"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Game path is not configured."
-msgstr "Le chemin d'accès au jeu n'est pas configuré."
+msgstr "Le chemin du jeu n'est pas configuré."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Checking {0}…"
-msgstr "Vérification de l'{0}…"
+msgstr "Vérification de {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Error reading exe: {0}"
-msgstr "Erreur de lecture exe: {0}"
+msgstr "Erreur de lecture de l'exe : {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} not found in the game folder."
-msgstr "{0} ne se trouve pas dans le dossier de jeu."
+msgstr "{0} introuvable dans le dossier du jeu."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} is already 4GB patched."
-msgstr "{0} est déjà patché à 4 Go."
+msgstr "{0} a déjà le 4GB Patch."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Unpatched {0} detected ({1} version) — ready to patch."
-msgstr ""
+msgstr "{0} non patché détecté (version {1}) — prêt à être patché."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6271,9 +6278,9 @@ msgid ""
 "SHA-1: {1}\n"
 "It may already be modified. Verify game files in Steam/Heroic to get a clean exe, then try again."
 msgstr ""
-"Version {0} non reconnue.\n"
-"SHA-1: {1}\n"
-"Il peut déjà être modifié. Vérifiez les fichiers de jeu dans Steam/Heroic pour obtenir un exe propre, puis essayez à nouveau."
+"Version de {0} non reconnue.\n"
+"SHA-1 : {1}\n"
+"Il a peut-être déjà été modifié. Vérifiez les fichiers du jeu dans Steam/Heroic pour obtenir un exe propre, puis réessayez."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6283,27 +6290,27 @@ msgstr "Sauvegarde trouvée : {0}"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "No backup present."
-msgstr "Pas de renfort."
+msgstr "Aucune sauvegarde."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patching {0}…"
-msgstr "Application de correctifs à {0}…"
+msgstr "Application du patch à {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patch failed: {0}"
-msgstr "Patch échoué : {0}"
+msgstr "Échec du patch : {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restoring original {0}…"
-msgstr "Restauration de l'{0} d'origine…"
+msgstr "Restauration du {0} d'origine…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restore failed: {0}"
-msgstr "La restauration a échoué : {0}"
+msgstr "Échec de la restauration : {0}"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"

@@ -6205,12 +6205,12 @@ msgstr "(无)"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "4GB Patch — {0}"
-msgstr ""
+msgstr "4GB Patch — {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Fallout New Vegas 4GB Patch"
-msgstr "《辐射：新维加斯》4GB补丁"
+msgstr "Fallout New Vegas 的 4GB Patch"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6223,6 +6223,13 @@ msgid ""
 "\n"
 "The original exe is kept as {0}."
 msgstr ""
+"修补 FalloutNV.exe，使游戏可以使用 4 GB 内存\n"
+"并在启动时自动加载 NVSE。\n"
+"\n"
+"在 Proton 下，这主要是让检查该补丁的模组不再显示游戏内警告，\n"
+"但它是安全的，推荐使用。\n"
+"\n"
+"原始 exe 会保留为 {0}。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6232,7 +6239,7 @@ msgstr "还原备份"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Apply 4GB Patch"
-msgstr "应用 4GB 补丁"
+msgstr "应用 4GB Patch"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6247,22 +6254,22 @@ msgstr "正在检查 {0}…"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Error reading exe: {0}"
-msgstr "读取出错 exe: {0}"
+msgstr "读取 exe 出错：{0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} not found in the game folder."
-msgstr "{0} 在游戏文件夹中找不到."
+msgstr "在游戏文件夹中找不到 {0}。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} is already 4GB patched."
-msgstr "{0}已经被4GB补丁了."
+msgstr "{0} 已应用 4GB Patch。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Unpatched {0} detected ({1} version) — ready to patch."
-msgstr ""
+msgstr "检测到未修补的 {0}（{1} 版本）——可以修补。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6271,39 +6278,39 @@ msgid ""
 "SHA-1: {1}\n"
 "It may already be modified. Verify game files in Steam/Heroic to get a clean exe, then try again."
 msgstr ""
-"未识别出{0}版本.\n"
-"SHA-1: {1} \n"
-"它可能已经修改。 在Steam/Heroic中验证游戏文件以获得干净的exe,然后再次尝试."
+"无法识别的 {0} 版本。\n"
+"SHA-1：{1}\n"
+"它可能已被修改。请在 Steam/Heroic 中验证游戏文件以获取干净的 exe，然后重试。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Backup found: {0}"
-msgstr "找到备份: {0}"
+msgstr "已找到备份：{0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "No backup present."
-msgstr "没有备份 ."
+msgstr "没有备份。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patching {0}…"
-msgstr "修补 {0}…"
+msgstr "正在修补 {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patch failed: {0}"
-msgstr "补丁失败: {0}"
+msgstr "修补失败：{0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restoring original {0}…"
-msgstr "恢复原始的{0}…"
+msgstr "正在还原原始 {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restore failed: {0}"
-msgstr "还原失败: {0}"
+msgstr "还原失败：{0}"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"

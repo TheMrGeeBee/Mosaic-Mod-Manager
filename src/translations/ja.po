@@ -6205,12 +6205,12 @@ msgstr "(なし)"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "4GB Patch — {0}"
-msgstr ""
+msgstr "4GB Patch — {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Fallout New Vegas 4GB Patch"
-msgstr "『フォールアウト：ニューベガス』4GBパッチ"
+msgstr "Fallout New Vegas 用 4GB Patch"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6223,21 +6223,28 @@ msgid ""
 "\n"
 "The original exe is kept as {0}."
 msgstr ""
+"ゲームが 4 GB のメモリを使え、起動時に NVSE を自動で読み込むよう\n"
+"FalloutNV.exe にパッチを適用します。\n"
+"\n"
+"Proton では主に、パッチの有無を確認する MOD の\n"
+"ゲーム内警告を消すためのものですが、安全で推奨されます。\n"
+"\n"
+"元の exe は {0} として保持されます。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restore Backup"
-msgstr "バックアップの復元"
+msgstr "バックアップを復元"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Apply 4GB Patch"
-msgstr "4GBパッチを適用する"
+msgstr "4GB Patch を適用"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Game path is not configured."
-msgstr "ゲームパスが設定されていません。"
+msgstr "ゲームのパスが設定されていません。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6247,22 +6254,22 @@ msgstr "{0} を確認中…"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Error reading exe: {0}"
-msgstr "エラー読み込みの実行: {0}"
+msgstr "exe の読み込みエラー: {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} not found in the game folder."
-msgstr "ゲームフォルダに{0}が見つかりません."
+msgstr "ゲームフォルダーに {0} が見つかりません。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} is already 4GB patched."
-msgstr "{0}は既に4GBパッチを当てています."
+msgstr "{0} には 4GB Patch が適用済みです。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Unpatched {0} detected ({1} version) — ready to patch."
-msgstr ""
+msgstr "パッチ未適用の {0} を検出しました（{1} 版）。パッチを適用できます。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6271,39 +6278,39 @@ msgid ""
 "SHA-1: {1}\n"
 "It may already be modified. Verify game files in Steam/Heroic to get a clean exe, then try again."
 msgstr ""
-"{0} のバージョンを認識しない。\n"
-"SHA-1:{1}\n"
-"既に変更される場合があります。 Steam/Heroic でゲームファイルを確認して、クリーンな実行を取得してからもう一度お試しください."
+"{0} のバージョンを認識できません。\n"
+"SHA-1: {1}\n"
+"すでに改変されている可能性があります。Steam/Heroic でゲームファイルを検証してクリーンな exe を取得してから、もう一度お試しください。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Backup found: {0}"
-msgstr "見つかったバックアップ: {0}"
+msgstr "バックアップあり: {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "No backup present."
-msgstr "バックアップはありません."
+msgstr "バックアップはありません。"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patching {0}…"
-msgstr "{0}のパッチ適用…"
+msgstr "{0} にパッチを適用中…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patch failed: {0}"
-msgstr "パッチが失敗しました: {0}"
+msgstr "パッチの適用に失敗しました: {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restoring original {0}…"
-msgstr "{0}の初期状態への復元…"
+msgstr "元の {0} を復元中…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restore failed: {0}"
-msgstr "ストアが失敗しました: {0}"
+msgstr "復元に失敗しました: {0}"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"

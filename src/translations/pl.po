@@ -6205,12 +6205,12 @@ msgstr "(brak)"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "4GB Patch — {0}"
-msgstr ""
+msgstr "4GB Patch — {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Fallout New Vegas 4GB Patch"
-msgstr "Łatka 4 GB do Fallout: New Vegas"
+msgstr "4GB Patch do Fallout New Vegas"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6223,6 +6223,13 @@ msgid ""
 "\n"
 "The original exe is kept as {0}."
 msgstr ""
+"Łata FalloutNV.exe, aby gra mogła używać 4 GB pamięci\n"
+"i automatycznie wczytywała NVSE przy uruchomieniu.\n"
+"\n"
+"Pod Protonem głównie wycisza ostrzeżenia w grze od modów,\n"
+"które sprawdzają obecność łatki, ale jest to bezpieczne i zalecane.\n"
+"\n"
+"Oryginalny plik exe zostanie zachowany jako {0}."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6232,37 +6239,37 @@ msgstr "Przywróć kopię zapasową"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Apply 4GB Patch"
-msgstr "Zainstaluj poprawkę 4 GB"
+msgstr "Zastosuj 4GB Patch"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Game path is not configured."
-msgstr "Ścieżka do gry nie została skonfigurowana."
+msgstr "Ścieżka gry nie jest skonfigurowana."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Checking {0}…"
-msgstr "Sprawdzanie strony {0}…"
+msgstr "Sprawdzanie {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Error reading exe: {0}"
-msgstr "Błąd odczytu exe: {0}"
+msgstr "Błąd odczytu pliku exe: {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} not found in the game folder."
-msgstr "{0} nie znajduje się w folderze gry."
+msgstr "Nie znaleziono {0} w folderze gry."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} is already 4GB patched."
-msgstr "{0} jest już 4 GB załatany."
+msgstr "{0} ma już zastosowany 4GB Patch."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Unpatched {0} detected ({1} version) — ready to patch."
-msgstr ""
+msgstr "Wykryto niezałatany plik {0} (wersja {1}) — można go załatać."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6272,8 +6279,8 @@ msgid ""
 "It may already be modified. Verify game files in Steam/Heroic to get a clean exe, then try again."
 msgstr ""
 "Nierozpoznana wersja {0}.\n"
-"{1}\n"
-"Może być już zmodyfikowany. Sprawdź pliki gier w Steam / Heroic, aby uzyskać czyste exe, a następnie spróbuj ponownie."
+"SHA-1: {1}\n"
+"Plik mógł już zostać zmodyfikowany. Zweryfikuj pliki gry w Steam/Heroic, aby uzyskać czysty plik exe, a potem spróbuj ponownie."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6283,22 +6290,22 @@ msgstr "Znaleziono kopię zapasową: {0}"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "No backup present."
-msgstr "Brak wsparcia."
+msgstr "Brak kopii zapasowej."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patching {0}…"
-msgstr "Instalowanie poprawek dla programu „{0}”…"
+msgstr "Łatanie {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patch failed: {0}"
-msgstr "Łatanie się nie powiodło: {0}"
+msgstr "Łatanie nie powiodło się: {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restoring original {0}…"
-msgstr "Przywracanie oryginalnego adresu {0}…"
+msgstr "Przywracanie oryginalnego pliku {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"

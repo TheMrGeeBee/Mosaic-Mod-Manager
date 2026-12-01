@@ -6205,12 +6205,12 @@ msgstr "(žádné)"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "4GB Patch — {0}"
-msgstr ""
+msgstr "4GB Patch — {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Fallout New Vegas 4GB Patch"
-msgstr "Oprava pro Fallout New Vegas (4 GB)"
+msgstr "4GB Patch pro Fallout New Vegas"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6223,6 +6223,13 @@ msgid ""
 "\n"
 "The original exe is kept as {0}."
 msgstr ""
+"Upraví FalloutNV.exe tak, aby hra mohla využít 4 GB paměti\n"
+"a při spuštění automaticky načetla NVSE.\n"
+"\n"
+"V Protonu to hlavně umlčí herní varování modů,\n"
+"které patch kontrolují, ale je to bezpečné a doporučené.\n"
+"\n"
+"Původní exe se ponechá jako {0}."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6232,17 +6239,17 @@ msgstr "Obnovit zálohu"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Apply 4GB Patch"
-msgstr "Nainstalovat opravu o velikosti 4 GB"
+msgstr "Použít 4GB Patch"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Game path is not configured."
-msgstr "Cesta ke hře není nastavena."
+msgstr "Cesta ke hře není nastavená."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Checking {0}…"
-msgstr "Ověřuji {0}…"
+msgstr "Kontroluje se {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6252,17 +6259,17 @@ msgstr "Chyba při čtení exe: {0}"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} not found in the game folder."
-msgstr "{0} není nalezen ve složce hry."
+msgstr "Soubor {0} nebyl ve složce hry nalezen."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "{0} is already 4GB patched."
-msgstr "{0} je už 4GB."
+msgstr "Soubor {0} už 4GB Patch má."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Unpatched {0} detected ({1} version) — ready to patch."
-msgstr ""
+msgstr "Soubor {0} (verze {1}) ještě nemá 4GB Patch — lze ho upravit."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6271,9 +6278,9 @@ msgid ""
 "SHA-1: {1}\n"
 "It may already be modified. Verify game files in Steam/Heroic to get a clean exe, then try again."
 msgstr ""
-"Neznámá verze {0}.\n"
+"Nerozpoznaná verze {0}.\n"
 "SHA-1: {1}\n"
-"Může být již upravena. Ověřit herní soubory ve službě Steam / Heroic získat čistý exe, pak zkuste znovu."
+"Soubor už možná byl upraven. Ověřte soubory hry ve Steamu/Heroicu, abyste získali čisté exe, a zkuste to znovu."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
@@ -6283,27 +6290,27 @@ msgstr "Nalezena záloha: {0}"
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "No backup present."
-msgstr "Žádná záloha."
+msgstr "Žádná záloha není k dispozici."
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patching {0}…"
-msgstr "Oprava souboru {0}…"
+msgstr "Záplatování {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Patch failed: {0}"
-msgstr "Záplata selhala: {0}"
+msgstr "Úprava se nezdařila: {0}"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restoring original {0}…"
-msgstr "Obnova původního {0}…"
+msgstr "Obnovování původního souboru {0}…"
 
 #: wizards_qt/fnv_4gb_view.py
 msgctxt "Fnv4GbView"
 msgid "Restore failed: {0}"
-msgstr "Obnovení selhalo: {0}"
+msgstr "Obnovení se nezdařilo: {0}"
 
 #: gui_qt/views/fomod_wizard_view.py
 msgctxt "FomodWizardView"
