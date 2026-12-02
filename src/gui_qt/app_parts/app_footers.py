@@ -613,6 +613,8 @@ class MainWindow:
                  lambda: self._wabbajack_controller().start_import()),
                 (self.tr("Check this profile's files…"),
                  lambda: self._wabbajack_controller().verify_active_profile()),
+                (self.tr("Update this profile's modlist…"),
+                 lambda: self._wabbajack_controller().update_active_profile()),
                 None,
                 (self.tr("LoversLab"), [
                     (self.tr("Log in…"),

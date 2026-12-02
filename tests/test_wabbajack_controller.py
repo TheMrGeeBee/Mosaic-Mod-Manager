@@ -103,6 +103,199 @@ class FakeWindow(QMainWindow):
         self.selected.append(name)
 
 
+@pytest.fixture
+def profile_update(qapp, tmp_path, monkeypatch):
+    from Utils.profile.profile_state import write_wabbajack_modlist_info
+    from gui_qt.wabbajack.wabbajack_controller import WabbajackController
+
+    win = FakeWindow(FakeGame(tmp_path / "mods"))
+    win._gs.game.get_profile_root = lambda: tmp_path
+    win._gs.game.nexus_game_domain = "skyrimspecialedition"
+    win._gs.profile = "My Profile"
+    profile_dir = tmp_path / "profiles" / win._gs.profile
+    profile_dir.mkdir(parents=True)
+    source = tmp_path / "TestList.wabbajack"
+    info = {"name": "Test List", "version": "1.0", "source_file": str(source)}
+    write_wabbajack_modlist_info(profile_dir, info)
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    opened, status = [], []
+    controller = WabbajackController(win)
+    def open_file(path, nexus=None, *, preferred_profile=None):
+        assert preferred_profile == "My Profile"
+        opened.append((path, nexus))
+
+    monkeypatch.setattr(controller, "open_file", open_file)
+
+    def notify(text, kind, sticky=False):
+        win.notices.append((kind, text))
+        if sticky:
+            return SimpleNamespace(set_text=status.append, dismiss=lambda: status.append("dismiss"))
+
+    win._notify = notify
+    return SimpleNamespace(controller=controller, win=win, info=info, profile_dir=profile_dir,
+                           source=source, opened=opened, status=status)
+
+
+@pytest.mark.parametrize("published, local, expected_notice, opens", [
+    ("2.0", True, None, "fresh"),
+    ("1.0", True, ("info", "'Test List' 1.0 is the newest version."), "local"),
+    ("1.0", False, ("info", "'Test List' 1.0 is the newest version."), None),
+    (None, True, ("warning", "Couldn't find 'Test List' in the Wabbajack gallery or on Nexus."),
+     "local"),
+    (None, False, ("warning", "Couldn't find 'Test List' in the Wabbajack gallery or on Nexus."),
+     None),
+    ("offline", True, ("error", "Couldn't check for or download an update for 'Test List'. "
+                                "See the log for details."), None),
+])
+def test_update_active_profile_gallery(qapp, tmp_path, monkeypatch, profile_update,
+                                       published, local, expected_notice, opens):
+    import threading
+
+    from Utils.wabbajack import gallery_updates, wabbajack_gallery
+
+    run = profile_update
+    if local:
+        run.source.write_bytes(b"old")
+    entry = wabbajack_gallery.GalleryModlist(
+        title="Gallery Title", machine_url="TestList", version=published,
+        game="skyrimspecialedition")
+    lookups, downloads = [], []
+    dest = tmp_path / "wabbajack" / "modlists" / "TestList.wabbajack"
+
+    def gallery(log, **kwargs):
+        lookups.append(threading.current_thread())
+        if published == "offline":
+            raise OSError("offline")
+        return [entry] if published else []
+
+    def fetch(found, folder):
+        downloads.append((found, folder))
+        return dest
+
+    monkeypatch.setattr(gallery_updates, "cached_gallery", gallery)
+    monkeypatch.setattr(wabbajack_gallery, "fetch_modlist_file", fetch)
+    run.controller.update_active_profile()
+    _wait_until(qapp, lambda: run.status and run.status[-1] == "dismiss")
+
+    assert len(lookups) == 1 and lookups[0] is not threading.current_thread()
+    assert run.win.notices[0] == ("info", "Checking for updates to the Wabbajack list Test List…")
+    assert run.win.notices[1:] == ([expected_notice] if expected_notice else [])
+    assert downloads == ([(entry, dest.parent)] if opens == "fresh" else [])
+    assert run.opened == {"fresh": [(dest, None)], "local": [(run.source, None)],
+                          None: []}[opens]
+    if opens == "fresh":
+        assert run.status[0] == "Downloading the Wabbajack list Test List…"
+
+
+@pytest.mark.parametrize("from_menu", [True, False])
+def test_gallery_backfills_profiles_before_overwriting_the_source(
+        qapp, tmp_path, monkeypatch, profile_update, from_menu):
+    import shutil
+
+    from Utils.profile.profile_state import WABBAJACK_LIST_MODLIST, write_wabbajack_modlist_info
+    from Utils.wabbajack import gallery_updates, wabbajack_gallery
+    from gui_qt.wabbajack.wabbajack_details_overlay import WabbajackDetailsOverlay
+
+    run = profile_update
+    entry = wabbajack_gallery.GalleryModlist(
+        title="Test List", machine_url="TestList", version="2.0", game="skyrimspecialedition")
+    folder = tmp_path / "wabbajack" / "modlists"
+    folder.mkdir(parents=True)
+    dest = wabbajack_gallery.local_file_for(entry, folder)
+    old, _, _ = _build(tmp_path)
+    shutil.copyfile(old, dest)
+    profiles = [run.profile_dir, run.profile_dir.with_name("Second Profile")]
+    for profile in profiles:
+        write_wabbajack_modlist_info(profile, {**run.info, "version": "1.2",
+                                              "mo2_profile": "Main", "source_file": str(dest)})
+    seen = []
+
+    def fetch(found, target, **_kwargs):
+        seen.append((found, target, [p.joinpath(WABBAJACK_LIST_MODLIST).read_text()
+                                     for p in profiles]))
+        dest.write_bytes(b"replaced")
+        return dest
+
+    monkeypatch.setattr(gallery_updates, "cached_gallery", lambda *args, **kwargs: [entry])
+    monkeypatch.setattr(wabbajack_gallery, "fetch_modlist_file", fetch)
+    if from_menu:
+        run.controller.update_active_profile()
+        _wait_until(qapp, lambda: run.opened)
+    else:
+        finished = []
+        overlay = WabbajackDetailsOverlay(
+            run.win, entry, folder, finished.append, game=run.win._gs.game)
+        overlay._start_fetch()
+        _wait_until(qapp, lambda: finished)
+        assert finished == [dest]
+
+    assert seen == [(entry, folder, ["+ModB\n+ModA\n"] * 2)]
+    assert dest.read_bytes() == b"replaced"
+
+
+@pytest.mark.parametrize("download_ok", [True, False])
+def test_update_active_profile_uses_nexus(qapp, tmp_path, monkeypatch, profile_update, download_ok):
+    import shutil
+
+    from Utils.profile.profile_state import WABBAJACK_LIST_MODLIST, write_wabbajack_modlist_info
+    from Utils.wabbajack import gallery_updates
+
+    run = profile_update
+    write_wabbajack_modlist_info(run.profile_dir, {
+        **run.info, "version": "1.2", "mo2_profile": "Main", "nexus_slug": "abcd",
+        "nexus_revision": 5, "nexus_domain": "skyrim",
+    })
+    old, _, _ = _build(tmp_path)
+    shutil.copyfile(old, run.source)
+    calls = []
+
+    def lookup(slug, domain):
+        calls.append((slug, domain))
+        return {"revisionNumber": 6, "collectionSchema": {"version": "wabbajack"},
+                "downloadLink": "/v2/revisions/6/download_link"}
+
+    def download(link, dest):
+        calls.append((link, dest))
+        assert (run.profile_dir / WABBAJACK_LIST_MODLIST).read_text() == "+ModB\n+ModA\n"
+        return dest if download_ok else None
+
+    run.win._nexus_api = SimpleNamespace(
+        get_collection_latest_release=lookup, download_collection_file=download)
+    monkeypatch.setattr(gallery_updates, "cached_gallery",
+                        lambda *a, **k: pytest.fail("Nexus lists bypass the gallery"))
+    run.controller.update_active_profile()
+    _wait_until(qapp, lambda: run.status and run.status[-1] == "dismiss")
+
+    dest = tmp_path / "wabbajack" / "modlists" / "nexus_abcd_rev6.wabbajack"
+    assert calls == [("abcd", "skyrim"), ("/v2/revisions/6/download_link", dest)]
+    if download_ok:
+        assert run.opened == [(dest, {"slug": "abcd", "revision": 6, "domain": "skyrim"})]
+    else:
+        assert run.opened == []
+        assert run.win.notices[-1][0] == "error"
+
+
+@pytest.mark.parametrize("refusal, notice", [
+    ("no_game", "No configured game selected."),
+    ("unconfigured", "No configured game selected."),
+    ("running", "A Wabbajack install is already running."),
+    ("not_wabbajack", "Profile 'Plain' wasn't installed from a Wabbajack modlist."),
+])
+def test_update_active_profile_refusals(profile_update, refusal, notice):
+    run = profile_update
+    if refusal == "no_game":
+        run.win._gs.game = None
+    elif refusal == "unconfigured":
+        run.win._gs.game.is_configured = lambda: False
+    elif refusal == "running":
+        run.controller._running = True
+    else:
+        run.win._gs.profile = "Plain"
+    run.controller.update_active_profile()
+    assert run.win.notices == [("warning", notice)]
+    assert run.opened == []
+
+
 def test_import_and_install_with_manual_fallback(qapp, tmp_path, monkeypatch):
     from Utils.exe_launch import game_helpers
     from Utils.wabbajack import wabbajack_install
@@ -412,6 +605,9 @@ def test_update_is_offered_for_profiles_of_an_older_version(qapp, tmp_path, monk
     controller._modlist = parse_modlist({"Name": "Fashionista - Steam", "Version": "2.6.0"})
     assert controller._update_targets() == (
         {"Fashionista": "Fashionista", "LA by Night": "LA by Night"}, "2.5.0")
+    assert controller._update_targets(preferred_profile="Old") == (
+        {"Fashionista": "Old"}, "2.4.0")
+    assert controller._update_targets(preferred_profile="Current") == ({}, "")
 
     controller._modlist = parse_modlist({"Name": "Fashionista - Steam", "Version": "2.5.0"})
     assert controller._update_targets() == ({"Fashionista": "Old"}, "2.4.0")

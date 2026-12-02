@@ -51,7 +51,7 @@ _GAMES_BY_KEY = {k.lower(): (v, *WABBAJACK_GAME_ALSO.get(k, ()))
 
 
 class GalleryError(Exception):
-    """The gallery couldn't be loaded and no cached copy exists."""
+    """The gallery or a modlist file couldn't be loaded."""
 
 
 @dataclass
@@ -178,33 +178,51 @@ def _entries_from(raw: "list[dict]") -> "list[GalleryModlist]":
 
 def load_gallery(cache_path: "str | Path", *, max_age: float = CACHE_MAX_AGE,
                  force: bool = False, get_json=_get_json,
-                 log=lambda _m: None) -> "list[GalleryModlist]":
+                 log=lambda _m: None, refresh_if=None,
+                 strict: bool = False, fallback: bool = True,
+                 report: "dict | None" = None) -> "list[GalleryModlist]":
     """The whole gallery, from the cache when it's fresh enough, else from
-    the network (falling back to a stale cache if that fails)."""
+    the network. A fresh cache can be vetoed by refresh_if(entries, age, incomplete).
+    Strict lookups require a complete gallery and propagate refresh failures;
+    with ``fallback=False`` a failed refresh raises instead of returning the
+    stale cache (a partial gallery is still accepted). *report*, when given,
+    gets ``"incomplete"``: whether the returned gallery is missing a
+    repository that failed to load."""
+    report = report if report is not None else {}
     cache_path = Path(cache_path)
     cached = None
     try:
         cached = json.loads(cache_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         cached = None
-    fresh = (isinstance(cached, dict) and isinstance(cached.get("entries"), list)
-             and time.time() - float(cached.get("fetched_at") or 0) < max_age)
-    if fresh and not force:
-        return _entries_from(cached["entries"])
+    has_cache = isinstance(cached, dict) and isinstance(cached.get("entries"), list)
+    if has_cache and not force and not (strict and cached.get("incomplete", True)):
+        age = time.time() - float(cached.get("fetched_at") or 0)
+        if age < max_age:
+            entries = _entries_from(cached["entries"])
+            if refresh_if is None or not refresh_if(
+                    entries, age, bool(cached.get("incomplete", True))):
+                report["incomplete"] = bool(cached.get("incomplete", True))
+                return entries
     try:
         raw, errors = _fetch_raw(get_json)
     except Exception as exc:
-        if isinstance(cached, dict) and isinstance(cached.get("entries"), list):
+        if has_cache and fallback and not strict:
             log(f"Wabbajack gallery: refresh failed ({exc}); using the cached copy")
+            report["incomplete"] = bool(cached.get("incomplete", True))
             return _entries_from(cached["entries"])
         raise GalleryError(f"couldn't load the Wabbajack gallery: {exc}") from exc
     for err in errors:
         log(f"Wabbajack gallery: skipped a repository ({err})")
+    if strict and errors:
+        raise GalleryError("couldn't load every Wabbajack gallery repository")
     try:
-        write_atomic_text(cache_path,
-                          json.dumps({"fetched_at": time.time(), "entries": raw}))
+        write_atomic_text(cache_path, json.dumps({
+            "fetched_at": time.time(), "entries": raw, "incomplete": bool(errors),
+        }))
     except OSError as exc:
         log(f"Wabbajack gallery: couldn't save the cache ({exc})")
+    report["incomplete"] = bool(errors)
     return _entries_from(raw)
 
 

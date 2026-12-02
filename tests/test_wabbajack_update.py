@@ -11,10 +11,15 @@ from __future__ import annotations
 import json
 import shutil
 import zipfile
+from dataclasses import replace
+
+import pytest
 
 from test_wabbajack_install_pipeline import FakeGame, _build, _fake_http, _from_archive, _inline
 
 from Utils.mods.modlist import ModEntry, read_modlist, write_modlist
+from Utils.profile.profile_backup import create_backup, restore_backup
+from Utils.profile.profile_state import WABBAJACK_LIST_MODLIST, write_wabbajack_modlist_info
 from Utils.wabbajack import wabbajack_install as wi
 from Utils.wabbajack import wabbajack_update as wu
 from Utils.wabbajack.wabbajack_directives import path_substitutions
@@ -212,3 +217,121 @@ def test_a_newer_list_version_replaces_the_users_update(tmp_path, monkeypatch):
     prep = wu.prepare_update(modlist2, wj2, FakeGame(staging), [(profile, "Main")], staging,
                              list_name="Test List", old_version="1.2")
     assert prep.user_updated == {} and prep.replaced == 1
+
+
+@pytest.mark.parametrize(("old", "mine", "new", "expected", "count"), [
+    (False, True, False, True, 1),
+    (True, False, True, False, 1),
+    (False, True, True, True, 0),  # Both changed; only the curator's state counts.
+    (True, True, False, False, 0),
+    (None, None, True, True, 0),  # New mod.
+    (None, False, True, True, 0),  # Name was in the live profile only.
+    (True, None, True, True, 0),
+])
+def test_three_way_states(old, mine, new, expected, count):
+    choices = wu.ModChoices(
+        {} if old is None else {"mod": old, "mod - root": old},
+        {} if mine is None else {"mod": mine, "mod - root": not mine})
+    separator = ModEntry("Group_separator", True, True, is_separator=True)
+    entries = [separator, ModEntry("Mod", new, new), ModEntry("Mod - Root", new, new)]
+    merged, kept = wu.merge_mod_choices(entries, choices, {"Mod - Root": "Mod"})
+    assert merged[0] is separator
+    assert [entry.enabled for entry in merged[1:]] == [expected, expected]
+    assert all(not entry.locked for entry in merged[1:] if not entry.enabled)
+    assert [entry.name for entry in kept] == ["Mod"] * count
+
+
+def _choice_list(path, version, rows):
+    files = [
+        ("mods/Optional/payload", b"optional"),
+        ("mods/Optional/Root/Bin/root.dll", b"root"),
+        ("mods/Switch/payload", b"switch"),
+        ("mods/OtherProfile/payload", b"unused"),
+        ("profiles/Main/modlist.txt", rows),
+        ("profiles/Other/modlist.txt", b"+OtherProfile\n"),
+    ]
+    manifest = {
+        "Name": "Choices", "Version": version, "GameType": "VtMB",
+        "Directives": [_inline(dest, str(i), size=len(data))
+                       for i, (dest, data) in enumerate(files)],
+    }
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("modlist", json.dumps(manifest))
+        for i, (_dest, data) in enumerate(files):
+            archive.writestr(str(i), data)
+    return parse_modlist(manifest)
+
+
+def _states(path):
+    return {entry.name: entry.enabled for entry in read_modlist(path) if not entry.is_separator}
+
+
+def test_update_records_curator_states_and_backup_restores_baseline(tmp_path, monkeypatch):
+    old = tmp_path / "list.wabbajack"
+    first = _choice_list(old, "1.0", b"-Optional\n-Switch\n+NotBuilt\n-Group_separator\n")
+    report, staging, profile = _install(tmp_path, monkeypatch, old, first, None, profile_name="Main")
+    assert report.ok
+    baseline = profile / WABBAJACK_LIST_MODLIST
+    live = profile / "modlist.txt"
+    assert baseline.read_bytes() == live.read_bytes()
+    assert _states(baseline) == {"Optional": False, "Optional - Root": False, "Switch": False}
+    old_baseline = baseline.read_bytes()
+    entries = [replace(entry, enabled=True) if entry.name.startswith("Optional") else entry
+               for entry in read_modlist(live)]
+    write_modlist(live, entries)
+    backup = create_backup(profile, manual=True)
+    assert (backup / WABBAJACK_LIST_MODLIST).read_bytes() == old_baseline
+
+    # The gallery replaces the old source at the same path.
+    second = _choice_list(old, "2.0", b"-Optional\n+Switch\n-Group_separator\n")
+    log = []
+    prep = wu.prepare_update(second, old, FakeGame(staging), [(profile, "Main")], staging,
+                             list_name="Choices", old_version="1.0", log=log.append)
+    report, *_ = _install(tmp_path, monkeypatch, old, second, None, profile_name="Main",
+                          resume=True, kept_entries=prep.kept, keep_mods=prep.keep_mods,
+                          mod_choices=prep.choices,
+                          callbacks=wi.WabbajackInstallCallbacks(on_log=log.append))
+    assert report.ok and report.kept_choices == 1
+    assert _states(baseline) == {"Optional": False, "Optional - Root": False, "Switch": True}
+    assert _states(live) == {"Optional": True, "Optional - Root": True, "Switch": True}
+    assert "Wabbajack update: kept 1 user enable/disable choice(s)" in log
+    assert "Wabbajack update:   Test: Optional (enabled)" in log
+    assert "Kept 1 of your mod enable/disable choices." in wu.update_summary(
+        prep, "1.0", "2.0", report.kept_choices)
+
+    restore_backup(profile, backup)
+    assert baseline.read_bytes() == old_baseline
+    assert _states(live) == {"Optional": True, "Optional - Root": True, "Switch": False}
+    assert wu.backfill_list_modlist(profile, FakeGame(staging), pytest.fail)
+
+
+@pytest.mark.parametrize("source_version", ["1.0", "2.0"])
+def test_prepare_update_backfills_only_from_the_installed_version(
+        tmp_path, monkeypatch, source_version):
+    old = tmp_path / "old.wabbajack"
+    new = tmp_path / "new.wabbajack"
+    rows = b"-Optional\n-Switch\n+NotBuilt\n-Group_separator\n"
+    _choice_list(old, source_version, rows)
+    second = _choice_list(new, "2.0", rows)
+    profile = tmp_path / "staging" / "profiles" / "Test"
+    staging = tmp_path / "staging" / "mods"
+    staging.mkdir(parents=True)
+    live = profile / "modlist.txt"
+    write_modlist(live, [ModEntry("Optional", True, False)])
+    write_wabbajack_modlist_info(profile, {"name": "Choices", "version": "1.0",
+                                           "mo2_profile": "Main", "source_file": str(old)})
+    log = []
+    prep = wu.prepare_update(second, new, FakeGame(staging), [(profile, "Main")], staging,
+                             list_name="Choices", old_version="1.0", log=log.append)
+    matching = source_version == "1.0"
+    baseline = profile / WABBAJACK_LIST_MODLIST
+    assert baseline.is_file() == matching
+    if matching:
+        assert _states(baseline) == {"Optional": False, "Optional - Root": False, "Switch": False}
+    else:
+        assert any("couldn't compare your enable/disable choices" in line for line in log)
+
+    report, *_ = _install(tmp_path, monkeypatch, new, second, None, profile_name="Main",
+                          resume=True, kept_entries=prep.kept, mod_choices=prep.choices)
+    assert report.ok
+    assert _states(live) == {"Optional": matching, "Optional - Root": matching, "Switch": False}

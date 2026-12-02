@@ -114,28 +114,21 @@ def _wabbajack_gallery_info(game):
         return None
 
 
-def _cached_gallery(log_fn):
-    """The Wabbajack gallery, from its hour-long cache when fresh."""
-    from Utils.config_paths import get_config_dir
-    from Utils.wabbajack.wabbajack_gallery import load_gallery
-    return load_gallery(get_config_dir() / "wabbajack" / "gallery.json", log=log_fn)
-
-
 def _check_wabbajack_gallery_update(game, info, log_fn, load_gallery=None):
     """Compare the profile's Wabbajack list with the gallery. Returns
     ``{"name", "title", "installed", "latest"}`` when the gallery has a newer
     version, else None. Never raises."""
     try:
-        from Utils.wabbajack.gallery_updates import gallery_entry_for, gallery_update
+        from Utils.wabbajack.gallery_updates import cached_gallery, find_gallery_update
         # (No nested def here: it makes pyside6-lupdate lose the MainWindow
         # context for every string below it in this file.)
-        entries = load_gallery() if load_gallery is not None else _cached_gallery(log_fn)
+        entries = load_gallery() if load_gallery is not None else cached_gallery(log_fn)
         game_name = getattr(game, "name", None)
         name = info.get("name") or Path(str(info.get("source_file"))).stem
-        if gallery_entry_for(info, entries, game_name) is None:
+        entry, found = find_gallery_update(info, entries, game_name)
+        if entry is None:
             log_fn(f"Wabbajack list {name}: not found in the gallery")
             return None
-        found = gallery_update(info, entries, game_name)
         if found is None:
             log_fn(f"Wabbajack list {name}: version {info.get('version') or '?'} "
                    f"is the newest in the gallery")

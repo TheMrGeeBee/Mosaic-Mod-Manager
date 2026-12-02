@@ -44,10 +44,11 @@ class WabbajackDetailsOverlay(OverlayBase):
     _progress = Signal(object, object)   # done, total
     _fetched = Signal(object, str)       # Path | None, error
 
-    def __init__(self, host: QWidget, entry, files_dir, on_done, log_fn=None):
+    def __init__(self, host: QWidget, entry, files_dir, on_done, log_fn=None, *, game=None):
         super().__init__(host, on_done=on_done)
         self.entry = entry
         self._files_dir = files_dir
+        self._game = game
         self._log = log_fn or (lambda m: None)
         self._cancel = threading.Event()
         self._downloading = False
@@ -186,9 +187,9 @@ class WabbajackDetailsOverlay(OverlayBase):
         self._present()
 
     @classmethod
-    def show_over(cls, host, entry, files_dir, on_done, log_fn=None):
+    def show_over(cls, host, entry, files_dir, on_done, log_fn=None, *, game=None):
         top = host.window() if host is not None else None
-        return cls(top or host, entry, files_dir, on_done, log_fn=log_fn)
+        return cls(top or host, entry, files_dir, on_done, log_fn=log_fn, game=game)
 
     def set_cover(self, pm) -> None:
         if pm is None or pm.isNull():
@@ -218,8 +219,14 @@ class WabbajackDetailsOverlay(OverlayBase):
         entry, folder, cancel = self.entry, self._files_dir, self._cancel
 
         def work():
-            from Utils.wabbajack.wabbajack_gallery import fetch_modlist_file
+            from Utils.wabbajack.wabbajack_gallery import (
+                fetch_modlist_file,
+                local_file_for,
+            )
+            from Utils.wabbajack.wabbajack_update import backfill_profiles_using_source
+
             try:
+                backfill_profiles_using_source(local_file_for(entry, folder), self._game, self._log)
                 path = fetch_modlist_file(
                     entry, folder, cancel=cancel,
                     progress_cb=lambda done, total: safe_emit(self._progress, done, total))

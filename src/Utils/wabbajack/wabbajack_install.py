@@ -52,7 +52,7 @@ from datetime import datetime, timezone
 from itertools import chain
 from pathlib import Path
 from stat import S_ISREG
-from typing import Callable, Sequence
+from typing import TYPE_CHECKING, Callable, Sequence
 
 from Utils.app_log import noop_log as _noop
 from Utils.downloads.download_scheduler import order_by_size, run_smallest_first
@@ -100,6 +100,9 @@ from .wabbajack_manifest import (
 )
 from .wabbajack_texture import texture_matches
 from .wabbajack_vfs import ArchiveIndex
+
+if TYPE_CHECKING:
+    from .wabbajack_update import ModChoices
 
 PROFILE_FILES_DIR = "wabbajack_profile_files"
 # Wabbajack builds the loose files that go into a rebuilt BSA/BA2 under
@@ -188,6 +191,7 @@ class WabbajackInstallReport:
     cancelled: bool = False
     # The list's own game folder Mosaic built (or reused) for these profiles.
     stock_game: str = ""
+    kept_choices: int = 0
 
     @property
     def profile_used(self) -> str:
@@ -1287,17 +1291,13 @@ def _root_archive(directive) -> str:
     return chain[0] if chain else ""
 
 
-def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
-                   report: WabbajackInstallReport, log,
-                   root_parents: "dict[str, str] | None" = None,
-                   staging: "Path | None" = None,
-                   ini_targets: "list[str] | None" = None,
-                   ini_subdir: "str | None" = None,
-                   enabled_extra: "set[str] | None" = None,
-                   kept: "list | None" = None) -> None:
-    curated = scratch / "modlist.txt"
+def curated_profile_entries(curated: Path, built_mods: set[str],
+                            root_parents: dict[str, str],
+                            enabled_extra: set[str]) -> list[ModEntry]:
+    """Make Mosaic's curator rows from the MO2 list and the built mod names."""
     entries: "list[ModEntry]" = []
-    if curated.is_file():
+    has_curated = curated.is_file()
+    if has_curated:
         # MO2 files a separator *after* the mods it heads; Mosaic puts it
         # before them. Copying the curated list verbatim shifts every group
         # one heading down, so re-anchor before anything else touches it.
@@ -1307,7 +1307,7 @@ def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
     # it goes straight below its parent and inherits the parent's state --
     # the two halves are one mod and must be enabled or disabled together.
     children: "dict[str, list[str]]" = {}
-    for child, parent in (root_parents or {}).items():
+    for child, parent in root_parents.items():
         if child in built_mods:
             children.setdefault(parent, []).append(child)
     if children:
@@ -1321,12 +1321,37 @@ def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
     # Without a curated modlist every built mod is part of the setup; with
     # one, a built mod it doesn't list (not expected after
     # limit_to_profile_mods) is added disabled, as MO2 would show it.
-    entries += [ModEntry(name=n, enabled=(not curated.is_file()
-                                          or n in (enabled_extra or ())), locked=False)
+    entries += [ModEntry(name=n,
+                         enabled=(not has_curated or root_parents.get(n, n) in enabled_extra),
+                         locked=False)
                 for n in sorted(built_mods - listed)]
+    return entries
+
+
+def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
+                   report: WabbajackInstallReport, log,
+                   root_parents: "dict[str, str] | None" = None,
+                   staging: "Path | None" = None,
+                   ini_targets: "list[str] | None" = None,
+                   ini_subdir: "str | None" = None,
+                   enabled_extra: "set[str] | None" = None,
+                   kept: "list | None" = None,
+                   choices: "ModChoices | None" = None
+                   ) -> tuple[dict[str, str], list[ModEntry]]:
+    from .wabbajack_update import (
+        merge_kept_entries,
+        merge_mod_choices,
+        record_list_modlist,
+    )
+
+    entries = curated_profile_entries(scratch / "modlist.txt", built_mods,
+                                      root_parents or {}, enabled_extra or set())
+    provenance = record_list_modlist(profile_dir, entries)
+    kept_choices = []
+    if choices is not None:
+        entries, kept_choices = merge_mod_choices(entries, choices, root_parents or {})
     if kept:
         # An update: the profile's own mods go back where they were.
-        from .wabbajack_update import merge_kept_entries
         entries = merge_kept_entries(entries, kept)
     write_modlist(profile_dir / "modlist.txt", entries)
 
@@ -1382,6 +1407,7 @@ def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
             shutil.move(str(p), str(dest / rel))
             report.held_profile_files.append(rel.as_posix())
         log(f"Wabbajack: kept {len(held)} profile file(s) in {dest} (not applied)")
+    return provenance, kept_choices
 
 
 def _profile_ini_targets(game) -> "tuple[list[str] | None, str | None]":
@@ -1429,22 +1455,34 @@ def _stamp_mod_meta(mod_dir: Path, modlist: ModList, *, root_folder: bool = Fals
     ``[General] rootFolder=true`` (read by ``Nexus.nexus_meta``), which
     deploys the mod from the game root."""
     meta = mod_dir / "meta.ini"
-    cp = configparser.ConfigParser(interpolation=None)
+    cp = configparser.ConfigParser(interpolation=None, strict=False)
     cp.optionxform = str  # MO2 keys are case-sensitive
+    # MO2 can leave a meta.ini that isn't UTF-8; read and write it back in
+    # its own encoding rather than skip it (a Root mod needs rootFolder set).
+    encoding = "utf-8"
     if meta.is_file():
         try:
-            cp.read(meta, encoding="utf-8")
+            meta.read_bytes().decode("utf-8")
+        except UnicodeDecodeError:
+            encoding = "latin-1"
+        try:
+            cp.read(meta, encoding=encoding)
         except configparser.Error:
             return  # don't clobber a meta.ini we can't parse
     if not cp.has_section("Wabbajack"):
         cp.add_section("Wabbajack")
+    # Mosaic's Nexus meta writer lowercases every key (modlistversion); drop
+    # those copies so the file doesn't end up with the key twice. (remove_option
+    # leaves a [DEFAULT] key alone instead of raising.)
+    for key in [k for k in cp.options("Wabbajack") if k.lower() in ("modlist", "modlistversion")]:
+        cp.remove_option("Wabbajack", key)
     cp["Wabbajack"]["modlist"] = modlist.name
     cp["Wabbajack"]["modlistVersion"] = modlist.version
     if root_folder:
         if not cp.has_section("General"):
             cp.add_section("General")
         cp["General"]["rootFolder"] = "true"
-    with open(meta, "w", encoding="utf-8") as fh:
+    with open(meta, "w", encoding=encoding) as fh:
         cp.write(fh)
 
 
@@ -1535,6 +1573,7 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
                           stock_game_dest: "Path | None" = None,
                           kept_entries: "dict[Path, list] | None" = None,
                           keep_mods: "set[str] | None" = None,
+                          mod_choices: "dict[Path, ModChoices] | None" = None,
                           ) -> WabbajackInstallReport:
     """Install ``modlist`` into one or more Mosaic profiles (see the module doc).
 
@@ -1561,6 +1600,7 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     its new ``modlist.txt``. ``keep_mods``: mods the update leaves exactly as
     they are (the user updated them past the list's version); they stay in
     the profile like any mod the list built.
+    ``mod_choices`` holds the old curator and user states for each update target.
 
     ``stock_game_dest``: build the list's own game folder (its ``Stock Game``)
     there as a game copy and make every installed profile use it (see
@@ -1825,12 +1865,23 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
         cb.on_status("Writing profile…" if len(targets) == 1
                      else f"Writing {len(targets)} profiles…")
         ini_targets, ini_subdir = _profile_ini_targets(game)
+        provenance = {}
+        kept_choices = []
         for mo2_profile, dest in targets.items():
-            _write_profile(dest, profile_scratch / mo2_profile, built_mods, report, log,
-                           root_parents=root_parents, staging=staging,
-                           ini_targets=ini_targets, ini_subdir=ini_subdir,
-                           enabled_extra=set(plan.extra_root_mods),
-                           kept=(kept_entries or {}).get(Path(dest)))
+            fields, choices = _write_profile(
+                dest, profile_scratch / mo2_profile, built_mods, report, log,
+                root_parents=root_parents, staging=staging,
+                ini_targets=ini_targets, ini_subdir=ini_subdir,
+                enabled_extra=set(plan.extra_root_mods),
+                kept=(kept_entries or {}).get(dest), choices=(mod_choices or {}).get(dest))
+            provenance[dest] = fields
+            kept_choices.extend((dest.name, entry) for entry in choices)
+        if mod_choices is not None:
+            report.kept_choices = len(kept_choices)
+            log(f"Wabbajack update: kept {report.kept_choices} user enable/disable choice(s)")
+            for profile, entry in kept_choices:
+                state = "enabled" if entry.enabled else "disabled"
+                log(f"Wabbajack update:   {profile}: {entry.name} ({state})")
     finally:
         index.close()
         wabbajack_file.close_open_containers()
@@ -1862,6 +1913,7 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
             # When the files were built: the file check calls a later change
             # the game's doing, not damage (see wabbajack_verify).
             "installed_at": time.time(),
+            **provenance[dest],
         })
     _rebuild_index(game, list(targets.values()), log)
     cb.on_status("Done")

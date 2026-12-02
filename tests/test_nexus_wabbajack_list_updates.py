@@ -61,6 +61,9 @@ def test_latest_revision_query(monkeypatch):
     class R:
         ok = True
 
+        def raise_for_status(self):
+            pass
+
         def json(self):
             return {"data": {"collection": {"latestPublishedRevision": {"revisionNumber": 26}}}}
 
@@ -71,6 +74,21 @@ def test_latest_revision_query(monkeypatch):
     monkeypatch.setattr(nx.requests, "post", post)
     assert nx.NexusAPI("k").get_collection_latest_revision("d8yvch", "vampirebloodlines") == 26
     assert sent == {"slug": "d8yvch", "domain": "vampirebloodlines"}
+
+
+@pytest.mark.parametrize("data, fails", [
+    ({"data": {"collection": None}}, False),
+    ({"errors": [{"message": "Service unavailable"}]}, True),
+])
+def test_latest_release_distinguishes_missing_collection_from_error(monkeypatch, data, fails):
+    response = SimpleNamespace(raise_for_status=lambda: None, json=lambda: data)
+    monkeypatch.setattr(nx.requests, "post", lambda *a, **k: response)
+    api = nx.NexusAPI("k")
+    if fails:
+        with pytest.raises(RuntimeError, match="Service unavailable"):
+            api.get_collection_latest_release("d8yvch", "vampirebloodlines")
+    else:
+        assert api.get_collection_latest_release("d8yvch", "vampirebloodlines") is None
 
 
 def _game(profile_dir):

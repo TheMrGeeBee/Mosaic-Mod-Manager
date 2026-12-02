@@ -8446,6 +8446,11 @@ msgstr "Vérifier les fichiers de ce profil…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
+msgid "Update this profile's modlist…"
+msgstr "Mettre à jour la liste de mods de ce profil…"
+
+#: gui_qt/app_parts/app_footers.py
+msgctxt "MainWindow"
 msgid "LoversLab"
 msgstr "LoversLab"
 
@@ -20066,6 +20071,41 @@ msgstr "Le profil « {0} » n'a pas été installé depuis une liste de mods Wab
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Checking for updates to the Wabbajack list {0}…"
+msgstr "Recherche de mises à jour pour la liste Wabbajack {0}…"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Downloading the Wabbajack list {0}…"
+msgstr "Téléchargement de la liste Wabbajack {0}…"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Couldn't check for or download an update for '{0}'. See the log for details."
+msgstr "Impossible de rechercher ou de télécharger une mise à jour pour « {0} ». Consultez le journal pour plus de détails."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Log in to Nexus to check for updates to '{0}'."
+msgstr "Connectez-vous à Nexus pour rechercher des mises à jour de « {0} »."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Couldn't find '{0}' in the Wabbajack gallery or on Nexus."
+msgstr "« {0} » est introuvable dans la galerie Wabbajack et sur Nexus."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "'{0}' {1} is the newest version."
+msgstr "« {0} » {1} est la version la plus récente."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "The active profile changed while checking for updates."
+msgstr "Le profil actif a changé pendant la recherche de mises à jour."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "The modlist file this profile was installed from is gone: {0}. Import it again to check the profile."
 msgstr "Le fichier de la liste de mods qui a servi à installer ce profil a disparu : {0}. Importez-le à nouveau pour vérifier le profil."
 
@@ -20444,6 +20484,13 @@ msgstr "…et {0} de plus"
 msgctxt "WabbajackInstallOverlay"
 msgid "Cancelling…"
 msgstr "Annulation…"
+
+#: Utils/wabbajack/wabbajack_update.py
+msgctxt "WabbajackUpdate"
+msgid "Kept %n of your mod enable/disable choices."
+msgid_plural "Kept %n of your mod enable/disable choices."
+msgstr[0] "%n de vos choix d'activation/désactivation de mods a été conservé."
+msgstr[1] "%n de vos choix d'activation/désactivation de mods ont été conservés."
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"

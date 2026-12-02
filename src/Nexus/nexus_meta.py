@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import configparser
 import copy
+import io
 import json
 import os
 import re
@@ -189,6 +190,23 @@ _META_CACHE: dict[str, tuple[int, NexusModMeta]] = {}
 _META_CACHE_MAX = 8192
 
 
+
+def _read_ini(cp: "configparser.ConfigParser", path: str) -> None:
+    """Read a meta.ini as UTF-8, or as Latin-1 when it isn't (MO2 can leave
+    those); failing on the encoding would hide e.g. a Root mod's flag."""
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        return                      # like cp.read: a missing file reads as empty
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("latin-1")
+    # Decoded up front and parsed once: cp.read() decodes line by line, so a
+    # failed UTF-8 attempt would leave half the file behind for a retry.
+    # newline=None: universal newlines, as cp.read() gives (CR-only files too).
+    cp.read_file(io.StringIO(text, newline=None), source=path)
+
 def read_meta(meta_ini_path: Path) -> NexusModMeta:
     """
     Parse a ``meta.ini`` file and return a :class:`NexusModMeta`.
@@ -205,8 +223,10 @@ def read_meta(meta_ini_path: Path) -> NexusModMeta:
         if entry is not None and entry[0] == mtime_ns:
             return copy.copy(entry[1])
 
-    cp = configparser.ConfigParser()
-    cp.read(path_str, encoding="utf-8")
+    # strict=False: a key written twice in different case (a case-keeping
+    # writer after this lowercasing one) must not make the file unreadable.
+    cp = configparser.ConfigParser(strict=False)
+    _read_ini(cp, path_str)
 
     meta = NexusModMeta()
     meta.mod_name = meta_ini_path.parent.name
@@ -240,10 +260,12 @@ def write_meta(meta_ini_path: Path, meta: NexusModMeta) -> None:
 
     Existing content is preserved — only the keys we manage are touched.
     """
-    cp = configparser.ConfigParser()
+    # strict=False: a key written twice in different case (a case-keeping
+    # writer after this lowercasing one) must not make the file unreadable.
+    cp = configparser.ConfigParser(strict=False)
     # Preserve existing content (e.g. FOMOD flags, notes, etc.)
     if meta_ini_path.is_file():
-        cp.read(str(meta_ini_path), encoding="utf-8")
+        _read_ini(cp, str(meta_ini_path))
 
     if not cp.has_section(_SECTION):
         cp.add_section(_SECTION)
@@ -305,8 +327,10 @@ def ensure_installed_stamp(meta_ini_path: Path) -> bool:
     """
     if not meta_ini_path.is_file():
         return False
-    cp = configparser.ConfigParser()
-    cp.read(str(meta_ini_path), encoding="utf-8")
+    # strict=False: a key written twice in different case (a case-keeping
+    # writer after this lowercasing one) must not make the file unreadable.
+    cp = configparser.ConfigParser(strict=False)
+    _read_ini(cp, str(meta_ini_path))
     if not cp.has_section(_SECTION):
         cp.add_section(_SECTION)
     if cp.get(_SECTION, "installed", fallback=""):

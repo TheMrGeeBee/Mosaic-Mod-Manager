@@ -2870,7 +2870,11 @@ class NexusAPI:
     _COLLECTION_LATEST_REVISION_QUERY = """
     query CollectionLatestRevision($slug: String!, $domain: String!) {
         collection(slug: $slug, domainName: $domain) {
-            latestPublishedRevision { revisionNumber }
+            latestPublishedRevision {
+                revisionNumber
+                downloadLink
+                collectionSchema { version }
+            }
         }
     }
     """
@@ -2880,25 +2884,29 @@ class NexusAPI:
         it can't be read (one small GraphQL query: the Wabbajack list update
         check)."""
         try:
-            resp = requests.post(
-                GRAPHQL_BASE,
-                json={"query": self._COLLECTION_LATEST_REVISION_QUERY,
-                      "variables": {"slug": slug, "domain": game_domain}},
-                headers=dict(self._session.headers),
-                timeout=self._timeout, verify=self._session.verify)
-            self._log_response("POST", "GraphQL get_collection_latest_revision", resp)
-            if not resp.ok:
-                return None
-            data = resp.json()
-            if "errors" in data:
-                app_log(f"GraphQL get_collection_latest_revision errors: {data['errors']}")
-                return None
-            col = (data.get("data") or {}).get("collection") or {}
-            rev = (col.get("latestPublishedRevision") or {}).get("revisionNumber")
+            release = self.get_collection_latest_release(slug, game_domain)
+            rev = (release or {}).get("revisionNumber")
             return int(rev) if rev else None
         except Exception as exc:
             app_log(f"GraphQL get_collection_latest_revision error: {exc}")
             return None
+
+    def get_collection_latest_release(self, slug: str, game_domain: str) -> "dict | None":
+        """Return the published revision and its download metadata, if it exists."""
+        self._refresh_oauth_if_needed()
+        resp = requests.post(
+            GRAPHQL_BASE,
+            json={"query": self._COLLECTION_LATEST_REVISION_QUERY,
+                  "variables": {"slug": slug, "domain": game_domain}},
+            headers=dict(self._session.headers),
+            timeout=self._timeout, verify=self._session.verify)
+        self._log_response("POST", "GraphQL get_collection_latest_release", resp)
+        resp.raise_for_status()
+        data = resp.json()
+        if data.get("errors"):
+            raise RuntimeError(f"Nexus collection lookup failed: {data['errors']}")
+        collection = data["data"]["collection"]
+        return collection["latestPublishedRevision"] if collection is not None else None
 
     def download_collection_file(
         self, download_link_path: str, dest: "str | Path",

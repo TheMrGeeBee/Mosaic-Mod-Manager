@@ -59,6 +59,7 @@ from datetime import datetime
 from pathlib import Path
 
 from Utils.config_paths import get_bain_selections_path, get_fomod_selections_path
+from Utils.profile.profile_state import WABBAJACK_LIST_MODLIST
 
 # ---------------------------------------------------------------------------
 # Row building (port of workshop_dialog._load_mods)
@@ -433,6 +434,7 @@ def write_amethyst(out_path, manifest: dict, *, staging_root=None,
             "plugins.txt",
             "loadorder.txt",
             "profile_state.json",
+            WABBAJACK_LIST_MODLIST,
             "userlist.yaml",
         ]
         for fname in fixed:
@@ -555,7 +557,8 @@ def install_local_bundle(src_path, profile_dir, mods_dir, overwrite_dir=None, *,
         each bundled mod matches its ``modlist.txt`` entry.
       * ``overwrite/…``        → ``<overwrite_dir>/…``
       * ``profile/…``          → ``<profile_dir>/…`` (modlist.txt, plugins.txt,
-        loadorder.txt, profile_state.json, userlist.yaml, *.ini, ini files/, Saves/).
+        loadorder.txt, profile_state.json, the Wabbajack baseline, userlist.yaml,
+        *.ini, ini files/, Saves/).
 
     Nexus-source mods are installed by the collection pipeline; this covers the
     bundled assets + profile state files that live *inside* the local zip.

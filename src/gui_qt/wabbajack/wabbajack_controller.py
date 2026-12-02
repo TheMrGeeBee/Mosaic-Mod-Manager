@@ -32,6 +32,7 @@ class _ImportDetails:
     update_from: str
     fresh_archives: set[str] | None
     existing_archives: set[str] | None
+    preferred_profile: str | None = None
 
 
 def install_summary(report, profile_names) -> "tuple[str, bool]":
@@ -145,6 +146,8 @@ class WabbajackController(QObject):
     _ask_resume = Signal(object)             # {"present", "total", "holder", "event"}
     _vprogress = Signal(int, int, object, object)  # files, total files, bytes, total bytes
     _vfinished = Signal(object, object)      # [(staging, VerifyReport)] | None, error | None
+    _profile_update_downloading = Signal()
+    _profile_update_finished = Signal(str, object, object)  # outcome, path, Nexus origin
 
     def __init__(self, window):
         super().__init__(window)
@@ -167,6 +170,10 @@ class WabbajackController(QObject):
         self._nexus_origin: "dict | None" = None
         # An update in progress: {"old": installed version, "prep": UpdatePrep}.
         self._update: "dict | None" = None
+        self._profile_update_context = None
+        self._profile_update_toast = None
+        self._profile_update_downloading.connect(self._on_profile_update_downloading)
+        self._profile_update_finished.connect(self._on_profile_update_finished)
         self._picked.connect(self._on_picked)
         self._parsed.connect(self._on_parsed)
         self._status.connect(lambda t: self._overlay and self._overlay.set_status(t))
@@ -187,9 +194,6 @@ class WabbajackController(QObject):
         self._vprogress.connect(
             lambda f, tf, b, tb: self._verify_overlay and self._verify_overlay.progress(f, tf, b, tb))
         self._vfinished.connect(self._on_verify_finished)
-
-    def tr(self, text):
-        return self._win.tr(text)
 
     # -- pick + parse -----------------------------------------------------------
     def start_import(self) -> None:
@@ -238,16 +242,17 @@ class WabbajackController(QObject):
             return
         view.set_game(game)
 
-    def open_file(self, path, nexus=None) -> None:
+    def open_file(self, path, nexus=None, *, preferred_profile=None) -> None:
         """Read a ``.wabbajack`` file and open its import tab. *nexus* is
         ``{"slug", "revision", "domain"}`` when the file is a Wabbajack list
         downloaded from Nexus collections: the profiles it installs record it
-        (``Utils.wabbajack.nexus_origin``) for the update check."""
+        (``Utils.wabbajack.nexus_origin``) for the update check. For a profile
+        update, *preferred_profile* chooses the installed version to update."""
         if self._running:
             self._win._notify(self.tr("A Wabbajack install is already running."), "warning")
             return
         self._pending_nexus = (Path(path), nexus) if nexus else None
-        self._on_picked(path)
+        self._on_picked(path, preferred_profile)
 
     # -- LoversLab ----------------------------------------------------------------
     def loverslab_login(self) -> None:
@@ -264,7 +269,7 @@ class WabbajackController(QObject):
         loverslab_auth.clear_session()
         self._win._notify(self.tr("LoversLab login cleared."), "info")
 
-    def _on_picked(self, picked) -> None:
+    def _on_picked(self, picked, preferred_profile=None) -> None:
         if not picked:
             return
         path = Path(picked)
@@ -278,10 +283,12 @@ class WabbajackController(QObject):
                 if game is None:
                     return
                 repair = self._repair_targets(game, modlist)
-                update, from_version = self._update_targets(game, modlist)
+                update, from_version = self._update_targets(
+                    game, modlist, preferred_profile=preferred_profile)
                 fresh, existing = self._archive_requirements(path, modlist, game, repair, update)
                 safe_emit(self._parsed, path, _ImportDetails(
-                    game, modlist, repair, update, from_version, fresh, existing), None)
+                    game, modlist, repair, update, from_version, fresh, existing,
+                    preferred_profile), None)
             except WabbajackFileError as exc:
                 safe_emit(self._parsed, path, None, str(exc))
             except Exception as exc:
@@ -340,7 +347,7 @@ class WabbajackController(QObject):
             update_profiles=sorted(updatable.values()), update_from=details.update_from,
             preselect=sorted(p for p in (repairable or updatable) if p),
             on_repair=lambda _p=None: self._start_install(repair=self._repair_targets()),
-            on_update=lambda: self._start_update(),
+            on_update=lambda: self._start_update(preferred_profile=details.preferred_profile),
             on_verify=self._start_verify,
             on_install=self._start_install, on_login=self._login_from_view,
             on_manual=self._manual_from_view,
@@ -428,11 +435,12 @@ class WabbajackController(QObject):
                 found.setdefault(info.get("mo2_profile") or "", name)
         return found
 
-    def _update_targets(self, game=None, modlist=None) -> "tuple[dict[str, str], str]":
+    def _update_targets(self, game=None, modlist=None, *,
+                        preferred_profile=None) -> "tuple[dict[str, str], str]":
         """``({MO2 profile: Mosaic profile}, installed version)`` for the
         existing profiles installed from an older version of this modlist
         (same name). With several older versions installed, the newest of
-        them is the one offered."""
+        them is offered unless *preferred_profile* selects a version."""
         from Utils.exe_launch.game_helpers import _profiles_for_game
         from Utils.profile.profile_state import read_wabbajack_modlist_info
         from Utils.wabbajack.gallery_updates import newer_version
@@ -441,12 +449,21 @@ class WabbajackController(QObject):
         if game is None or modlist is None:
             return {}, ""
         by_version: "dict[str, dict[str, str]]" = {}
+        preferred_version = ""
         for name in _profiles_for_game(game.name):
             info = read_wabbajack_modlist_info(Path(game.get_profile_root()) / "profiles" / name)
             if (info and info.get("name") == modlist.name
                     and newer_version(str(info.get("version") or ""), modlist.version)):
-                by_version.setdefault(str(info.get("version")), {}).setdefault(
-                    info.get("mo2_profile") or "", name)
+                version = str(info.get("version"))
+                mo2 = info.get("mo2_profile") or ""
+                targets = by_version.setdefault(version, {})
+                if name == preferred_profile:
+                    preferred_version = version
+                    targets[mo2] = name
+                else:
+                    targets.setdefault(mo2, name)
+        if preferred_profile is not None:
+            return by_version.get(preferred_version, {}), preferred_version
         if not by_version:
             return {}, ""
         newest = ""
@@ -460,12 +477,12 @@ class WabbajackController(QObject):
         root = Path(game.get_profile_root()) / "profiles"
         return {mo2: root / name for mo2, name in targets.items()}
 
-    def _start_update(self) -> None:
+    def _start_update(self, *, preferred_profile=None) -> None:
         """Update the profiles installed from an older version of this list
         in place (see ``Utils.wabbajack.wabbajack_update``)."""
         if self._running:
             return
-        targets, old = self._update_targets()
+        targets, old = self._update_targets(preferred_profile=preferred_profile)
         if not targets:
             return
         from Utils.profile.profile_backup import (
@@ -575,9 +592,7 @@ class WabbajackController(QObject):
                          daemon=True, name="wabbajack-install").start()
 
     # -- check installed files --------------------------------------------------
-    def verify_active_profile(self) -> None:
-        """Wabbajack menu: check the active profile's files against the
-        modlist it was installed from, without opening the modlist first."""
+    def _active_wabbajack_profile(self):
         from Utils.profile.profile_state import read_wabbajack_modlist_info
         game = self._win._gs.game
         if game is None or not game.is_configured():
@@ -593,6 +608,136 @@ class WabbajackController(QObject):
             self._win._notify(self.tr("Profile '{0}' wasn't installed from a Wabbajack "
                                       "modlist.").format(name), "warning")
             return
+        return game, name, profile_dir, info
+
+    def update_active_profile(self) -> None:
+        """Find the active profile's latest modlist and open it for import."""
+        from Utils.wabbajack.nexus_origin import nexus_origin
+
+        profile = self._active_wabbajack_profile()
+        if profile is None or self._profile_update_context is not None:
+            return
+        game, profile_name, profile_dir, info = profile
+        origin = nexus_origin(info)
+        source = Path(info.get("source_file") or "")
+        name = info.get("name") or (origin["slug"] if origin else source.stem) or profile_name
+        version = info.get("version") or (str(origin["revision"]) if origin else "?")
+        self._profile_update_context = game, profile_name, name, version
+        self._profile_update_toast = self._win._notify(
+            self.tr("Checking for updates to the Wabbajack list {0}…").format(name),
+            "info", sticky=True)
+        domain = getattr(game, "nexus_game_domain", "")
+        api = getattr(self._win, "_nexus_api", None)
+        threading.Thread(
+            target=self._profile_update_worker,
+            args=(info, game, profile_dir, source, origin, domain, api),
+            daemon=True, name="wabbajack-profile-update").start()
+
+    def _profile_update_worker(self, info, game, profile_dir, source, origin, domain, api) -> None:
+        from Utils.config_paths import get_config_dir
+        from Utils.wabbajack.gallery_updates import profile_gallery_update
+        from Utils.wabbajack.wabbajack_gallery import fetch_modlist_file, local_file_for
+        from Utils.wabbajack.wabbajack_update import (
+            backfill_list_modlist,
+            backfill_profiles_using_source,
+        )
+
+        log = lambda msg: safe_emit(self._log, msg)
+        try:
+            folder = get_config_dir() / "wabbajack" / "modlists"
+            if origin:
+                outcome, path, origin = self._nexus_profile_update(
+                    origin, domain, api, folder,
+                    before_download=lambda: backfill_list_modlist(profile_dir, game, log))
+            else:
+                entry, update = profile_gallery_update(info, game.name, log)
+                if update:
+                    safe_emit(self._profile_update_downloading)
+                    backfill_list_modlist(profile_dir, game, log)
+                    backfill_profiles_using_source(local_file_for(entry, folder), game, log)
+                    path = fetch_modlist_file(entry, folder)
+                    outcome = "open"
+                else:
+                    path = None
+                    outcome = "missing" if entry is None else "current"
+            if outcome in ("current", "missing") and source.is_file():
+                path = source
+            safe_emit(self._profile_update_finished, outcome, path, origin)
+        except Exception as exc:
+            safe_emit(self._log, f"[wabbajack] profile update failed: {exc}")
+            safe_emit(self._profile_update_finished, "error", None, None)
+
+    def _nexus_profile_update(self, origin, domain, api, folder, *, before_download):
+        from Nexus.nexus_api import NexusAPI, is_wabbajack_schema
+        from Nexus.nexus_oauth import load_oauth_tokens
+        from Utils.wabbajack.nexus_origin import newer_revision, nexus_modlist_path
+
+        if api is None:
+            tokens = load_oauth_tokens()
+            if tokens is None:
+                return "login", None, None
+            api = NexusAPI.from_oauth(tokens)
+        slug = origin["slug"]
+        domain = origin["domain"] or domain
+        origin = {**origin, "domain": domain}
+        release = api.get_collection_latest_release(slug, domain)
+        if release is None or not is_wabbajack_schema(
+                (release.get("collectionSchema") or {}).get("version")):
+            return "missing", None, origin
+        revision = int(release["revisionNumber"])
+        if not newer_revision(origin, revision):
+            return "current", None, origin
+        dest = nexus_modlist_path(folder, slug, revision)
+        if not dest.is_file():
+            link = release.get("downloadLink")
+            if not link:
+                raise RuntimeError(f"No download link for Nexus list {slug} revision {revision}")
+            safe_emit(self._profile_update_downloading)
+            before_download()
+            dest = api.download_collection_file(link, dest)
+            if dest is None:
+                raise RuntimeError(f"Couldn't download Nexus list {slug} revision {revision}")
+        return "open", dest, {**origin, "revision": revision}
+
+    def _on_profile_update_downloading(self) -> None:
+        if self._profile_update_toast is not None:
+            name = self._profile_update_context[2]
+            self._profile_update_toast.set_text(
+                self.tr("Downloading the Wabbajack list {0}…").format(name))
+
+    def _on_profile_update_finished(self, outcome, path, origin) -> None:
+        game, profile_name, name, version = self._profile_update_context
+        self._profile_update_context = None
+        toast = self._profile_update_toast
+        self._profile_update_toast = None
+        if toast is not None:
+            toast.dismiss()
+        if outcome == "error":
+            self._win._notify(self.tr("Couldn't check for or download an update for '{0}'. "
+                                      "See the log for details.").format(name), "error")
+        elif outcome == "login":
+            self._win._notify(self.tr("Log in to Nexus to check for updates to '{0}'.")
+                              .format(name), "warning")
+        elif outcome == "missing":
+            self._win._notify(self.tr("Couldn't find '{0}' in the Wabbajack gallery or on Nexus.")
+                              .format(name), "warning")
+        elif outcome == "current":
+            self._win._notify(self.tr("'{0}' {1} is the newest version.")
+                              .format(name, version), "info")
+        if path is not None:
+            if game is self._win._gs.game and profile_name == self._win._gs.profile:
+                self.open_file(path, nexus=origin, preferred_profile=profile_name)
+            else:
+                self._win._notify(self.tr("The active profile changed while checking for updates."),
+                                  "warning")
+
+    def verify_active_profile(self) -> None:
+        """Wabbajack menu: check the active profile's files against the
+        modlist it was installed from, without opening the modlist first."""
+        profile = self._active_wabbajack_profile()
+        if profile is None:
+            return
+        game, name, profile_dir, info = profile
         source = Path(info.get("source_file") or "")
         if not source.is_file():
             self._win._notify(self.tr("The modlist file this profile was installed from is "
@@ -737,7 +882,7 @@ class WabbajackController(QObject):
             game.set_active_profile_dir(profile_dir)
             game.load_paths()
 
-            kept = keep_mods = None
+            kept = keep_mods = mod_choices = None
             reuse_sources = []
             if resume:
                 reuse_sources.extend(game.get_mod_staging_path_for_profile(other)
@@ -755,6 +900,7 @@ class WabbajackController(QObject):
                     safe_emit(self._finished, report, None)
                     return
                 kept, keep_mods = prep.kept, prep.keep_mods
+                mod_choices = prep.choices
                 # The same backup can still hold sources after an interrupted update.
                 reuse_sources.append(prep.backup or backup_dir_for(
                     Path(game.get_effective_mod_staging_path()), self._modlist.name, update["old"]))
@@ -786,7 +932,8 @@ class WabbajackController(QObject):
                                   if api is not None else None),
                 substitutions=substitutions, callbacks=callbacks, control=control,
                 manual_resolved=dict(self._manual_found), resume=resume, reuse_sources=reuse_sources,
-                stock_game_dest=stock_dest, kept_entries=kept, keep_mods=keep_mods)
+                stock_game_dest=stock_dest, kept_entries=kept, keep_mods=keep_mods,
+                mod_choices=mod_choices)
             safe_emit(self._finished, report, None)
         except Exception as exc:
             import traceback
@@ -893,7 +1040,8 @@ class WabbajackController(QObject):
         text, ok = install_summary(report, self._profile_names or [self._profile_name])
         if update is not None and not report.cancelled:
             from Utils.wabbajack.wabbajack_update import update_summary
-            extra = update_summary(update["prep"], update["old"], self._modlist.version)
+            extra = update_summary(update["prep"], update["old"], self._modlist.version,
+                                   report.kept_choices)
             if extra:
                 text = f"{extra} {text}"
         if self._overlay is not None:

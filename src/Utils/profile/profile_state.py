@@ -39,6 +39,7 @@ from pathlib import Path
 from Utils.atomic_write import write_atomic_text
 
 _FILENAME = "profile_state.json"
+WABBAJACK_LIST_MODLIST = "wabbajack_list_modlist.txt"
 
 # Guards read-modify-write cycles in _update_key against concurrent threads.
 # Keyed by resolved profile_dir to allow independent profiles to update in parallel.

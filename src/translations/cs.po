@@ -8446,6 +8446,11 @@ msgstr "Zkontrolovat soubory tohoto profilu…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
+msgid "Update this profile's modlist…"
+msgstr "Aktualizovat modlist tohoto profilu…"
+
+#: gui_qt/app_parts/app_footers.py
+msgctxt "MainWindow"
 msgid "LoversLab"
 msgstr "LoversLab"
 
@@ -20065,6 +20070,41 @@ msgstr "Profil „{0}“ nebyl nainstalován z modlistu Wabbajack."
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Checking for updates to the Wabbajack list {0}…"
+msgstr "Hledají se aktualizace seznamu Wabbajack {0}…"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Downloading the Wabbajack list {0}…"
+msgstr "Stahuje se seznam Wabbajack {0}…"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Couldn't check for or download an update for '{0}'. See the log for details."
+msgstr "Nepodařilo se zkontrolovat ani stáhnout aktualizaci pro „{0}“. Podrobnosti najdete v protokolu."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Log in to Nexus to check for updates to '{0}'."
+msgstr "Pro kontrolu aktualizací „{0}“ se přihlaste k Nexusu."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Couldn't find '{0}' in the Wabbajack gallery or on Nexus."
+msgstr "„{0}“ se nepodařilo najít v galerii Wabbajack ani na Nexusu."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "'{0}' {1} is the newest version."
+msgstr "„{0}“ {1} je nejnovější verze."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "The active profile changed while checking for updates."
+msgstr "Během kontroly aktualizací se změnil aktivní profil."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "The modlist file this profile was installed from is gone: {0}. Import it again to check the profile."
 msgstr "Soubor modlistu, ze kterého byl profil nainstalován, už neexistuje: {0}. Pro kontrolu profilu ho importujte znovu."
 
@@ -20443,6 +20483,14 @@ msgstr "…a další: {0}"
 msgctxt "WabbajackInstallOverlay"
 msgid "Cancelling…"
 msgstr "Ruší se…"
+
+#: Utils/wabbajack/wabbajack_update.py
+msgctxt "WabbajackUpdate"
+msgid "Kept %n of your mod enable/disable choices."
+msgid_plural "Kept %n of your mod enable/disable choices."
+msgstr[0] "Ponechané vaše volby zapnutí/vypnutí modů: %n."
+msgstr[1] "Ponechané vaše volby zapnutí/vypnutí modů: %n."
+msgstr[2] "Ponechané vaše volby zapnutí/vypnutí modů: %n."
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"

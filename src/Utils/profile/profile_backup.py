@@ -20,6 +20,7 @@ from datetime import datetime
 from pathlib import Path
 
 from Utils.app_log import safe_log as _safe_log
+from Utils.profile.profile_state import WABBAJACK_LIST_MODLIST
 
 _TIMESTAMP_FMT = "%Y%m%d_%H%M%S"
 _BACKUPS_SUBDIR = "backups"
@@ -32,6 +33,7 @@ _BACKUP_FILES = [
     "plugins.txt",
     "userlist.yaml",
     "profile_state.json",
+    WABBAJACK_LIST_MODLIST,
     # Legacy individual files — kept so old backups can still be restored
     "collapsed_seps.json",
     "plugin_locks.json",
@@ -141,7 +143,7 @@ def _retention_limit() -> int:
 def create_backup(profile_dir: Path, log_fn=None, manual: bool = False) -> Path:
     """
     Create a new backup in profile_dir/backups/<timestamp>/ containing
-    modlist.txt, plugins.txt, and (if present) profile_state.json.
+    modlist.txt, plugins.txt, profile_state.json and the Wabbajack baseline, if present.
     Automated backups (manual=False) are pruned to the configured retention
     limit (0 = unlimited); user-made backups (manual=True, or later marked
     kept) are never pruned and don't count toward the limit.
@@ -277,8 +279,8 @@ def backup_stats(backup_dir: Path) -> dict:
 def restore_backup(profile_dir: Path, backup_dir: Path) -> None:
     """
     Copy all backed-up files from backup_dir into profile_dir.
-    Overwrites modlist.txt, plugins.txt, and any of the JSON state files
-    that exist in the backup folder.
+    Restores modlist.txt, plugins.txt, profile state and the Wabbajack baseline
+    when present in the backup.
 
     A backup records what the profile *chose*, not what is true of the disk
     now, so anything in it that describes where the mods live is dropped on

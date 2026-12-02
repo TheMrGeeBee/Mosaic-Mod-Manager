@@ -414,7 +414,7 @@ class WabbajackBrowserView(QWidget):
                 self._on_file_ready(path)
 
         self._details = WabbajackDetailsOverlay.show_over(
-            self, entry, self._files_dir, done, log_fn=self._log)
+            self, entry, self._files_dir, done, log_fn=self._log, game=self._game)
         self._covers.request(self._ids.get(entry.machine_url or entry.title, -1), entry.image_url)
 
     def _on_cover(self, entry_id, pm):

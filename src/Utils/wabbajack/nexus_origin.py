@@ -16,6 +16,10 @@ from pathlib import Path
 _FILE_RE = re.compile(r"^nexus_(?P<slug>[A-Za-z0-9]+)_rev(?P<rev>\d+)\.wabbajack$")
 
 
+def nexus_modlist_path(folder: "str | Path", slug: str, revision: "int | None") -> Path:
+    return Path(folder) / f"nexus_{slug}_rev{revision or 'latest'}.wabbajack"
+
+
 def nexus_origin(info: "dict | None") -> "dict | None":
     """``{"slug", "revision", "domain"}`` for a profile's ``wabbajack_modlist``
     info (``profile_state.read_wabbajack_modlist_info``), or None when the

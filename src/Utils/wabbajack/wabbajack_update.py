@@ -28,20 +28,34 @@ the summary says where it is.
 from __future__ import annotations
 
 import configparser
+import hashlib
 import json
 import re
 import shutil
+import tempfile
 import threading
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from Utils.mods.modlist import ModEntry, read_modlist
+from Utils.mods.modlist import ModEntry, read_modlist, write_modlist
+from Utils.profile.profile_state import (
+    WABBAJACK_LIST_MODLIST,
+    read_wabbajack_modlist_info,
+    write_wabbajack_modlist_info,
+)
 
 from .wabbajack_hash import carry_hash
 from .wabbajack_manifest import CreateBSADirective, ModList
 
 BACKUP_DIR = "wabbajack_update_backup"
 BUILT_ARCHIVES = ".wabbajack_archives.json"
+_LIST_MODLIST_HASH = "list_modlist_sha256"
+
+
+@dataclass
+class ModChoices:
+    old: dict[str, bool]
+    mine: dict[str, bool]
 
 
 @dataclass
@@ -54,6 +68,7 @@ class UpdatePrep:
     keep_mods: "set[str]" = field(default_factory=set)   # those plus their Root companions
     backup: "Path | None" = None           # where they were moved, if anywhere
     kept: "dict[Path, list[tuple[ModEntry, str | None]]]" = field(default_factory=dict)
+    choices: dict[Path, ModChoices] = field(default_factory=dict)
     cancelled: bool = False
 
     @property
@@ -139,6 +154,150 @@ def merge_kept_entries(entries: "list[ModEntry]",
         out.insert(len(out) if at is None else at, entry)
         names.add(entry.name.lower())
     return out
+
+
+def _mod_states(entries: list[ModEntry]) -> dict[str, bool]:
+    return {entry.name.lower(): entry.enabled for entry in entries if not entry.is_separator}
+
+
+def record_list_modlist(profile_dir: Path, entries: list[ModEntry]) -> dict[str, str]:
+    """Write the curator's rows and return the provenance field that binds them
+    to this install. An older backup can restore provenance without this file."""
+    path = profile_dir / WABBAJACK_LIST_MODLIST
+    write_modlist(path, entries)
+    return {_LIST_MODLIST_HASH: hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def _has_list_modlist(profile_dir: Path, info: dict) -> bool:
+    path = profile_dir / WABBAJACK_LIST_MODLIST
+    expected = info.get(_LIST_MODLIST_HASH)
+    return bool(expected and path.is_file()
+                and hashlib.sha256(path.read_bytes()).hexdigest() == expected)
+
+
+def merge_mod_choices(entries: list[ModEntry], choices: ModChoices,
+                      root_parents: dict[str, str]) -> tuple[list[ModEntry], list[ModEntry]]:
+    """Keep the user's change only when the curator kept the old state."""
+    kept = {}
+    for entry in entries:
+        key = entry.name.lower()
+        if entry.is_separator or entry.name in root_parents:
+            continue
+        old, mine = choices.old.get(key), choices.mine.get(key)
+        if old is not None and mine is not None and mine != old and entry.enabled == old:
+            kept[entry.name] = replace(entry, enabled=mine, locked=entry.locked and mine)
+
+    merged = []
+    for entry in entries:
+        parent = kept.get(root_parents.get(entry.name))
+        if parent is not None and not entry.is_separator:
+            entry = replace(entry, enabled=parent.enabled, locked=parent.locked)
+        merged.append(kept.get(entry.name, entry))
+    return merged, list(kept.values())
+
+
+def _source_stamp(path: Path) -> tuple[Path, int, int, int]:
+    stat = path.stat()
+    return path, stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+
+def backfill_list_modlist(profile_dir: Path, game, log, *, info: dict | None = None,
+                         manifests: dict[tuple[Path, int, int, int], ModList] | None = None
+                         ) -> bool:
+    """Recover a missing baseline only from the source for the installed version."""
+    from . import wabbajack_file
+    from .wabbajack_install import (
+        _is_separator_folder,
+        classify_directives,
+        curated_profile_entries,
+        layout_root_builder_mods,
+        limit_to_profile_mods,
+    )
+    from .wabbajack_manifest import InlineFileDirective, RemappedInlineFileDirective
+    from .wabbajack_stock_game import partial_stock_dirs
+
+    try:
+        info = info if info is not None else read_wabbajack_modlist_info(profile_dir) or {}
+        if _has_list_modlist(profile_dir, info):
+            return True
+        source = Path(info.get("source_file") or "")
+        version = info.get("version")
+        if not version or not source.is_file():
+            return False
+        source = source.resolve()
+        before = _source_stamp(source)
+        modlist = manifests.get(before) if manifests is not None else None
+        if modlist is None:
+            modlist = wabbajack_file.read_modlist(source)
+            if manifests is not None:
+                manifests[before] = modlist
+        if modlist.version != version:
+            log(f"Wabbajack: couldn't backfill {profile_dir.name}: source version "
+                f"{modlist.version} differs from installed version {version}")
+            return False
+        plan = classify_directives(modlist, info.get("mo2_profile") or None,
+                                   root_dirs=partial_stock_dirs(modlist, game))
+        directive = next((d for d in plan.profile_directives
+                          if d.to == f"{plan.profile_name}/modlist.txt"
+                          and isinstance(d, (InlineFileDirective, RemappedInlineFileDirective))),
+                         None)
+        if directive is None:
+            return False
+        with tempfile.TemporaryDirectory() as tmp:
+            curated = Path(tmp) / "modlist.txt"
+            if not wabbajack_file.extract_inline_file(source, directive.source_data_id, curated):
+                return False
+            limit_to_profile_mods(plan, {e.name for e in read_modlist(curated)})
+            layout = layout_root_builder_mods(plan, modlist, game)
+            names = {d.to.split("/", 1)[0] for d in plan.mod_directives}
+            entries = curated_profile_entries(
+                curated, {n for n in names if not _is_separator_folder(n)},
+                layout.root_parents, set(plan.extra_root_mods))
+        if before != _source_stamp(source):
+            log(f"Wabbajack: couldn't backfill {profile_dir.name}: source changed while reading")
+            return False
+        fields = record_list_modlist(profile_dir, entries)
+        write_wabbajack_modlist_info(profile_dir, {**info, **fields})
+        log(f"Wabbajack: backfilled list mod states for {profile_dir.name} ({version})")
+        return True
+    except Exception as exc:
+        log(f"Wabbajack: couldn't backfill {profile_dir.name}: {exc}")
+        return False
+
+
+def backfill_profiles_using_source(destination: Path, game, log) -> None:
+    """Save baselines for profiles pointing into the gallery's shared cache."""
+    from Utils.exe_launch.game_helpers import _GAMES
+
+    try:
+        if not destination.is_file():
+            return
+        destination = destination.resolve()
+    except (OSError, RuntimeError) as exc:
+        log(f"Wabbajack: couldn't locate baselines before downloading {destination}: {exc}")
+        return
+    games = list(_GAMES.values())
+    if game is not None and game not in games:
+        games.append(game)
+    manifests = {}
+    for handler in games:
+        try:
+            profiles = Path(handler.get_profile_root()) / "profiles"
+            if not profiles.is_dir():
+                continue
+            for profile in profiles.iterdir():
+                # Wabbajack provenance has always lived in profile_state.json.
+                if not (profile / "profile_state.json").is_file():
+                    continue
+                try:
+                    info = read_wabbajack_modlist_info(profile) or {}
+                    source = info.get("source_file")
+                    if source and Path(source).resolve() == destination:
+                        backfill_list_modlist(profile, handler, log, info=info, manifests=manifests)
+                except Exception as exc:
+                    log(f"Wabbajack: couldn't check the list source for {profile.name}: {exc}")
+        except Exception as exc:
+            log(f"Wabbajack: couldn't check profiles for {getattr(handler, 'name', '')}: {exc}")
 
 
 # -- mods the user updated -----------------------------------------------------------
@@ -241,6 +400,16 @@ def prepare_update(modlist: ModList, wabbajack_path, game,
 
     staging = Path(staging)
     prep = UpdatePrep()
+    manifests = {}
+    for profile_dir, _mo2 in profiles:
+        profile_dir = Path(profile_dir)
+        if backfill_list_modlist(profile_dir, game, log, manifests=manifests):
+            prep.choices[profile_dir] = ModChoices(
+                _mod_states(read_modlist(profile_dir / WABBAJACK_LIST_MODLIST)),
+                _mod_states(read_modlist(profile_dir / "modlist.txt")))
+        else:
+            log(f"Wabbajack update: couldn't compare your enable/disable choices for "
+                f"{profile_dir.name}; using the new list's states")
     list_mods = stamped_mods(staging, list_name)
     for profile_dir, _mo2 in profiles:
         prep.kept[Path(profile_dir)] = kept_entries(profile_dir, list_mods)
@@ -323,7 +492,8 @@ def prepare_update(modlist: ModList, wabbajack_path, game,
     return prep
 
 
-def update_summary(prep: "UpdatePrep | None", old_version: str, new_version: str) -> str:
+def update_summary(prep: "UpdatePrep | None", old_version: str, new_version: str,
+                   kept_choices: int = 0) -> str:
     if prep is None:
         return ""
     text = f"Updated from {old_version or '?'} to {new_version or '?'}."
@@ -333,6 +503,11 @@ def update_summary(prep: "UpdatePrep | None", old_version: str, new_version: str
     if prep.user_updated:
         text += (f" {len(prep.user_updated)} mod(s) you updated past the list's version "
                  "were kept: " + ", ".join(sorted(prep.user_updated)) + ".")
+    if kept_choices:
+        from PySide6.QtCore import QCoreApplication
+
+        text += " " + QCoreApplication.translate(
+            "WabbajackUpdate", "Kept %n of your mod enable/disable choices.", None, kept_choices)
     if prep.backup is not None:
         text += (f" {prep.moved} replaced or removed item(s) were moved to {prep.backup}; "
                  "delete that folder once the update works.")

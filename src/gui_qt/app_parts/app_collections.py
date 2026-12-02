@@ -335,8 +335,8 @@ class MainWindow:
         if rev is None and hasattr(detail_view, "_resolved_viewing_revision"):
             rev = detail_view._resolved_viewing_revision()
         from Utils.config_paths import get_config_dir
-        dest = (get_config_dir() / "wabbajack" / "modlists"
-                / f"nexus_{slug}_rev{rev or 'latest'}.wabbajack")
+        from Utils.wabbajack.nexus_origin import nexus_modlist_path
+        dest = nexus_modlist_path(get_config_dir() / "wabbajack" / "modlists", slug, rev)
         name = getattr(collection, "name", "") or slug
         game = self._gs.game
         domain = (getattr(game, "nexus_game_domain", "")

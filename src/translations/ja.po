@@ -8447,6 +8447,11 @@ msgstr "このプロフィールのファイルを確認…"
 
 #: gui_qt/app_parts/app_footers.py
 msgctxt "MainWindow"
+msgid "Update this profile's modlist…"
+msgstr "このプロフィールの Modlist を更新…"
+
+#: gui_qt/app_parts/app_footers.py
+msgctxt "MainWindow"
 msgid "LoversLab"
 msgstr "LoversLab"
 
@@ -20067,6 +20072,41 @@ msgstr "プロフィール「{0}」は Wabbajack Modlist からインストー�
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Checking for updates to the Wabbajack list {0}…"
+msgstr "Wabbajack リスト {0} の更新を確認しています…"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Downloading the Wabbajack list {0}…"
+msgstr "Wabbajack リスト {0} をダウンロードしています…"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Couldn't check for or download an update for '{0}'. See the log for details."
+msgstr "「{0}」の更新を確認またはダウンロードできませんでした。詳しくはログを確認してください。"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Log in to Nexus to check for updates to '{0}'."
+msgstr "「{0}」の更新を確認するには Nexus にログインしてください。"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "Couldn't find '{0}' in the Wabbajack gallery or on Nexus."
+msgstr "「{0}」は Wabbajack ギャラリーにも Nexus にも見つかりませんでした。"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "'{0}' {1} is the newest version."
+msgstr "「{0}」{1} が最新バージョンです。"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
+msgid "The active profile changed while checking for updates."
+msgstr "更新の確認中にアクティブなプロフィールが変わりました。"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "The modlist file this profile was installed from is gone: {0}. Import it again to check the profile."
 msgstr "このプロフィールのインストール元の Modlist ファイルが見つかりません: {0}。プロフィールを確認するには、もう一度インポートしてください。"
 
@@ -20445,6 +20485,12 @@ msgstr "…ほか {0} 件"
 msgctxt "WabbajackInstallOverlay"
 msgid "Cancelling…"
 msgstr "キャンセル中…"
+
+#: Utils/wabbajack/wabbajack_update.py
+msgctxt "WabbajackUpdate"
+msgid "Kept %n of your mod enable/disable choices."
+msgid_plural "Kept %n of your mod enable/disable choices."
+msgstr[0] "MOD の有効/無効の選択を %n 件保持しました。"
 
 #: gui_qt/wabbajack/wabbajack_verify_overlay.py
 msgctxt "WabbajackVerifyOverlay"

@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from Utils.wabbajack import wabbajack_gallery as g
+from Utils.wabbajack import gallery_updates, wabbajack_gallery as g
 from Utils.wabbajack.downloaders.http_source import WabbajackDownloadResult
 from Utils.wabbajack.wabbajack_hash import hash_bytes
 from Utils.wabbajack.wabbajack_manifest import GoogleDriveState, HttpState, WabbajackCDNState
@@ -85,6 +85,148 @@ def test_stale_cache_is_used_when_the_network_fails(tmp_path):
     assert [e.title for e in g.load_gallery(cache, get_json=offline)] == ["Old"]
     with pytest.raises(g.GalleryError):
         g.load_gallery(tmp_path / "none.json", get_json=offline)
+
+
+@pytest.mark.parametrize("age, cached, refresh", [
+    (60, "1.0", False),
+    (600, "1.0", True),
+    (600, None, True),
+    (600, "2.0", False),
+    (7200, "2.0", True),
+])
+def test_profile_lookup_refreshes_an_older_cache_with_no_update(
+        tmp_path, monkeypatch, age, cached, refresh):
+    folder = tmp_path / "wabbajack"
+    folder.mkdir()
+    (folder / "gallery.json").write_text(json.dumps({
+        "fetched_at": time.time() - age,
+        "entries": [_entry("A", version=cached)] if cached else [],
+    }))
+    calls = []
+
+    def fetch(get_json):
+        calls.append(True)
+        return [_entry("A", version="3.0")], []
+
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    monkeypatch.setattr(g, "_fetch_raw", fetch)
+    _, update = gallery_updates.profile_gallery_update(
+        {"source_file": "A.wabbajack", "version": "1.0"}, "Skyrim Special Edition", print)
+    assert calls == ([True] if refresh else [])
+    assert (update or {}).get("latest") == ("3.0" if refresh else cached if cached == "2.0" else None)
+
+
+@pytest.mark.parametrize("listed, outcome", [(True, "found"), (False, "error")])
+def test_profile_lookup_tolerates_a_failed_repository_only_when_the_list_is_found(
+        tmp_path, monkeypatch, listed, outcome):
+    def fetch(get_json):
+        return ([_entry("A", version="3.0")] if listed else []), ["one repository failed"]
+
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    monkeypatch.setattr(g, "_fetch_raw", fetch)
+    info = {"source_file": "A.wabbajack", "version": "1.0"}
+    if outcome == "error":
+        with pytest.raises(g.GalleryError, match="couldn't load every"):
+            gallery_updates.profile_gallery_update(info, "Skyrim Special Edition", print)
+    else:
+        entry, update = gallery_updates.profile_gallery_update(
+            info, "Skyrim Special Edition", print)
+        assert entry is not None and update["latest"] == "3.0"
+
+
+def test_profile_lookup_never_says_newest_from_a_stale_cache(tmp_path, monkeypatch):
+    folder = tmp_path / "wabbajack"
+    folder.mkdir()
+    (folder / "gallery.json").write_text(json.dumps({
+        "fetched_at": time.time() - 3600 * 24, "entries": [_entry("A", version="1.0")]}))
+
+    def fetch(get_json):
+        raise OSError("offline")
+
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    monkeypatch.setattr(g, "_fetch_raw", fetch)
+    with pytest.raises(g.GalleryError):
+        gallery_updates.profile_gallery_update(
+            {"source_file": "A.wabbajack", "version": "1.0"}, "Skyrim Special Edition", print)
+
+
+def test_profile_lookup_refetches_a_fresh_incomplete_cache_missing_the_list(
+        tmp_path, monkeypatch):
+    folder = tmp_path / "wabbajack"
+    folder.mkdir()
+    (folder / "gallery.json").write_text(json.dumps({
+        "fetched_at": time.time(), "entries": [], "incomplete": True}))
+    calls = []
+
+    def fetch(get_json):
+        calls.append(True)
+        return [_entry("A", version="2.0")], []
+
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    monkeypatch.setattr(g, "_fetch_raw", fetch)
+    _, update = gallery_updates.profile_gallery_update(
+        {"source_file": "A.wabbajack", "version": "1.0"}, "Skyrim Special Edition", print)
+    assert calls == [True] and update["latest"] == "2.0"
+
+
+def test_profile_lookup_says_not_found_offline_from_a_fresh_complete_cache(
+        tmp_path, monkeypatch):
+    folder = tmp_path / "wabbajack"
+    folder.mkdir()
+    (folder / "gallery.json").write_text(json.dumps({
+        "fetched_at": time.time(), "entries": [_entry("Other")], "incomplete": False}))
+
+    def fetch(get_json):
+        raise OSError("offline")
+
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    monkeypatch.setattr(g, "_fetch_raw", fetch)
+    assert gallery_updates.profile_gallery_update(
+        {"source_file": "A.wabbajack", "version": "1.0"},
+        "Skyrim Special Edition", print) == (None, None)
+
+
+def test_profile_lookup_never_says_not_found_from_a_legacy_cache_offline(
+        tmp_path, monkeypatch):
+    folder = tmp_path / "wabbajack"
+    folder.mkdir()
+    # Written before caches recorded whether a repository failed to load.
+    (folder / "gallery.json").write_text(json.dumps({
+        "fetched_at": time.time(), "entries": [_entry("Other")]}))
+
+    def fetch(get_json):
+        raise OSError("offline")
+
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    monkeypatch.setattr(g, "_fetch_raw", fetch)
+    with pytest.raises(g.GalleryError):
+        gallery_updates.profile_gallery_update(
+            {"source_file": "A.wabbajack", "version": "1.0"}, "Skyrim Special Edition", print)
+
+
+def test_profile_lookup_uses_a_fetched_gallery_it_couldnt_cache(tmp_path, monkeypatch):
+    folder = tmp_path / "wabbajack"
+    folder.mkdir()
+    (folder / "gallery.json").write_text(json.dumps({
+        "fetched_at": time.time() - 3600, "entries": [_entry("A", version="1.0")]}))
+
+    def fail(*_a, **_k):
+        raise OSError("read-only")
+
+    monkeypatch.setattr("Utils.config_paths.get_config_dir", lambda: tmp_path)
+    monkeypatch.setattr(g, "_fetch_raw", lambda get_json: ([_entry("A", version="2.0")], []))
+    monkeypatch.setattr(g, "write_atomic_text", fail)
+    _, update = gallery_updates.profile_gallery_update(
+        {"source_file": "A.wabbajack", "version": "1.0"}, "Skyrim Special Edition", print)
+    assert update["latest"] == "2.0"
+
+
+def test_strict_gallery_lookup_reports_failed_refresh_with_a_stale_cache(tmp_path):
+    cache = tmp_path / "gallery.json"
+    cache.write_text(json.dumps({"fetched_at": 0, "entries": [_entry("Old")]}))
+    get_json, _ = _fake_json({"bad": OSError("offline")})
+    with pytest.raises(g.GalleryError, match="couldn't load every"):
+        g.load_gallery(cache, get_json=get_json, strict=True)
 
 
 def test_download_state_for_each_real_host():
