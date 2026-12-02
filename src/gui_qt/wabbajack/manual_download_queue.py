@@ -261,6 +261,14 @@ class ManualDownloadQueue(QWidget):
     def resolved(self) -> "dict[str, Path]":
         return dict(self._resolved)
 
+    def restore_resolved(self, paths: "dict[str, Path]") -> None:
+        """Reuse matching files already verified by another preflight queue."""
+        for archive in self._archives:
+            if archive.hash in paths and archive.hash not in self._resolved:
+                self._finder.resolve(archive)
+                self._resolve(archive.hash, paths[archive.hash], quiet=True, notify=False)
+        self._render()
+
     def skipped_count(self) -> int:
         """How many archives the user explicitly gave up on.
 
@@ -581,13 +589,14 @@ class ManualDownloadQueue(QWidget):
             self._resolve(archive_hash, Path(path), quiet=True)
         self._changed()
 
-    def _resolve(self, archive_hash: str, path: Path, quiet: bool = False) -> None:
+    def _resolve(self, archive_hash: str, path: Path, quiet: bool = False,
+                 *, notify: bool = True) -> None:
         if archive_hash in self._resolved:
             return
         self._resolved[archive_hash] = path
         self._skipped.discard(archive_hash)
         self._mark(archive_hash, "✓", "TEXT_OK_BRIGHT")
-        if self._on_resolved is not None:
+        if notify and self._on_resolved is not None:
             self._on_resolved(archive_hash, path)
         if not quiet:
             self._changed()

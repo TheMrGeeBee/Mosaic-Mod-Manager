@@ -20243,8 +20243,28 @@ msgstr "バージョン {0}"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
+msgid "Installation target"
+msgstr "インストール先"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Existing profiles"
+msgstr "既存のプロフィール"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "New profile"
+msgstr "新しいプロフィール"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
 msgid "Counts the archives the install reads. A file counts as downloaded when the download cache has it under its name at the right size; the install checks each one before using it."
 msgstr "インストールが読み込むアーカイブを数えます。ダウンロードキャッシュに正しい名前とサイズのファイルがあれば、ダウンロード済みとみなされます。インストールは使用前に各ファイルを検証します。"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "The update may need a few more downloads after it checks the installed files."
+msgstr "インストール済みのファイルを確認したあと、更新にはさらにいくつかのダウンロードが必要になる場合があります。"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

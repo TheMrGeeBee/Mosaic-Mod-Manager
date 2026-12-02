@@ -38,6 +38,56 @@ def runtime_swap_originals(game_name: str) -> "list[Path]":
         return []
 
 
+def _global_game_path(game) -> "Path | None":
+    """The game folder set for the game as a whole (the default profile's),
+    whichever profile is active."""
+    read = getattr(game, "_read_global_paths", None)
+    if callable(read):
+        try:
+            raw = read().get("game_path", "")
+        except Exception:
+            raw = ""
+        if raw:
+            return Path(raw)
+    getter = getattr(game, "get_game_path", None)
+    return getter() if callable(getter) else None
+
+
+def game_file_originals(game, game_root: "str | Path | None") -> "list[Path]":
+    """Originals displaced by a runtime swap or a currently deployed Root mod."""
+    from Utils.deploy.deploy_root import _ROOT_BACKUP_NAME, _ROOT_LOG_NAME
+    from Utils.profile.profile_state import read_profile_settings
+
+    originals = runtime_swap_originals(getattr(game, "name", ""))
+    if not game_root or not hasattr(game, "get_profile_root"):
+        return originals
+    try:
+        root = Path(game_root).resolve()
+        profiles = Path(game.get_profile_root()) / "profiles"
+        last_deployed = getattr(game, "get_last_deployed_profile", lambda: "")()
+        for log in sorted(profiles.glob(f"*/{_ROOT_LOG_NAME}"),
+                          key=lambda p: (p.parent.name != last_deployed, p)):
+            backup = log.parent / _ROOT_BACKUP_NAME
+            if not log.is_file() or not backup.is_dir():
+                continue
+            # The folder this profile deploys into: its own game folder
+            # override, else the game's globally configured one -- not
+            # get_game_path(), which follows the *active* profile (a Stock
+            # Game profile's copy). Only a backup taken from the folder the
+            # game files are read from holds its originals.
+            override = read_profile_settings(log.parent).get("game_path")
+            if log.parent.name != "default" and isinstance(override, str) and override:
+                target = Path(override)
+            else:
+                target = _global_game_path(game)
+            if target is None or Path(target).resolve() != root:
+                continue
+            originals.append(backup)
+    except OSError:
+        pass
+    return originals
+
+
 def resolve_game_file(game_root: "str | Path", game_file: str,
                       originals: "list[Path] | None" = None) -> "Path | None":
     """The on-disk path of ``game_file`` (``Data\\Foo.esm``) under
@@ -51,9 +101,9 @@ def resolve_game_file(game_root: "str | Path", game_file: str,
     Real case (LoreRim, 2026-10-19): 50 "different" game files were really
     the deployed cleaned plugins.
 
-    ``originals`` are further folders (see :func:`runtime_swap_originals`)
-    holding the untouched version of files that were patched in place; they
-    come first, because a patched file may also be what ``Data_Core`` holds."""
+    ``originals`` (see :func:`game_file_originals`) hold files displaced by
+    runtime swaps or Root mods. They are checked in order before ``Data_Core``
+    and the game folder, since ``Data_Core`` can also hold patched files."""
     root = Path(game_root)
     for folder in originals or ():
         found = _resolve_under(Path(folder), game_file)

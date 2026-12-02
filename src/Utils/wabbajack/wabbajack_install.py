@@ -71,7 +71,7 @@ from Utils.profile.profile_state import (
 
 from . import wabbajack_file
 from .downloaders import resolve_downloader
-from .downloaders.game_file_source import fetch_game_file, runtime_swap_originals
+from .downloaders.game_file_source import fetch_game_file, game_file_originals
 from .downloaders.nexus_source import download_nexus
 from .wabbajack_directives import apply_directive
 from .wabbajack_hash import (
@@ -632,6 +632,42 @@ def drop_built_directives(plan: InstallPlan, staging: Path) -> "list[Directive]"
     exist in ``staging`` and return them. The loose files that only fed a
     rebuilt archive are dropped with it: they are never needed again."""
     return _drop_from_plan(plan, [d for d in plan.mod_directives if _already_built(d, staging)])
+
+
+def resume_archives_used(modlist: ModList, game, wabbajack_path, targets: "dict[str, Path]",
+                         *, stock_game_dest: "Path | None" = None) -> "set[str]":
+    """Estimate a repair or update's archives using the install's resume check."""
+    from .wabbajack_stock_game import game_stock_dir, partial_stock_dirs
+
+    groups: dict[Path, list[str]] = {}
+    for mo2, profile_dir in targets.items():
+        staging = game.get_mod_staging_path_for_profile(profile_dir).resolve()
+        groups.setdefault(staging, []).append(mo2)
+
+    stock_dir = game_stock_dir(modlist, game) if stock_game_dest is not None else None
+    root_dirs = partial_stock_dirs(modlist, game)
+    needed: set[str] = set()
+    for staging, profiles in groups.items():
+        plan = classify_directives(modlist, None if profiles == [""] else profiles,
+                                   stock_dir=stock_dir, root_dirs=root_dirs)
+        profile_mods = _profile_mod_names(plan, wabbajack_path)
+        if profile_mods is not None:
+            limit_to_profile_mods(plan, profile_mods)
+        layout_root_builder_mods(plan, modlist, game)
+        if plan.stock_directives and _stock_game_already_built(stock_game_dest, modlist):
+            plan.stock_directives = []
+        drop_built_directives(plan, staging)
+        needed.update(plan.archive_hashes())
+    return needed
+
+
+def _stock_game_already_built(dest: "Path | None", modlist: ModList) -> bool:
+    from Utils import game_copy as gc
+
+    from .wabbajack_stock_game import copy_label
+
+    existing = gc.read_marker(dest)
+    return existing is not None and existing.build == copy_label(modlist)
 
 
 def drop_kept_mods(plan: InstallPlan, mods: "set[str]") -> "list[Directive]":
@@ -1397,7 +1433,7 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     # A single unnamed target means "whatever profile this list has" -- a
     # modlist with no profiles folder, or one the caller didn't name.
     unnamed = len(pairs) == 1 and not pairs[0][0]
-    from .wabbajack_stock_game import copy_label, game_stock_dir, partial_stock_dirs
+    from .wabbajack_stock_game import game_stock_dir, partial_stock_dirs
     stock_dir = game_stock_dir(modlist, game)
     plan = classify_directives(modlist, None if unnamed else [k for k, _ in pairs],
                                stock_dir=stock_dir if stock_game_dest is not None else None,
@@ -1462,9 +1498,7 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
 
     stock_reused = False
     if plan.stock_directives:
-        from Utils import game_copy as gc
-        existing = gc.read_marker(stock_game_dest)
-        if existing is not None and existing.build == copy_label(modlist):
+        if _stock_game_already_built(stock_game_dest, modlist):
             # Built by an earlier run of this list version: keep it.
             stock_reused = True
             plan.stock_directives = []
@@ -1486,7 +1520,7 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     cb.on_status(f"Downloading {len(archives)} archive(s)…")
     have = _download_all(archives, download_dir, nexus_downloader=nexus_downloader,
                          game_root=game_root,
-                         originals=runtime_swap_originals(getattr(game, "name", "")),
+                         originals=game_file_originals(game, game_root),
                          max_workers=max_downloads, cb=cb, cancel=cancel, report=report,
                          manual_folders=manual_folders, pre_resolved=manual_resolved)
     if not cancel.is_set():

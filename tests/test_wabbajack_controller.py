@@ -428,9 +428,117 @@ def test_import_view_offers_the_update_first(qapp):
     qapp.processEvents()
     update = _button(view, "Update 'Fashionista' from 2.5.0")
     assert update.objectName() == "PrimaryButton"
+    assert not view._install_btn.isVisible()
+    view._target.setCurrentIndex(1)
     assert _button(view, "Install as new profile").objectName() == "FormButton"
+    view._target.setCurrentIndex(0)
     QTest.mouseClick(update, Qt.LeftButton)
     assert clicked == [1]
+
+
+@pytest.mark.parametrize("installed_version", ["2.5.0", "3.0.1"])
+def test_existing_profile_preflight_counts_only_archives_still_needed(
+        qapp, tmp_path, monkeypatch, installed_version):
+    import threading
+
+    from Games.base_game import BaseGame
+    from gui_qt.wabbajack.wabbajack_controller import WabbajackController
+    from Utils.exe_launch import game_helpers
+    from Utils.profile.profile_state import (
+        link_shared_mods,
+        write_profile_settings,
+        write_wabbajack_modlist_info,
+    )
+    from Utils.wabbajack import wabbajack_file, wabbajack_install
+    from Utils.wabbajack.wabbajack_manifest import parse_modlist
+
+    class Game(FakeGame):
+        get_mod_staging_path_for_profile = BaseGame.get_mod_staging_path_for_profile
+
+        def get_mod_staging_path(self):
+            return self.staging
+
+        def get_profile_root(self):
+            return tmp_path
+
+    # Two profiles share staging, while a third has its own files. The archive
+    # missing in either staging directory belongs in the union.
+    shared = tmp_path / "shared_mods" / "Fashionista"
+    names = ("First", "Second", "Third")
+    for name in names:
+        profile = tmp_path / "profiles" / name
+        profile.mkdir(parents=True)
+        write_profile_settings(profile, {"profile_specific_mods": True})
+        write_wabbajack_modlist_info(profile, {"name": "Fashionista",
+                                               "version": installed_version,
+                                               "mo2_profile": name})
+        if name != "Third":
+            link_shared_mods(profile, shared, "Fashionista")
+    separate = tmp_path / "profiles" / "Third" / "mods"
+    for staging, files in ((shared, ("built", "shared-only")),
+                           (separate, ("built", "separate-only"))):
+        (staging / "M").mkdir(parents=True)
+        for name in files:
+            (staging / "M" / name).write_bytes(b"file")
+    hashes = ("built", "shared-only", "separate-only")
+    modlist = parse_modlist({
+        "Name": "Fashionista", "Version": "3.0.1", "GameType": "SkyrimSpecialEdition",
+        "Archives": [{"Hash": h, "Name": f"{h}.zip", "Size": 10,
+                      "State": {"$type": "ManualDownloader, Wabbajack.Lib"}}
+                     for h in hashes],
+        "Directives": [
+            *({"$type": "FromArchive, Wabbajack.Lib", "To": f"mods/M/{h}",
+               "Size": 4, "ArchiveHashPath": [h]} for h in hashes),
+            *({"$type": "InlineFile, Wabbajack.Lib", "To": f"profiles/{name}/plugins.txt"}
+              for name in names),
+        ],
+    })
+    monkeypatch.setattr(game_helpers, "_profiles_for_game", lambda name: names)
+    monkeypatch.setattr(wabbajack_file, "read_modlist", lambda path: modlist)
+    monkeypatch.setattr("Utils.config_paths.get_download_cache_dir_for_game",
+                        lambda name: tmp_path / "downloads")
+    monkeypatch.setattr("Utils.wabbajack.manual_downloads.download_folders", lambda: [])
+    staging_checks = []
+    drop = wabbajack_install.drop_built_directives
+
+    def record_drop(plan, staging):
+        staging_checks.append((staging, threading.current_thread().name))
+        return drop(plan, staging)
+
+    monkeypatch.setattr(wabbajack_install, "drop_built_directives", record_drop)
+    win = FakeWindow(Game(tmp_path / "mods"))
+    controller = WabbajackController(win)
+    controller.open_file(tmp_path / "list.wabbajack")
+    _wait_until(qapp, lambda: "wabbajack_import" in win._tabs.opened)
+    view, _ = win._tabs.opened["wabbajack_import"]
+    win.setCentralWidget(view)
+    win.show()
+    qapp.processEvents()
+    assert staging_checks == [(shared, "wabbajack-parse"), (separate, "wabbajack-parse")]
+    updating = installed_version != "3.0.1"
+    action = view._update_btn if updating else view._repair_btn
+    assert (view._update_note is not None) == updating
+    assert view._sizes.text().startswith("2 archives · 2 to download")
+    assert [a.hash for a in view._manual_pane.pending()] == list(hashes[1:])
+    assert not action.isEnabled()
+
+    view._target.setCurrentIndex(1)
+    assert view._sizes.text().startswith("3 archives · 3 to download")
+    assert [a.hash for a in view._manual_pane.pending()] == list(hashes)
+    assert not view._install_btn.isEnabled()
+    view._manual_pane._resolve("built", tmp_path / "built.zip")
+
+    view._target.setCurrentIndex(0)
+    assert not action.isEnabled()
+    for h in hashes[1:]:
+        view._manual_pane._resolve(h, tmp_path / f"{h}.zip")
+    assert action.isEnabled()
+
+    view._target.setCurrentIndex(1)
+    assert view._manual_pane.pending() == []
+    assert view._install_btn.isEnabled()
+    view.stop_manual_queue()
+    win.close()
 
 
 def test_update_backs_up_prepares_and_keeps_own_mods(qapp, tmp_path, monkeypatch):
@@ -482,3 +590,59 @@ def test_update_backs_up_prepares_and_keeps_own_mods(qapp, tmp_path, monkeypatch
     assert dict(seen["profile_dirs"]) == {"Fashionista": profile}
     assert finished[0].startswith("Updated from 2.5.0 to 2.6.0.")
     assert controller._update is None
+
+
+def test_update_can_ask_for_a_manual_archive_after_preflight(qapp, tmp_path, monkeypatch):
+    from Games.base_game import BaseGame
+    from gui_qt.wabbajack.wabbajack_controller import WabbajackController
+    from Utils.exe_launch import game_helpers
+    from Utils.profile.profile_state import write_wabbajack_modlist_info
+    from Utils.wabbajack import wabbajack_install
+    from Utils.wine_proton import portal_filechooser
+
+    class Game(FakeGame):
+        get_mod_staging_path_for_profile = BaseGame.get_mod_staging_path_for_profile
+
+        def get_mod_staging_path(self):
+            return self.staging
+
+        def get_profile_root(self):
+            return tmp_path
+
+    wj, _, source = _build(tmp_path, archive_state="ManualDownloader")
+    profile = tmp_path / "profiles" / "Installed"
+    profile.mkdir(parents=True)
+    write_wabbajack_modlist_info(profile, {"name": "Test List", "version": "1.1",
+                                           "mo2_profile": "Main"})
+    staging = tmp_path / "mods"
+    (staging / "ModA" / "textures").mkdir(parents=True)
+    plugin = staging / "ModA" / "ModA.esp"
+    plugin.write_bytes(b"OLD BYTES")  # Same size as the new version.
+    (staging / "ModA" / "textures" / "a.dds").write_bytes(b"DDS BYTES")
+    monkeypatch.setattr(game_helpers, "_profiles_for_game", lambda name: ["Installed"])
+    monkeypatch.setattr("Utils.config_paths.get_download_cache_dir_for_game",
+                        lambda name: tmp_path / "downloads")
+    monkeypatch.setattr("Utils.wabbajack.manual_downloads.download_folders", lambda: [])
+    monkeypatch.setattr(wabbajack_install, "_rebuild_index", lambda *a: None)
+    monkeypatch.setattr(portal_filechooser, "pick_file",
+                        lambda title, cb, filters=None: cb(source))
+
+    win = FakeWindow(Game(staging))
+    controller = WabbajackController(win)
+    controller.open_file(wj)
+    _wait_until(qapp, lambda: "wabbajack_import" in win._tabs.opened)
+    view, _ = win._tabs.opened["wabbajack_import"]
+    win.setCentralWidget(view)
+    win.show()
+    qapp.processEvents()
+    assert view._sizes.text().startswith("0 archives · nothing to download")
+    assert view._manual_pane is None and view._update_btn.isEnabled()
+
+    QTest.mouseClick(view._update_btn, Qt.LeftButton)
+    _wait_until(qapp, lambda: any(b.text() == "Choose file…" and b.isVisible()
+                                  for b in win.findChildren(QPushButton)))
+    QTest.mouseClick(_button(win, "Choose file…"), Qt.LeftButton)
+    _wait_until(qapp, lambda: win.selected == ["Installed"])
+    assert plugin.read_bytes() == b"ESP BYTES"
+    assert controller._overlay._summary.text().startswith("Updated from 1.1 to 1.2.")
+    win.close()

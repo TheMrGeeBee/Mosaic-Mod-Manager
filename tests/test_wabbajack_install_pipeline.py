@@ -9,6 +9,8 @@ import shutil
 import threading
 import zipfile
 
+import pytest
+
 from Utils.mods.modlist import read_modlist
 from Utils.profile.profile_state import read_wabbajack_modlist_info
 from Utils.wabbajack import wabbajack_install as wi
@@ -350,7 +352,8 @@ def test_classify_uses_only_the_chosen_profile_and_skips_backups():
         "profiles/Horizon - Steam/loadorder.txt.2025_12_17_21_16_42"]
 
 
-def test_install_takes_a_file_from_the_game_folder_in_place(tmp_path, monkeypatch):
+@pytest.mark.parametrize("root_deployed", [False, True])
+def test_install_takes_an_original_game_file_in_place(tmp_path, monkeypatch, root_deployed):
     from Utils.wabbajack.wabbajack_hash import hash_bytes
     game_root = tmp_path / "game"
     (game_root / "data").mkdir(parents=True)
@@ -373,18 +376,32 @@ def test_install_takes_a_file_from_the_game_folder_in_place(tmp_path, monkeypatc
         def get_game_path(self):
             return game_root
 
+        def get_profile_root(self):
+            return staging.parent
+
     monkeypatch.setattr(wi, "resolve_downloader", lambda state: _fake_http(src))
     monkeypatch.setattr(wi, "_rebuild_index", lambda *a: None)
     staging = tmp_path / "staging" / "mods"
     profile = tmp_path / "staging" / "profiles" / "T"
     profile.mkdir(parents=True)
+    if root_deployed:
+        deployed = profile.with_name("Deployed")
+        original = deployed / "Root_Backup" / "data" / "dawnguard.esm"
+        original.parent.mkdir(parents=True)
+        master.rename(original)
+        replacement = tmp_path / "modded.esm"
+        replacement.write_bytes(b"ROOT MOD")
+        master.symlink_to(replacement)
+        (deployed / "root_folder_deployed.txt").write_text("data/dawnguard.esm\n")
+    else:
+        original = master
     report = wi.run_wabbajack_install(
         wabbajack_path=wj, modlist=modlist, game=GameWithRoot(staging), profile_dir=profile,
         download_dir=tmp_path / "downloads")
 
     assert report.ok, (report.failed_archives, report.failed_directives)
     assert (staging / "DLC" / "Dawnguard.esm").read_bytes() == b"DAWNGUARD MASTER"
-    assert master.read_bytes() == b"DAWNGUARD MASTER"
+    assert original.read_bytes() == b"DAWNGUARD MASTER"
     assert not (tmp_path / "downloads" / "Data_Dawnguard.esm").exists()  # never copied there
 
 

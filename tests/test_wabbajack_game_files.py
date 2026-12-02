@@ -4,6 +4,8 @@ from A Dragonborn's Fate 8.8.26 (all 7 such entries in that list share
 these State keys)."""
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from Utils.wabbajack.downloaders.game_file_source import fetch_game_file, resolve_game_file
 from Utils.wabbajack.wabbajack_hash import hash_bytes
 from Utils.wabbajack.wabbajack_manifest import GameFileSourceState, parse_archive, parse_modlist
@@ -214,3 +216,57 @@ def test_runtime_swap_originals_only_when_a_swap_is_applied(tmp_path, monkeypatc
     assert runtime_swap_originals("Skyrim Special Edition") == []
     (tmp_path / "runtime_state.json").write_text(json.dumps({"applied": True}))
     assert runtime_swap_originals("Skyrim Special Edition") == [tmp_path / "runtime_backup"]
+
+
+def test_root_backup_is_used_only_for_a_deployed_profile(tmp_path, monkeypatch):
+    from Utils.profile.profile_state import write_profile_settings
+    from Utils.wabbajack.downloaders.game_file_source import game_file_originals
+
+    monkeypatch.setattr("Utils.config_paths.get_game_config_dir", lambda name: tmp_path)
+    root = tmp_path / "game"
+    root.mkdir()
+    patched = tmp_path / "Unofficial Patch Plus - Root.exe"
+    patched.write_bytes(b"modded executable")
+    (root / "vampire.exe").symlink_to(patched)
+    profiles = tmp_path / "profiles"
+    for name in ("Selected", "Fashionista", "Game Copy"):
+        (profiles / name / "Root_Backup").mkdir(parents=True)
+    game = SimpleNamespace(name="Vampire: The Masquerade - Bloodlines",
+                           get_profile_root=lambda: tmp_path,
+                           get_game_path=lambda: root,
+                           get_last_deployed_profile=lambda: "Game Copy")
+    vanilla = b"vanilla"
+    original = profiles / "Fashionista" / "Root_Backup" / "Vampire.exe"
+    original.write_bytes(vanilla)
+    for name in ("Selected", "Game Copy"):
+        (profiles / name / "Root_Backup" / "vampire.exe").write_bytes(b"wrong")
+    (profiles / "Game Copy" / "root_folder_deployed.txt").write_text("vampire.exe\n")
+    write_profile_settings(profiles / "Game Copy", {"game_path": str(tmp_path / "copy")})
+    assert game_file_originals(game, root) == []
+
+    (profiles / "Fashionista" / "root_folder_deployed.txt").write_text("vampire.exe\n")
+    originals = game_file_originals(game, root)
+    assert originals == [original.parent]
+    assert resolve_game_file(root, "vampire.exe", originals) == original
+    archive = _fo4("vampire.exe", len(vanilla))
+    [check] = check_game_files(_uses(archive), root, originals)
+    assert check.ok
+    state = _state("vampire.exe", vanilla)
+    result = fetch_game_file(state, root, state.hash, originals)
+    assert result.success and result.file_path == original
+
+    # Without an override a profile deploys into the game's configured
+    # folder; when that isn't the one the game files are read from (a game
+    # copy set as the game's folder), its backup holds that folder's files.
+    elsewhere = SimpleNamespace(**{**vars(game), "get_game_path": lambda: tmp_path / "copy"})
+    assert game_file_originals(elsewhere, root) == []
+
+    # With a Stock Game profile active, get_game_path() is that profile's
+    # copy; profiles without an override still deploy into the global folder.
+    stock_active = SimpleNamespace(**{**vars(game),
+                                      "get_game_path": lambda: tmp_path / "copy",
+                                      "_read_global_paths": lambda: {"game_path": str(root)}})
+    assert game_file_originals(stock_active, root) == [original.parent]
+    global_elsewhere = SimpleNamespace(**{**vars(game),
+                                          "_read_global_paths": lambda: {"game_path": str(tmp_path / "copy")}})
+    assert game_file_originals(global_elsewhere, root) == []

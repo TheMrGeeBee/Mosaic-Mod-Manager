@@ -15,11 +15,23 @@ import re
 import shutil
 import threading
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Signal
 
 from gui_qt.safe_emit import safe_emit
+
+
+@dataclass
+class _ImportDetails:
+    game: object
+    modlist: object
+    repair: dict[str, str]
+    update: dict[str, str]
+    update_from: str
+    fresh_archives: set[str] | None
+    existing_archives: set[str] | None
 
 
 def install_summary(report, profile_names) -> "tuple[str, bool]":
@@ -119,7 +131,7 @@ def _profile_names_for(modlist_name: str, mo2_profiles: "list[str]",
 
 class WabbajackController(QObject):
     _picked = Signal(object)                 # Path | None from the portal picker
-    _parsed = Signal(object, object, object)  # path, ModList | None, error | None
+    _parsed = Signal(object, object, object)  # path, _ImportDetails | None, error | None
     _status = Signal(str)
     _log = Signal(str)
     _dl = Signal(str, object)                # "start"|"progress"|"finish", payload
@@ -149,10 +161,6 @@ class WabbajackController(QObject):
         # are handed to the install so it doesn't re-hash every candidate in
         # the download folders to find what the queue already located.
         self._manual_found: "dict[str, Path]" = {}
-        # Hashes of the archives the install of the open list reads (None =
-        # all): files it never builds don't ask for their downloads.
-        self._used_archives: "set[str] | None" = None
-        self._parsed_used = None   # (modlist, used) from the parse worker
         # Nexus origin of the open list (see open_file): (path, origin) until
         # parsed, then the origin of the list on the import tab, or None.
         self._pending_nexus = None
@@ -267,9 +275,13 @@ class WabbajackController(QObject):
             from Utils.wabbajack.wabbajack_file import WabbajackFileError, read_modlist
             try:
                 modlist = read_modlist(path)
-                # Worked out here, off the UI thread; _on_parsed picks it up.
-                self._parsed_used = (modlist, self._archives_used(modlist, game))
-                safe_emit(self._parsed, path, modlist, None)
+                if game is None:
+                    return
+                repair = self._repair_targets(game, modlist)
+                update, from_version = self._update_targets(game, modlist)
+                fresh, existing = self._archive_requirements(path, modlist, game, repair, update)
+                safe_emit(self._parsed, path, _ImportDetails(
+                    game, modlist, repair, update, from_version, fresh, existing), None)
             except WabbajackFileError as exc:
                 safe_emit(self._parsed, path, None, str(exc))
             except Exception as exc:
@@ -277,11 +289,11 @@ class WabbajackController(QObject):
 
         threading.Thread(target=_worker, daemon=True, name="wabbajack-parse").start()
 
-    def _preflight(self, modlist):
+    def _preflight(self, modlist, used, manual_skipped=0):
         from Utils.config_paths import get_download_cache_dir_for_game
         from Utils.ui_config import load_nexus_last_premium
         from Utils.wabbajack.downloaders import loverslab_auth
-        from Utils.wabbajack.downloaders.game_file_source import runtime_swap_originals
+        from Utils.wabbajack.downloaders.game_file_source import game_file_originals
         from Utils.wabbajack.wabbajack_preflight import run_preflight
         game = self._win._gs.game
         nexus_ok = self._win._ensure_nexus_api() is not None and bool(load_nexus_last_premium())
@@ -299,75 +311,72 @@ class WabbajackController(QObject):
             staging_root=game.get_effective_mod_staging_path(),
             cache_dir=get_download_cache_dir_for_game(game.name),
             nexus_premium=nexus_ok, game_root=game_root,
-            originals=runtime_swap_originals(game.name),
+            originals=game_file_originals(game, game_root),
             loverslab_logged_in=bool(loverslab_auth.load_session()),
-            manual_resolved=len(self._manual_found),
-            used=self._used_archives,
-            manual_skipped=(self._view.manual_skipped()
-                            if self._view is not None else 0))
+            manual_resolved=(len(self._manual_found) if used is None
+                             else len(used.intersection(self._manual_found))),
+            used=used, manual_skipped=manual_skipped)
 
-    def _on_parsed(self, path, modlist, error) -> None:
+    def _on_parsed(self, path, details, error) -> None:
         if error is not None:
             self._win._notify(error, "error")
             return
-        if self._win._gs.game is None:
+        if self._win._gs.game is not details.game:
             return
         from gui_qt.wabbajack.wabbajack_import_view import WabbajackImportView
         key = "wabbajack_import"
         if self._win._tabs.has_key(key):
             self._win._tabs.close_tab(key)
+        modlist = details.modlist
         self._path, self._modlist = path, modlist
         self._nexus_origin = self._take_nexus_origin(path)
         self._manual_found.clear()
-        pre = getattr(self, "_parsed_used", None)
-        self._parsed_used = None
-        self._used_archives = (pre[1] if pre is not None and pre[0] is modlist
-                               else self._archives_used(modlist, self._win._gs.game))
         from Utils.wabbajack.wabbajack_install import profile_choices
-        repairable = self._repair_targets()
-        updatable, from_version = self._update_targets()
+        repairable, updatable = details.repair, details.update
+        used = details.existing_archives if repairable or updatable else details.fresh_archives
         self._view = WabbajackImportView(
-            modlist, self._preflight(modlist), profiles=profile_choices(modlist),
+            modlist, self._preflight(modlist, used), profiles=profile_choices(modlist),
             repair_profiles=sorted(repairable.values()),
-            update_profiles=sorted(updatable.values()), update_from=from_version,
+            update_profiles=sorted(updatable.values()), update_from=details.update_from,
             preselect=sorted(p for p in (repairable or updatable) if p),
             on_repair=lambda _p=None: self._start_install(repair=self._repair_targets()),
             on_update=lambda: self._start_update(),
             on_verify=self._start_verify,
             on_install=self._start_install, on_login=self._login_from_view,
             on_manual=self._manual_from_view,
-            on_manual_changed=self._manual_changed_from_view,
+            on_checks_changed=self._refresh_preflight,
             download_cache=self._download_cache_dir(),
-            used_archives=self._used_archives)
+            used_archives=used, fresh_archives=details.fresh_archives)
         self._win._tabs.open_tab(
             self._view, self.tr("Wabbajack: {0}").format(modlist.name or path.stem), key=key)
 
-    def _archives_used(self, modlist, game) -> "set[str] | None":
-        """The archives an install of *modlist* reads (see
-        wabbajack_install.archives_used), or None to count them all. Runs
-        on the parse worker (about 2 s on a 1000-archive list), so it logs
-        through the _log signal and decides the game copy without
-        _stock_game_dest, which writes to the log widget directly."""
-        if game is None:
-            return None
+    def _archive_requirements(self, path, modlist, game, repair, update):
+        """Get fresh and in-place archive requirements on the parse worker."""
+        from Utils.wabbajack.wabbajack_install import (
+            archives_used,
+            resume_archives_used,
+        )
+
+        stock_dest = self._stock_game_dest(
+            game, modlist, log=lambda message: safe_emit(self._log, message))
         try:
-            from Utils.wabbajack.wabbajack_install import archives_used
-            from Utils.wabbajack.wabbajack_stock_game import (
-                game_stock_dir,
-                stock_game_destination,
-            )
-            build = False
-            if (getattr(game, "supports_game_copy", False)
-                    and game_stock_dir(modlist, game) is not None):
-                try:
-                    build = stock_game_destination(game, modlist) is not None
-                except Exception:
-                    build = False
-            return archives_used(modlist, game, build_stock=build)
+            fresh = archives_used(modlist, game, build_stock=stock_dest is not None)
         except Exception as exc:
             safe_emit(self._log, f"Wabbajack: couldn't work out which archives the "
                                  f"install uses ({exc}); counting all of them")
-            return None
+            fresh = None
+        existing: set[str] = set()
+        try:
+            for targets in (repair, update):
+                if targets:
+                    existing.update(resume_archives_used(
+                        modlist, game, path, self._target_dirs(game, targets),
+                        stock_game_dest=stock_dest))
+        except Exception as exc:
+            safe_emit(self._log, f"Wabbajack: couldn't estimate which archives the "
+                                 f"repair or update needs ({exc}); using the fresh install count")
+            return fresh, fresh
+        return fresh, existing
 
     def _download_cache_dir(self) -> "Path | None":
         """The active game's download cache, where the install keeps its
@@ -382,38 +391,33 @@ class WabbajackController(QObject):
             return None
 
     def _manual_from_view(self, archive_hash, path) -> None:
-        """A manual archive turned up in the user's downloads (or was picked by
-        hand). Re-run preflight so the Manual downloads row counts it, the same
-        way the LoversLab login does."""
+        """Keep verified paths for either action and for the install worker."""
         self._manual_found[archive_hash] = path
-        if self._view is not None and self._modlist is not None:
-            self._view.set_checks(self._preflight(self._modlist))
 
-    def _manual_changed_from_view(self) -> None:
-        """The queue's counts moved without a file arriving -- a skip, or a
-        skip taken back. Outstanding manual archives block the install, so the
-        check has to be re-rendered for the Install button to follow."""
+    def _refresh_preflight(self) -> None:
         if self._view is not None and self._modlist is not None:
-            self._view.set_checks(self._preflight(self._modlist))
+            self._view.set_checks(self._preflight(
+                self._modlist, self._view.used_archives, self._view.manual_skipped()))
 
     def _login_from_view(self) -> None:
         from gui_qt.wabbajack.loverslab_login_overlay import LoversLabLoginOverlay
 
         def done(ok):
-            if ok and self._view is not None:
-                self._view.set_checks(self._preflight(self._modlist))
+            if ok:
+                self._refresh_preflight()
 
         LoversLabLoginOverlay.show_over(self._win, done)
 
     # -- install ----------------------------------------------------------------
-    def _repair_targets(self) -> "dict[str, str]":
+    def _repair_targets(self, game=None, modlist=None) -> "dict[str, str]":
         """``{MO2 profile: Mosaic profile}`` for every existing profile
         installed from this same modlist (name and version). One modlist can
         have produced several, so the MO2 profile each came from -- recorded
         at install time -- is what tells them apart."""
         from Utils.exe_launch.game_helpers import _profiles_for_game
         from Utils.profile.profile_state import read_wabbajack_modlist_info
-        game, modlist = self._win._gs.game, self._modlist
+        if modlist is None:
+            game, modlist = self._win._gs.game, self._modlist
         found: "dict[str, str]" = {}
         if game is None or modlist is None:
             return found
@@ -424,7 +428,7 @@ class WabbajackController(QObject):
                 found.setdefault(info.get("mo2_profile") or "", name)
         return found
 
-    def _update_targets(self) -> "tuple[dict[str, str], str]":
+    def _update_targets(self, game=None, modlist=None) -> "tuple[dict[str, str], str]":
         """``({MO2 profile: Mosaic profile}, installed version)`` for the
         existing profiles installed from an older version of this modlist
         (same name). With several older versions installed, the newest of
@@ -432,7 +436,8 @@ class WabbajackController(QObject):
         from Utils.exe_launch.game_helpers import _profiles_for_game
         from Utils.profile.profile_state import read_wabbajack_modlist_info
         from Utils.wabbajack.gallery_updates import newer_version
-        game, modlist = self._win._gs.game, self._modlist
+        if modlist is None:
+            game, modlist = self._win._gs.game, self._modlist
         if game is None or modlist is None:
             return {}, ""
         by_version: "dict[str, dict[str, str]]" = {}
@@ -449,6 +454,11 @@ class WabbajackController(QObject):
             if not newest or newer_version(newest, v):
                 newest = v
         return by_version[newest], newest
+
+    @staticmethod
+    def _target_dirs(game, targets) -> "dict[str, Path]":
+        root = Path(game.get_profile_root()) / "profiles"
+        return {mo2: root / name for mo2, name in targets.items()}
 
     def _start_update(self) -> None:
         """Update the profiles installed from an older version of this list
@@ -502,8 +512,7 @@ class WabbajackController(QObject):
         if isinstance(profiles, str):
             profiles = [profiles]
         if repair:
-            targets = {mo2: Path(game.get_profile_root()) / "profiles" / nm
-                       for mo2, nm in repair.items()}
+            targets = self._target_dirs(game, repair)
         else:
             names = _profile_names_for(modlist.name, list(profiles or []),
                                        set(_profiles_for_game(game.name)), game)
@@ -689,7 +698,7 @@ class WabbajackController(QObject):
     def _on_verify_overlay_closed(self) -> None:
         self._verify_overlay = None
 
-    def _stock_game_dest(self, game, modlist=None) -> "Path | None":
+    def _stock_game_dest(self, game, modlist=None, *, log=None) -> "Path | None":
         """Where this list's own game folder (Stock Game) is built as a game
         copy, or None when the list has none or the game can't use copies."""
         if not getattr(game, "supports_game_copy", False):
@@ -704,7 +713,7 @@ class WabbajackController(QObject):
         try:
             return stock_game_destination(game, modlist)
         except Exception as exc:                          # noqa: BLE001
-            self._win._append_log(f"[wabbajack] can't place the modlist's game copy: {exc}")
+            (log or self._win._append_log)(f"[wabbajack] can't place the modlist's game copy: {exc}")
             return None
 
     def _install_worker(self, game, api, targets, callbacks, control, resume=False) -> None:

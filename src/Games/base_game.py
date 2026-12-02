@@ -1531,11 +1531,15 @@ class BaseGame(ABC):
         (shared ``mods/`` folder next to ``profiles/``), which preserves the
         existing behaviour for all profiles without the flag.
         """
-        if self._active_profile_dir is not None:
+        return self.get_mod_staging_path_for_profile(self._active_profile_dir)
+
+    def get_mod_staging_path_for_profile(self, profile_dir: "Path | None") -> Path:
+        """Resolve a profile's staging path without switching the active profile."""
+        if profile_dir is not None:
             try:
                 from Utils.profile.profile_state import profile_uses_specific_mods
-                if profile_uses_specific_mods(self._active_profile_dir):
-                    return self._active_profile_dir / "mods"
+                if profile_uses_specific_mods(profile_dir):
+                    return profile_dir / "mods"
             except Exception:
                 pass
         return self.get_mod_staging_path()
