@@ -13,8 +13,8 @@ module packs them back up with :func:`bsa_writer.write_bsa_entries` /
 The result has the same structure and contents as the original, but is
 generally not byte-identical: Wabbajack compresses with .NET libraries whose
 zlib/LZ4 output differs from Python's. The install pipeline therefore checks
-each packed file (every input was hash-verified when it was built) rather
-than requiring the rebuilt archive's own hash to match.
+each input as it builds it. This includes DDS layout checks for transformed
+textures, whose encoded bytes can also differ from the original's.
 
 Field names follow Wabbajack's serialised ``BSAState``/``BSAFileState`` and
 ``BA2State``/``BA2FileEntryState``/``BA2DX10EntryState`` models; like the

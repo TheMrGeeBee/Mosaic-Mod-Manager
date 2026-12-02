@@ -4,7 +4,7 @@ Each :func:`apply_directive` call writes exactly the file named by
 ``directive.to`` (resolved relative to ``dest_root``) and, where the
 directive carries an expected ``Hash``, verifies the result against it
 before reporting success -- a bad reconstruction (e.g. a corrupt patch, or
-an unimplemented transform silently writing the wrong bytes) is caught here
+an incorrect extraction) is caught here
 as a hash mismatch rather than surfacing as an in-game crash much later.
 
 ``CreateBSA``/``CreateBA2`` packs the loose files earlier directives built
@@ -13,8 +13,9 @@ is *not* required to match the directive's ``Hash``: Wabbajack compresses
 with .NET libraries whose output differs from Python's zlib/LZ4, so a
 correct rebuild is normally not byte-identical. Every file packed into it
 was verified when it was built; a differing archive hash is reported as a
-note, not a failure. ``TransformedTexture`` is an explicit v1 non-goal and
-reports as unsupported.
+note, not a failure. ``TransformedTexture`` recompresses a DDS to its
+recorded dimensions, format and mip count. The encoded bytes can differ
+between encoders, so it checks the DDS layout and size instead of its hash.
 
 ``RemappedInlineFile`` (typically an INI or profile file that records
 absolute paths) has Wabbajack's path placeholders replaced with the user's
@@ -31,10 +32,12 @@ confirmed in real modlists.
 """
 from __future__ import annotations
 
+import struct
 from dataclasses import dataclass
 from pathlib import Path
 
 import bsdiff4
+from PIL import Image
 
 from . import wabbajack_file
 from .wabbajack_bsa import ArchiveBuildError, build_archive
@@ -50,6 +53,7 @@ from .wabbajack_manifest import (
     UnknownDirective,
 )
 from .wabbajack_octodiff import apply_octodiff, is_octodiff
+from .wabbajack_texture import supports_texture_format, transform_texture
 from .wabbajack_vfs import ArchiveIndex, VfsResolutionError
 
 
@@ -60,13 +64,6 @@ class DirectiveResult:
     error: str = ""
     unsupported: bool = False
     note: str = ""   # success, but worth logging (e.g. a non-identical rebuild)
-
-
-# Directive kinds apply_directive() can't produce yet; preflight reports a
-# modlist containing any of these instead of letting it install partially.
-# (CreateBSA is supported, but some archive formats aren't -- see
-# wabbajack_bsa.support_problem.)
-UNSUPPORTED_DIRECTIVE_TYPES = (TransformedTextureDirective, UnknownDirective)
 
 
 def path_substitutions(*, game_path: "str | None" = None, install_path: "str | None" = None,
@@ -133,10 +130,11 @@ def apply_directive(directive: Directive, *, dest_root: Path, wabbajack_path: "s
         return DirectiveResult(
             success=False, unsupported=True,
             error=f"unrecognized directive type {directive.type_name!r}")
-    if isinstance(directive, UNSUPPORTED_DIRECTIVE_TYPES):
+    if isinstance(directive, TransformedTextureDirective) and not supports_texture_format(directive):
+        fmt = directive.image_state.get("Format")
         return DirectiveResult(
             success=False, unsupported=True,
-            error=f"{type(directive).__name__} is not implemented yet")
+            error=f"unsupported TransformedTexture ImageState.Format {fmt!r}")
 
     dest = dest_root / directive.to
     if not dest.resolve().is_relative_to(Path(dest_root).resolve()):
@@ -163,7 +161,7 @@ def apply_directive(directive: Directive, *, dest_root: Path, wabbajack_path: "s
             return DirectiveResult(
                 success=True, path=dest,
                 note=f"rebuilt {directive.to!r} isn't byte-identical to the curator's "
-                     "archive (expected: different compressor); its files were verified")
+                     "archive (expected: different encoders); its files were verified")
         return DirectiveResult(success=True, path=dest)
 
     if isinstance(directive, FromArchiveDirective):
@@ -173,6 +171,17 @@ def apply_directive(directive: Directive, *, dest_root: Path, wabbajack_path: "s
         except VfsResolutionError as exc:
             return DirectiveResult(success=False, error=str(exc))
         return _verify(directive, dest, verify_hash)
+
+    if isinstance(directive, TransformedTextureDirective):
+        try:
+            source = archive_index.resolve(directive.archive_hash_path)
+            transform_texture(source, dest, directive)
+        except VfsResolutionError as exc:
+            return DirectiveResult(success=False, error=str(exc))
+        except (OSError, ValueError, NotImplementedError, struct.error,
+                Image.DecompressionBombError) as exc:
+            return DirectiveResult(success=False, error=f"texture conversion failed: {exc}")
+        return DirectiveResult(success=True, path=dest)
 
     if isinstance(directive, PatchedFromArchiveDirective):
         try:

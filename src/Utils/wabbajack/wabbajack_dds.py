@@ -109,7 +109,8 @@ def _pitch(fmt: int, width: int, height: int) -> "tuple[int, int]":
 
 
 def wabbajack_dds_header(*, height: int, width: int, mip_count: int,
-                         dxgi_format: int, is_cubemap: bool = False) -> bytes:
+                         dxgi_format: int, is_cubemap: bool = False,
+                         force_dx10: bool = False) -> bytes:
     """``DDS `` magic + DDS_HEADER (+ DDS_HEADER_DXT10 when the format has no
     legacy pixel format), byte for byte as Wabbajack writes them."""
     flags = 0x1007                                  # CAPS|HEIGHT|WIDTH|PIXELFORMAT
@@ -121,7 +122,7 @@ def wabbajack_dds_header(*, height: int, width: int, mip_count: int,
     row, slice_ = _pitch(dxgi_format, width, height)
     compressed = dxgi_format in _BLOCK8 or dxgi_format in _BLOCK16
     flags |= 0x80000 if compressed else 0x8         # LINEARSIZE / PITCH
-    legacy = _LEGACY.get(dxgi_format)
+    legacy = None if force_dx10 else _LEGACY.get(dxgi_format)
     pf = legacy if legacy is not None else (_FOURCC, _cc("DX10"), 0, 0, 0, 0, 0)
     header = struct.pack("<4s7I11I8I5I", b"DDS ",
                          124, flags, height, width, slice_ if compressed else row,

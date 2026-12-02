@@ -25,7 +25,6 @@ from Utils.collections.collection_preflight import Check, check_disk_space
 
 from .downloaders.game_file_source import resolve_game_file
 from .wabbajack_bsa import support_problem
-from .wabbajack_directives import UNSUPPORTED_DIRECTIVE_TYPES
 from .wabbajack_manifest import (
     CreateBSADirective,
     GameFileSourceState,
@@ -39,14 +38,10 @@ from .wabbajack_manifest import (
     mosaic_game_for,
     mosaic_games_for,
 )
+from .wabbajack_texture import supports_texture_format
 
 FIX_LOVERSLAB_LOGIN = "loverslab-login"
 FIX_MANUAL_DOWNLOADS = "manual-downloads"
-
-_DIRECTIVE_LABELS = {
-    TransformedTextureDirective: "converted texture",
-}
-
 
 def _plural(n: int, word: str) -> str:
     return f"{n} {word}{'' if n == 1 else 's'}"
@@ -87,8 +82,10 @@ def check_directives(modlist: ModList) -> "list[Check]":
             problem = support_problem(d)
             if problem is not None:
                 counts[f"unbuildable archive ({problem})"] += 1
-        elif isinstance(d, UNSUPPORTED_DIRECTIVE_TYPES):
-            counts[_DIRECTIVE_LABELS[type(d)]] += 1
+        elif isinstance(d, TransformedTextureDirective) and not supports_texture_format(d):
+            fmt = d.image_state.get("Format")
+            label = f"converted texture ({fmt})" if isinstance(fmt, str) and fmt else "converted texture"
+            counts[label] += 1
     if not counts:
         return [Check("directives", True, "Mosaic can build every file in this modlist")]
     parts = "; ".join(_plural_label(n, label) for label, n in counts.most_common())
