@@ -84,7 +84,11 @@ class ManualDownloadQueue(QWidget):
     """
 
     _found = Signal(object)      # {hash: Path} from a worker scan
-    _verified = Signal(object)   # (archive, Path | None) from a hand-picked file
+    _scan_checking = Signal(float, object)  # scan start time, Path | None
+    _folder_picked = Signal(object)
+    _file_picked = Signal(object, object)  # archive, Path | None
+    _pick_checking = Signal(object, object)  # verification token, Path
+    _verified = Signal(object)   # (token, archive, Path | None) from a hand-picked file
 
     def __init__(self, archives, *, on_resolved=None, on_changed=None,
                  cache_dir=None, parent=None):
@@ -107,6 +111,10 @@ class ManualDownloadQueue(QWidget):
         self._opened: "set[str]" = set()
         self._scanning = False
         self._scan_started = 0.0
+        self._scan_path: Path | None = None
+        self._picked_paths: dict[object, Path] = {}
+        self._picking = False
+        self._stopped = False
         self._expanded = False
         self._rows: "dict[str, QLabel]" = {}
 
@@ -182,6 +190,7 @@ class ManualDownloadQueue(QWidget):
 
         # -- watched folders -------------------------------------------------
         self._watch = QLabel()
+        self._watch.setTextFormat(Qt.PlainText)
         self._watch.setWordWrap(True)
         self._watch.setStyleSheet(
             f"color:{_c(self._p,'TEXT_DIM')}; font-size:12px; font-style:italic;")
@@ -232,6 +241,10 @@ class ManualDownloadQueue(QWidget):
         v.addWidget(self._list)
 
         self._found.connect(self._on_found)
+        self._scan_checking.connect(self._on_scan_checking)
+        self._folder_picked.connect(self._on_folder_picked)
+        self._file_picked.connect(self._verify)
+        self._pick_checking.connect(self._on_pick_checking)
         self._verified.connect(self._on_verified)
         self._timer = QTimer(self)
         self._timer.setInterval(SCAN_MS)
@@ -268,7 +281,31 @@ class ManualDownloadQueue(QWidget):
 
     def stop(self) -> None:
         """Stop watching -- the pane is going away or the install has begun."""
+        self._stopped = True
         self._timer.stop()
+        self._scan_path = None
+        self._picked_paths.clear()
+        self._render_watch()
+
+    def resume(self) -> None:
+        """Watch again after :meth:`stop` -- the install ended (cancelled or
+        failed) and the preflight screen, with this pane, is back in use."""
+        if not self._stopped:
+            return
+        self._stopped = False
+        self._picking = False
+        self._folder_btn.setEnabled(True)
+        # The install moved the manual archives it found into the download
+        # cache, out of the watched folders: look there again.
+        self._finder.recheck_cache()
+        if self.pending() and (self._folders or self._cache_dir):
+            self._timer.start()
+            QTimer.singleShot(0, self._scan)
+        self._render()
+
+    def closeEvent(self, event) -> None:
+        self.stop()
+        super().closeEvent(event)
 
     # -- rendering -----------------------------------------------------------
 
@@ -311,7 +348,6 @@ class ManualDownloadQueue(QWidget):
             self._note.setText(self.tr(
                 "Skipped files are asked for again during the install.")
                 if self._skipped else "")
-            self._watch.setText("")
             for btn in (self._open_btn, self._skip_btn, self._pick_btn):
                 btn.setEnabled(False)
         else:
@@ -327,19 +363,29 @@ class ManualDownloadQueue(QWidget):
                 note + "\n" + self.tr(
                     "Start the download in your browser; the file is picked up "
                     "here automatically."))
-            self._watch.setText(
-                self.tr("Watching {0} for it…").format(
-                    ", ".join(str(f) for f in self._folders))
-                if self._folders else
-                self.tr("No download folder to watch — use Change folder, or "
-                        "pick the file once it's downloaded."))
             self._open_btn.setEnabled(bool(archive_page_url(current)))
             self._skip_btn.setEnabled(True)
             self._pick_btn.setEnabled(True)
 
+        self._render_watch()
         self._toggle.setText(
             self.tr("Hide the list ⌃") if self._expanded
             else self.tr("Show all {0} ⌄").format(self._total))
+
+    def _render_watch(self) -> None:
+        if self._current() is None:
+            self._watch.clear()
+            return
+        checking = next(reversed(self._picked_paths.values()), self._scan_path)
+        if checking is not None:
+            self._watch.setText(self.tr("Checking {0}…").format(checking.name))
+        elif self._folders:
+            self._watch.setText(self.tr("Watching {0} for it…").format(
+                ", ".join(str(f) for f in self._folders)))
+        else:
+            self._watch.setText(self.tr(
+                "No download folder to watch — use Change folder, or "
+                "pick the file once it's downloaded."))
 
     def _mark(self, archive_hash: str, glyph: str, key: str) -> None:
         label = self._rows.get(archive_hash)
@@ -395,21 +441,23 @@ class ManualDownloadQueue(QWidget):
     def _change_folder(self) -> None:
         from Utils.wine_proton.portal_filechooser import pick_folder
         self._folder_btn.setEnabled(False)
+        picked = self._folder_picked
+        pick_folder(self.tr("Choose the folder your browser downloads to"),
+                    lambda path: safe_emit(picked, path))
 
-        def done(path):
-            self._folder_btn.setEnabled(True)
-            if not path:
-                return
+    def _on_folder_picked(self, path: Path | None) -> None:
+        if self._stopped:
+            return
+        self._folder_btn.setEnabled(True)
+        if path:
             self._add_folder(Path(path))
-
-        pick_folder(self.tr("Choose the folder your browser downloads to"), done)
 
     def _add_folder(self, folder: Path) -> None:
         from Utils.downloads.download_locations import (
             load_extra_download_locations,
             save_extra_download_locations,
         )
-        if folder in self._folders:
+        if self._stopped or folder in self._folders:
             return
         try:
             extras = list(load_extra_download_locations())
@@ -427,36 +475,55 @@ class ManualDownloadQueue(QWidget):
     def _choose_file(self) -> None:
         from Utils.wine_proton.portal_filechooser import pick_file
         current = self._current()
-        if current is None:
+        if current is None or self._picking or self._stopped:
             return
-        self._pick_btn.setEnabled(False)
+        self._picking = True
+        picked = self._file_picked
         pick_file(self.tr("Choose the downloaded file"),
-                  lambda path: self._verify(current, path),
+                  lambda path: safe_emit(picked, current, path),
                   filters=[("All files", ["*"])])
 
     def _verify(self, archive, path) -> None:
         """Hash a hand-picked file off the UI thread -- these run to 1.4 GB."""
+        if self._stopped:
+            return
+        self._picking = False
+        token = object()
+        checking, verified = self._pick_checking, self._verified
+
         def work():
             ok = None
             try:
                 if path:
                     from Utils.wabbajack.wabbajack_hash import hash_file, hashes_match
-                    if hashes_match(archive.hash, hash_file(Path(path))):
-                        ok = Path(path)
+                    picked = Path(path)
+                    safe_emit(checking, token, picked)
+                    if hashes_match(archive.hash, hash_file(picked)):
+                        ok = picked
             except Exception:
                 ok = None
-            safe_emit(self._verified, (archive, ok))
+            safe_emit(verified, (token, archive, ok))
 
         threading.Thread(target=work, daemon=True,
                          name="wabbajack-verify-manual").start()
 
+    def _on_pick_checking(self, token: object, path: Path) -> None:
+        if self._stopped:
+            return
+        self._picked_paths[token] = path
+        self._render_watch()
+
     def _on_verified(self, payload) -> None:
-        archive, path = payload
-        self._pick_btn.setEnabled(True)
+        if self._stopped:
+            return
+        token, archive, path = payload
+        self._picked_paths.pop(token, None)
+        self._render_watch()
         if path is None:
-            self._note.setText(self.tr(
-                "That file doesn't match what the modlist expects — "
-                "check you picked the right one."))
+            if self._current() is not None:
+                self._note.setText(self.tr(
+                    "That file doesn't match what the modlist expects — "
+                    "check you picked the right one."))
             return
         self._finder.resolve(archive)
         self._resolve(archive.hash, path)
@@ -464,6 +531,8 @@ class ManualDownloadQueue(QWidget):
     # -- scanning ------------------------------------------------------------
 
     def _scan(self) -> None:
+        if self._stopped:
+            return
         if not self.pending():
             self._timer.stop()
             return
@@ -472,26 +541,39 @@ class ManualDownloadQueue(QWidget):
                 return
         self._scanning = True
         self._scan_started = time.monotonic()
+        started = self._scan_started
         finder = self._finder
+        checking, found = self._scan_checking, self._found
+        if self._scan_path is not None:
+            self._scan_path = None
+            self._render_watch()
 
         def work():
             hits = {}
             try:
-                hits = finder.find_any()
+                hits = finder.find_any(lambda path: safe_emit(checking, started, path))
             except Exception:
                 hits = {}
             finally:
                 # In the worker, so the flag clears even if delivery fails.
                 self._scanning = False
                 try:
-                    safe_emit(self._found, hits)
+                    safe_emit(found, hits)
                 except Exception:
                     pass
 
         threading.Thread(target=work, daemon=True,
                          name="wabbajack-watch-downloads").start()
 
+    def _on_scan_checking(self, started: float, path: Path | None) -> None:
+        if self._stopped or started != self._scan_started or path == self._scan_path:
+            return
+        self._scan_path = path
+        self._render_watch()
+
     def _on_found(self, hits) -> None:
+        if self._stopped:
+            return
         self._scanning = False
         if not hits:
             return

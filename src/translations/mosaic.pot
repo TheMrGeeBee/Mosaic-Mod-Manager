@@ -10295,22 +10295,27 @@ msgstr ""
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "Watching {0} for it…"
-msgstr ""
-
-#: gui_qt/wabbajack/manual_download_queue.py
-msgctxt "ManualDownloadQueue"
-msgid "No download folder to watch — use Change folder, or pick the file once it's downloaded."
-msgstr ""
-
-#: gui_qt/wabbajack/manual_download_queue.py
-msgctxt "ManualDownloadQueue"
 msgid "Hide the list ⌃"
 msgstr ""
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
 msgid "Show all {0} ⌄"
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "Checking {0}…"
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "Watching {0} for it…"
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "No download folder to watch — use Change folder, or pick the file once it's downloaded."
 msgstr ""
 
 #: gui_qt/wabbajack/manual_download_queue.py

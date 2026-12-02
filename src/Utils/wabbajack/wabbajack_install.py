@@ -644,12 +644,14 @@ def drop_built_directives(plan: InstallPlan, staging: Path) -> "list[Directive]"
 # ---------------------------------------------------------------------------
 
 
-def _verified(path: "Path | None", archive: Archive, *, persist: bool = True) -> bool:
+def _verified(path: "Path | None", archive: Archive, *, persist: bool = True,
+              on_checking: Callable[[Path], None] | None = None) -> bool:
     # cached_hash_file: a download already checked on an earlier run isn't
     # read again unless it changed (size or modification time). persist=False
     # for a file outside the download cache (see cached_hash_file).
     return (path is not None and path.is_file()
-            and hashes_match(archive.hash, cached_hash_file(path, persist=persist)))
+            and hashes_match(archive.hash, cached_hash_file(
+                path, persist=persist, on_checking=on_checking)))
 
 
 def _in_folder(path: Path, folder: Path) -> bool:
@@ -685,7 +687,8 @@ def _cache_by_size(download_dir: Path) -> "dict[int, list[Path]]":
 
 
 def _cached(archive: Archive, download_dir: Path,
-            by_size: "dict[int, list[Path]] | None" = None) -> "Path | None":
+            by_size: "dict[int, list[Path]] | None" = None, *,
+            on_checking: Callable[[Path], None] | None = None) -> "Path | None":
     # Deliberately not gated on ``archive.name``: a nameless archive is
     # downloaded under its hash by _download_name, so requiring a name here
     # meant those few never counted as cached and were re-fetched every run.
@@ -694,7 +697,7 @@ def _cached(archive: Archive, download_dir: Path,
     candidate = download_dir / _download_name(archive)
     if (candidate.is_file()
             and (not archive.size or candidate.stat().st_size == archive.size)
-            and _verified(candidate, archive)):
+            and _verified(candidate, archive, on_checking=on_checking)):
         return candidate
     # The same archive under another name: Mosaic's own Nexus downloads are
     # named "<name> <mod id> <version> <date> <key>" (Fashionista: the 2 GB
@@ -705,7 +708,7 @@ def _cached(archive: Archive, download_dir: Path,
     if by_size is None or not archive.size or isinstance(archive.state, GameFileSourceState):
         return None
     for other in by_size.get(int(archive.size), ()):
-        if other.name != candidate.name and _verified(other, archive):
+        if other.name != candidate.name and _verified(other, archive, on_checking=on_checking):
             return other
     return None
 

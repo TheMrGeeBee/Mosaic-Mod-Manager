@@ -12,6 +12,7 @@ without asking.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Callable
 
 from .wabbajack_hash import hash_file, hashes_match
 
@@ -124,8 +125,16 @@ class MultiDownloadFinder:
         self.folders = list(folders)
         self._checked: "dict[Path, tuple[int, float]]" = {}
         self._cache_dir = Path(cache_dir) if cache_dir else None
+        self._cache_root = self._cache_dir
 
-    def _find_in_cache(self) -> "dict[str, Path]":
+    def recheck_cache(self) -> None:
+        """Look in the download cache again on the next scan. The cache is
+        read once because only an install adds to it -- but an install that
+        ran (and then stopped) moved the manual archives it found there."""
+        self._cache_dir = self._cache_root
+
+    def _find_in_cache(self, on_checking: Callable[[Path], None] | None = None
+                       ) -> "dict[str, Path]":
         """Pending archives already in the download cache, by the name the
         install stores them under (checked with the install's own test, so
         the two agree). Runs once: the cache only grows during an install."""
@@ -136,7 +145,7 @@ class MultiDownloadFinder:
         hits: "dict[str, Path]" = {}
         for archive in list(self._pending.values()):
             try:
-                path = _cached(archive, cache)
+                path = _cached(archive, cache, on_checking=on_checking)
             except OSError:
                 path = None
             if path is not None:
@@ -163,13 +172,22 @@ class MultiDownloadFinder:
             else:
                 self._by_size.pop(int(archive.size or 0), None)
 
-    def find_any(self) -> "dict[str, Path]":
+    def find_any(self, on_checking: Callable[[Path | None], None] | None = None
+                 ) -> "dict[str, Path]":
         """Scan once; return ``{archive.hash: path}`` for newly found files.
 
         Found archives are removed from the watch set, so a later call only
-        looks for what is still outstanding.
+        looks for what is still outstanding. If given, *on_checking* receives
+        each path just before hashing and None when the scan exits.
         """
-        hits: "dict[str, Path]" = self._find_in_cache()
+        try:
+            return self._find_any(on_checking)
+        finally:
+            if on_checking is not None:
+                on_checking(None)
+
+    def _find_any(self, on_checking: Callable[[Path], None] | None) -> "dict[str, Path]":
+        hits = self._find_in_cache(on_checking)
         if not self._pending:
             return hits
         for folder in self.folders:
@@ -195,6 +213,8 @@ class MultiDownloadFinder:
                 if self._checked.get(p) == stamp:
                     continue
                 self._checked[p] = stamp
+                if on_checking is not None:
+                    on_checking(p)
                 try:
                     digest = hash_file(p)
                 except OSError:

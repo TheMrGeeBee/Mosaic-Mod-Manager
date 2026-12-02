@@ -10573,16 +10573,6 @@ msgstr "Inicie o download no navegador; o arquivo é detectado aqui automaticame
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "Watching {0} for it…"
-msgstr "Monitorando {0}…"
-
-#: gui_qt/wabbajack/manual_download_queue.py
-msgctxt "ManualDownloadQueue"
-msgid "No download folder to watch — use Change folder, or pick the file once it's downloaded."
-msgstr "Nenhuma pasta de downloads para monitorar — use Alterar pasta ou escolha o arquivo depois de baixado."
-
-#: gui_qt/wabbajack/manual_download_queue.py
-msgctxt "ManualDownloadQueue"
 msgid "Hide the list ⌃"
 msgstr "Ocultar a lista ⌃"
 
@@ -10590,6 +10580,21 @@ msgstr "Ocultar a lista ⌃"
 msgctxt "ManualDownloadQueue"
 msgid "Show all {0} ⌄"
 msgstr "Mostrar todos os {0} ⌄"
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "Checking {0}…"
+msgstr "Verificando {0}…"
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "Watching {0} for it…"
+msgstr "Monitorando {0}…"
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "No download folder to watch — use Change folder, or pick the file once it's downloaded."
+msgstr "Nenhuma pasta de downloads para monitorar — use Alterar pasta ou escolha o arquivo depois de baixado."
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"

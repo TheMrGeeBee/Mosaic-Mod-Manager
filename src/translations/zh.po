@@ -10574,16 +10574,6 @@ msgstr "请在浏览器中开始下载；文件会在这里被自动识别。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "Watching {0} for it…"
-msgstr "正在监视 {0}…"
-
-#: gui_qt/wabbajack/manual_download_queue.py
-msgctxt "ManualDownloadQueue"
-msgid "No download folder to watch — use Change folder, or pick the file once it's downloaded."
-msgstr "没有可监视的下载文件夹——请使用“更改文件夹”，或在下载完成后选择文件。"
-
-#: gui_qt/wabbajack/manual_download_queue.py
-msgctxt "ManualDownloadQueue"
 msgid "Hide the list ⌃"
 msgstr "隐藏列表 ⌃"
 
@@ -10591,6 +10581,21 @@ msgstr "隐藏列表 ⌃"
 msgctxt "ManualDownloadQueue"
 msgid "Show all {0} ⌄"
 msgstr "显示全部 {0} 个 ⌄"
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "Checking {0}…"
+msgstr "正在检查 {0}…"
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "Watching {0} for it…"
+msgstr "正在监视 {0}…"
+
+#: gui_qt/wabbajack/manual_download_queue.py
+msgctxt "ManualDownloadQueue"
+msgid "No download folder to watch — use Change folder, or pick the file once it's downloaded."
+msgstr "没有可监视的下载文件夹——请使用“更改文件夹”，或在下载完成后选择文件。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"

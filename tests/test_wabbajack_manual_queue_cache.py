@@ -107,3 +107,25 @@ def test_preflight_asks_only_for_manual_archives_the_install_reads():
                                            loverslab_logged_in=False,
                                            manual_resolved=1) if c.key == "manual")
     assert not before.ok and before.blocking
+
+
+def test_recheck_cache_finds_an_archive_the_install_moved_there(tmp_path):
+    """The cache is read once, but an install that ran in between (the queue
+    stopped, then resumed after a cancel or failure) moved the manual archives
+    it found out of Downloads and into the cache. ``recheck_cache`` looks again."""
+    archive = _archive(tmp_path, "BLOODLINES_EXTREME_2.2.11.zip", b"moved by the install")
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    downloads = tmp_path / "Downloads"
+    downloads.mkdir()
+
+    finder = MultiDownloadFinder([archive], [downloads], cache_dir=cache)
+    assert finder.find_any() == {}
+
+    # The install adopts the download into the cache under the archive's name.
+    (cache / archive.name).write_bytes(b"moved by the install")
+    assert finder.find_any() == {}          # the cache is not read again...
+
+    finder.recheck_cache()
+    assert finder.find_any() == {archive.hash: cache / archive.name}   # ...until re-armed
+    assert finder.pending() == []

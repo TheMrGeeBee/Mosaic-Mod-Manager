@@ -24,6 +24,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import time
 from pathlib import Path
+from threading import Event, current_thread
 
 import pytest
 
@@ -243,6 +244,168 @@ def test_a_file_in_a_watched_folder_is_picked_up(app, isolated_settings,
         assert len(pane.pending()) == 2
         assert pane.resolved() == {real_hash: payload}
     finally:
+        pane.stop()
+
+
+def test_resume_finds_an_archive_the_install_moved_into_the_cache(
+        app, isolated_settings, tmp_path, monkeypatch):
+    """While the queue is stopped, the install moves the manual archives it
+    finds into the download cache. After a cancelled or failed install the
+    resumed pane must look there, or that archive would stay pending."""
+    from Utils.wabbajack.wabbajack_install import _download_name
+
+    downloads = tmp_path / "Downloads"
+    downloads.mkdir()
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    payload = tmp_path / "Moved.zip"
+    payload.write_bytes(b"z" * 4096)
+    real_hash = hash_file(payload)
+
+    _watch(monkeypatch, downloads)
+    _modlist, manual = _manual((real_hash, payload.name, payload.stat().st_size),
+                               ("zzz", "Other.7z", 999))
+    resolved: dict[str, Path] = {}
+    pane = ManualDownloadQueue(manual, on_resolved=lambda h, p: resolved.update({h: p}),
+                               cache_dir=cache)
+    try:
+        # Let the first scan read the (still empty) cache, then stop the queue.
+        assert _wait(lambda: not pane._scanning and pane._finder._cache_dir is None)
+        pane.stop()
+        target = cache / _download_name(manual[0])
+        payload.rename(target)
+
+        pane.resume()
+        assert _wait(lambda: real_hash in resolved), f"never found the file: {resolved}"
+        assert resolved[real_hash] == target
+    finally:
+        pane.stop()
+
+
+def test_a_stopped_pane_watches_again_after_resume(app, isolated_settings,
+                                                  tmp_path, monkeypatch):
+    """An install stops the queue; when it is cancelled or fails the preflight
+    screen comes back with the same pane, which must work again."""
+    downloads = tmp_path / "Downloads"
+    downloads.mkdir()
+    payload = tmp_path / "Later.zip"
+    payload.write_bytes(b"y" * 4096)
+    real_hash = hash_file(payload)
+
+    _watch(monkeypatch, downloads)
+    _modlist, manual = _manual((real_hash, payload.name, payload.stat().st_size),
+                               ("zzz", "Other.7z", 999))
+    resolved: dict[str, Path] = {}
+    pane = ManualDownloadQueue(manual, on_resolved=lambda h, p: resolved.update({h: p}))
+    try:
+        pane.stop()
+        # The file arrives while the queue is stopped: nothing picks it up.
+        arrived = downloads / payload.name
+        payload.rename(arrived)
+        assert not _wait(lambda: real_hash in resolved, timeout=2.0)
+
+        pane.resume()
+        assert _wait(lambda: real_hash in resolved), f"never found the file: {resolved}"
+        assert resolved[real_hash] == arrived
+    finally:
+        pane.stop()
+
+
+@pytest.mark.parametrize("during_scan", ["keep", "stop", "delete"])
+def test_scan_shows_the_file_being_checked(
+        app, isolated_settings, tmp_path, monkeypatch, during_scan):
+    from PySide6.QtCore import QEvent
+
+    from Utils.wabbajack import manual_downloads
+
+    candidate = tmp_path / "Candidate.7z"
+    candidate.write_bytes(b"candidate")
+    extra = tmp_path / "extra"
+    extra.mkdir()
+    (extra / "Second.7z").write_bytes(b"candidate")
+    _watch(monkeypatch, tmp_path, extra)
+    _modlist, manual = _manual(("wanted", "Wanted.7z", candidate.stat().st_size))
+    release_hash = Event()
+    workers = []
+
+    def slow_hash(path):
+        workers.append(current_thread())
+        release_hash.wait(15)
+        return hash_file(path)
+
+    monkeypatch.setattr(manual_downloads, "hash_file", slow_hash)
+    pane = ManualDownloadQueue(manual)
+    watching = pane._watch.text()
+    deleted = False
+    try:
+        assert _wait(lambda: workers and pane._watch.text() == "Checking Candidate.7z…")
+        pane._toggle.click()
+        assert pane._watch.text() == "Checking Candidate.7z…"
+        assert pane._pick_btn.isEnabled()
+
+        if during_scan == "stop":
+            pane._resolve(manual[0].hash, candidate)
+            pane.stop()
+        elif during_scan == "delete":
+            pane.close()
+            pane.deleteLater()
+            QApplication.sendPostedEvents(pane, QEvent.DeferredDelete)
+            deleted = True
+        release_hash.set()
+        workers[0].join(15)
+        assert not workers[0].is_alive()
+        assert len(workers) == 2  # both paths were hashed, even after stop/delete
+        QApplication.processEvents()
+
+        if during_scan == "stop":
+            assert pane._head.text() == "All 1 downloads are here"
+            assert pane._watch.text() == ""
+        elif during_scan == "keep":
+            assert pane._watch.text() == watching
+    finally:
+        release_hash.set()
+        if not deleted:
+            pane.stop()
+
+
+@pytest.mark.parametrize("matches", [False, True])
+def test_picking_a_file_shows_it_being_checked(
+        app, isolated_settings, tmp_path, monkeypatch, matches):
+    from Utils.wabbajack import wabbajack_hash
+    from Utils.wine_proton import portal_filechooser
+
+    _watch(monkeypatch)
+    candidate = tmp_path / "Picked.7z"
+    candidate.write_bytes(b"candidate")
+    expected_hash = hash_file(candidate) if matches else "wanted"
+    _modlist, manual = _manual((expected_hash, "Wanted.7z", candidate.stat().st_size))
+    release_hash = Event()
+
+    def slow_hash(path):
+        release_hash.wait(15)
+        return hash_file(path)
+
+    def pick_file(_title, callback, *, filters):
+        callback(candidate)
+
+    monkeypatch.setattr(wabbajack_hash, "hash_file", slow_hash)
+    monkeypatch.setattr(portal_filechooser, "pick_file", pick_file)
+    pane = ManualDownloadQueue(manual)
+    watching = pane._watch.text()
+    try:
+        pane._pick_btn.click()
+        assert _wait(lambda: pane._watch.text() == "Checking Picked.7z…")
+        assert pane._pick_btn.isEnabled()
+
+        release_hash.set()
+        if matches:
+            assert _wait(lambda: pane._head.text() == "All 1 downloads are here")
+            assert pane._watch.text() == ""
+        else:
+            assert _wait(lambda: pane._watch.text() == watching)
+            assert "That file doesn't match" in pane._note.text()
+    finally:
+        release_hash.set()
         pane.stop()
 
 

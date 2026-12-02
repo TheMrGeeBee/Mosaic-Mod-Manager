@@ -302,6 +302,10 @@ class WabbajackImportView(QWidget):
 
     def set_installing(self, installing: bool) -> None:
         self._installing = installing
+        # The install stopped the queue (it scans the download folders
+        # itself); once it ends, the screen is back in use, so watch again.
+        if not installing and self._manual_pane is not None:
+            self._manual_pane.resume()
         self._refresh_install()
 
     def _refresh_install(self) -> None:
