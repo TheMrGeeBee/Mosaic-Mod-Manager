@@ -795,3 +795,25 @@ def test_a_mods_own_save_is_left_as_a_link_not_copied_into_overwrite(tmp_path):
 
     assert dest.is_symlink()
     assert os.path.realpath(dest) == str(mod_save / "Vampire-999.sav")
+
+
+def test_manifest_writes_never_recreate_a_removed_profile(tmp_path):
+    # A Restore for the last-deployed profile after the user removed it used to
+    # mkdir the folder back, leaving an empty profile in the list.
+    gone = tmp_path / "profiles" / "Removed"
+    VampireBloodlines._save_state_manifest(gone, [])
+    VampireBloodlines._save_manifest(gone, {})
+    assert not gone.exists()
+    live = tmp_path / "profiles" / "Live"
+    live.mkdir(parents=True)
+    VampireBloodlines._save_state_manifest(live, ["b", "a"])
+    assert VampireBloodlines._load_state_manifest(live) == ["a", "b"]
+
+
+def test_manifest_writes_survive_a_profile_folder_that_cant_be_checked(monkeypatch, tmp_path):
+    def denied(self):
+        raise PermissionError("denied")
+
+    monkeypatch.setattr(Path, "is_dir", denied)
+    VampireBloodlines._save_state_manifest(tmp_path / "p", [])   # no exception
+    VampireBloodlines._save_manifest(tmp_path / "p", {})

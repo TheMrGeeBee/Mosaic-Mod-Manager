@@ -335,10 +335,13 @@ class VampireBloodlines(BaseGame):
 
     @staticmethod
     def _save_manifest(profile_dir: "Path | None", data: dict) -> None:
+        # Never create the folder: a Restore for a profile that was removed
+        # (still the last-deployed one) would bring it back as an empty profile.
         if profile_dir is None:
             return
         try:
-            profile_dir.mkdir(parents=True, exist_ok=True)
+            if not profile_dir.is_dir():     # may raise (e.g. PermissionError) on 3.12
+                return
             (profile_dir / _PRIVATE_MANIFEST).write_text(json.dumps(data, indent=0), "utf-8")
         except OSError:
             pass
@@ -356,7 +359,8 @@ class VampireBloodlines(BaseGame):
         if profile_dir is None:
             return
         try:
-            profile_dir.mkdir(parents=True, exist_ok=True)
+            if not profile_dir.is_dir():     # see _save_manifest
+                return
             (profile_dir / _STATE_MANIFEST).write_text(
                 json.dumps(sorted(set(rels)), indent=0), "utf-8")
         except OSError:
