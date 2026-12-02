@@ -24,7 +24,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import time
 from pathlib import Path
-from threading import Event, current_thread
+from threading import Event, current_thread, enumerate as live_threads
 
 import pytest
 
@@ -44,6 +44,46 @@ from gui_qt.wabbajack.manual_download_queue import ManualDownloadQueue  # noqa: 
 @pytest.fixture(scope="module")
 def app():
     return QApplication.instance() or QApplication([])
+
+
+# The pane hashes files on background threads that hold its signals, and it
+# owns a running QTimer. A pane a test leaves behind is collected by Python
+# whenever the collector next runs -- often inside a later test's event pump,
+# while Qt is delivering to it, which is PySide's segfault on a collected
+# QObject (the app guards this with gui_qt/gc_guard.py; the suite doesn't).
+# So every pane is torn down at the end of its own test: wait for its
+# threads, stop it, and delete it while nothing is being delivered.
+_QUEUE_THREADS = ("wabbajack-watch-downloads", "wabbajack-verify-manual")
+
+
+@pytest.fixture(autouse=True)
+def _tear_down_queue_panes(monkeypatch):
+    from PySide6.QtCore import QEvent
+
+    created: list[ManualDownloadQueue] = []
+    real_init = ManualDownloadQueue.__init__
+
+    def tracking_init(self, *args, **kwargs):
+        real_init(self, *args, **kwargs)
+        created.append(self)
+
+    monkeypatch.setattr(ManualDownloadQueue, "__init__", tracking_init)
+    yield
+    deadline = time.time() + 30
+    for thread in live_threads():
+        if thread.name in _QUEUE_THREADS:
+            thread.join(timeout=max(0.0, deadline - time.time()))
+    for pane in created:
+        try:
+            pane.stop()
+            pane.deleteLater()
+            # Scoped to this pane: a global flush would destroy widgets other
+            # Qt tests still hold (see the note in the project's test notes).
+            QApplication.sendPostedEvents(pane, QEvent.DeferredDelete)
+        except RuntimeError:
+            pass  # the test already deleted it
+    created.clear()
+    QApplication.processEvents()
 
 
 @pytest.fixture
