@@ -18,12 +18,15 @@ keeps release tooling from matching the wrong section).
   - A Wabbajack install uses an archive already in the download cache under another name (Mosaic's own Nexus downloads carry the mod id and date in the name) instead of downloading it again.
   - After a Wabbajack install, the list's manual archives are moved from the Downloads folder into the download cache, and Mosaic no longer leaves its hash file in Downloads.
   - Large archives are unpacked on disk when /tmp is in RAM, so they no longer fill memory.
+  - Mosaic is licensed under the GNU GPL version 3 or any later version (GPL-3.0-or-later), as Amethyst declared, and the README, FAQ and attribution now say so consistently. Both packages include the license, the attribution and a new list of third-party components with their licenses (THIRD-PARTY-NOTICES.md), plus each bundled tool's own license text. Every release now also offers a download with the source of the bundled components (libloot, Wine's ucrtbase, 7-Zip, UnRAR, cabextract and the Python packages) next to Mosaic's own source, linked from the release notes and the hosted Flatpak's source page.
+  - libloot, which Mosaic uses for LOOT sorting, is built from its 0.29.8 release instead of its newest development code, so every build uses the same version.
 
   ### Bug Fixes
   - Updating a mod and pressing Cancel (for example in the "no recognised top-level folders" dialog) no longer deletes the mod. The new files are staged next to the old folder, which is only replaced once staging succeeds.
   - Updating a mod from a Wabbajack list warns before it drops files the new archive doesn't contain. List authors build some mods from several archives, so a single Nexus archive can be missing part of the mod; you can keep those files, replace the mod with the new archive only, or cancel.
   - Updating a Bloodlines mod from an archive rooted in bin/ replaces the files in its "- Root" folder instead of tripping the top-level check and leaving the old .vtm active.
   - Reinstalling a Wabbajack list no longer asks again for manual archives it already moved into the download cache, or for installers the install never reads (Fashionista - Steam asked for all 83).
+  - ParallaxR's patched Wine runtime DLL is now built from Wine 11.0 source with a published patch. The old copy left 32 of the complex-math functions ParallaxR can call unimplemented, and its cimag returned the real part instead of the imaginary one.
 
 ---
 
