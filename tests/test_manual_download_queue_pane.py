@@ -54,6 +54,9 @@ def app():
 # So every pane is torn down at the end of its own test: wait for its
 # threads, stop it, and delete it while nothing is being delivered.
 _QUEUE_THREADS = ("wabbajack-watch-downloads", "wabbajack-verify-manual")
+# Panes whose worker outlived the teardown wait: kept alive for the rest of
+# the session rather than deleted under a running thread.
+_KEPT_ALIVE: list = []
 
 
 @pytest.fixture(autouse=True)
@@ -68,11 +71,27 @@ def _tear_down_queue_panes(monkeypatch):
         created.append(self)
 
     monkeypatch.setattr(ManualDownloadQueue, "__init__", tracking_init)
+    # Only this test's workers count: one left behind by an earlier test
+    # (already reported there) must not fail or slow down every later test.
+    before = set(live_threads())
     yield
+    if not created:
+        return
+    mine = [t for t in live_threads() if t.name in _QUEUE_THREADS and t not in before]
     deadline = time.time() + 30
-    for thread in live_threads():
-        if thread.name in _QUEUE_THREADS:
-            thread.join(timeout=max(0.0, deadline - time.time()))
+    for thread in mine:
+        thread.join(timeout=max(0.0, deadline - time.time()))
+    running = [t.name for t in mine if t.is_alive()]
+    if running:
+        # Never delete a pane a worker can still deliver to: keep them all.
+        for pane in created:
+            try:
+                pane.stop()
+            except RuntimeError:
+                pass
+        _KEPT_ALIVE.extend(created)
+        created.clear()
+        pytest.fail(f"queue worker threads still running after the test: {running}")
     for pane in created:
         try:
             pane.stop()
