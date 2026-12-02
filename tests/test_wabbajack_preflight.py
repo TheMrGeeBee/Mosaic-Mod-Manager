@@ -49,8 +49,12 @@ def test_game_mismatch_with_active_game_blocks():
 
 
 def test_directives_all_supported():
-    ml = _modlist(directives=[{"$type": "FromArchive, Wabbajack.Lib", "To": "a"},
-                              {"$type": "RemappedInlineFile, Wabbajack.Lib", "To": "b"}])
+    ml = _modlist(directives=[
+        {"$type": "FromArchive, Wabbajack.Lib", "To": "a"},
+        {"$type": "RemappedInlineFile, Wabbajack.Lib", "To": "b"},
+        {"$type": "TransformedTexture", "ImageState": {"Format": "BC3_UNORM"}},
+        {"$type": "TransformedTexture", "ImageState": {"Format": "BC7_UNORM"}},
+    ])
     [check] = check_directives(ml)
     assert check.ok
 
@@ -64,13 +68,13 @@ def test_directives_unsupported_are_counted_and_block():
         _create_bsa({"$type": "BSAState, Compression.BSA", "Version": 105}),  # buildable
         _create_bsa({"$type": "TES3State, Compression.BSA"}),
         _create_bsa({"$type": "TES3State, Compression.BSA"}),
-        {"$type": "TransformedTexture, Wabbajack.Lib", "To": "t.dds"},
+        {"$type": "TransformedTexture", "To": "t.dds", "ImageState": {"Format": "BC5_UNORM"}},
         {"$type": "SomethingNew, Wabbajack.Lib", "To": "x"},
     ])
     [check] = check_directives(ml)
     assert not check.ok and check.blocking
     assert "2 unbuildable archives (Morrowind-format BSA)" in check.detail
-    assert "1 converted texture;" in check.detail
+    assert "1 converted texture (BC5_UNORM);" in check.detail
     assert "1 unrecognised step (SomethingNew)" in check.detail
 
 

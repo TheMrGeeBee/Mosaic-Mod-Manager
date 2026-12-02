@@ -8,7 +8,7 @@
 #     flatpak-pip-generator — see that file's header for the exact command)
 py7zr
 libarchive-c
-Pillow
+Pillow>=11.3.0
 lz4
 zstandard
 requests

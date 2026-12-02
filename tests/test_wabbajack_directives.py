@@ -231,13 +231,14 @@ def test_create_bsa_missing_input_fails(tmp_path):
     assert "missing file" in result.error
 
 
-def test_transformed_texture_is_unsupported(tmp_path):
-    directive = wm.TransformedTextureDirective(to="tex.dds", hash="x==", size=1)
+def test_transformed_texture_with_unknown_format_is_unsupported(tmp_path):
+    directive = wm.TransformedTextureDirective(to="tex.dds", image_state={"Format": "BC5_UNORM"})
     result = apply_directive(
         directive, dest_root=tmp_path / "dest", wabbajack_path=tmp_path / "unused.wabbajack",
         archive_index=ArchiveIndex(tmp_path / "scratch"))
     assert not result.success
     assert result.unsupported
+    assert "BC5_UNORM" in result.error
 
 
 def test_unknown_directive_is_unsupported(tmp_path):

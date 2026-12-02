@@ -18,6 +18,8 @@ What isn't held to the modlist's hash:
 * rebuilt BSA/BA2 archives -- never byte-identical to Wabbajack's (see
   ``wabbajack_directives``), so one only has to be an archive;
 * ``RemappedInlineFile`` -- it holds this user's own paths;
+* ``TransformedTexture`` -- DDS dimensions, format, mip count and byte size
+  describe the result across different encoders;
 * directive types the installer doesn't build -- only checked to exist.
 
 The game copy (``Stock Game``) is not checked: deploying a profile changes
@@ -72,7 +74,9 @@ from .wabbajack_manifest import (
     InlineFileDirective,
     ModList,
     PatchedFromArchiveDirective,
+    TransformedTextureDirective,
 )
+from .wabbajack_texture import supports_texture_format, texture_matches
 
 MISSING = "missing"
 WRONG_SIZE = "wrong size"
@@ -194,6 +198,12 @@ def _check(d, finder: _Finder, hash_files: bool) -> "str | None":
         if isinstance(d, CreateBSADirective):
             with open(path, "rb") as fh:
                 return None if fh.read(4) in _ARCHIVE_MAGICS else NOT_ARCHIVE
+        if isinstance(d, TransformedTextureDirective):
+            if not supports_texture_format(d):
+                return None
+            if d.size and path.stat().st_size != d.size:
+                return WRONG_SIZE
+            return None if texture_matches(path, d) else CHANGED
         if not isinstance(d, _HASHED):
             return None
         if d.size and path.stat().st_size != d.size:
@@ -255,7 +265,8 @@ def verify_install(modlist: ModList, wabbajack_path, game,
         list(pool.map(one, todo))
     report.cancelled = bool(cancel is not None and cancel.is_set())
     finished = _installed_at([p for p, _ in profiles]) or _meta_stamped_at(staging)
-    _explain(report, modlist, finder, finished or None)
+    textures = {d.to for d in todo if isinstance(d, TransformedTextureDirective)}
+    _explain(report, modlist, finder, textures, finished or None)
     return report
 
 
@@ -297,11 +308,12 @@ def _mtime(finder: "_Finder", rel: str) -> float:
         return 0.0
 
 
-def _explain(report: VerifyReport, modlist: ModList, finder: _Finder,
+def _explain(report: VerifyReport, modlist: ModList, finder: _Finder, textures: set[str],
              finished: "float | None" = None) -> None:
     """Tell changed files apart from damaged ones (see the module doc).
     ``finished`` is when the install finished; None when unknown."""
-    wrong = [p for p in report.problems if p.reason in (WRONG_SIZE, CHANGED)]
+    wrong = [p for p in report.problems
+             if p.reason in (WRONG_SIZE, CHANGED) and p.path not in textures]
     if not wrong:
         return
     known: "dict[str, str]" = {}

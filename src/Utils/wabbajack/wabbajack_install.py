@@ -93,8 +93,10 @@ from .wabbajack_manifest import (
     NexusState,
     PatchedFromArchiveDirective,
     RemappedInlineFileDirective,
+    TransformedTextureDirective,
     mosaic_game_for,
 )
+from .wabbajack_texture import texture_matches
 from .wabbajack_vfs import ArchiveIndex
 
 PROFILE_FILES_DIR = "wabbajack_profile_files"
@@ -222,7 +224,8 @@ class InstallPlan:
         return {d.archive_hash_path[0]
                 for d in (self.mod_directives + self.profile_directives + self.bsa_inputs
                           + self.stock_directives)
-                if isinstance(d, (FromArchiveDirective, PatchedFromArchiveDirective))
+                if isinstance(d, (FromArchiveDirective, PatchedFromArchiveDirective,
+                                  TransformedTextureDirective))
                 and d.archive_hash_path}
 
 
@@ -595,6 +598,8 @@ def _already_built(directive: Directive, staging: Path) -> bool:
                 return False
             with open(dest, "rb") as fh:
                 return fh.read(4) in _ARCHIVE_MAGICS
+        if isinstance(directive, TransformedTextureDirective):
+            return dest.is_file() and texture_matches(dest, directive)
         if isinstance(directive, (FromArchiveDirective, PatchedFromArchiveDirective,
                                   InlineFileDirective)):
             return dest.is_file() and dest.stat().st_size == directive.size

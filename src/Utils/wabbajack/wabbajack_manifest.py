@@ -228,6 +228,8 @@ class TransformedTextureDirective:
     hash: str = ""
     size: int = 0
     raw: dict = field(default_factory=dict)
+    archive_hash_path: "list[str]" = field(default_factory=list)
+    image_state: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -270,7 +272,11 @@ def parse_directive(d: dict) -> Directive:
     if key in ("createbsa", "createba2"):
         return CreateBSADirective(to=to, hash=hash_, size=size, temp_id=d.get("TempID", ""), raw=d)
     if key == "transformedtexture":
-        return TransformedTextureDirective(to=to, hash=hash_, size=size, raw=d)
+        image_state = d.get("ImageState")
+        return TransformedTextureDirective(
+            to=to, hash=hash_, size=size, raw=d,
+            archive_hash_path=list(d.get("ArchiveHashPath") or []),
+            image_state=image_state if isinstance(image_state, dict) else {})
     return UnknownDirective(type_name=d.get("$type", ""), to=to, raw=d)
 
 
