@@ -34,13 +34,9 @@ _ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\x1b\[[?][0-9;]*[A-Za-z]|\x1b[A-Za
 def _build_wine_overlay(proton_files_dir: Path, patched_ucrtbase: Path) -> Path:
     """Create a temporary Wine installation overlay with patched ucrtbase.dll.
 
-    Wine's built-in ucrtbase.dll is missing some UCRT functions (e.g. crealf).
-    We ship a patched copy that implements them.  Wine resolves its DLL search
-    path relative to the wine64 binary's real location, so we must *copy*
-    (not symlink) wine64, wine64-preloader, wineserver, and ntdll.so into a
-    temp directory, then symlink everything else from the real Proton install.
-    Our patched ucrtbase.dll goes into x86_64-windows/ in this overlay so Wine
-    loads it instead of its stub.
+    The replacement implements complex math functions missing from some
+    Proton builds. Wine resolves DLLs relative to its loader's real
+    location. Copy the binaries that Wine starts and symlink the rest.
 
     Returns the overlay root directory (caller must clean up).
     """
@@ -50,14 +46,11 @@ def _build_wine_overlay(proton_files_dir: Path, patched_ucrtbase: Path) -> Path:
 
     bin_dir = overlay / "bin"
     wine_win = overlay / "lib" / "wine" / "x86_64-windows"
-    wine_unix = overlay / "lib" / "wine" / "x86_64-unix"
     bin_dir.mkdir(parents=True)
     wine_win.mkdir(parents=True)
-    wine_unix.mkdir(parents=True)
 
     proton_bin = proton_files_dir / "bin"
     proton_wine_win = proton_files_dir / "lib" / "wine" / "x86_64-windows"
-    proton_wine_unix = proton_files_dir / "lib" / "wine" / "x86_64-unix"
 
     # Copy binaries (must be real files so Wine resolves paths to our overlay)
     for name in ("wine64", "wine64-preloader", "wine", "wine-preloader", "wineserver"):
@@ -66,18 +59,22 @@ def _build_wine_overlay(proton_files_dir: Path, patched_ucrtbase: Path) -> Path:
             shutil.copy2(str(src), str(bin_dir / name))
             (bin_dir / name).chmod(0o755)
 
-    # Copy ntdll.so (must be a real file — same reason as above)
-    ntdll_src = proton_wine_unix / "ntdll.so"
-    if ntdll_src.is_file():
-        shutil.copy2(str(ntdll_src), str(wine_unix / "ntdll.so"))
-
-    # Symlink all other x86_64-unix .so files
-    for f in proton_wine_unix.iterdir():
-        if f.name == "ntdll.so":
+    # Each architecture can re-exec the loader next to its ntdll.so.
+    # Keep both loaders in the overlay so a WoW64 handoff stays there.
+    unix_loaders = {"ntdll.so", "wine", "wine-preloader", "wine64", "wine64-preloader"}
+    unix_arches = {"x86_64-unix", "i386-unix"}
+    for arch in unix_arches:
+        proton_unix = proton_files_dir / "lib" / "wine" / arch
+        if not proton_unix.is_dir():
             continue
-        dst = wine_unix / f.name
-        if not dst.exists():
-            dst.symlink_to(f)
+        wine_unix = overlay / "lib" / "wine" / arch
+        wine_unix.mkdir()
+        for src in proton_unix.iterdir():
+            dst = wine_unix / src.name
+            if src.name in unix_loaders and src.is_file():
+                shutil.copy2(src, dst)
+            else:
+                dst.symlink_to(src)
 
     # Symlink all x86_64-windows DLLs except ucrtbase.dll
     for f in proton_wine_win.iterdir():
@@ -90,10 +87,10 @@ def _build_wine_overlay(proton_files_dir: Path, patched_ucrtbase: Path) -> Path:
     # Place our patched ucrtbase.dll
     shutil.copy2(str(patched_ucrtbase), str(wine_win / "ucrtbase.dll"))
 
-    # Symlink remaining arch dirs (i386-windows, i386-unix, etc.)
+    # Symlink the remaining architecture directories.
     proton_wine = proton_files_dir / "lib" / "wine"
     for d in proton_wine.iterdir():
-        if d.is_dir() and d.name not in ("x86_64-windows", "x86_64-unix"):
+        if d.is_dir() and d.name not in unix_arches | {"x86_64-windows"}:
             dst = overlay / "lib" / "wine" / d.name
             if not dst.exists():
                 dst.symlink_to(d)
@@ -119,6 +116,15 @@ def _build_wine_overlay(proton_files_dir: Path, patched_ucrtbase: Path) -> Path:
     return overlay
 
 
+def _wine_overlay_loader(overlay: Path, wine_name: str) -> Path:
+    # Proton's top-level Wine 11 dispatcher can restart the program through
+    # the original Proton install. Use the x86-64 loader in the overlay.
+    loader = overlay / "lib/wine/x86_64-unix/wine"
+    if wine_name == "wine" and loader.is_file():
+        return loader
+    return overlay / "bin" / wine_name
+
+
 def _wine_run_overlay(
     wine: str,
     prefix: str,
@@ -139,7 +145,10 @@ def _wine_run_overlay(
 
     # Set WINEDLLPATH so Wine can find vkd3d DLLs alongside the wine/ builtins.
     # The overlay root mirrors Proton's layout: lib/wine/ and lib/vkd3d/.
-    overlay_lib = str(Path(wine).parent.parent / "lib")
+    loader = Path(wine)
+    overlay_lib = str(
+        loader.parent.parent / "lib" if loader.parent.name == "bin" else loader.parents[2]
+    )
     env["WINEDLLPATH"] = f"{overlay_lib}/vkd3d:{overlay_lib}/wine"
 
     display = label or Path(exe).name
@@ -267,11 +276,11 @@ def run_parallaxr(
     if not patched_ucrtbase.is_file():
         raise FileNotFoundError(
             f"Patched ucrtbase.dll not found at {patched_ucrtbase}. "
-            "This file is required for HeightMap.exe to run under Wine."
+            "From a source checkout, build it with bash native/wine_ucrtbase/build.sh."
         )
     _log("ParallaxR: Building Wine overlay...")
     overlay = _build_wine_overlay(proton_files_dir, patched_ucrtbase)
-    wine = str(overlay / "bin" / wine_name)
+    wine = str(_wine_overlay_loader(overlay, wine_name))
     _log(f"  Wine: {wine}")
 
     # Set WINEDLLPATH before prefix init so the wineserver starts with it.

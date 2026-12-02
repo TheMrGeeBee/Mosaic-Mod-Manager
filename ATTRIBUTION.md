@@ -2,19 +2,18 @@
 
 Mosaic Mod Manager began as a fork of [Amethyst Mod
 Manager](https://github.com/ChrisDKN/Amethyst-Mod-Manager) by ChrisDKN,
-originally distributed under the GNU General Public License v3.0 (see
-`LICENSE`).
+distributed under the GNU General Public License version 3 or any later
+version (GPL-3.0-or-later). Amethyst added the GPLv3 license text in commit
+[`703591a2`](https://github.com/ChrisDKN/Amethyst-Mod-Manager/commit/703591a20ae9a6494874012c9df882727fce0749)
+and declared GPL-3.0-or-later in its AppStream metadata in commit
+[`e14c2521`](https://github.com/ChrisDKN/Amethyst-Mod-Manager/commit/e14c252133d8865f1476ecdc3c4a49058d9c106f).
 
-As of 2026-07-24 this project is no longer maintained as an
-upstream-tracking fork — it has diverged into an independent project with
-its own name, branding, and direction, focused specifically on Baldur's
-Gate 3 modding. No code was copied in from any other source after that
-point; all changes since are original work building on the forked
-codebase.
+Modified by Mosaic Mod Manager. The project diverged from Amethyst on
+2026-07-24 and has since been developed independently. See
+[`Changelog.txt`](Changelog.txt) for subsequent changes.
 
-The GPL-3.0 license carries forward unmodified: this project remains free
-software, and anyone is free to use, study, modify, and redistribute it
-under the same terms as the original.
+Mosaic Mod Manager is free software under GPL-3.0-or-later. See
+[`LICENSE`](LICENSE) for the license text.
 
 Thank you to ChrisDKN and everyone who contributed to the original Amethyst Mod Manager for the foundation this project was built on.
 

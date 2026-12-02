@@ -41,3 +41,7 @@ stale-local-tags-backup.txt
 # Built by native/path_index/build.sh (and CI)
 /src/Utils/path_index/MosaicPathIndex.dll
 /src/Utils/path_index/MosaicPathIndex32.dll
+# ParallaxR Wine DLL and its license, staged by native/wine_ucrtbase/build.sh
+/src/wrappers/ucrtbase.dll
+/src/wrappers/wine-COPYING.LIB
+/src/wrappers/wine-musl-COPYRIGHT

@@ -2,6 +2,7 @@
 # Build Mosaic Mod Manager as a Flatpak
 #
 # Prerequisites:
+#   - Build the ParallaxR DLL with bash native/wine_ucrtbase/build.sh.
 #   - Flatpak installed. flatpak-builder is provided by the org.flatpak.Builder
 #     flatpak (installed automatically when missing — no sudo or rootfs writes).
 #     Useful on SteamOS where the rootfs is read-only.

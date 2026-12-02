@@ -36,7 +36,7 @@ jobs:
   #   - Arch container (AppImage): Python 3.14 → cp314 .so
   #   - KDE 6.9 runtime (Flatpak): Python 3.12 → cp312 .so
   #     (freedesktop-sdk 24.08, which KDE 6.9 inherits, ships Python 3.12)
-  # Each is cached independently keyed on libloot HEAD + Python version.
+  # Each is cached independently keyed on the pinned libloot commit and Python ABI.
   # ────────────────────────────────────────────────────────────────────
   libloot-arch:
     name: libloot (Arch / cp314)
@@ -65,7 +65,8 @@ jobs:
       - name: Resolve libloot revision and Python ABI
         id: detect
         run: |
-          LIBLOOT_REV=$(git ls-remote https://github.com/loot/libloot.git HEAD | awk '{print substr($1,1,12)}')
+          LIBLOOT_REV=$(cat src/LOOT/libloot.rev)
+          echo "libloot source: $LIBLOOT_REV"
           PY_TAG=$(python3 -c 'import sys; print(f"cp{sys.version_info.major}{sys.version_info.minor}")')
           SO_NAME="loot.cpython-${PY_TAG#cp}-x86_64-linux-gnu.so"
           echo "libloot-rev=$LIBLOOT_REV"  >> "$GITHUB_OUTPUT"
@@ -81,7 +82,7 @@ jobs:
 
       - name: Build extension
         if: steps.cache.outputs.cache-hit != 'true'
-        run: bash src/LOOT/rebuild_libloot.sh
+        run: bash src/LOOT/rebuild_libloot.sh "${{ steps.detect.outputs.libloot-rev }}"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -108,7 +109,8 @@ jobs:
       - name: Resolve libloot revision
         id: detect
         run: |
-          LIBLOOT_REV=$(git ls-remote https://github.com/loot/libloot.git HEAD | awk '{print substr($1,1,12)}')
+          LIBLOOT_REV=$(cat src/LOOT/libloot.rev)
+          echo "libloot source: $LIBLOOT_REV"
           PY_TAG=$(python3 -c 'import sys; print(f"cp{sys.version_info.major}{sys.version_info.minor}")')
           SO_NAME="loot.cpython-${PY_TAG#cp}-x86_64-linux-gnu.so"
           echo "libloot-rev=$LIBLOOT_REV" >> "$GITHUB_OUTPUT"
@@ -124,7 +126,7 @@ jobs:
 
       - name: Build extension
         if: steps.cache.outputs.cache-hit != 'true'
-        run: bash src/LOOT/rebuild_libloot.sh
+        run: bash src/LOOT/rebuild_libloot.sh "${{ steps.detect.outputs.libloot-rev }}"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -132,6 +134,70 @@ jobs:
           path: src/LOOT/loot.cpython-*-x86_64-linux-gnu.so
           if-no-files-found: error
           retention-days: 1
+
+  source-inputs:
+    name: Fetch pinned bundled sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install manifest reader
+        if: inputs.build_flatpak
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-yaml
+
+      - name: Download source inputs and notices
+        env:
+          BUILD_APPIMAGE: ${{ inputs.build_appimage }}
+          BUILD_FLATPAK: ${{ inputs.build_flatpak }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$BUILD_APPIMAGE" = true ]; then args+=(--appimage); fi
+          if [ "$BUILD_FLATPAK" = true ]; then args+=(--flatpak); fi
+          /usr/bin/python3 .github/scripts/bundle_sources.py prepare bundle-sources bundle-licenses "${args[@]}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bundled-source-inputs
+          path: bundle-sources/
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bundled-upstream-notices
+          path: bundle-licenses/
+          if-no-files-found: error
+
+  wine-ucrtbase:
+    name: Wine ucrtbase.dll (x86-64)
+    needs: source-inputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: bundled-source-inputs
+          path: bundle-sources/
+
+      - name: Install Wine build dependencies
+        run: >-
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          build-essential bison flex gcc-mingw-w64-x86-64
+
+      - name: Build from the source offered with this release
+        run: |
+          source native/wine_ucrtbase/source.env
+          bash native/wine_ucrtbase/build.sh "bundle-sources/common/wine-$WINE_VERSION.tar.xz"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wine-ucrtbase
+          path: |
+            src/wrappers/ucrtbase.dll
+            src/wrappers/wine-COPYING.LIB
+            src/wrappers/wine-musl-COPYRIGHT
+          if-no-files-found: error
 
   # ────────────────────────────────────────────────────────────────────
   # MosaicPathIndex — the script-extender plugin Mosaic installs on deploy for
@@ -170,7 +236,7 @@ jobs:
   appimage:
     name: AppImage
     if: ${{ inputs.build_appimage }}
-    needs: [libloot-arch, path-index]
+    needs: [libloot-arch, path-index, wine-ucrtbase]
     runs-on: ubuntu-latest
     container: ghcr.io/pkgforge-dev/archlinux:latest
     env:
@@ -302,6 +368,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           # icu-mini: ICU is qt6-base's largest dependency; libxml2-mini:
           # small, still a transitive dep. qt6-base-mini: debloated qt6-base
           # (provides/replaces the full package pyside6 pulled in above) —
@@ -313,11 +380,15 @@ jobs:
           # and quick-sharun now refuses to build with it. Same package
           # `get-debloated-pkgs --add-opengl` installs.
           qt_before=$(pacman -Q qt6-base | awk '{print $2}')
+          mkdir -p appimage-source-record
           get-debloated-pkgs \
               icu-mini \
               libxml2-mini \
               qt6-base-mini \
-              mesa-mini
+              mesa-mini | tee appimage-source-record/pkgforge-install.txt
+          git ls-remote https://github.com/pkgforge-dev/archlinux-pkgs-debloated \
+            refs/tags/continuous 'refs/tags/continuous^{}' \
+            > appimage-source-record/pkgforge-revision.txt
           # qt6-base-mini is rebuilt by pkgforge every 5 days; Arch moves Qt
           # (and rebuilds pyside6 against it) whenever it likes. In between,
           # the mini package downgrades Qt under a pyside6 built for the newer
@@ -351,11 +422,29 @@ jobs:
           name: path-index-dll
           path: src/Utils/path_index/
 
+      - name: Download Wine ucrtbase and its license
+        uses: actions/download-artifact@v8
+        with:
+          name: wine-ucrtbase
+          path: src/wrappers/
+
+      - name: Download upstream license texts
+        uses: actions/download-artifact@v8
+        with:
+          name: bundled-upstream-notices
+          path: bundle-licenses/
+
       - name: Disk space before build
         run: df -h && du -sh /tmp 2>/dev/null || true
 
       - name: Build AppImage
-        run: bash src/appimage/make-appimage.sh
+        run: BUNDLE_SOURCE_DIR="$PWD/appimage-source-record" bash src/appimage/make-appimage.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: appimage-source-record
+          path: appimage-source-record/
+          if-no-files-found: error
 
       - name: Disk space after build
         if: always()
@@ -404,7 +493,7 @@ jobs:
   flatpak:
     name: Flatpak
     if: ${{ inputs.build_flatpak }}
-    needs: [libloot-flatpak, path-index]
+    needs: [libloot-flatpak, path-index, wine-ucrtbase]
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.9
@@ -427,6 +516,18 @@ jobs:
         with:
           name: path-index-dll
           path: src/Utils/path_index/
+
+      - name: Download Wine ucrtbase and its license
+        uses: actions/download-artifact@v8
+        with:
+          name: wine-ucrtbase
+          path: src/wrappers/
+
+      - name: Download upstream license texts
+        uses: actions/download-artifact@v8
+        with:
+          name: bundled-upstream-notices
+          path: bundle-licenses/
 
       # Sign the export commits at BUILD time (the build step passes --gpg-sign to
       # flatpak-builder). Without this the bundle's commit is unsigned, and a
@@ -491,6 +592,8 @@ jobs:
           flatpak-builder --version
           flatpak remote-add --if-not-exists flathub \
             https://dl.flathub.org/repo/flathub.flatpakrepo
+          printf 'Mosaic build commit: %s\nMatching source for the hosted Flatpak: https://themrgeebee.github.io/Mosaic-Mod-Manager/sources/%s-%s/\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > bundle-licenses/SOURCE.txt
           SIGN=()
           # Empty when secrets aren't inherited → an unsigned build.
           if [ -n "${GPG_KEY_ID:-}" ]; then SIGN=("--gpg-sign=$GPG_KEY_ID"); fi
@@ -504,6 +607,23 @@ jobs:
             --ccache \
             "${SIGN[@]}" \
             flatpak_app flatpak/io.github.TheMrGeeBee.MosaicModManager.yml
+
+      - name: Record Flatpak source inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/bundle_sources.py flatpak flatpak_app/files flatpak-source-record
+          {
+            for ref in org.kde.Platform//6.9 org.kde.Sdk//6.9 io.qt.PySide.BaseApp//6.9; do
+              printf '%s %s\n' "$ref" "$(flatpak info --show-commit "$ref")"
+            done
+          } > flatpak-source-record/flatpak-refs.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flatpak-source-record
+          path: flatpak-source-record/
+          if-no-files-found: error
 
       # Bundle with --repo-url: installing the .flatpak then auto-configures
       # the hosted remote as the app's origin, so bundle users get native
@@ -543,4 +663,53 @@ jobs:
         with:
           name: MosaicModManager-flatpak-repo
           path: repo/
+          if-no-files-found: error
+
+  sources:
+    name: Assemble matching source archive
+    needs: [source-inputs, appimage, flatpak]
+    if: >-
+      ${{ !cancelled() && needs.source-inputs.result == 'success'
+          && (!inputs.build_appimage || needs.appimage.result == 'success')
+          && (!inputs.build_flatpak || needs.flatpak.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: bundled-source-inputs
+          path: bundle-sources/
+
+      - uses: actions/download-artifact@v8
+        if: inputs.build_appimage
+        with:
+          name: appimage-source-record
+          path: bundle-sources/appimage/
+
+      - uses: actions/download-artifact@v8
+        if: inputs.build_flatpak
+        with:
+          name: flatpak-source-record
+          path: bundle-sources/flatpak/
+
+      - name: Package sources and build records
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A branch name can contain a slash. Branch builds use the commit
+          # in filenames so their artifact is also safe to publish on Pages.
+          version="$GITHUB_SHA"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then version="$GITHUB_REF_NAME"; fi
+          cp LICENSE ATTRIBUTION.md THIRD-PARTY-NOTICES.md bundle-sources/
+          printf '%s\n' "$GITHUB_SHA" > bundle-sources/mosaic-revision.txt
+          git archive --format=tar.gz --prefix=MosaicModManager/ \
+            -o bundle-sources/mosaic-source.tar.gz "$GITHUB_SHA"
+          (cd bundle-sources && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          tar -czf "sources-$version.tar.gz" -C bundle-sources .
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MosaicModManager-sources
+          path: sources-*.tar.gz
           if-no-files-found: error

@@ -277,6 +277,13 @@ quick-sharun \
     "${_pyside_libs[@]}"               \
     "${_aux_bins[@]}"
 
+mkdir -p "$APPDIR/share/licenses/mosaic-mod-manager"
+cp -a /usr/share/licenses/mosaic-mod-manager/. "$APPDIR/share/licenses/mosaic-mod-manager/"
+if [ -n "${BUNDLE_SOURCE_DIR:-}" ]; then
+    python3 "$SRC_TREE/.github/scripts/bundle_sources.py" appimage \
+        "$APPDIR" "$BUNDLE_SOURCE_DIR" "$APPDIR/share/licenses/mosaic-mod-manager"
+fi
+
 # Rewrite the wrapper's /usr/share path to "$APPDIR"/share — quick-sharun's
 # built-in /usr → "$APPDIR" rewrite only fires for dotnet scripts, so plain
 # shell wrappers need this manual step.

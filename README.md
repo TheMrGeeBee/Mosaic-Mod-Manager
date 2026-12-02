@@ -106,3 +106,14 @@ flatpak install --user flathub org.freedesktop.Platform.Compat.i386//24.08 org.f
 <tr><td>Oblivion</td><td></td><td>Witcher 3</td><td></td></tr>
 <tr><td>Oblivion Remastered</td><td></td><td>X4 Foundations</td><td></td></tr>
 </table>
+
+## License
+
+Mosaic Mod Manager is free software under the GNU General Public License
+version 3 or any later version (GPL-3.0-or-later). See [LICENSE](LICENSE),
+[attribution](ATTRIBUTION.md), and the [third-party notices](THIRD-PARTY-NOTICES.md).
+
+Find Mosaic's source under **Source code** on the matching [GitHub release](https://github.com/TheMrGeeBee/Mosaic-Mod-Manager/releases).
+New releases also provide a `sources-<tag>.tar.gz` download with source for bundled components.
+See the [hosted Flatpak source index](https://themrgeebee.github.io/Mosaic-Mod-Manager/sources/)
+for builds delivered through the Flatpak remote.

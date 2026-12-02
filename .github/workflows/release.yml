@@ -130,11 +130,16 @@ jobs:
         with:
           name: MosaicModManager-flatpak
           path: artifacts/
+      - name: Download matching source archive
+        uses: actions/download-artifact@v8
+        with:
+          name: MosaicModManager-sources
+          path: artifacts/
 
       # Extract the section for this version from Changelog.txt.
       # For prereleases (v1.3.0-beta.2) we look up the base stable version
-      # (v1.3.0). If no matching section is found we fall back to GitHub's
-      # auto-generated notes by leaving release-notes.md absent.
+      # (v1.3.0). If no matching section is found, GitHub generates the
+      # changelog and we still supply source links in the release body.
       #
       # Stable releases get wrapped in a "What's Changed" header plus an
       # install command footer. Prereleases get the raw bullet list only.
@@ -157,7 +162,8 @@ jobs:
           if [ ! -s raw-notes.md ]; then
             echo "found=false" >> "$GITHUB_OUTPUT"
             echo "No changelog entry for $base; falling back to auto-generated notes"
-            rm -f raw-notes.md release-notes.md
+            rm -f raw-notes.md
+            printf '\n' > release-notes.md
             exit 0
           fi
           if [ -n "$is_prerelease" ]; then
@@ -184,29 +190,24 @@ jobs:
           echo "----- release notes -----"
           cat release-notes.md
 
-      # When publishing a new beta, remove older prereleases (and their
-      # tags) so only the latest beta is visible on the releases page.
-      # Each beta keeps its own unique tag at publish time — the auto
-      # updater only needs the new tag to exist.
-      - name: Delete previous beta releases
-        if: contains(github.ref_name, '-')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Keep earlier prerelease assets available while their Flatpak commits
+      # can still be downloaded or restored from the hosted remote.
+      - name: Add matching source links
         run: |
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 50 \
-            --json tagName,isPrerelease \
-            --jq '.[] | select(.isPrerelease) | select(.tagName != "${{ github.ref_name }}") | .tagName' \
-          | while read -r tag; do
-              echo "Deleting prerelease $tag"
-              gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
-            done
+          {
+            echo
+            echo "## Source code"
+            echo
+            echo "- [Mosaic source for this tag](https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${GITHUB_REF_NAME}.tar.gz)"
+            echo "- [Sources for bundled components](https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/sources-${GITHUB_REF_NAME}.tar.gz)"
+          } >> release-notes.md
 
       - name: Publish release
         uses: softprops/action-gh-release@v3
         with:
           files: artifacts/*
           prerelease: ${{ contains(github.ref_name, '-') }}
-          body_path: ${{ steps.changelog.outputs.found == 'true' && 'release-notes.md' || '' }}
+          body_path: release-notes.md
           generate_release_notes: ${{ steps.changelog.outputs.found != 'true' }}
           fail_on_unmatched_files: true
 
@@ -253,6 +254,11 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: MosaicModManager-flatpak
+          path: artifacts/
+      - name: Download matching source archive
+        uses: actions/download-artifact@v8
+        with:
+          name: MosaicModManager-sources
           path: artifacts/
 
       # Nexus wants plain semver ("1.0.0"), not this project's tag format
@@ -312,8 +318,21 @@ jobs:
           APPIMAGE=$(ls artifacts/*.AppImage)
           APPIMAGE_ZIP="artifacts/MosaicModManager-${VERSION}-x86_64.AppImage.zip"
           FLATPAK_ZIP="artifacts/MosaicModManager-${VERSION}.flatpak.zip"
-          zip -j "$APPIMAGE_ZIP" "$APPIMAGE" artifacts/*.AppImage.asc artifacts/*.AppImage.zsync
-          zip -j "$FLATPAK_ZIP" "artifacts/MosaicModManager-${VERSION}.flatpak"
+          SOURCE_ARCHIVE=(artifacts/sources-*.tar.gz)
+          test "${#SOURCE_ARCHIVE[@]}" -eq 1
+          test -f "${SOURCE_ARCHIVE[0]}"
+          SOURCE_FILES=()
+          printf 'Mosaic build commit: %s\n' "$GITHUB_SHA" > artifacts/SOURCE.txt
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/tags/v* ]]; then
+            printf 'Matching source: https://github.com/%s/releases/download/%s/%s\n' \
+              "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$(basename "${SOURCE_ARCHIVE[0]}")" >> artifacts/SOURCE.txt
+          else
+            # A manual rebuild can resolve different inputs at the same tag.
+            printf 'Matching source: %s in this ZIP\n' "$(basename "${SOURCE_ARCHIVE[0]}")" >> artifacts/SOURCE.txt
+            SOURCE_FILES=("${SOURCE_ARCHIVE[0]}")
+          fi
+          zip -j "$APPIMAGE_ZIP" "$APPIMAGE" artifacts/*.AppImage.asc artifacts/*.AppImage.zsync artifacts/SOURCE.txt "${SOURCE_FILES[@]}"
+          zip -j "$FLATPAK_ZIP" "artifacts/MosaicModManager-${VERSION}.flatpak" artifacts/SOURCE.txt "${SOURCE_FILES[@]}"
           echo "appimage_zip=${APPIMAGE_ZIP}" >> "$GITHUB_OUTPUT"
           echo "flatpak_zip=${FLATPAK_ZIP}" >> "$GITHUB_OUTPUT"
 
@@ -516,6 +535,17 @@ jobs:
         with:
           name: MosaicModManager-flatpak-repo
           path: newrepo
+
+      - name: Download source for this Flatpak build
+        uses: actions/download-artifact@v8
+        with:
+          name: MosaicModManager-sources
+          path: release-sources/
+
+      - name: Publish the source directions beside the Flatpak remote
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/bundle_sources.py pages site/sources release-sources/sources-*.tar.gz
 
       - name: Import GPG signing key
         id: gpg

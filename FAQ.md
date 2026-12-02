@@ -12,7 +12,7 @@ section of the README for the full list.
 
 Yes. Mosaic Mod Manager started as a fork of
 [ChrisDKN/Amethyst-Mod-Manager](https://github.com/ChrisDKN/Amethyst-Mod-Manager),
-licensed under GPL-3.0. Full credit and license provenance are documented
+licensed under GPL-3.0-or-later. Full credit and license provenance are documented
 in [ATTRIBUTION.md](https://github.com/TheMrGeeBee/Mosaic-Mod-Manager/blob/main/ATTRIBUTION.md).
 
 ## Why the rename?
@@ -27,10 +27,9 @@ direction rather than a fork tracking someone else's codebase.
 
 ## Is it still open source? Same license?
 
-Yes. Mosaic Mod Manager remains GPL-3.0, unchanged and unmodified from
-the original. All original copyright and license notices are kept intact.
-Anyone is free to use, study, modify, and redistribute it under the same
-terms as the original project.
+Yes. Mosaic Mod Manager is free software under the GNU General Public
+License version 3 or any later version (GPL-3.0-or-later). You can use,
+study, modify, and redistribute it under those terms. See [LICENSE](LICENSE).
 
 ## If I already use Amethyst Mod Manager, what happens when I switch?
 

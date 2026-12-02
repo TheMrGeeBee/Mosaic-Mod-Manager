@@ -1,0 +1,309 @@
+--- a/dlls/ucrtbase/Makefile.in
++++ b/dlls/ucrtbase/Makefile.in
+@@ -6,6 +6,7 @@
+ PARENTSRC = ../msvcrt
+ 
+ SOURCES = \
++	complex.c \
+ 	console.c \
+ 	cpp.c \
+ 	crt_gccmain.c \
+--- a/dlls/ucrtbase/ucrtbase.spec
++++ b/dlls/ucrtbase/ucrtbase.spec
+@@ -22,8 +22,10 @@
+ @ cdecl -arch=i386 -norelay _EH_prolog()
+ @ cdecl _Exit(long) _exit
+ @ cdecl -norelay _FCbuild(float float)
+-@ stub _FCmulcc
+-@ stub _FCmulcr
++@ cdecl -arch=x86_64 -norelay _FCmulcc(int64 int64)
++@ stub -arch=!x86_64 _FCmulcc
++@ cdecl -arch=x86_64 -norelay _FCmulcr(int64 float)
++@ stub -arch=!x86_64 _FCmulcr
+ @ cdecl _FindAndUnlinkFrame(ptr)
+ @ stub _GetImageBase
+ @ stub _GetThrowImageBase
+@@ -31,7 +33,8 @@
+ @ cdecl _Getmonths()
+ @ cdecl _Gettnames()
+ @ cdecl _IsExceptionObjectToBeDestroyed(ptr)
+-@ stub _LCbuild
++@ cdecl -arch=x86_64 -norelay _LCbuild(double double)
++@ stub -arch=!x86_64 _LCbuild
+ @ stub _LCmulcc
+ @ stub _LCmulcr
+ @ stub _SetImageBase
+@@ -2182,9 +2185,12 @@
+ @ cdecl btowc(long)
+ @ stub c16rtomb
+ @ stub c32rtomb
+-@ stub cabs
+-@ stub cabsf
+-@ stub cabsl
++@ cdecl -arch=x86_64 cabs(int128)
++@ stub -arch=!x86_64 cabs
++@ cdecl -arch=x86_64 cabsf(int64)
++@ stub -arch=!x86_64 cabsf
++@ cdecl -arch=x86_64 cabsl(int128)
++@ stub -arch=!x86_64 cabsl
+ @ stub cacos
+ @ stub cacosf
+ @ stub cacosh
+@@ -2194,7 +2200,8 @@
+ @ cdecl calloc(long long)
+ @ cdecl carg(int128)
+ @ cdecl cargf(int64)
+-@ stub cargl
++@ cdecl -arch=x86_64 cargl(int128)
++@ stub -arch=!x86_64 cargl
+ @ stub casin
+ @ stub casinf
+ @ stub casinh
+@@ -2210,29 +2217,38 @@
+ @ cdecl cbrt(double)
+ @ cdecl cbrtf(float)
+ @ cdecl cbrtl(double) cbrt
+-@ stub ccos
+-@ stub ccosf
++@ cdecl -arch=x86_64 -norelay ccos(int128)
++@ stub -arch=!x86_64 ccos
++@ cdecl -arch=x86_64 -norelay ccosf(int64)
++@ stub -arch=!x86_64 ccosf
+ @ stub ccosh
+ @ stub ccoshf
+ @ stub ccoshl
+-@ stub ccosl
++@ cdecl -arch=x86_64 -norelay ccosl(int128)
++@ stub -arch=!x86_64 ccosl
+ @ cdecl ceil(double)
+ @ cdecl -arch=!i386 ceilf(float)
+ @ cdecl -norelay cexp(int128)
+-@ stub cexpf
+-@ stub cexpl
++@ cdecl -arch=x86_64 -norelay cexpf(int64)
++@ stub -arch=!x86_64 cexpf
++@ cdecl -arch=x86_64 -norelay cexpl(int128)
++@ stub -arch=!x86_64 cexpl
+ @ cdecl cimag(int128)
+ @ cdecl cimagf(int64)
+-@ stub cimagl
++@ cdecl -arch=x86_64 cimagl(int128)
++@ stub -arch=!x86_64 cimagl
+ @ cdecl clearerr(ptr)
+ @ cdecl clearerr_s(ptr)
+ @ cdecl clock()
+-@ stub clog
++@ cdecl -arch=x86_64 -norelay clog(int128)
++@ stub -arch=!x86_64 clog
+ @ stub clog10
+ @ stub clog10f
+ @ stub clog10l
+-@ stub clogf
+-@ stub clogl
++@ cdecl -arch=x86_64 -norelay clogf(int64)
++@ stub -arch=!x86_64 clogf
++@ cdecl -arch=x86_64 -norelay clogl(int128)
++@ stub -arch=!x86_64 clogl
+ @ stub conj
+ @ stub conjf
+ @ stub conjl
+@@ -2243,24 +2259,37 @@
+ @ cdecl -arch=!i386 cosf(float)
+ @ cdecl cosh(double)
+ @ cdecl -arch=!i386 coshf(float)
+-@ stub cpow
+-@ stub cpowf
+-@ stub cpowl
+-@ stub cproj
+-@ stub cprojf
+-@ stub cprojl
++@ cdecl -arch=x86_64 -norelay cpow(int128 int128)
++@ stub -arch=!x86_64 cpow
++@ cdecl -arch=x86_64 -norelay cpowf(int64 int64)
++@ stub -arch=!x86_64 cpowf
++@ cdecl -arch=x86_64 -norelay cpowl(int128 int128)
++@ stub -arch=!x86_64 cpowl
++@ cdecl -arch=x86_64 -norelay cproj(int128)
++@ stub -arch=!x86_64 cproj
++@ cdecl -arch=x86_64 -norelay cprojf(int64)
++@ stub -arch=!x86_64 cprojf
++@ cdecl -arch=x86_64 -norelay cprojl(int128)
++@ stub -arch=!x86_64 cprojl
+ @ cdecl creal(int128)
+ @ cdecl crealf(int64)
+-@ stub creall
+-@ stub csin
+-@ stub csinf
++@ cdecl -arch=x86_64 creall(int128)
++@ stub -arch=!x86_64 creall
++@ cdecl -arch=x86_64 -norelay csin(int128)
++@ stub -arch=!x86_64 csin
++@ cdecl -arch=x86_64 -norelay csinf(int64)
++@ stub -arch=!x86_64 csinf
+ @ stub csinh
+ @ stub csinhf
+ @ stub csinhl
+-@ stub csinl
+-@ stub csqrt
+-@ stub csqrtf
+-@ stub csqrtl
++@ cdecl -arch=x86_64 -norelay csinl(int128)
++@ stub -arch=!x86_64 csinl
++@ cdecl -arch=x86_64 -norelay csqrt(int128)
++@ stub -arch=!x86_64 csqrt
++@ cdecl -arch=x86_64 -norelay csqrtf(int64)
++@ stub -arch=!x86_64 csqrtf
++@ cdecl -arch=x86_64 -norelay csqrtl(int128)
++@ stub -arch=!x86_64 csqrtl
+ @ stub ctan
+ @ stub ctanf
+ @ stub ctanh
+--- /dev/null
++++ b/dlls/ucrtbase/complex.c
+@@ -0,0 +1,146 @@
++/*
++ * Microsoft x64 complex-math entry points used by the ParallaxR overlay.
++ * Copyright (C) 2026 Mosaic Mod Manager contributors
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ */
++
++#include <complex.h>
++#include <math.h>
++
++#ifdef __x86_64__
++
++static _Dcomplex to_double(_Fcomplex z)
++{
++    return _Cbuild(z._Val[0], z._Val[1]);
++}
++
++static _Fcomplex to_float(_Dcomplex z)
++{
++    return _FCbuild(z._Val[0], z._Val[1]);
++}
++
++_Dcomplex __cdecl _LCbuild(double real, double imaginary)
++{
++    return _Cbuild(real, imaginary);
++}
++
++_Fcomplex __cdecl _FCmulcc(_Fcomplex x, _Fcomplex y)
++{
++    float a = x._Val[0], b = x._Val[1];
++    float c = y._Val[0], d = y._Val[1];
++
++    return _FCbuild(a * c - b * d, a * d + b * c);
++}
++
++_Fcomplex __cdecl _FCmulcr(_Fcomplex x, float y)
++{
++    return _FCbuild(x._Val[0] * y, x._Val[1] * y);
++}
++
++double __cdecl cabs(_Dcomplex z)
++{
++    return hypot(z._Val[0], z._Val[1]);
++}
++
++float __cdecl cabsf(_Fcomplex z)
++{
++    return hypotf(z._Val[0], z._Val[1]);
++}
++
++double __cdecl cabsl(_Dcomplex z) { return cabs(z); }
++double __cdecl cargl(_Dcomplex z) { return carg(z); }
++double __cdecl cimagl(_Dcomplex z) { return cimag(z); }
++double __cdecl creall(_Dcomplex z) { return creal(z); }
++
++_Dcomplex __cdecl ccos(_Dcomplex z)
++{
++    double x = z._Val[0], y = z._Val[1];
++
++    return _Cbuild(cos(x) * cosh(y), -sin(x) * sinh(y));
++}
++
++_Dcomplex __cdecl csin(_Dcomplex z)
++{
++    double x = z._Val[0], y = z._Val[1];
++
++    return _Cbuild(sin(x) * cosh(y), cos(x) * sinh(y));
++}
++
++_Dcomplex __cdecl clog(_Dcomplex z)
++{
++    double x = fabs(z._Val[0]), y = fabs(z._Val[1]);
++    double high = x > y ? x : y, low = x > y ? y : x;
++    double ratio;
++
++    if (isinf(x) || isinf(y)) return _Cbuild(INFINITY, carg(z));
++    if (isnan(x) || isnan(y)) return _Cbuild(NAN, NAN);
++    if (!high) return _Cbuild(log(0.0), carg(z));
++
++    ratio = low / high;
++    return _Cbuild(log(high) + 0.5 * log1p(ratio * ratio), carg(z));
++}
++
++_Dcomplex __cdecl cpow(_Dcomplex base, _Dcomplex exponent)
++{
++    double a = exponent._Val[0], b = exponent._Val[1];
++    _Dcomplex logarithm;
++    double x, y;
++
++    if (!a && !b) return _Cbuild(1.0, 0.0);
++    if (!base._Val[0] && !base._Val[1] && a > 0.0 && !b)
++        return _Cbuild(0.0, 0.0);
++
++    logarithm = clog(base);
++    x = logarithm._Val[0];
++    y = logarithm._Val[1];
++    if (!b) return cexp(_Cbuild(a * x, a * y));
++    return cexp(_Cbuild(a * x - b * y, a * y + b * x));
++}
++
++_Dcomplex __cdecl cproj(_Dcomplex z)
++{
++    if (isinf(z._Val[0]) || isinf(z._Val[1]))
++        return _Cbuild(INFINITY, copysign(0.0, z._Val[1]));
++    return z;
++}
++
++_Dcomplex __cdecl csqrt(_Dcomplex z)
++{
++    double x = z._Val[0], y = z._Val[1], part;
++
++    if (isinf(y)) return _Cbuild(INFINITY, y);
++    if (isinf(x))
++        return x > 0 ? _Cbuild(x, isnan(y) ? y : copysign(0.0, y))
++                     : _Cbuild(isnan(y) ? y : 0.0, copysign(INFINITY, y));
++    if (!x && !y) return _Cbuild(0.0, y);
++
++    part = sqrt(hypot(0.5 * x, 0.5 * y) + 0.5 * fabs(x));
++    if (!part) part = sqrt(hypot(x, y) + fabs(x)) * sqrt(0.5);
++    if (x >= 0.0) return _Cbuild(part, y / (2.0 * part));
++    return _Cbuild(fabs(y) / (2.0 * part), copysign(part, y));
++}
++
++/* MSVC uses the double representation for long double, including its
++ * complex structure. The float entry points take and return an 8-byte struct. */
++#define COMPLEX_VARIANTS(name) \
++    _Fcomplex __cdecl name##f(_Fcomplex z) { return to_float(name(to_double(z))); } \
++    _Dcomplex __cdecl name##l(_Dcomplex z) { return name(z); }
++
++COMPLEX_VARIANTS(ccos)
++COMPLEX_VARIANTS(cexp)
++COMPLEX_VARIANTS(clog)
++COMPLEX_VARIANTS(cproj)
++COMPLEX_VARIANTS(csin)
++COMPLEX_VARIANTS(csqrt)
++
++_Fcomplex __cdecl cpowf(_Fcomplex base, _Fcomplex exponent)
++{
++    return to_float(cpow(to_double(base), to_double(exponent)));
++}
++
++_Dcomplex __cdecl cpowl(_Dcomplex base, _Dcomplex exponent)
++{
++    return cpow(base, exponent);
++}
++
++#endif

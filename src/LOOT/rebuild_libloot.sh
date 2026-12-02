@@ -3,8 +3,8 @@
 # https://github.com/loot/libloot and place it so the Mod Manager and AppImage can use it.
 #
 # Usage:
-#   ./LOOT/rebuild_libloot.sh              # clone/update and build latest master
-#   ./LOOT/rebuild_libloot.sh v0.29.0      # build a specific release tag
+#   ./LOOT/rebuild_libloot.sh              # build the pinned release revision
+#   ./LOOT/rebuild_libloot.sh 0.29.8       # build a specific release tag
 #
 # Requires: bash, git, Python 3, Rust (cargo), and a C toolchain (cc/gcc).
 # The script creates/uses a .venv in the project root and installs maturin there.
@@ -23,8 +23,8 @@ PY_TAG_SHORT="$(python3 -c 'import sys; print(f"cp{sys.version_info.major}{sys.v
 OUT_SO_NAME="loot.${PY_TAG}-x86_64-linux-gnu.so"
 OUT_PRIMARY="${SCRIPT_DIR}/${OUT_SO_NAME}"
 
-# Optional: build a specific tag or commit (e.g. v0.29.0)
-REF="${1:-}"
+# Use the release pin by default. Local callers can pass a tag or full commit.
+REF="${1:-$(cat "$SCRIPT_DIR/libloot.rev")}"
 
 echo "=== Rebuilding libloot Python extension ==="
 echo "  Project root: $PROJECT_DIR"
@@ -92,17 +92,20 @@ echo "=== Ensuring .venv has maturin ==="
 echo ""
 
 # ── Clone or update libloot ───────────────────────────────────────────
-if [ ! -d "$LIBLOOT_DIR" ]; then
-    echo "=== Cloning libloot ==="
-    if [ -n "$REF" ]; then
-        git clone --branch "$REF" --depth 1 https://github.com/loot/libloot.git "$LIBLOOT_DIR"
-    else
-        git clone --depth 1 https://github.com/loot/libloot.git "$LIBLOOT_DIR"
-    fi
-else
-    echo "=== Updating libloot ==="
-    (cd "$LIBLOOT_DIR" && git fetch origin && { [ -z "$REF" ] || git fetch origin "tag/${REF}" 2>/dev/null || true; } && git checkout "${REF:-origin/master}")
+if [ ! -d "$LIBLOOT_DIR/.git" ]; then
+    git init "$LIBLOOT_DIR"
+    git -C "$LIBLOOT_DIR" remote add origin https://github.com/loot/libloot.git
 fi
+
+git -C "$LIBLOOT_DIR" fetch --depth 1 origin "$REF"
+git -C "$LIBLOOT_DIR" checkout --detach FETCH_HEAD
+
+LIBLOOT_COMMIT="$(git -C "$LIBLOOT_DIR" rev-parse HEAD)"
+if [[ "$REF" =~ ^[0-9a-f]{40}$ && "$LIBLOOT_COMMIT" != "$REF" ]]; then
+    echo "Expected libloot $REF, checked out $LIBLOOT_COMMIT" >&2
+    exit 1
+fi
+echo "libloot source: $LIBLOOT_COMMIT"
 
 if [ ! -d "$PYTHON_DIR" ]; then
     echo "ERROR: libloot python directory not found: $PYTHON_DIR" >&2
@@ -118,7 +121,7 @@ echo ""
 # ── Build the wheel ───────────────────────────────────────────────────
 echo "=== Building libloot Python wheel (release) ==="
 cd "$PYTHON_DIR"
-"$VENV_PYTHON" -m maturin build --release --interpreter "$VENV_PYTHON"
+"$VENV_PYTHON" -m maturin build --locked --release --interpreter "$VENV_PYTHON"
 
 # ── Locate the built wheel ────────────────────────────────────────────
 # Maturin may put target/wheels under python/ or under the repo root
