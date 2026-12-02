@@ -19475,6 +19475,11 @@ msgstr ""
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Reusing installed mod files."
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Profile '{0}' wasn't installed from a Wabbajack modlist."
 msgstr ""
 

@@ -46,10 +46,12 @@ import shutil
 import tempfile
 import threading
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
+from itertools import chain
 from pathlib import Path
+from stat import S_ISREG
 from typing import Callable, Sequence
 
 from Utils.app_log import noop_log as _noop
@@ -583,6 +585,7 @@ def _profile_mod_names(plan: InstallPlan, wabbajack_path) -> "set[str] | None":
 
 
 _ARCHIVE_MAGICS = (b"BSA\x00", b"BTDX")
+REUSING_MOD_FILES = "Reusing installed mod files."
 
 
 def _already_built(directive: Directive, staging: Path) -> bool:
@@ -634,9 +637,135 @@ def drop_built_directives(plan: InstallPlan, staging: Path) -> "list[Directive]"
     return _drop_from_plan(plan, [d for d in plan.mod_directives if _already_built(d, staging)])
 
 
+def _reuse_key(directive: Directive) -> "tuple[int, str] | None":
+    if (isinstance(directive, (FromArchiveDirective, PatchedFromArchiveDirective))
+            and directive.hash.strip()):
+        return directive.size, directive.to.rsplit("/", 1)[-1].casefold()
+    return None
+
+
+def _local_files(sources: Sequence[Path], *, names: "set[str] | None" = None,
+                 cancel: "threading.Event | None" = None):
+    """Scan each source tree once, without following symlinks inside it."""
+    pending = list(dict.fromkeys(Path(source).resolve() for source in sources))
+    while pending:
+        try:
+            with os.scandir(pending.pop()) as entries:
+                for entry in entries:
+                    if cancel is not None and cancel.is_set():
+                        return
+                    try:
+                        if entry.is_dir(follow_symlinks=False):
+                            pending.append(entry.path)
+                            continue
+                        name = entry.name.casefold()
+                        if names is not None and name not in names:
+                            continue
+                        info = entry.stat(follow_symlinks=False)
+                    except OSError:
+                        continue
+                    if S_ISREG(info.st_mode):
+                        yield (info.st_size, name), entry.path
+        except OSError:
+            continue
+
+
+def _copy_verified_mod_file(source: str, dest: Path, size: int, expected: str,
+                            cancel: threading.Event) -> bool:
+    from Utils.game_copy import _clone_file
+
+    try:
+        before = os.stat(source, follow_symlinks=False)
+        if (not S_ISREG(before.st_mode) or before.st_size != size
+                or not hashes_match(expected, cached_hash_file(source, persist=False))
+                or cancel.is_set()):
+            return False
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=dest.parent, suffix=".part", delete=False) as fh:
+            tmp = Path(fh.name)
+        try:
+            _clone_file(source, tmp, allow_copy=True)
+            after = os.stat(source, follow_symlinks=False)
+            if (cancel.is_set() or not os.path.samestat(before, after)
+                    or before.st_mtime_ns != after.st_mtime_ns
+                    or before.st_ctime_ns != after.st_ctime_ns):
+                return False
+            tmp.replace(dest)
+        finally:
+            tmp.unlink(missing_ok=True)
+    except OSError:
+        return False
+    return True
+
+
+def _reuse_mod_files(missing: "list[tuple[Directive, tuple[int, str]]]", staging: Path,
+                     sources: Sequence[Path], cb: WabbajackInstallCallbacks,
+                     cancel: threading.Event) -> "list[Directive]":
+    if not missing or cancel.is_set():
+        return []
+    cb.on_status(REUSING_MOD_FILES)
+    sizes = {size for _, (size, _) in missing}
+    by_size = {size: defaultdict(list) for size in sizes}
+    for (size, name), path in _local_files(sources, cancel=cancel):
+        if size in by_size:
+            by_size[size][name].append(path)
+
+    # Only scan the rest of a size bucket when name matches aren't enough.
+    # Remember what that scan finds, so many misses of the same size don't
+    # repeatedly walk the same bucket.
+    remaining = {}
+    by_hash = defaultdict(dict)
+
+    def reuse(size, name, expected, dest):
+        def copy(path):
+            return not cancel.is_set() and _copy_verified_mod_file(
+                path, dest, size, expected, cancel)
+
+        names = by_size[size]
+        if any(copy(path) for path in names.get(name, ())):
+            return True
+        matches = by_hash[size]
+        known = matches.get(expected)
+        if known is not None:
+            if copy(known):
+                return True
+            matches.pop(expected)
+        if size not in remaining:
+            remaining[size] = chain.from_iterable(names.values())
+        for path in remaining[size]:
+            if cancel.is_set():
+                break
+            try:
+                digest = cached_hash_file(path, persist=False).strip()
+            except OSError:
+                continue
+            if hashes_match(expected, digest):
+                if copy(path):
+                    matches[expected] = path
+                    return True
+            else:
+                matches.setdefault(digest, path)
+        return False
+
+    reused = []
+    total = len(missing)
+    root = staging.resolve()
+    cb.on_build_progress(0, total)
+    for done, (directive, (size, name)) in enumerate(missing, 1):
+        if cancel.is_set():
+            break
+        dest = root / directive.to
+        if (dest.resolve().is_relative_to(root)
+                and reuse(size, name, directive.hash.strip(), dest)):
+            reused.append(directive)
+        if done % 500 == 0 or done == total:
+            cb.on_build_progress(done, total)
+    return reused
+
+
 def resume_archives_used(modlist: ModList, game, wabbajack_path, targets: "dict[str, Path]",
                          *, stock_game_dest: "Path | None" = None) -> "set[str]":
-    """Estimate a repair or update's archives using the install's resume check."""
+    """Estimate a repair or update's archives without hashing candidate files."""
     from .wabbajack_stock_game import game_stock_dir, partial_stock_dirs
 
     groups: dict[Path, list[str]] = {}
@@ -646,7 +775,8 @@ def resume_archives_used(modlist: ModList, game, wabbajack_path, targets: "dict[
 
     stock_dir = game_stock_dir(modlist, game) if stock_game_dest is not None else None
     root_dirs = partial_stock_dirs(modlist, game)
-    needed: set[str] = set()
+    plans = []
+    keys = set()
     for staging, profiles in groups.items():
         plan = classify_directives(modlist, None if profiles == [""] else profiles,
                                    stock_dir=stock_dir, root_dirs=root_dirs)
@@ -657,6 +787,22 @@ def resume_archives_used(modlist: ModList, game, wabbajack_path, targets: "dict[
         if plan.stock_directives and _stock_game_already_built(stock_game_dest, modlist):
             plan.stock_directives = []
         drop_built_directives(plan, staging)
+        reusable = [(d, key) for d in plan.mod_directives if (key := _reuse_key(d)) is not None]
+        keys.update(key for _, key in reusable)
+        plans.append((plan, reusable))
+
+    found = set()
+    if keys:
+        names = {name for _, name in keys}
+        for key, _ in _local_files(list(groups), names=names):
+            if key in keys:
+                found.add(key)
+                if found == keys:
+                    break
+
+    needed: set[str] = set()
+    for plan, reusable in plans:
+        _drop_from_plan(plan, [d for d, key in reusable if key in found])
         needed.update(plan.archive_hashes())
     return needed
 
@@ -1385,6 +1531,7 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
                           manual_folders: "list[Path] | None" = None,
                           manual_resolved: "dict[str, Path] | None" = None,
                           resume: bool = False,
+                          reuse_sources: Sequence[Path] = (),
                           stock_game_dest: "Path | None" = None,
                           kept_entries: "dict[Path, list] | None" = None,
                           keep_mods: "set[str] | None" = None,
@@ -1406,8 +1553,8 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     folders looking for them again. Each one is re-verified before use.
 
     ``resume`` installs into a profile that already holds an earlier run:
-    files that are already built are kept, and only what's missing is
-    downloaded and built.
+    already built files are kept and missing files can be copied from staging
+    or from additional ``reuse_sources`` such as the update backup.
 
     ``kept_entries`` (an update, see ``wabbajack_update``): ``{profile dir:
     [(entry, the entry it followed)]}``, the profile's own mods, put back into
@@ -1511,10 +1658,27 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     kept_mods = drop_kept_mods(plan, keep_mods) if keep_mods else []
     if kept_mods:
         log(f"Wabbajack: leaving {len(keep_mods)} mod(s) you updated as they are")
-    prebuilt = drop_built_directives(plan, staging) if resume else []
+    prebuilt, reused = [], []
+    if resume:
+        missing = []
+        for directive in plan.mod_directives:
+            if cancel.is_set():
+                break
+            if _already_built(directive, staging):
+                prebuilt.append(directive)
+            elif (key := _reuse_key(directive)) is not None:
+                missing.append((directive, key))
+        reused = _reuse_mod_files(missing, staging, (staging, *reuse_sources), cb, cancel)
+        _drop_from_plan(plan, prebuilt + reused)
     if prebuilt:
         log(f"Wabbajack: {len(prebuilt)} file(s) are already built; keeping them")
     needed = plan.archive_hashes()
+    if resume:
+        saved = {d.archive_hash_path[0] for d in reused if d.archive_hash_path} - needed
+        log(f"Wabbajack: reused {len(reused)} local file(s), saving {len(saved)} archive(s)")
+        if cancel.is_set():
+            report.cancelled = True
+            return report
     archives = [a for a in modlist.archives if a.hash in needed]
     cb.on_archives_needed(len(archives), sum(a.size for a in archives))
     cb.on_status(f"Downloading {len(archives)} archive(s)…")
@@ -1578,7 +1742,8 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     controller = WorkerController(_install_workers_setting(), disk_paths=(staging, work_root))
     index.low_priority = controller.low_priority
     stock_failed = 0
-    built_mods: "set[str]" = {n for n in (d.to.split("/", 1)[0] for d in prebuilt + kept_mods)
+    built_mods: "set[str]" = {n for n in (d.to.split("/", 1)[0]
+                                         for d in prebuilt + reused + kept_mods)
                               if not _is_separator_folder(n) and (staging / n).is_dir()}
     state_lock = threading.Lock()
     finished = [0]

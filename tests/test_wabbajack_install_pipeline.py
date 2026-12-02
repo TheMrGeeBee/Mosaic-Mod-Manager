@@ -33,6 +33,9 @@ class FakeGame:
     def get_effective_mod_staging_path(self):
         return self.staging
 
+    def get_mod_staging_path_for_profile(self, path):
+        return self.staging
+
 
 def _inline(to, data_id, kind="InlineFile", size=1):
     return {"$type": f"{kind}, Wabbajack.Lib", "To": to, "Hash": "", "Size": size,
@@ -100,7 +103,7 @@ def _fake_http(src, calls=None):
 
 
 def _run(tmp_path, wj, modlist, monkeypatch, *, downloader, callbacks=None, control=None,
-         resume=False):
+         resume=False, reuse_sources=()):
     monkeypatch.setattr(wi, "resolve_downloader", lambda state: downloader)
     rebuilt = []
     monkeypatch.setattr(wi, "_rebuild_index", lambda game, profile_dir, log: rebuilt.append(1))
@@ -111,7 +114,7 @@ def _run(tmp_path, wj, modlist, monkeypatch, *, downloader, callbacks=None, cont
         wabbajack_path=wj, modlist=modlist, game=FakeGame(staging), profile_dir=profile,
         download_dir=tmp_path / "downloads",
         substitutions=path_substitutions(game_path="Z:\\Games\\Skyrim"),
-        callbacks=callbacks, control=control, resume=resume)
+        callbacks=callbacks, control=control, resume=resume, reuse_sources=reuse_sources)
     return report, staging, profile, rebuilt
 
 
@@ -201,6 +204,57 @@ def test_resume_keeps_built_files_and_fetches_only_what_is_missing(tmp_path, mon
     assert report.ok and len(calls) == 1 and seen[0][0] == 1
     assert (staging / "ModA" / "ModA.esp").read_bytes() == b"ESP BYTES"
     assert (staging / "ModA" / "textures" / "a.dds").read_bytes() == b"DDS BYTES"
+
+
+@pytest.mark.parametrize("from_backup", [False, True])
+def test_resume_copies_matching_files_from_old_mods(tmp_path, monkeypatch, from_backup):
+    wj, modlist, src = _build(tmp_path)
+    staging = tmp_path / "staging" / "mods"
+    backup = tmp_path / "backup"
+    old = (backup if from_backup else staging) / "Old Mod"
+    old.mkdir(parents=True)
+    plugin = old / "moda.ESP"
+    texture = old / "renamed.dds"
+    plugin.write_bytes(b"ESP BYTES")
+    texture.write_bytes(b"DDS BYTES")
+    # A same-name mismatch must not hide a matching file under another name.
+    (old / "a.dds").write_bytes(b"OLD BYTES")
+    calls, log = [], []
+    report, *_ = _run(
+        tmp_path, wj, modlist, monkeypatch, downloader=_fake_http(src, calls),
+        callbacks=wi.WabbajackInstallCallbacks(on_log=log.append),
+        resume=True, reuse_sources=(backup,) if from_backup else ())
+
+    assert report.ok and report.installed_mods == ["ModA", "ModB"]
+    assert calls == []
+    assert (staging / "ModA" / "ModA.esp").read_bytes() == plugin.read_bytes() == b"ESP BYTES"
+    assert (staging / "ModA" / "textures" / "a.dds").read_bytes() == texture.read_bytes() == b"DDS BYTES"
+    assert "Wabbajack: reused 2 local file(s), saving 1 archive(s)" in log
+    assert not list(old.glob(".mosaic_hashes.json"))
+
+
+def test_resume_estimates_reuse_but_downloads_on_hash_mismatch(tmp_path, monkeypatch):
+    wj, modlist, src = _build(tmp_path)
+    staging = tmp_path / "staging" / "mods"
+    old = staging / "Old Mod"
+    old.mkdir(parents=True)
+    plugin = old / "moda.ESP"
+    plugin.write_bytes(b"OLD BYTES")
+    game = FakeGame(staging)
+    targets = {"Main": tmp_path / "profile"}
+    expected = {modlist.archives[0].hash}
+    assert wi.resume_archives_used(modlist, game, wj, targets) == expected
+
+    (old / "A.DDS").write_bytes(b"DDS BYTES")
+    assert wi.resume_archives_used(modlist, game, wj, targets) == set()
+    assert wi.archives_used(modlist, game) == expected
+
+    calls = []
+    report, *_ = _run(tmp_path, wj, modlist, monkeypatch, downloader=_fake_http(src, calls),
+                      resume=True)
+    assert report.ok and len(calls) == 1
+    assert plugin.read_bytes() == b"OLD BYTES"
+    assert (staging / "ModA" / "ModA.esp").read_bytes() == b"ESP BYTES"
 
 
 def test_hash_mismatch_falls_back_to_manual_download(tmp_path, monkeypatch):

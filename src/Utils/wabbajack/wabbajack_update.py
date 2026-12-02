@@ -37,6 +37,7 @@ from pathlib import Path
 
 from Utils.mods.modlist import ModEntry, read_modlist
 
+from .wabbajack_hash import carry_hash
 from .wabbajack_manifest import CreateBSADirective, ModList
 
 BACKUP_DIR = "wabbajack_update_backup"
@@ -213,6 +214,7 @@ def _move_aside(path: Path, staging: Path, backup: Path, log) -> bool:
     try:
         rel = path.relative_to(staging)
         dest = backup / rel
+        old = path.parent.resolve() / path.name
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.exists():
             if dest.is_dir():
@@ -220,6 +222,7 @@ def _move_aside(path: Path, staging: Path, backup: Path, log) -> bool:
             else:
                 dest.unlink()
         shutil.move(str(path), str(dest))
+        carry_hash(old, dest.parent.resolve() / dest.name, persist=False)
         return True
     except (OSError, ValueError) as exc:
         log(f"Wabbajack update: couldn't move {path} aside: {exc}")
@@ -253,9 +256,9 @@ def prepare_update(modlist: ModList, wabbajack_path, game,
     for mod, (have, want) in sorted(prep.user_updated.items()):
         log(f"Wabbajack update: keeping {mod} {have}: newer than the list's {want}")
 
-    report = verify_install(modlist, wabbajack_path, game, profiles, staging,
+    report = verify_install(modlist, wabbajack_path, game, profiles, staging.resolve(),
                             hash_files=True, progress=progress, cancel=cancel,
-                            workers=workers)
+                            workers=workers, cache_hashes=True)
     if report.cancelled:
         prep.cancelled = True
         return prep

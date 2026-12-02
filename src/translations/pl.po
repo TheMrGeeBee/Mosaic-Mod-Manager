@@ -20056,6 +20056,11 @@ msgstr "Instalacja {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Reusing installed mod files."
+msgstr "Ponowne użycie zainstalowanych plików modów."
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Profile '{0}' wasn't installed from a Wabbajack modlist."
 msgstr "Profil „{0}” nie został zainstalowany z listy modów Wabbajack."
 

@@ -53,12 +53,13 @@ import os
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from functools import partial
 from pathlib import Path
 
 from Utils.mods.modlist import read_modlist
 from Utils.profile.profile_state import read_wabbajack_modlist_info
 
-from .wabbajack_hash import hash_file, hashes_match
+from .wabbajack_hash import cached_hash_file, hash_file, hashes_match
 from .wabbajack_install import (
     _ARCHIVE_MAGICS,
     _is_separator_folder,
@@ -190,7 +191,7 @@ class _Finder:
         return cur if cur.is_file() else None
 
 
-def _check(d, finder: _Finder, hash_files: bool) -> "str | None":
+def _check(d, finder: _Finder, file_hash) -> "str | None":
     path = finder.find(d.to)
     if path is None:
         return MISSING
@@ -208,7 +209,7 @@ def _check(d, finder: _Finder, hash_files: bool) -> "str | None":
             return None
         if d.size and path.stat().st_size != d.size:
             return WRONG_SIZE
-        if hash_files and d.hash and not hashes_match(d.hash, hash_file(path)):
+        if file_hash is not None and d.hash and not hashes_match(d.hash, file_hash(path)):
             return CHANGED
     except OSError:
         return MISSING
@@ -219,12 +220,13 @@ def verify_install(modlist: ModList, wabbajack_path, game,
                    profiles: "list[tuple[Path, str | None]]", staging: Path, *,
                    hash_files: bool = True, progress=None,
                    cancel: "threading.Event | None" = None,
-                   workers: int = 4) -> VerifyReport:
+                   workers: int = 4, cache_hashes: bool = False) -> VerifyReport:
     """Check every mod file the install of ``profiles`` -- ``(profile dir,
     MO2 profile)`` pairs that share ``staging`` -- built (see the module doc).
     A file several of them use is checked once. ``progress(done_files,
     total_files, done_bytes, total_bytes)`` is called as files are checked,
-    from worker threads."""
+    from worker threads. Update prep sets ``cache_hashes`` so the resume can
+    use the hashes already read here."""
     report = VerifyReport(hashed=hash_files)
     staging = Path(staging)
     todo, seen = [], set()
@@ -241,13 +243,14 @@ def verify_install(modlist: ModList, wabbajack_path, game,
                 todo.append(d)
     total_bytes = sum(d.size or 0 for d in todo)
     finder = _Finder(staging)
+    file_hash = partial(cached_hash_file, persist=False) if cache_hashes else hash_file
     lock = threading.Lock()
     done = [0, 0]
 
     def one(d):
         if cancel is not None and cancel.is_set():
             return None
-        reason = _check(d, finder, hash_files)
+        reason = _check(d, finder, file_hash if hash_files else None)
         with lock:
             done[0] += 1
             done[1] += d.size or 0
@@ -266,7 +269,7 @@ def verify_install(modlist: ModList, wabbajack_path, game,
     report.cancelled = bool(cancel is not None and cancel.is_set())
     finished = _installed_at([p for p, _ in profiles]) or _meta_stamped_at(staging)
     textures = {d.to for d in todo if isinstance(d, TransformedTextureDirective)}
-    _explain(report, modlist, finder, textures, finished or None)
+    _explain(report, modlist, finder, textures, finished or None, file_hash=file_hash)
     return report
 
 
@@ -309,7 +312,7 @@ def _mtime(finder: "_Finder", rel: str) -> float:
 
 
 def _explain(report: VerifyReport, modlist: ModList, finder: _Finder, textures: set[str],
-             finished: "float | None" = None) -> None:
+             finished: "float | None", *, file_hash) -> None:
     """Tell changed files apart from damaged ones (see the module doc).
     ``finished`` is when the install finished; None when unknown."""
     wrong = [p for p in report.problems
@@ -329,7 +332,7 @@ def _explain(report: VerifyReport, modlist: ModList, finder: _Finder, textures: 
             p.reason = SETTINGS
             continue
         try:
-            source = known.get(hash_file(path).strip())
+            source = known.get(file_hash(path).strip())
         except OSError:
             continue
         if source:

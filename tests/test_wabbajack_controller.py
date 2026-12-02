@@ -14,6 +14,7 @@ import os
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -587,17 +588,23 @@ def test_update_backs_up_prepares_and_keeps_own_mods(qapp, tmp_path, monkeypatch
     _wait_until(qapp, lambda: finished)
     assert labels[0] == "Before update to Fashionista - Steam 2.6.0"
     assert seen["resume"] is True and seen["kept_entries"] == kept
+    assert seen["reuse_sources"] == [tmp_path / "bk"]
     assert dict(seen["profile_dirs"]) == {"Fashionista": profile}
     assert finished[0].startswith("Updated from 2.5.0 to 2.6.0.")
     assert controller._update is None
 
 
-def test_update_can_ask_for_a_manual_archive_after_preflight(qapp, tmp_path, monkeypatch):
+@pytest.mark.parametrize(("old_mod", "contents"), [
+    ("ModA", b"OLD BYTES"), ("Old ModA", b"OLD BYTES"), ("Old ModA", b"ESP BYTES"),
+])
+def test_update_verifies_local_reuse_before_requesting_manual_archive(
+        qapp, tmp_path, monkeypatch, old_mod, contents):
     from Games.base_game import BaseGame
     from gui_qt.wabbajack.wabbajack_controller import WabbajackController
     from Utils.exe_launch import game_helpers
     from Utils.profile.profile_state import write_wabbajack_modlist_info
-    from Utils.wabbajack import wabbajack_install
+    from Utils.wabbajack import wabbajack_hash, wabbajack_install
+    from Utils.wabbajack.wabbajack_update import backup_dir_for
     from Utils.wine_proton import portal_filechooser
 
     class Game(FakeGame):
@@ -616,8 +623,10 @@ def test_update_can_ask_for_a_manual_archive_after_preflight(qapp, tmp_path, mon
                                            "mo2_profile": "Main"})
     staging = tmp_path / "mods"
     (staging / "ModA" / "textures").mkdir(parents=True)
-    plugin = staging / "ModA" / "ModA.esp"
-    plugin.write_bytes(b"OLD BYTES")  # Same size as the new version.
+    old = staging / old_mod
+    old.mkdir(exist_ok=True)
+    (old / "ModA.esp").write_bytes(contents)
+    (old / "meta.ini").write_text("[Wabbajack]\nmodlist = Test List\n")
     (staging / "ModA" / "textures" / "a.dds").write_bytes(b"DDS BYTES")
     monkeypatch.setattr(game_helpers, "_profiles_for_game", lambda name: ["Installed"])
     monkeypatch.setattr("Utils.config_paths.get_download_cache_dir_for_game",
@@ -626,6 +635,15 @@ def test_update_can_ask_for_a_manual_archive_after_preflight(qapp, tmp_path, mon
     monkeypatch.setattr(wabbajack_install, "_rebuild_index", lambda *a: None)
     monkeypatch.setattr(portal_filechooser, "pick_file",
                         lambda title, cb, filters=None: cb(source))
+    hashed = []
+    real_hash = wabbajack_hash.hash_file
+
+    def record_hash(path):
+        if Path(path).name == "ModA.esp":
+            hashed.append(Path(path))
+        return real_hash(path)
+
+    monkeypatch.setattr(wabbajack_hash, "hash_file", record_hash)
 
     win = FakeWindow(Game(staging))
     controller = WabbajackController(win)
@@ -639,10 +657,15 @@ def test_update_can_ask_for_a_manual_archive_after_preflight(qapp, tmp_path, mon
     assert view._manual_pane is None and view._update_btn.isEnabled()
 
     QTest.mouseClick(view._update_btn, Qt.LeftButton)
-    _wait_until(qapp, lambda: any(b.text() == "Choose file…" and b.isVisible()
-                                  for b in win.findChildren(QPushButton)))
-    QTest.mouseClick(_button(win, "Choose file…"), Qt.LeftButton)
+    if contents == b"OLD BYTES":
+        _wait_until(qapp, lambda: any(b.text() == "Choose file…" and b.isVisible()
+                                      for b in win.findChildren(QPushButton)))
+        QTest.mouseClick(_button(win, "Choose file…"), Qt.LeftButton)
     _wait_until(qapp, lambda: win.selected == ["Installed"])
-    assert plugin.read_bytes() == b"ESP BYTES"
+    assert (staging / "ModA" / "ModA.esp").read_bytes() == b"ESP BYTES"
+    backup = backup_dir_for(staging, "Test List", "1.1")
+    saved = backup / old_mod / "ModA.esp"
+    assert saved.read_bytes() == contents
+    assert hashed == [(old / "ModA.esp").resolve() if old_mod == "ModA" else saved.resolve()]
     assert controller._overlay._summary.text().startswith("Updated from 1.1 to 1.2.")
     win.close()

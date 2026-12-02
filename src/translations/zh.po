@@ -20057,6 +20057,11 @@ msgstr "正在安装 {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Reusing installed mod files."
+msgstr "正在重用已安装的模组文件。"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Profile '{0}' wasn't installed from a Wabbajack modlist."
 msgstr "个人资料“{0}”不是从 Wabbajack 模组列表安装的。"
 

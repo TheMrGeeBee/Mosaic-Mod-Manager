@@ -502,6 +502,7 @@ class WabbajackController(QObject):
         from Utils.exe_launch.game_helpers import _create_profile, _profiles_for_game
         from Utils.profile.profile_state import link_shared_mods
         from Utils.wabbajack.wabbajack_install import (
+            REUSING_MOD_FILES,
             WabbajackInstallCallbacks,
             WabbajackInstallControl,
         )
@@ -550,8 +551,14 @@ class WabbajackController(QObject):
             self._win, self.tr("Installing {0}").format(modlist.name or name),
             len(modlist.archives), modlist.total_archive_size,
             on_cancel=self._control.cancel.set, on_close=self._on_overlay_closed)
+
+        def status(message):
+            if message == REUSING_MOD_FILES:
+                message = self.tr("Reusing installed mod files.")
+            safe_emit(self._status, str(message))
+
         callbacks = WabbajackInstallCallbacks(
-            on_status=lambda t: safe_emit(self._status, str(t)),
+            on_status=status,
             on_log=lambda t: safe_emit(self._log, str(t)),
             on_download_start=lambda h, nm, sz: safe_emit(self._dl, "start", (h, nm, sz)),
             on_download_progress=lambda h, c, t: safe_emit(self._dl, "progress", (h, c, t)),
@@ -731,8 +738,14 @@ class WabbajackController(QObject):
             game.load_paths()
 
             kept = keep_mods = None
+            reuse_sources = []
+            if resume:
+                reuse_sources.extend(game.get_mod_staging_path_for_profile(other)
+                                     for other in list(targets.values())[1:])
             update = self._update
             if update is not None:
+                from Utils.wabbajack.wabbajack_update import backup_dir_for
+
                 prep = self._prepare_update(game, targets, update["old"], callbacks, control)
                 update["prep"] = prep
                 if prep.cancelled:
@@ -742,6 +755,9 @@ class WabbajackController(QObject):
                     safe_emit(self._finished, report, None)
                     return
                 kept, keep_mods = prep.kept, prep.keep_mods
+                # The same backup can still hold sources after an interrupted update.
+                reuse_sources.append(prep.backup or backup_dir_for(
+                    Path(game.get_effective_mod_staging_path()), self._modlist.name, update["old"]))
 
             # Deleting a profile does not delete shared staging, so a re-import
             # can usually reuse most of what the last run built. Offer that
@@ -769,7 +785,7 @@ class WabbajackController(QObject):
                 nexus_downloader=(NexusDownloader(api, download_dir=download_dir)
                                   if api is not None else None),
                 substitutions=substitutions, callbacks=callbacks, control=control,
-                manual_resolved=dict(self._manual_found), resume=resume,
+                manual_resolved=dict(self._manual_found), resume=resume, reuse_sources=reuse_sources,
                 stock_game_dest=stock_dest, kept_entries=kept, keep_mods=keep_mods)
             safe_emit(self._finished, report, None)
         except Exception as exc:

@@ -122,11 +122,11 @@ def cached_hash_file(path: "str | Path", *, persist: bool = True,
     return digest
 
 
-def carry_hash(old: "str | Path", new: "str | Path") -> None:
+def carry_hash(old: "str | Path", new: "str | Path", *, persist: bool = True) -> None:
     """After moving a file from *old* to *new*, remember its hash for *new*
-    (persisted in *new*'s folder) if one was known for *old*, so the moved
-    file isn't read again. Does nothing when *old*'s hash isn't known or the
-    sizes differ."""
+    if one was known for *old*, so the moved file isn't read again. The
+    size and modification time must still match. With ``persist=False``
+    the hash is remembered in memory only."""
     old, new = Path(old), Path(new)
     with _hash_cache_lock:
         entry = _hash_caches.get(str(old.parent), {}).get(old.name)
@@ -136,11 +136,12 @@ def carry_hash(old: "str | Path", new: "str | Path") -> None:
         st = new.stat()
     except OSError:
         return
-    if st.st_size != entry[0]:
+    if [st.st_size, st.st_mtime_ns] != entry[:2]:
         return
     with _hash_cache_lock:
         _load_cache(new.parent)[new.name] = [st.st_size, st.st_mtime_ns, entry[2]]
-        _dirty.add(str(new.parent))
+        if persist:
+            _dirty.add(str(new.parent))
 
 
 _dirty: "set[str]" = set()
