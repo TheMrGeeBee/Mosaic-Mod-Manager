@@ -75,6 +75,7 @@ def download_summary(modlist: ModList, used: "set[str] | None", cache_dir) -> st
 class WabbajackImportView(QWidget):
     def __init__(self, modlist: ModList, checks, *, on_install, on_login,
                  profiles=(), repair_profiles=(), preselect=(), on_repair=None,
+                 update_profiles=(), update_from="", on_update=None,
                  on_verify=None, on_manual=None, on_manual_changed=None,
                  download_cache=None, used_archives=None, parent=None):
         """``on_install(profiles)`` gets the ticked profile names, or ``[]``
@@ -82,7 +83,10 @@ class WabbajackImportView(QWidget):
         ``repair_profiles`` names existing Mosaic profiles installed from this
         same modlist and ``preselect`` the MO2 profiles they came from;
         ``on_repair()`` then builds only their missing files, and
-        ``on_verify()`` checks their files against the modlist."""
+        ``on_verify()`` checks their files against the modlist.
+        ``update_profiles`` names existing profiles installed from the older
+        version ``update_from`` of this modlist; ``on_update()`` updates them
+        in place."""
         super().__init__(parent)
         self._blocked = False
         self._installing = False
@@ -99,6 +103,7 @@ class WabbajackImportView(QWidget):
         self._manual_pane = None
         self._on_repair = on_repair
         self._repair_btn = None
+        self._update_btn = None
         self._verify_btn = None
         self._profile_list = None
         self._modlist = modlist
@@ -221,8 +226,23 @@ class WabbajackImportView(QWidget):
                 "(size and contents), and list the ones that don't match."))
             self._verify_btn.clicked.connect(lambda: on_verify())
             bar.insertWidget(bar.indexOf(self._repair_btn), self._verify_btn)
+        updating = bool(update_profiles and on_update is not None)
+        if updating:
+            self._update_btn = QPushButton(
+                self.tr("Update '{0}' from {1}").format(update_profiles[0], update_from)
+                if len(update_profiles) == 1
+                else self.tr("Update {0} profiles from {1}").format(
+                    len(update_profiles), update_from))
+            self._update_btn.setObjectName("PrimaryButton")
+            self._update_btn.setCursor(Qt.PointingHandCursor)
+            self._update_btn.setToolTip(self.tr(
+                "Update the installed profile to this version: files that changed are "
+                "rebuilt, mods the list dropped are moved to a backup folder, and mods "
+                "you added yourself are kept. Saves stay with the profile."))
+            self._update_btn.clicked.connect(lambda: on_update())
+            bar.addWidget(self._update_btn)
         self._install_btn = QPushButton(self.tr("Install as new profile"))
-        self._install_btn.setObjectName("PrimaryButton")
+        self._install_btn.setObjectName("FormButton" if updating else "PrimaryButton")
         self._install_btn.setCursor(Qt.PointingHandCursor)
         self._install_btn.clicked.connect(lambda: self._on_install(self.selected_profiles()))
         bar.addWidget(self._install_btn)
@@ -318,6 +338,8 @@ class WabbajackImportView(QWidget):
         self._install_btn.setEnabled(enabled)
         if self._repair_btn is not None:
             self._repair_btn.setEnabled(not (self._blocked or self._installing))
+        if self._update_btn is not None:
+            self._update_btn.setEnabled(not (self._blocked or self._installing))
         if self._verify_btn is not None:
             self._verify_btn.setEnabled(not self._installing)
         if self._blocked:
