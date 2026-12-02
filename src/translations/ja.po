@@ -20042,6 +20042,11 @@ msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "{0} {1} への更新前"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "プロファイルを作成できませんでした：{0}"
 
@@ -20113,8 +20118,8 @@ msgstr "インストールがエラーで停止しました: {0}。詳細はロ�
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "インストール時の状態 — {0}"
+msgid "As installed — {0} {1}"
+msgstr "インストール時の状態 — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20295,6 +20300,21 @@ msgstr "ファイルを確認"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "インストール済みプロフィールのすべての MOD ファイルを Modlist と照合し（サイズと内容）、一致しないものを一覧表示します。"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "「{0}」をバージョン {1} から更新"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "{0} 個のプロフィールをバージョン {1} から更新"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "インストール済みのプロフィールをこのバージョンに更新します。変更されたファイルは再構築され、リストから外れた MOD はバックアップフォルダーに移動され、自分で追加した MOD は残ります。セーブデータはプロフィールに残ります。"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

@@ -20041,6 +20041,11 @@ msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "Antes da atualização para {0} {1}"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "Não foi possível criar o perfil: {0}"
 
@@ -20112,8 +20117,8 @@ msgstr "A instalação parou com um erro: {0}. Consulte o registo para mais deta
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "Tal como instalado — {0}"
+msgid "As installed — {0} {1}"
+msgstr "Tal como instalado — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20294,6 +20299,21 @@ msgstr "Verificar ficheiros"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "Comparar cada ficheiro de mod do perfil instalado com a lista de mods (tamanho e conteúdo) e listar os que não correspondem."
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "Atualizar «{0}» a partir da versão {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "Atualizar {0} perfis a partir da versão {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "Atualizar o perfil instalado para esta versão: os ficheiros alterados são reconstruídos, os mods que a lista removeu são movidos para uma pasta de cópia de segurança e os mods que adicionou são mantidos. Os jogos guardados ficam com o perfil."
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

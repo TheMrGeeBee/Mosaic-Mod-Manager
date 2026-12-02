@@ -20041,6 +20041,11 @@ msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "Przed aktualizacją do {0} {1}"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "Nie udało się utworzyć profilu: {0}"
 
@@ -20112,8 +20117,8 @@ msgstr "Instalację przerwał błąd: {0}. Szczegóły w dzienniku."
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "Stan po instalacji — {0}"
+msgid "As installed — {0} {1}"
+msgstr "Stan po instalacji — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20294,6 +20299,21 @@ msgstr "Sprawdź pliki"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "Porównaj każdy plik modów zainstalowanego profilu z listą modów (rozmiar i zawartość) i wypisz niezgodne."
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "Zaktualizuj „{0}” z wersji {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "Zaktualizuj profile ({0}) z wersji {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "Zaktualizuj zainstalowany profil do tej wersji: zmienione pliki zostaną odbudowane, mody usunięte z listy trafią do folderu kopii zapasowej, a mody dodane przez Ciebie zostaną zachowane. Zapisy gry zostają w profilu."
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

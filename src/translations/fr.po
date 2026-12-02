@@ -20041,6 +20041,11 @@ msgstr "Wabbajack : {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "Avant la mise à jour vers {0} {1}"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "Impossible de créer le profil : {0}"
 
@@ -20112,8 +20117,8 @@ msgstr "L'installation s'est arrêtée sur une erreur : {0}. Voir le journal pou
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "Tel qu'installé — {0}"
+msgid "As installed — {0} {1}"
+msgstr "Tel qu'installé — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20294,6 +20299,21 @@ msgstr "Vérifier les fichiers"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "Comparer chaque fichier de mod du profil installé à la liste de mods (taille et contenu) et lister ceux qui ne correspondent pas."
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "Mettre à jour « {0} » depuis la version {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "Mettre à jour {0} profils depuis la version {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "Mettre à jour le profil installé vers cette version : les fichiers modifiés sont reconstruits, les mods retirés de la liste sont déplacés dans un dossier de sauvegarde, et les mods que vous avez ajoutés vous-même sont conservés. Les parties sauvegardées restent avec le profil."
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

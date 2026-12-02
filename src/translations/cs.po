@@ -20040,6 +20040,11 @@ msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "Před aktualizací na {0} {1}"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "Nepodařilo se vytvořit profil: {0}"
 
@@ -20111,8 +20116,8 @@ msgstr "Instalace skončila chybou: {0}. Podrobnosti najdete v protokolu."
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "Stav po instalaci — {0}"
+msgid "As installed — {0} {1}"
+msgstr "Stav po instalaci — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20293,6 +20298,21 @@ msgstr "Zkontrolovat soubory"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "Zkontrolovat každý soubor modů nainstalovaného profilu proti modlistu (velikost a obsah) a vypsat ty, které neodpovídají."
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "Aktualizovat „{0}“ z verze {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "Aktualizovat profily ({0}) z verze {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "Aktualizovat nainstalovaný profil na tuto verzi: změněné soubory se znovu sestaví, mody, které seznam vyřadil, se přesunou do složky se zálohou, a mody, které jste přidali sami, zůstanou. Uložené hry zůstanou u profilu."
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

@@ -20041,6 +20041,11 @@ msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "Vor dem Update auf {0} {1}"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "Profil konnte nicht erstellt werden: {0}"
 
@@ -20112,8 +20117,8 @@ msgstr "Die Installation wurde mit einem Fehler beendet: {0}. Details stehen im 
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "Wie installiert — {0}"
+msgid "As installed — {0} {1}"
+msgstr "Wie installiert — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20294,6 +20299,21 @@ msgstr "Dateien prüfen"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "Jede Mod-Datei des installierten Profils mit der Modlist abgleichen (Größe und Inhalt) und die abweichenden auflisten."
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "„{0}“ von Version {1} aktualisieren"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "{0} Profile von Version {1} aktualisieren"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "Das installierte Profil auf diese Version aktualisieren: Geänderte Dateien werden neu erstellt, Mods, die die Liste entfernt hat, werden in einen Sicherungsordner verschoben, und selbst hinzugefügte Mods bleiben erhalten. Spielstände bleiben beim Profil."
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

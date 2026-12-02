@@ -20042,6 +20042,11 @@ msgstr "Wabbajack：{0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "更新到 {0} {1} 之前"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "无法创建个人资料：{0}"
 
@@ -20113,8 +20118,8 @@ msgstr "安装因错误而停止：{0}。详情请查看日志。"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "安装时状态 — {0}"
+msgid "As installed — {0} {1}"
+msgstr "安装时状态 — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20295,6 +20300,21 @@ msgstr "检查文件"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "将已安装个人资料的每个模组文件与模组列表进行核对（大小和内容），并列出不一致的文件。"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "从版本 {1} 更新“{0}”"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "从版本 {1} 更新 {0} 个个人资料"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "将已安装的个人资料更新到此版本：已更改的文件会重新生成，列表移除的模组会移到备份文件夹，你自己添加的模组会保留。存档仍保留在个人资料中。"
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

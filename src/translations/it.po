@@ -20041,6 +20041,11 @@ msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "Prima dell'aggiornamento a {0} {1}"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "Impossibile creare il profilo: {0}"
 
@@ -20112,8 +20117,8 @@ msgstr "L'installazione si è interrotta con un errore: {0}. Vedi il registro pe
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "Come installato — {0}"
+msgid "As installed — {0} {1}"
+msgstr "Come installato — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20294,6 +20299,21 @@ msgstr "Controlla i file"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "Confronta ogni file di mod del profilo installato con la modlist (dimensione e contenuto) ed elenca quelli che non corrispondono."
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "Aggiorna «{0}» dalla versione {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "Aggiorna {0} profili dalla versione {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "Aggiorna il profilo installato a questa versione: i file modificati vengono ricostruiti, le mod rimosse dalla lista vengono spostate in una cartella di backup e le mod che hai aggiunto tu vengono mantenute. I salvataggi restano con il profilo."
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"

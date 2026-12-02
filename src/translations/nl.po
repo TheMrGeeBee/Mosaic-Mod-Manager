@@ -20041,6 +20041,11 @@ msgstr "Wabbajack: {0}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
+msgid "Before update to {0} {1}"
+msgstr "Vóór de update naar {0} {1}"
+
+#: gui_qt/wabbajack/wabbajack_controller.py
+msgctxt "WabbajackController"
 msgid "Could not create profile: {0}"
 msgstr "Profiel kon niet worden aangemaakt: {0}"
 
@@ -20112,8 +20117,8 @@ msgstr "De installatie is gestopt met een fout: {0}. Zie het logboek voor detail
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
-msgid "As installed — {0}"
-msgstr "Zoals geïnstalleerd — {0}"
+msgid "As installed — {0} {1}"
+msgstr "Zoals geïnstalleerd — {0} {1}"
 
 #: gui_qt/wabbajack/wabbajack_controller.py
 msgctxt "WabbajackController"
@@ -20294,6 +20299,21 @@ msgstr "Bestanden controleren"
 msgctxt "WabbajackImportView"
 msgid "Check every mod file of the installed profile against the modlist (size and contents), and list the ones that don't match."
 msgstr "Controleer elk modbestand van het geïnstalleerde profiel tegen de modlist (grootte en inhoud) en toon de bestanden die niet overeenkomen."
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update '{0}' from {1}"
+msgstr "'{0}' bijwerken vanaf versie {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update {0} profiles from {1}"
+msgstr "{0} profielen bijwerken vanaf versie {1}"
+
+#: gui_qt/wabbajack/wabbajack_import_view.py
+msgctxt "WabbajackImportView"
+msgid "Update the installed profile to this version: files that changed are rebuilt, mods the list dropped are moved to a backup folder, and mods you added yourself are kept. Saves stay with the profile."
+msgstr "Het geïnstalleerde profiel bijwerken naar deze versie: gewijzigde bestanden worden opnieuw opgebouwd, mods die de lijst heeft geschrapt gaan naar een back-upmap, en mods die je zelf hebt toegevoegd blijven behouden. Savegames blijven bij het profiel."
 
 #: gui_qt/wabbajack/wabbajack_import_view.py
 msgctxt "WabbajackImportView"
