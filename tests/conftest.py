@@ -46,3 +46,18 @@ def _no_real_download_folders(monkeypatch):
     except Exception:
         return
     monkeypatch.setattr(M, "download_folders", lambda: [])
+
+
+@pytest.fixture(autouse=True)
+def _no_real_cache_journal(tmp_path, monkeypatch):
+    """The download-cache journal scans the real cache and appends to the
+    real logs folder (closing the main window runs an audit): keep every test
+    on a throwaway cache, journal and inventory."""
+    try:
+        from Utils import cache_journal as J
+    except Exception:
+        return
+    root = tmp_path / "_journal_cache"
+    monkeypatch.setattr(J, "_cache_root", lambda: root)
+    monkeypatch.setattr(J, "_logs_dir", lambda: tmp_path)
+    monkeypatch.setattr(J, "_inventory_path", lambda: tmp_path / J.INVENTORY_NAME)

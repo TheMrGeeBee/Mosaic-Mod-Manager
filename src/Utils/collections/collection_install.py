@@ -947,14 +947,18 @@ def cleanup_cancelled_install(game, profile_dir: "Path | None", *,
         try:
             game_cache = get_download_cache_dir_for_game(getattr(game, "name", "") or "")
             if game_cache and game_cache.is_dir():
-                for item in game_cache.iterdir():
-                    try:
-                        if item.is_file() or item.is_symlink():
-                            item.unlink()
-                        elif item.is_dir():
-                            shutil.rmtree(str(item), ignore_errors=True)
-                    except Exception:
-                        pass
+                from Utils.cache_journal import changing_folder
+                with changing_folder(
+                        game_cache, "removed",
+                        'collection install cancelled, "Clear archive after install" on'):
+                    for item in game_cache.iterdir():
+                        try:
+                            if item.is_file() or item.is_symlink():
+                                item.unlink()
+                            elif item.is_dir():
+                                shutil.rmtree(str(item), ignore_errors=True)
+                        except Exception:
+                            pass
                 log_fn("Cancel: cleared download cache")
         except Exception as exc:
             log_fn(f"Cancel: failed to clear download cache: {exc}")
@@ -981,14 +985,14 @@ def verify_download_md5(result, expected_md5: str, redownload=None,
     log_fn(f"Collection install: '{label}' downloaded archive failed its md5 check "
            f"({Path(result.file_path).name}) — deleting it"
            + (" and downloading again" if redownload else ""))
-    delete_archive_and_sidecar(Path(result.file_path))
+    delete_archive_and_sidecar(Path(result.file_path), "collection: failed its md5 check")
     retry = redownload() if redownload is not None else None
     if (retry is not None and retry.success and retry.file_path
             and md5_matches(Path(retry.file_path), expected)):
         log_fn(f"Collection install: '{label}' re-downloaded and verified.")
         return retry
     if retry is not None and retry.success and retry.file_path:
-        delete_archive_and_sidecar(Path(retry.file_path))
+        delete_archive_and_sidecar(Path(retry.file_path), "collection: retry failed its md5 check")
     return DownloadResult(
         success=False, game_domain=result.game_domain, mod_id=result.mod_id,
         file_id=result.file_id, status_code=429,     # 429: a browser fallback would not help
@@ -1833,7 +1837,7 @@ def run_collection_install(
         if (state.archive_use_count[archive_path] == 0 and _should_clear
                 and archive_path not in state.external_archive_paths):
             try:
-                delete_archive_and_sidecar(Path(archive_path))
+                delete_archive_and_sidecar(Path(archive_path), "collection: installed, archive no longer needed")
             except Exception as _del_exc:
                 log(f"Collection install: could not remove archive '{archive_path}': {_del_exc}")
 
@@ -2112,7 +2116,11 @@ def run_collection_install(
                         f"match the collection's expected file (size/md5 "
                         f"mismatch) — leaving for manual install.")
                     try:
-                        _dl_path.unlink(missing_ok=True)
+                        from Utils.cache_journal import changing
+                        with changing(_dl_path, "removed",
+                                      f"collection: off-site download of {_osname} "
+                                      f"failed its size/md5 check"):
+                            _dl_path.unlink(missing_ok=True)
                     except Exception:
                         pass
                     _offsite_unresolved.append((_osname, _osurl))

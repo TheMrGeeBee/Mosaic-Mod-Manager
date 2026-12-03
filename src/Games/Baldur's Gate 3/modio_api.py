@@ -396,7 +396,9 @@ class ModioAPI:
         except BaseException:
             tmp_path.unlink(missing_ok=True)
             raise
-        tmp_path.replace(dest_path)
+        from Utils.cache_journal import changing as _changing
+        with _changing(dest_path, "overwritten", "mod.io: same file name downloaded again"):
+            tmp_path.replace(dest_path)
         return dest_path
 
     def test_key(self) -> bool:

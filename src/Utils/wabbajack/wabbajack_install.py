@@ -40,6 +40,7 @@ Steps:
 from __future__ import annotations
 
 import configparser
+import glob
 import hashlib
 import os
 import re
@@ -106,6 +107,9 @@ if TYPE_CHECKING:
     from .wabbajack_update import ModChoices
 
 PROFILE_FILES_DIR = "wabbajack_profile_files"
+# A non-Nexus download is written as "<name>.download" and only replaces a
+# cached "<name>" once it has the modlist's hash (_download_automatic).
+STAGED_SUFFIX = ".download"
 # Wabbajack builds the loose files that go into a rebuilt BSA/BA2 under
 # TEMP_BSA_FILES/<TempID>/ before its CreateBSA directive packs them.
 _BSA_TEMP_DIR = "temp_bsa_files"
@@ -848,13 +852,35 @@ def _drop_from_plan(plan: InstallPlan, built: "list[Directive]") -> "list[Direct
 
 
 def _verified(path: "Path | None", archive: Archive, *, persist: bool = True,
-              on_checking: Callable[[Path], None] | None = None) -> bool:
+              on_checking: Callable[[Path], None] | None = None,
+              strict: bool = False) -> bool:
     # cached_hash_file: a download already checked on an earlier run isn't
     # read again unless it changed (size or modification time). persist=False
     # for a file outside the download cache (see cached_hash_file).
-    return (path is not None and path.is_file()
-            and hashes_match(archive.hash, cached_hash_file(
-                path, persist=persist, on_checking=on_checking)))
+    # A file removed or made unreadable while it's checked (the cache is
+    # shared with other downloads and the user) simply doesn't match.
+    # strict: False only for a regular file whose hash was read and differs;
+    # anything that stops the check (a stat error, which Path.is_file()
+    # would swallow, a missing file, not a regular file) raises OSError.
+    try:
+        if path is None:
+            if strict:
+                raise FileNotFoundError("no file")
+            return False
+        if strict:
+            import stat as _stat
+            if not _stat.S_ISREG(os.stat(path).st_mode):
+                raise IsADirectoryError(f"not a regular file: {path}")
+        elif not path.is_file():
+            return False
+        # strict decides a deletion: never on a remembered hash (a file
+        # replaced with the same size and time would keep the old one).
+        return hashes_match(archive.hash, cached_hash_file(
+            path, persist=persist, on_checking=on_checking, fresh=strict))
+    except OSError:
+        if strict:      # the caller must tell "unreadable" from "wrong file"
+            raise
+        return False
 
 
 def _in_folder(path: Path, folder: Path) -> bool:
@@ -898,10 +924,29 @@ def _cached(archive: Archive, download_dir: Path,
     # _download_name already sanitises the path, and _verified hashes the
     # file, so the name itself guards nothing.
     candidate = download_dir / _download_name(archive)
-    if (candidate.is_file()
-            and (not archive.size or candidate.stat().st_size == archive.size)
-            and _verified(candidate, archive, on_checking=on_checking)):
-        return candidate
+    try:
+        if (candidate.is_file()
+                and (not archive.size or candidate.stat().st_size == archive.size)
+                and _verified(candidate, archive, on_checking=on_checking)):
+            return candidate
+    except OSError:
+        pass                # removed between the checks: not cached
+    # Where _claim_cache_name files a download whose plain name was taken
+    # (<hash>_<name>, <hash>_<n>_<name>, <hash>_<random id>_<name>): found by
+    # name, so archives the modlist gives no size for are found too.
+    prefix = archive.hash.replace("/", "_")
+    try:
+        own = sorted(p for p in download_dir.glob(f"{glob.escape(prefix)}_*")
+                     if p.name.endswith("_" + candidate.name) and p.is_file())
+    except OSError:
+        own = []
+    for other in own:
+        try:
+            if ((not archive.size or other.stat().st_size == archive.size)
+                    and _verified(other, archive, on_checking=on_checking)):
+                return other
+        except OSError:
+            continue        # gone (or unreadable) since the listing
     # The same archive under another name: Mosaic's own Nexus downloads are
     # named "<name> <mod id> <version> <date> <key>" (Fashionista: the 2 GB
     # "NPCs Improved 165 27 2026-06-18T03-22Z kxJn5Xgp.rar" the list calls
@@ -1113,9 +1158,16 @@ def _download_automatic(archive: Archive, download_dir: Path, *, nexus_downloade
         fn = resolve_downloader(state)
         if fn is None:
             return None, "no automatic download for this source"
+        # Downloaded beside the cached name and checked there: only a file
+        # with the modlist's hash may replace a cached archive of that name.
+        dest = download_dir / _download_name(archive)
+        # One staging name per attempt: two workers fetching archives with the
+        # same file name must not write over each other's checked download.
+        import uuid
+        staged = dest.with_name(f"{dest.name}.{uuid.uuid4().hex[:12]}{STAGED_SUFFIX}")
+
         def fetch():
-            return fn(state, download_dir / _download_name(archive), progress_cb=progress,
-                      cancel=cancel)
+            return fn(state, staged, progress_cb=progress, cancel=cancel)
 
     result = fetch()
     if (not result.success and result.needs_auth and not cancel.is_set()
@@ -1123,11 +1175,133 @@ def _download_automatic(archive: Archive, download_dir: Path, *, nexus_downloade
         result = fetch()
     if not result.success:
         return None, result.error
-    if not _verified(result.file_path, archive):
-        if result.file_path is not None:
-            result.file_path.unlink(missing_ok=True)
+    # A staged download's random name isn't kept in the folder's hash file;
+    # the hash carries over to the name it is filed under.
+    try:
+        matches = _verified(result.file_path, archive,
+                            persist=isinstance(state, NexusState), strict=True)
+    except OSError as exc:
+        # Couldn't read it to check: no evidence it's the wrong file, so a
+        # Nexus download (already filed in the cache) is kept. Only our own
+        # staging copy goes.
+        if not isinstance(state, NexusState):
+            _discard(staged, cb.on_log)
+        return None, f"couldn't read the download to check its hash: {exc}"
+    if not matches:
+        from Utils.cache_journal import changing
+        try:
+            with changing(result.file_path, "removed",
+                          f"Wabbajack: download of {archive.name} doesn't match the "
+                          f"modlist's hash"):
+                result.file_path.unlink(missing_ok=True)
+        except OSError as exc:
+            cb.on_log(f"Wabbajack: couldn't remove the mismatching download "
+                      f"{result.file_path.name}: {exc}")
         return None, "downloaded file doesn't match the modlist's hash"
-    return result.file_path, ""
+    if isinstance(state, NexusState):
+        return result.file_path, ""
+    try:
+        return _claim_cache_name(staged, dest, archive, cb.on_log), ""
+    except OSError as exc:
+        _discard(staged, cb.on_log)
+        return None, f"couldn't put the download in the download cache: {exc}"
+
+
+def _discard(staged: Path, log) -> None:
+    """Remove a staging copy (never a cached archive); a failure is logged,
+    not raised, so the archive is still reported and offered manually."""
+    try:
+        staged.unlink(missing_ok=True)
+    except OSError as exc:
+        log(f"Wabbajack: couldn't remove the temporary download {staged.name}: {exc}")
+
+
+class _NoAtomicClaim(Exception):
+    """No way here to claim a file name without risking a replace."""
+
+
+def _rename_noreplace(src: Path, dst: Path) -> "bool | None":
+    """Rename *src* to *dst* atomically unless *dst* exists: True if moved,
+    False if *dst* exists, None if the system or filesystem can't do it."""
+    import ctypes
+    import ctypes.util
+    import errno
+    try:
+        libc = ctypes.CDLL(ctypes.util.find_library("c") or "libc.so.6", use_errno=True)
+        renameat2 = libc.renameat2
+    except (OSError, AttributeError):
+        return None
+    at_fdcwd, rename_noreplace = -100, 1
+    if renameat2(at_fdcwd, os.fsencode(src), at_fdcwd, os.fsencode(dst),
+                 rename_noreplace) == 0:
+        return True
+    err = ctypes.get_errno()
+    if err == errno.EEXIST:
+        return False
+    if err in (errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP):
+        return None
+    raise OSError(err, os.strerror(err), str(dst))
+
+
+def _claim_cache_name(staged: Path, dest: Path, archive: Archive, log) -> Path:
+    """Put the checked download *staged* into the cache without replacing
+    anything there: under *dest* if that name is free (claimed atomically,
+    so two workers can't both take it), else under ``<hash>_<name>``, as
+    :func:`_adopt_into_cache` does. A file already holding the name may be
+    another archive of the list with the same file name; :func:`_cached`
+    still finds this one by size and hash. Every claim is atomic and never
+    replaces a file: a taken slot that isn't this archive moves on to the
+    next name (``<hash>_2_<name>``, ...)."""
+    from .wabbajack_hash import carry_hash
+
+    def claim(target: Path) -> bool:
+        """Move *staged* to *target* if no file holds that name."""
+        try:
+            os.link(staged, target)                     # fails if it exists
+        except FileExistsError:
+            return False
+        except OSError:
+            # No hard links here (some filesystems): an atomic rename that
+            # refuses to replace (Linux renameat2 RENAME_NOREPLACE).
+            moved = _rename_noreplace(staged, target)
+            if moved is None:
+                raise _NoAtomicClaim
+            if not moved:
+                return False
+            carry_hash(staged, target)
+            return True
+        carry_hash(staged, target)
+        staged.unlink(missing_ok=True)
+        return True
+
+    prefix = archive.hash.replace("/", "_")
+    slots = [dest, dest.with_name(f"{prefix}_{dest.name}")]
+    slots += [dest.with_name(f"{prefix}_{n}_{dest.name}") for n in range(2, 100)]
+    for i, target in enumerate(slots):
+        try:
+            claimed = claim(target)
+        except _NoAtomicClaim:
+            # Neither hard links nor a no-replace rename here: no name anyone
+            # else might write can be claimed safely, so file it under a name
+            # only this download can have (a random id). _cached still finds
+            # it by size and hash.
+            import uuid
+            unique = dest.with_name(f"{prefix}_{uuid.uuid4().hex[:12]}_{dest.name}")
+            os.replace(staged, unique)
+            carry_hash(staged, unique)
+            log(f"Wabbajack: keeping this download as {unique.name} (this filesystem "
+                f"can't claim {dest.name} without risking another download)")
+            return unique
+        if claimed:
+            if i:
+                log(f"Wabbajack: {dest.name} in the download cache is a different file; "
+                    f"keeping this download as {target.name}")
+            return target
+        if _verified(target, archive):
+            staged.unlink(missing_ok=True)   # an identical copy got there first
+            return target
+    staged.unlink(missing_ok=True)
+    raise OSError(f"no free name for {dest.name} in the download cache")
 
 
 def _download_all(archives: "list[Archive]", download_dir: Path, *, nexus_downloader,

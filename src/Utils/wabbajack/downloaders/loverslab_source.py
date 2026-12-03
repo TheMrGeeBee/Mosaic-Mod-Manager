@@ -31,6 +31,7 @@ from Utils.downloads import bandwidth_limit
 from ..wabbajack_manifest import LoversLabState
 from . import loverslab_auth
 from .http_source import DownloadCancelled, WabbajackDownloadResult
+from .partial import writing
 
 _CHUNK_SIZE = 256 * 1024
 _DOWNLOAD_LINK_RE = re.compile(r'href="([^"]*do=download[^"]*)"')
@@ -84,7 +85,7 @@ def download_loverslab(state: LoversLabState, dest: Path, *, progress_cb=None,
             dest.parent.mkdir(parents=True, exist_ok=True)
             total = int(resp.headers.get("Content-Length", 0))
             downloaded = 0
-            with open(dest, "wb") as fh:
+            with writing(dest) as fh:
                 for chunk in resp.iter_content(_CHUNK_SIZE):
                     if cancel and cancel.is_set():
                         raise DownloadCancelled()
@@ -95,10 +96,8 @@ def download_loverslab(state: LoversLabState, dest: Path, *, progress_cb=None,
                         progress_cb(downloaded, total)
         return WabbajackDownloadResult(success=True, file_path=dest, bytes_downloaded=downloaded)
     except DownloadCancelled:
-        dest.unlink(missing_ok=True)
         return WabbajackDownloadResult(success=False, error="cancelled")
     except (requests.RequestException, OSError) as exc:
-        dest.unlink(missing_ok=True)
         return WabbajackDownloadResult(success=False, error=str(exc))
     finally:
         session.close()

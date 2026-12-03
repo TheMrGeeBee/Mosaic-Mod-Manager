@@ -93,7 +93,8 @@ def _load_cache(folder: Path) -> dict:
 
 
 def cached_hash_file(path: "str | Path", *, persist: bool = True,
-                     on_checking: Callable[[Path], None] | None = None) -> str:
+                     on_checking: Callable[[Path], None] | None = None,
+                     fresh: bool = False) -> str:
     """:func:`hash_file`, remembered in the file's folder by name, size and
     modification time (see ``HASH_CACHE_NAME``).
 
@@ -101,14 +102,15 @@ def cached_hash_file(path: "str | Path", *, persist: bool = True,
     folder's ``HASH_CACHE_NAME``: for files in the user's Downloads, a
     temporary folder Mosaic only watches, where a Mosaic file doesn't belong.
     A hash file already there is still read. *on_checking* is called only
-    before a fresh hash."""
+    before a fresh hash. ``fresh=True`` always reads the file (the result
+    is still remembered): for a check whose "no" leads to deleting it."""
     path = Path(path)
     st = path.stat()
     stamp = [st.st_size, st.st_mtime_ns]
     folder = path.parent
     with _hash_cache_lock:
         entry = _load_cache(folder).get(path.name)
-    if isinstance(entry, list) and len(entry) == 3 and entry[:2] == stamp:
+    if not fresh and isinstance(entry, list) and len(entry) == 3 and entry[:2] == stamp:
         return entry[2]
     if on_checking is not None:
         on_checking(path)

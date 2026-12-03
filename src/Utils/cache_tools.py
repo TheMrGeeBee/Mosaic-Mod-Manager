@@ -94,7 +94,9 @@ def clear_game_caches(names: list[str]) -> tuple[int, list[str]]:
         target = root / name
         try:
             if target.is_dir():
-                shutil.rmtree(target, ignore_errors=True)
+                from Utils.cache_journal import changing_folder
+                with changing_folder(target, "removed", "Cache Manager: Clear"):
+                    shutil.rmtree(target, ignore_errors=True)
                 cleared += 1
         except OSError as exc:
             errors.append(f"{name}: {exc}")

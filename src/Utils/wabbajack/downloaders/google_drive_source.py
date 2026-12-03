@@ -41,6 +41,7 @@ from Utils.downloads import bandwidth_limit
 
 from ..wabbajack_manifest import GoogleDriveState
 from .http_source import DownloadCancelled, WabbajackDownloadResult
+from .partial import writing
 
 # docs.google.com/uc?export=download redirects here; asking directly saves a
 # hop and is where the interstitial's own form posts back to.
@@ -130,11 +131,9 @@ def download_google_drive(state: GoogleDriveState, dest: Path, *, progress_cb=No
             dest.parent.mkdir(parents=True, exist_ok=True)
             total = int(resp.headers.get("Content-Length", 0))
             downloaded = 0
-            with open(dest, "wb") as fh:
+            with writing(dest) as fh:
                 for chunk in resp.iter_content(_CHUNK_SIZE):
                     if cancel and cancel.is_set():
-                        fh.close()
-                        dest.unlink(missing_ok=True)
                         raise DownloadCancelled()
                     fh.write(chunk)
                     downloaded += len(chunk)

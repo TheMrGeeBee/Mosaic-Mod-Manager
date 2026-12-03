@@ -2942,7 +2942,9 @@ class NexusAPI:
                                 if chunk:
                                     fh.write(chunk)
                                     _bw.throttle(len(chunk))
-                    _os.replace(part, dest)
+                    from Utils.cache_journal import changing as _changing
+                    with _changing(dest, "overwritten", "Nexus: collection file downloaded again"):
+                        _os.replace(part, dest)
                     return dest
                 except Exception as _mirror_exc:
                     app_log(f"download_collection_file: mirror failed: {_mirror_exc}")
@@ -3014,8 +3016,9 @@ class NexusAPI:
                         app_log(f"get_collection_archive_json: mirror {cdn_url!r} failed: {_mirror_exc}")
                 if dl_resp is None:
                     raise RuntimeError("all CDN mirrors failed")
+                from Utils.cache_journal import open_for_overwrite as _open_over
                 from Utils.downloads import bandwidth_limit as _bw
-                with open(tmp_path, "wb") as fh:
+                with _open_over(tmp_path, "Nexus: collection archive downloaded again") as fh:
                     for chunk in dl_resp.iter_content(chunk_size=65536):
                         if chunk:
                             fh.write(chunk)
@@ -3114,8 +3117,9 @@ class NexusAPI:
                         app_log(f"get_collection_archive_full: mirror {cdn_url!r} failed: {_mirror_exc}")
                 if dl_resp is None:
                     raise RuntimeError("all CDN mirrors failed")
+                from Utils.cache_journal import open_for_overwrite as _open_over
                 from Utils.downloads import bandwidth_limit as _bw
-                with open(tmp_path, "wb") as fh:
+                with _open_over(tmp_path, "Nexus: collection archive downloaded again") as fh:
                     for chunk in dl_resp.iter_content(chunk_size=65536):
                         if chunk:
                             fh.write(chunk)

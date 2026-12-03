@@ -41,6 +41,7 @@ from Utils.downloads import bandwidth_limit
 
 from ..wabbajack_manifest import MegaState
 from .http_source import DownloadCancelled, WabbajackDownloadResult
+from .partial import writing
 
 _API_URL = "https://g.api.mega.co.nz/cs"
 _CHUNK_SIZE = 256 * 1024
@@ -138,7 +139,7 @@ def download_mega(state: MegaState, dest: Path, *, progress_cb=None,
     try:
         with requests.get(info["g"], stream=True, timeout=60, verify=verify) as resp:
             resp.raise_for_status()
-            with open(dest, "wb") as fh:
+            with writing(dest) as fh:
                 for chunk in resp.iter_content(_CHUNK_SIZE):
                     if cancel and cancel.is_set():
                         raise DownloadCancelled()
@@ -148,10 +149,8 @@ def download_mega(state: MegaState, dest: Path, *, progress_cb=None,
                     if progress_cb:
                         progress_cb(downloaded, total)
     except DownloadCancelled:
-        dest.unlink(missing_ok=True)
         return WabbajackDownloadResult(success=False, error="cancelled")
     except (requests.RequestException, OSError) as exc:
-        dest.unlink(missing_ok=True)
         return WabbajackDownloadResult(success=False, error=str(exc))
 
     return WabbajackDownloadResult(success=True, file_path=dest, bytes_downloaded=downloaded)

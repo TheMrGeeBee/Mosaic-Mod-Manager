@@ -294,10 +294,12 @@ class MainWindow:
         def _confirmed(ok):
             if not ok:
                 return
+            from Utils.cache_journal import changing
             removed = 0
             for p in paths:
                 try:
-                    Path(p).unlink()
+                    with changing(p, "removed", "Downloads: Remove Selected"):
+                        Path(p).unlink()
                     removed += 1
                 except OSError as exc:
                     print(f"[gui_qt] remove failed: {p}: {exc}", flush=True)
@@ -352,9 +354,13 @@ class MainWindow:
                 except OSError:
                     pass
                 try:
+                    from Utils.cache_journal import changing
                     if target.exists():
-                        target.unlink()
-                    shutil.move(str(src), str(target))
+                        with changing(target, "removed",
+                                      f"Downloads: Move Selected, replaced by {src}"):
+                            target.unlink()
+                    with changing(src, "moved out", f"Downloads: Move Selected, to {dest_dir}"):
+                        shutil.move(str(src), str(target))
                     moved += 1
                 except OSError as exc:
                     print(f"[gui_qt] move failed: {p} -> {target}: {exc}", flush=True)

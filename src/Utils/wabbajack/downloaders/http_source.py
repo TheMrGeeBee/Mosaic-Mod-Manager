@@ -37,6 +37,7 @@ from Utils.downloads import bandwidth_limit
 
 from ..wabbajack_hash import StreamingHash, hashes_match
 from ..wabbajack_manifest import HttpState, WabbajackCDNState
+from .partial import writing
 
 _CHUNK_SIZE = 256 * 1024
 _REQUEST_TIMEOUT = 60
@@ -90,11 +91,9 @@ def _stream_to_file(url: str, dest: Path, *, headers: "dict | None" = None,
                        verify=resolve_ca_bundle() or True) as resp:
         resp.raise_for_status()
         total = int(resp.headers.get("Content-Length", 0))
-        with open(dest, "wb") as fh:
+        with writing(dest) as fh:
             for chunk in resp.iter_content(_CHUNK_SIZE):
                 if cancel and cancel.is_set():
-                    fh.close()
-                    dest.unlink(missing_ok=True)
                     raise DownloadCancelled()
                 fh.write(chunk)
                 downloaded += len(chunk)
@@ -231,7 +230,7 @@ def download_wabbajack_cdn(state: WabbajackCDNState, dest: Path, *, progress_cb=
             progress_cb(downloaded, total_size)
 
     try:
-        with open(dest, "wb") as out:
+        with writing(dest) as out:
             for part in parts:
                 if cancel and cancel.is_set():
                     raise DownloadCancelled()
@@ -262,13 +261,12 @@ def download_wabbajack_cdn(state: WabbajackCDNState, dest: Path, *, progress_cb=
                                      f"expected {size}")
                 if part.get("Hash") and not hashes_match(part["Hash"], part_hash.b64()):
                     raise ValueError(f"CDN part {index} doesn't match its hash")
-        if definition.get("Hash") and not hashes_match(definition["Hash"], whole.b64()):
-            raise ValueError("downloaded file doesn't match the CDN's hash")
+            # Inside writing(): a bad whole file never replaces the cached one.
+            if definition.get("Hash") and not hashes_match(definition["Hash"], whole.b64()):
+                raise ValueError("downloaded file doesn't match the CDN's hash")
     except DownloadCancelled:
-        dest.unlink(missing_ok=True)
         return WabbajackDownloadResult(success=False, error="cancelled")
     except (requests.RequestException, ValueError, OSError) as exc:
-        dest.unlink(missing_ok=True)
         return WabbajackDownloadResult(success=False, error=str(exc))
 
     return WabbajackDownloadResult(success=True, file_path=dest, bytes_downloaded=downloaded)

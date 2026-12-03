@@ -87,14 +87,17 @@ def _fileid_sidecar(archive: Path) -> Path:
     return archive.with_suffix(archive.suffix + ".fileid")
 
 
-def delete_archive_and_sidecar(archive_path: Path) -> None:
+def delete_archive_and_sidecar(archive_path: Path, reason: str = "deleted by Mosaic") -> None:
     """Remove an archive and its .fileid sidecar if present.
 
     Safe to call even if either file is missing.  Also drops any cached md5
-    entry for this path.
+    entry for this path. *reason* goes into the download-cache journal
+    (Utils.cache_journal).
     """
     try:
-        archive_path.unlink(missing_ok=True)
+        from Utils.cache_journal import changing
+        with changing(archive_path, "removed", reason):
+            archive_path.unlink(missing_ok=True)
         _fileid_sidecar(archive_path).unlink(missing_ok=True)
         md5_cache_forget(archive_path)
     except Exception:
@@ -407,7 +410,9 @@ class NexusDownloader:
             )
         app_log(f"Removing partial download before retry: {cached.name}")
         try:
-            cached.unlink(missing_ok=True)
+            from Utils.cache_journal import changing
+            with changing(cached, "removed", "Nexus download: incomplete copy, downloading again"):
+                cached.unlink(missing_ok=True)
             _fileid_sidecar(cached).unlink(missing_ok=True)
         except Exception:
             pass
@@ -755,7 +760,9 @@ class NexusDownloader:
                 for chunk in resp.iter_content(_CHUNK_SIZE):
                     if cancel and cancel.is_set():
                         fh.close()
-                        dest.unlink(missing_ok=True)
+                        from Utils.cache_journal import changing
+                        with changing(dest, "removed", "Nexus download cancelled: partial file"):
+                            dest.unlink(missing_ok=True)
                         raise DownloadCancelled()
 
                     fh.write(chunk)

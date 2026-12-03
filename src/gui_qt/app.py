@@ -668,6 +668,12 @@ class MainWindow(
         # Sweep leftover "<Data>.mm_trash-*" dirs from restores whose deferred
         # background delete was interrupted (crash / app close mid-delete).
         QTimer.singleShot(0, self._sweep_deploy_trash_startup)
+        # Note archives that left the download cache outside Mosaic: at start,
+        # every 15 minutes and on close (Utils.cache_journal).
+        QTimer.singleShot(5000, self._audit_download_cache)
+        self._cache_audit_timer = QTimer(self)
+        self._cache_audit_timer.timeout.connect(self._audit_download_cache)
+        self._cache_audit_timer.start(15 * 60 * 1000)
         # App self-update check (Tk parity: after(2000, …)). AppImage/flatpak
         # compare against GitHub releases, everything else against the AUR.
         self._update_overlay = None
@@ -1210,6 +1216,20 @@ class MainWindow(
 
         threading.Thread(target=_run, name="mm-trash-sweep", daemon=True).start()
 
+    def _audit_download_cache(self, *, wait: bool = False) -> None:
+        """Check the download cache against the last list of its archives
+        (Utils.cache_journal.audit): a background thread, or inline when the
+        app is closing (*wait*)."""
+        from Utils.app_log import app_log
+        from Utils.cache_journal import audit
+
+        def _run():
+            audit("on close" if wait else "", log=app_log)
+        if wait:
+            _run()
+        else:
+            threading.Thread(target=_run, name="mm-cache-audit", daemon=True).start()
+
     def _request_restart(self):
         """Flag a self-restart and close the window. closeEvent runs the normal
         shutdown (IPC release, optional restore-on-close); run() then re-execs
@@ -1698,6 +1718,10 @@ class MainWindow(
         'Restore on close' setting). Synchronous (the app is exiting) — mirrors
         the Tk gui.py shutdown path."""
         self._save_window_state()
+        try:
+            self._audit_download_cache(wait=True)
+        except Exception:
+            pass
         try:
             from Nexus.nxm_handler import NxmIPC
             NxmIPC.shutdown()      # release the IPC socket(s)

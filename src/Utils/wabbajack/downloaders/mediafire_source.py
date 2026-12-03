@@ -22,6 +22,7 @@ from Utils.downloads import bandwidth_limit
 
 from ..wabbajack_manifest import MediaFireState
 from .http_source import DownloadCancelled, WabbajackDownloadResult
+from .partial import writing
 
 _CHUNK_SIZE = 256 * 1024
 _DIRECT_LINK_RE = re.compile(r'href="(https?://download\d*\.mediafire\.com/[^"]+)"')
@@ -56,11 +57,9 @@ def download_mediafire(state: MediaFireState, dest: Path, *, progress_cb=None,
         with requests.get(direct_url, stream=True, timeout=60, verify=verify) as resp:
             resp.raise_for_status()
             total = int(resp.headers.get("Content-Length", 0))
-            with open(dest, "wb") as fh:
+            with writing(dest) as fh:
                 for chunk in resp.iter_content(_CHUNK_SIZE):
                     if cancel and cancel.is_set():
-                        fh.close()
-                        dest.unlink(missing_ok=True)
                         raise DownloadCancelled()
                     fh.write(chunk)
                     downloaded += len(chunk)

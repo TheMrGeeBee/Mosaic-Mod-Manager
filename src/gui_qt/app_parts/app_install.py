@@ -844,7 +844,7 @@ class MainWindow:
             from pathlib import Path as _P
 
             from Nexus.nexus_download import delete_archive_and_sidecar
-            delete_archive_and_sidecar(_P(archive))
+            delete_archive_and_sidecar(_P(archive), "installed, and \"Clear archive after install\" is on")
             self._op_log.emit(f"Removed archive: {_P(archive).name}")
         except Exception as exc:
             self._op_log.emit(f"Archive cleanup skipped: {exc}")
