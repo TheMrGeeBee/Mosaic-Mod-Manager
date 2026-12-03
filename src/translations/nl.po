@@ -17917,6 +17917,11 @@ msgctxt "TextEditor"
 msgid "Save"
 msgstr "Opslaan"
 
+#: gui_qt/text_editor.py
+msgctxt "TextEditor"
+msgid "Save (Ctrl+S)"
+msgstr "Opslaan (Ctrl+S)"
+
 #: gui_qt/text_files/text_files_model.py
 msgctxt "TextFilesModel"
 msgid "Name"

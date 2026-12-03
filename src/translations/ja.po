@@ -17918,6 +17918,11 @@ msgctxt "TextEditor"
 msgid "Save"
 msgstr "保存"
 
+#: gui_qt/text_editor.py
+msgctxt "TextEditor"
+msgid "Save (Ctrl+S)"
+msgstr "保存 (Ctrl+S)"
+
 #: gui_qt/text_files/text_files_model.py
 msgctxt "TextFilesModel"
 msgid "Name"

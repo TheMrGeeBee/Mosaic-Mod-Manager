@@ -12,13 +12,22 @@ from __future__ import annotations
 from pathlib import Path
 
 from PySide6.QtCore import QRect, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QTextCharFormat, QTextCursor
+from PySide6.QtGui import (
+    QColor,
+    QFont,
+    QKeySequence,
+    QPainter,
+    QShortcut,
+    QTextCharFormat,
+    QTextCursor,
+)
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPlainTextEdit,
     QPushButton,
+    QSizePolicy,
     QTextEdit,
     QVBoxLayout,
     QWidget,
@@ -158,11 +167,17 @@ class TextEditor(QWidget):
         hb.setSpacing(6)
         self._label = QLabel(self._name)
         self._label.setStyleSheet(f"color:{_c(p,'TEXT_MAIN')}; font-weight:600;")
+        # The name gives way on a narrow panel (cut off, full name in the
+        # tooltip) so Revert/Save never get pushed out of view.
+        self._label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self._label.setMinimumWidth(40)
+        self._label.setToolTip(self._name)
         hb.addWidget(self._label, 1)
         self._find = QLineEdit()
         self._find.setPlaceholderText(self.tr("Find…"))
         self._find.setClearButtonEnabled(True)
         self._find.setMaximumWidth(200)
+        self._find.setMinimumWidth(60)
         self._find.textChanged.connect(self._on_find)
         self._find.returnPressed.connect(self._find_next)
         hb.addWidget(self._find)
@@ -192,7 +207,12 @@ class TextEditor(QWidget):
         self._save_btn = QPushButton(self.tr("Save"))
         self._save_btn.setObjectName("PrimaryButton")
         self._save_btn.clicked.connect(self.save)
+        self._save_btn.setToolTip(self.tr("Save (Ctrl+S)"))
         hb.addWidget(self._save_btn)
+        # Ctrl+S while the editor (or its Find box) has focus.
+        save_key = QShortcut(QKeySequence(QKeySequence.StandardKey.Save), self)
+        save_key.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        save_key.activated.connect(self._save_if_dirty)
         v.addWidget(header)
 
         self._edit = _CodeEditor(_c(p, "BG_HEADER"), _c(p, "TEXT_DIM"))
@@ -216,6 +236,7 @@ class TextEditor(QWidget):
         self._path = path
         self._name = display_name or path.name
         self._label.setText(self._name)
+        self._label.setToolTip(self._name)
         self._do_load()
 
     def _do_load(self):
@@ -239,6 +260,10 @@ class TextEditor(QWidget):
             from gui_qt.overlays.confirm_overlay import ConfirmOverlay
             ConfirmOverlay.show_message(
                 self, "Save failed", f"Could not save {self._name}:\n{exc}")
+
+    def _save_if_dirty(self):
+        if self._dirty:
+            self.save()
 
     def revert(self):
         self._edit.blockSignals(True)
