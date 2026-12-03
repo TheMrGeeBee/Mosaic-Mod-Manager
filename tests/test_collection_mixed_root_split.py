@@ -107,6 +107,121 @@ def test_a_root_folder_mod_installed_whole_stays_whole(tmp_path, quiet):
     assert not (staging / ROOT).exists()
 
 
+@pytest.mark.parametrize("extra", [{"LICENSE": "gpl", "NOTICE": "n"}, {}])
+def test_a_split_mod_whose_archive_is_now_root_only_updates_its_root_folder(
+        tmp_path, quiet, extra):
+    """Installed before as "<mod>" + "<mod> - Root"; the new archive is only
+    bin/ (with or without LICENSE/NOTICE), detected as root-only. Its "- Root"
+    folder gets the new files instead of being left behind with stale ones."""
+    _install(tmp_path)
+    staging = tmp_path / "mods"
+    (staging / ROOT / "bin" / "loader" / "old_only.vtm").write_text("stale")
+    name, _, profile, logs = _install(tmp_path, {
+        "bin/loader/cainelight.vtm": "2.5", **extra})
+    assert name == NAME, logs
+    assert (staging / ROOT / "bin" / "loader" / "cainelight.vtm").read_text() == "2.5"
+    assert not (staging / ROOT / "bin" / "loader" / "old_only.vtm").exists()
+    assert not (staging / NAME / "bin").exists()
+    assert read_meta(staging / ROOT / "meta.ini").root_folder
+    assert not read_meta(staging / NAME / "meta.ini").root_folder
+    names = [e.name for e in read_modlist(profile / "modlist.txt")]
+    assert names.index(ROOT) == names.index(NAME) + 1
+
+
+@pytest.mark.parametrize("files", [
+    {"bin/loader/cainelight.vtm": "2.5", "LICENSE": "gpl"},     # root-only now
+    {**MIXED, "bin/loader/cainelight.vtm": "2.5"},               # still mixed
+])
+def test_a_failed_reinstall_puts_both_folders_back(tmp_path, quiet, monkeypatch, files):
+    _install(tmp_path)
+    staging = tmp_path / "mods"
+    before = {p.relative_to(tmp_path): p.read_bytes()
+              for p in staging.rglob("*") if p.is_file()}
+    real_copy = mi._copy_file_list
+    calls = []
+
+    def failing_copy(file_list, src, dest, log_fn):
+        calls.append(dest)
+        if len(calls) == 2:                 # the "- Root" copy went in; "<mod>" fails
+            raise OSError(28, "No space left on device")
+        return real_copy(file_list, src, dest, log_fn)
+    monkeypatch.setattr(mi, "_copy_file_list", failing_copy)
+    with pytest.raises(OSError):
+        _install(tmp_path, files)
+    after = {p.relative_to(tmp_path): p.read_bytes()
+             for p in staging.rglob("*") if p.is_file()}
+    assert after == before
+    assert not list(tmp_path.glob(".mosaic-replace-*"))
+
+
+@pytest.mark.parametrize("which", [NAME, ROOT])
+def test_a_folder_that_cant_be_moved_aside_is_never_deleted(tmp_path, quiet, monkeypatch, which):
+    import os
+    _install(tmp_path)
+    staging = tmp_path / "mods"
+    before = {p.relative_to(tmp_path): p.read_bytes()
+              for p in staging.rglob("*") if p.is_file()}
+    real_rename = os.rename
+
+    def failing_rename(src, dst, *a, **kw):
+        if os.path.basename(os.fspath(src)) == which:
+            raise OSError(16, "Device or resource busy", os.fspath(src))
+        return real_rename(src, dst, *a, **kw)
+    monkeypatch.setattr(os, "rename", failing_rename)
+    with pytest.raises(OSError, match="couldn't move"):
+        _install(tmp_path, {**MIXED, "bin/loader/cainelight.vtm": "2.5"})
+    monkeypatch.undo()
+    after = {p.relative_to(tmp_path): p.read_bytes()
+             for p in staging.rglob("*") if p.is_file()}
+    assert after == before
+    assert not list(tmp_path.glob(".mosaic-replace-*"))
+    assert not list(staging.glob(".mosaic-replace-*"))
+
+
+def test_a_mod_that_cant_be_put_back_is_reported_with_its_backup_path(
+        tmp_path, quiet, monkeypatch):
+    """<mod> was moved aside, the "- Root" move fails, and moving <mod> back
+    fails too: the error says where <mod> is kept, and it is still there."""
+    import os
+    _install(tmp_path)
+    staging = tmp_path / "mods"
+    real_rename = os.rename
+
+    def failing_rename(src, dst, *a, **kw):
+        s, d = os.fspath(src), os.fspath(dst)
+        if os.path.basename(s) == ROOT:                       # can't park "- Root"
+            raise OSError(16, "Device or resource busy", s)
+        if os.path.basename(d) == NAME and ".mosaic-replace-" in s:   # can't restore
+            raise OSError(5, "Input/output error", s)
+        return real_rename(src, dst, *a, **kw)
+    monkeypatch.setattr(os, "rename", failing_rename)
+    with pytest.raises(OSError) as err:
+        _install(tmp_path, {**MIXED, "bin/loader/cainelight.vtm": "2.5"})
+    monkeypatch.undo()
+    msg = str(err.value)
+    assert "couldn't move" in msg and f"couldn't put '{NAME}' back" in msg
+    kept = [p for p in tmp_path.glob(".mosaic-replace-*/old")]
+    assert len(kept) == 1 and str(kept[0]) in msg
+    assert (kept[0] / "materials" / "fx" / "light.vmt").read_text() == "vmt"
+    assert (staging / ROOT / "bin" / "loader" / "cainelight.vtm").read_text() == "2.4.1"
+
+
+def test_a_successful_reinstall_leaves_no_parked_folders(tmp_path, quiet):
+    _install(tmp_path)
+    _install(tmp_path, {"bin/loader/cainelight.vtm": "2.5"})
+    assert not list(tmp_path.glob(".mosaic-replace-*"))
+    assert not list((tmp_path / "mods").glob(".mosaic-replace-*"))
+
+
+def test_a_root_only_archive_with_license_files_installs_whole(tmp_path, quiet):
+    name, staging, _, logs = _install(tmp_path, {
+        "bin/loader/a.vtm": "x", "LICENSE": "gpl", "NOTICE": "n"})
+    assert name == NAME, logs
+    assert (staging / NAME / "bin" / "loader" / "a.vtm").is_file()
+    assert read_meta(staging / NAME / "meta.ini").root_folder
+    assert not (staging / ROOT).exists()
+
+
 @pytest.mark.parametrize("files", [{"bin/loader/a.vtm": "x"}, {"materials/a.vmt": "x"}])
 def test_root_only_and_data_only_archives_dont_split(tmp_path, quiet, files):
     _, staging, _, _ = _install(tmp_path, files)

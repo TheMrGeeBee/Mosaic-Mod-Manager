@@ -242,6 +242,26 @@ def resolve_direct_files(extract_dir: str) -> list[tuple[str, str, bool]]:
 
 
 _ROOT_SIGNAL_INCIDENTAL_EXTS = {".txt", ".md", ".nfo"}
+# Loose files that ship beside a root payload, often without an extension
+# (Memory Limit Expansion: Bin/ + LICENSE + NOTICE). Matched on the name
+# before any extension, so "LICENSE", "license.rtf" and "COPYING" all count.
+_ROOT_SIGNAL_INCIDENTAL_NAMES = {
+    "license", "licence", "notice", "copying", "readme", "authors",
+    "credits", "changelog", "changes",
+}
+
+
+def _is_incidental_loose_file(name: str) -> bool:
+    # A known name only with no extension or a documentation one: README.res
+    # or LICENSE.dll is a payload file, not paperwork.
+    p = Path(name)
+    suffix = p.suffix.lower()
+    return (suffix in _ROOT_SIGNAL_INCIDENTAL_EXTS
+            or (p.stem.lower() in _ROOT_SIGNAL_INCIDENTAL_NAMES
+                and suffix in _ROOT_SIGNAL_DOC_EXTS))
+
+
+_ROOT_SIGNAL_DOC_EXTS = {"", ".txt", ".md", ".nfo", ".rtf", ".pdf", ".html", ".htm"}
 
 
 def detect_root_folder_signal(file_list: list[tuple[str, str, bool]],
@@ -261,7 +281,7 @@ def detect_root_folder_signal(file_list: list[tuple[str, str, bool]],
         if top.lower() in signal_lower:
             saw_signal = True
             continue
-        if "/" not in dst and Path(top).suffix.lower() in _ROOT_SIGNAL_INCIDENTAL_EXTS:
+        if "/" not in dst and _is_incidental_loose_file(top):
             continue
         return False
     return saw_signal
@@ -1584,7 +1604,8 @@ def _split_root_files(file_list: "list[tuple[str, str, bool]]",
 
 def _stage_root_companion(game, staging_root: Path, mod_name: str,
                           staged: "list[tuple[str, str, bool]]", src_root: str,
-                          log_fn: LogFn) -> "tuple[Path | None, list[tuple[str, str, bool]]]":
+                          log_fn: LogFn, *, keep_split: bool = False,
+                          parked: "_ParkedFolders | None" = None) -> "tuple[Path | None, list[tuple[str, str, bool]]]":
     """Collection install of a plain archive: copy its files under the game's
     root signal dirs into ``"<mod_name> - Root"`` (a Root Folder mod) and
     return ``(that folder, the rest of staged)``; ``(None, staged)`` when
@@ -1598,7 +1619,9 @@ def _stage_root_companion(game, staging_root: Path, mod_name: str,
     if not signal_dirs or mod_name.endswith(_ROOT_COMPANION_SUFFIX):
         return None, staged
     data, root = _split_root_files(staged, signal_dirs)
-    if not root or not data:
+    # keep_split: the mod is already "<mod>" + "<mod> - Root", so even an
+    # archive that is all root files refreshes the "- Root" folder.
+    if not root or (not data and not keep_split):
         return None, staged
     companion = _root_companion_folder(staging_root, mod_name)
     old_meta = None
@@ -1610,12 +1633,17 @@ def _stage_root_companion(game, staging_root: Path, mod_name: str,
                    f"archive whole.")
             return None, staged
         companion = staging_root / (mod_name + _ROOT_COMPANION_SUFFIX)
+        if parked is not None:
+            parked.created(companion)
     else:
         try:
             old_meta = (companion / "meta.ini").read_bytes()
         except OSError:
             old_meta = None
-        shutil.rmtree(companion, ignore_errors=True)
+        if parked is not None:
+            parked.park(companion)      # put back if the install fails
+        else:
+            shutil.rmtree(companion, ignore_errors=True)
     companion.mkdir(parents=True, exist_ok=True)
     _copy_file_list(root, src_root, companion, log_fn)
     if old_meta is not None:
@@ -1625,6 +1653,73 @@ def _stage_root_companion(game, staging_root: Path, mod_name: str,
     log_fn(f"'{mod_name}': {len(root)} game-root file(s) installed as "
            f"'{companion.name}' (a Root Folder mod).")
     return companion, data
+
+
+class _ParkedFolders:
+    """Mod folders a collection reinstall replaces, moved aside (not deleted)
+    until the new files are in: :meth:`restore` puts them back after a
+    failure or cancel, :meth:`discard` drops them after a success."""
+
+    def __init__(self, staging_root: Path):
+        self._staging_root = staging_root
+        self._parked: "list[tuple[Path, Path, Path]]" = []    # (orig, parked, swap)
+        self._created: "list[Path]" = []    # new folders, removed by restore()
+
+    def created(self, folder: Path) -> None:
+        self._created.append(folder)
+
+    def park(self, folder: Path) -> Path:
+        """Move *folder* aside; returns where it now is. Tried next to the
+        staging root, then inside it (always the same filesystem). If it
+        can't be moved at all, OSError is raised and the install stops with
+        the installed mod untouched: it is never deleted to make room."""
+        last: "OSError | None" = None
+        for parent in (self._staging_root.parent, self._staging_root):
+            swap = None
+            try:
+                swap = Path(tempfile.mkdtemp(prefix=".mosaic-replace-", dir=parent))
+                target = swap / "old"
+                os.rename(folder, target)
+            except OSError as exc:
+                last = exc
+                if swap is not None:
+                    shutil.rmtree(swap, ignore_errors=True)   # our empty scratch folder
+                continue
+            self._parked.append((folder, target, swap))
+            return target
+        assert last is not None
+        raise OSError(last.errno, f"couldn't move '{folder.name}' aside to replace it "
+                                  f"({last.strerror}); left as it was", str(folder))
+
+    def restore(self, log_fn: "LogFn | None" = None) -> "list[str]":
+        """Put the parked folders back. Never raises: a folder that can't be
+        put back stays in its backup folder, and the returned messages (also
+        logged) say where, so the user can move it back by hand."""
+        for folder in self._created:
+            shutil.rmtree(folder, ignore_errors=True)
+        self._created.clear()
+        failed: "list[str]" = []
+        for orig, target, swap in reversed(self._parked):
+            try:
+                if orig.exists():
+                    shutil.rmtree(orig)             # the half-made replacement
+                os.rename(target, orig)
+            except OSError as exc:
+                failed.append(f"couldn't put '{orig.name}' back ({exc.strerror or exc}); "
+                              f"it is kept at {target} -- move it back to {orig}")
+                continue
+            shutil.rmtree(swap, ignore_errors=True)
+        self._parked.clear()
+        for msg in failed:
+            if log_fn is not None:
+                log_fn(f"Collection install: {msg}")
+        return failed
+
+    def discard(self) -> None:
+        for _orig, _target, swap in self._parked:
+            shutil.rmtree(swap, ignore_errors=True)
+        self._parked.clear()
+        self._created.clear()
 
 
 def _make_swap_dir(staging_root: Path) -> Path:
@@ -2421,6 +2516,7 @@ def install_collection_archive(
     file_list: "list[tuple[str, str, bool]] | None" = None
     stage_src_root = str(prepared.extract_dir)   # copier's src root
     cancelled = False
+    parked = _ParkedFolders(staging_root)
 
     try:
         # ---- FOMOD --------------------------------------------------------
@@ -2668,7 +2764,10 @@ def install_collection_archive(
             if prepared.is_bundle():
                 old_bundle_spec = _read_old_bundle_spec(dest_root)
             log_fn(f"Replacing existing mod folder: {prepared.mod_name}")
-            shutil.rmtree(dest_root, ignore_errors=True)
+            # Moved aside, not deleted: put back if this install fails.
+            parked.park(dest_root)
+        # From here on the folder at dest_root is this install's own.
+        parked.created(dest_root)
 
         staging_root.mkdir(parents=True, exist_ok=True)
         if file_list is not None:
@@ -2709,15 +2808,26 @@ def install_collection_archive(
             # Plain (non-FOMOD/BAIN) mod: normalise structure like the Tk direct
             # path. dinput mods (prebuilt_meta.root_folder) install verbatim.
             is_root = bool(getattr(prebuilt_meta, "root_folder", False))
+            keep_split = False
             if not is_root:
                 _signal_dirs = getattr(game, "mod_root_folder_signal_dirs", set())
                 if _signal_dirs and detect_root_folder_signal(
                         resolve_direct_files(stage_src_root), _signal_dirs):
                     is_root = True
-                    log_fn(f"'{prepared.mod_name}': detected a root-folder-only "
-                           f"archive structure — installing as a Root Folder mod "
-                           f"(collection manifest didn't flag it).")
-            _preserved_root_folder = _preserved_root_folder or is_root
+                    # Installed before as "<mod>" + "<mod> - Root": keep that
+                    # shape (the companion's files are replaced below), so the
+                    # old "- Root" folder isn't left deploying stale copies.
+                    keep_split = (not _preserved_root_folder and _root_companion_folder(
+                        staging_root, prepared.mod_name) is not None)
+                    if keep_split:
+                        log_fn(f"'{prepared.mod_name}': root-folder-only archive; "
+                               f"updating its existing "
+                               f"'{prepared.mod_name}{_ROOT_COMPANION_SUFFIX}' folder.")
+                    else:
+                        log_fn(f"'{prepared.mod_name}': detected a root-folder-only "
+                               f"archive structure — installing as a Root Folder "
+                               f"mod (collection manifest didn't flag it).")
+            _preserved_root_folder = _preserved_root_folder or (is_root and not keep_split)
             staged = stage_file_list(
                 game, stage_src_root, is_root_install=is_root,
                 mod_name=prepared.mod_name, on_need_prefix=None, log_fn=log_fn)
@@ -2751,29 +2861,33 @@ def install_collection_archive(
                 if not _preserved_root_folder:
                     root_companion, staged = _stage_root_companion(
                         game, staging_root, prepared.mod_name, staged,
-                        stage_src_root, log_fn)
+                        stage_src_root, log_fn, keep_split=keep_split,
+                        parked=parked)
                 dest_root.mkdir(parents=True, exist_ok=True)
                 if not staged:
                     log_fn(f"Collection install: '{prepared.mod_name}' — "
                            f"stage_file_list produced an EMPTY file list "
                            f"(0 files to copy).")
                 _copy_file_list(staged, stage_src_root, dest_root, log_fn)
+    except BaseException as exc:
+        stuck = parked.restore(log_fn)      # put the replaced folders back
+        if stuck and isinstance(exc, Exception):    # (an interrupt stays one; logged)
+            raise OSError("; ".join([str(exc)] + stuck)) from exc
+        raise
     finally:
         prepared.cleanup()
 
     if cancelled:
-        shutil.rmtree(dest_root, ignore_errors=True)
+        parked.restore(log_fn)              # put the replaced folders back
         return None
-    if not dest_root.is_dir() or not any(dest_root.iterdir()):
-        if root_companion is not None:
-            shutil.rmtree(root_companion, ignore_errors=True)
+    # With a "- Root" folder, "<mod>" may hold no files of its own: it still
+    # keeps the mod's meta.ini (as finish_install's root-layout update does).
+    if root_companion is None and (not dest_root.is_dir() or not any(dest_root.iterdir())):
         log_fn(f"Collection install: nothing staged for '{prepared.mod_name}' "
                f"(file_list={'explicit' if file_list is not None else 'auto'}).")
-        try:
-            dest_root.rmdir()
-        except OSError:
-            pass
+        parked.restore(log_fn)              # put the replaced folders back
         return None
+    parked.discard()
 
     _write_install_meta(dest_root, archive, game, log_fn,
                         prebuilt_meta=prebuilt_meta, endorsed=_preserved_endorsed,
