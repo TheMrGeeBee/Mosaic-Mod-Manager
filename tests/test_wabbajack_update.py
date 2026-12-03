@@ -241,7 +241,7 @@ def test_three_way_states(old, mine, new, expected, count):
     assert [entry.name for entry in kept] == ["Mod"] * count
 
 
-def _choice_list(path, version, rows):
+def _choice_list(path, version, rows, curated_hash=""):
     files = [
         ("mods/Optional/payload", b"optional"),
         ("mods/Optional/Root/Bin/root.dll", b"root"),
@@ -252,7 +252,8 @@ def _choice_list(path, version, rows):
     ]
     manifest = {
         "Name": "Choices", "Version": version, "GameType": "VtMB",
-        "Directives": [_inline(dest, str(i), size=len(data))
+        "Directives": [{**_inline(dest, str(i), size=len(data)),
+                        **({"Hash": curated_hash} if dest == "profiles/Main/modlist.txt" else {})}
                        for i, (dest, data) in enumerate(files)],
     }
     with zipfile.ZipFile(path, "w") as archive:
@@ -294,8 +295,8 @@ def test_update_records_curator_states_and_backup_restores_baseline(tmp_path, mo
     assert report.ok and report.kept_choices == 1
     assert _states(baseline) == {"Optional": False, "Optional - Root": False, "Switch": True}
     assert _states(live) == {"Optional": True, "Optional - Root": True, "Switch": True}
-    assert "Wabbajack update: kept 1 user enable/disable choice(s)" in log
-    assert "Wabbajack update:   Test: Optional (enabled)" in log
+    assert "Wabbajack: kept 1 user enable/disable choice(s)" in log
+    assert "Wabbajack:   Test: Optional (enabled)" in log
     assert "Kept 1 of your mod enable/disable choices." in wu.update_summary(
         prep, "1.0", "2.0", report.kept_choices)
 
@@ -303,6 +304,144 @@ def test_update_records_curator_states_and_backup_restores_baseline(tmp_path, mo
     assert baseline.read_bytes() == old_baseline
     assert _states(live) == {"Optional": True, "Optional - Root": True, "Switch": False}
     assert wu.backfill_list_modlist(profile, FakeGame(staging), pytest.fail)
+
+
+def test_repair_keeps_the_users_choices_and_own_mods(tmp_path, monkeypatch):
+    """"Check this profile's files" ends in a Repair, which rewrites
+    modlist.txt like an Update does: the user's enables and their own mods
+    must survive it (Fashionista Plus lost 39 of them on 2026-12-03)."""
+    src = tmp_path / "list.wabbajack"
+    ml = _choice_list(src, "1.0", b"-Optional\n+Switch\n-Group_separator\n")
+    report, staging, profile = _install(tmp_path, monkeypatch, src, ml, None,
+                                        profile_name="Main")
+    assert report.ok
+    live = profile / "modlist.txt"
+    entries = [replace(e, enabled=not e.enabled) if e.name in ("Optional", "Optional - Root",
+                                                                "Switch") else e
+               for e in read_modlist(live)]
+    write_modlist(live, [*entries, ModEntry("My Own Mod", True, False)])
+
+    choices, kept, _ = wu.capture_user_choices([profile], FakeGame(staging), staging,
+                                               "Choices", pytest.fail)
+    report, *_ = _install(tmp_path, monkeypatch, src, ml, None, profile_name="Main",
+                          resume=True, kept_entries=kept, mod_choices=choices)
+    assert report.ok and report.kept_choices == 2
+    assert _states(live) == {"Optional": True, "Optional - Root": True, "Switch": False,
+                             "My Own Mod": True}
+
+
+def test_a_users_separator_survives_without_own_mods_or_baseline(tmp_path, monkeypatch):
+    """No mods of the user's own and no curator baseline to compare with:
+    their separator must still come back."""
+    src = tmp_path / "list.wabbajack"
+    ml = _choice_list(src, "1.0", b"-Optional\n+Switch\n-Group_separator\n")
+    report, staging, profile = _install(tmp_path, monkeypatch, src, ml, None,
+                                        profile_name="Main")
+    live = profile / "modlist.txt"
+    rows = read_modlist(live)
+    at = [e.name for e in rows].index("Switch")
+    rows.insert(at, ModEntry("Favourites_separator", True, False, is_separator=True))
+    write_modlist(live, rows)
+    report, *_ = _install(tmp_path, monkeypatch, src, ml, None, profile_name="Main",
+                          resume=True, kept_entries={profile: []}, mod_choices=None)
+    assert report.ok
+    assert [e.name for e in read_modlist(live)] == [e.name for e in rows]
+
+
+@pytest.mark.parametrize("baseline", ["missing", "stale"])
+def test_an_update_without_baseline_drops_a_separator_the_new_version_dropped(
+        tmp_path, monkeypatch, baseline):
+    """With no baseline to tell them apart (none, or one that isn't this
+    install's), a separator the old version had and the new one doesn't
+    must not be kept as if the user had made it."""
+    src = tmp_path / "list.wabbajack"
+    first = _choice_list(src, "1.0", b"-Optional\n+Switch\n-Old_separator\n")
+    report, staging, profile = _install(tmp_path, monkeypatch, src, first, None,
+                                        profile_name="Main")
+    live = profile / "modlist.txt"
+    assert "Old_separator" in [e.name for e in read_modlist(live)]
+    if baseline == "missing":
+        (profile / WABBAJACK_LIST_MODLIST).unlink()
+    else:       # e.g. left behind by another version: no Old_separator in it
+        write_modlist(profile / WABBAJACK_LIST_MODLIST, [ModEntry("Switch", True, False)])
+    second = _choice_list(src, "2.0", b"-Optional\n+Switch\n-New_separator\n")
+    report, *_ = _install(tmp_path, monkeypatch, src, second, None, profile_name="Main",
+                          resume=True, kept_entries={profile: []}, mod_choices=None)
+    names = [e.name for e in read_modlist(live)]
+    assert report.ok and "New_separator" in names and "Old_separator" not in names
+
+
+def test_update_prep_wont_rebuild_the_baseline_from_a_republished_list(tmp_path, monkeypatch):
+    """The source path now holds another build with the same version (a
+    re-published list, its modlist.txt without Old_separator). Rebuilding
+    the baseline from it would make Old_separator look like the user's."""
+    src = tmp_path / "list.wabbajack"
+    first = _choice_list(src, "1.0", b"-Optional\n+Switch\n-Old_separator\n",
+                         curated_hash="AAAAAAAAAAA=")
+    report, staging, profile = _install(tmp_path, monkeypatch, src, first, None,
+                                        profile_name="Main")
+    live = profile / "modlist.txt"
+    write_modlist(profile / WABBAJACK_LIST_MODLIST, [ModEntry("Switch", True, False)])  # stale
+    # Same data id and the same recorded hash: only the bytes differ, as
+    # Wabbajack can leave a rewritten modlist.txt's hash as it was.
+    _choice_list(src, "1.0", b"-Optional\n+Switch\n", curated_hash="AAAAAAAAAAA=")
+    new = tmp_path / "new.wabbajack"
+    second = _choice_list(new, "2.0", b"-Optional\n+Switch\n-New_separator\n")
+    log = []
+    prep = wu.prepare_update(second, new, FakeGame(staging), [(profile, "Main")], staging,
+                             list_name="Choices", old_version="1.0", log=log.append)
+    assert any("isn't the one it was installed from" in m for m in log)
+    report, *_ = _install(tmp_path, monkeypatch, new, second, None, profile_name="Main",
+                          resume=True, kept_entries=prep.kept, mod_choices=prep.choices)
+    names = [e.name for e in read_modlist(live)]
+    assert report.ok and "New_separator" in names and "Old_separator" not in names
+
+
+@pytest.mark.parametrize("leftover", [False, True])
+def test_a_partial_repair_keeps_the_choice_for_a_mod_it_couldnt_build(
+        tmp_path, monkeypatch, leftover):
+    """A Repair that fails to build a whole mod mustn't drop it from the
+    curator baseline or from modlist.txt: the retry that builds it must
+    still keep the user's choice for it. *leftover*: the mod's folder is
+    still there with only its meta.ini, so it counts as the list's."""
+    import shutil as _sh
+
+    from Utils.wabbajack.wabbajack_directives import DirectiveResult
+    src = tmp_path / "list.wabbajack"
+    ml = _choice_list(src, "1.0", b"-Optional\n+Switch\n-Group_separator\n")
+    report, staging, profile = _install(tmp_path, monkeypatch, src, ml, None,
+                                        profile_name="Main")
+    live = profile / "modlist.txt"
+    # The user moves Switch to the top, turns it off and puts a mod of their
+    # own right below it.
+    rest = [e for e in read_modlist(live) if e.name != "Switch"]
+    mine = [ModEntry("Switch", False, False), ModEntry("My Own Mod", True, False),
+            ModEntry("My Stuff_separator", True, False, is_separator=True),
+            ModEntry("My Other Mod", True, False), *rest]
+    write_modlist(live, mine)
+    _sh.move(str(staging / "Switch"), str(tmp_path / "gone"))     # the whole mod is gone
+    if leftover:
+        (staging / "Switch").mkdir()
+        _sh.copy2(tmp_path / "gone" / "meta.ini", staging / "Switch" / "meta.ini")
+
+    real = wi.apply_directive
+    monkeypatch.setattr(wi, "apply_directive", lambda d, **kw: (
+        DirectiveResult(False, error="simulated") if d.to.startswith("Switch/")
+        else real(d, **kw)))
+    choices, kept, _ = wu.capture_user_choices([profile], FakeGame(staging), staging,
+                                               "Choices", pytest.fail)
+    _install(tmp_path, monkeypatch, src, ml, None, profile_name="Main", resume=True,
+             kept_entries=kept, mod_choices=choices)
+    assert "switch" in {e.name.lower() for e in read_modlist(profile / WABBAJACK_LIST_MODLIST)}
+    assert _states(live)["Switch"] is False
+    assert [e.name for e in read_modlist(live)] == [e.name for e in mine]   # same priority
+
+    monkeypatch.setattr(wi, "apply_directive", real)
+    choices, kept, _ = wu.capture_user_choices([profile], FakeGame(staging), staging,
+                                               "Choices", pytest.fail)
+    report, *_ = _install(tmp_path, monkeypatch, src, ml, None, profile_name="Main",
+                          resume=True, kept_entries=kept, mod_choices=choices)
+    assert report.ok and _states(live)["Switch"] is False
 
 
 @pytest.mark.parametrize("source_version", ["1.0", "2.0"])

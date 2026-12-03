@@ -40,6 +40,7 @@ Steps:
 from __future__ import annotations
 
 import configparser
+import hashlib
 import os
 import re
 import shutil
@@ -1336,7 +1337,8 @@ def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
                    ini_subdir: "str | None" = None,
                    enabled_extra: "set[str] | None" = None,
                    kept: "list | None" = None,
-                   choices: "ModChoices | None" = None
+                   choices: "ModChoices | None" = None,
+                   version: "str | None" = None
                    ) -> tuple[dict[str, str], list[ModEntry]]:
     from .wabbajack_update import (
         merge_kept_entries,
@@ -1346,13 +1348,72 @@ def _write_profile(profile_dir: Path, scratch: Path, built_mods: "set[str]",
 
     entries = curated_profile_entries(scratch / "modlist.txt", built_mods,
                                       root_parents or {}, enabled_extra or set())
-    provenance = record_list_modlist(profile_dir, entries)
+    baseline = entries
+    unbuilt: "list" = []
+    if choices is not None:
+        # A list mod this run couldn't build is missing from ``entries``. Its
+        # old curator row stays in the baseline and the user's row stays in
+        # modlist.txt (where it was), so a retry that builds it still tells
+        # the user's choice from the list's.
+        from .wabbajack_update import WABBAJACK_LIST_MODLIST
+        have = {e.name.lower() for e in entries}
+        listed = {e.name.lower() for e in read_modlist(scratch / "modlist.txt")
+                  if not e.is_separator}
+        parents = root_parents or {}
+
+        def missed(e: ModEntry) -> bool:
+            return (not e.is_separator and e.name.lower() not in have
+                    and (e.name.lower() in listed
+                         or parents.get(e.name, "").lower() in listed))
+        baseline = entries + [e for e in read_modlist(profile_dir / WABBAJACK_LIST_MODLIST)
+                              if missed(e)]
+        own = {k[0].name.lower() for k in kept or ()}
+        prev = None
+        for e in read_modlist(profile_dir / "modlist.txt"):
+            if missed(e) and e.name.lower() not in own:
+                unbuilt.append((e, prev))
+            prev = e.name
+    from Utils.profile.profile_state import read_wabbajack_modlist_info
+
+    from .wabbajack_update import WABBAJACK_LIST_MODLIST, _has_list_modlist
+    info = read_wabbajack_modlist_info(profile_dir) or {}
+    # Only a baseline bound to this install (its recorded hash) counts: a
+    # stale one would make a separator the curator dropped look like the user's.
+    old_rows = (read_modlist(profile_dir / WABBAJACK_LIST_MODLIST)
+                if _has_list_modlist(profile_dir, info) else [])
+    same_version = version is not None and info.get("version") == version
+    # kept is None only on a fresh install; [] is an Update or Repair of a
+    # profile without mods of the user's own. Without the old baseline an
+    # Update can't tell the user's separators from ones the new version
+    # dropped, so then only a Repair (same version: every curator separator
+    # is in this run's rows) puts them back.
+    if (choices is not None or kept is not None) and (old_rows or same_version):
+        # Separators the user made go back too (their own mods hang under
+        # them): rows in modlist.txt the list never had, as the old baseline
+        # (when there is one) and this run's rows both say.
+        curator = {e.name.lower() for e in entries}
+        curator |= {e.name.lower() for e in old_rows}
+        placed = {k[0].name.lower() for k in [*(kept or ()), *unbuilt]}
+        prev = None
+        for e in read_modlist(profile_dir / "modlist.txt"):
+            if (e.is_separator and e.name.lower() not in curator
+                    and e.name.lower() not in placed):
+                unbuilt.append((e, prev))
+            prev = e.name
+    provenance = record_list_modlist(profile_dir, baseline)
     kept_choices = []
     if choices is not None:
         entries, kept_choices = merge_mod_choices(entries, choices, root_parents or {})
-    if kept:
-        # An update: the profile's own mods go back where they were.
-        entries = merge_kept_entries(entries, kept)
+    if kept or unbuilt:
+        # The profile's own mods, and list mods this run couldn't build, go
+        # back where they were.
+        # One pass in modlist.txt's order: a row whose neighbour above is
+        # put back later would otherwise drop to the bottom.
+        order = {e.name.lower(): i for i, e in
+                 enumerate(read_modlist(profile_dir / "modlist.txt"))}
+        back = sorted([*(kept or ()), *unbuilt],
+                      key=lambda k: order.get(k[0].name.lower(), len(order)))
+        entries = merge_kept_entries(entries, back)
     write_modlist(profile_dir / "modlist.txt", entries)
 
     # MO2 keeps a separator's colour in mods/<Name>_separator/meta.ini, which
@@ -1898,15 +1959,25 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
                 root_parents=root_parents, staging=staging,
                 ini_targets=ini_targets, ini_subdir=ini_subdir,
                 enabled_extra=set(plan.extra_root_mods),
-                kept=(kept_entries or {}).get(dest), choices=(mod_choices or {}).get(dest))
+                kept=(kept_entries or {}).get(dest), choices=(mod_choices or {}).get(dest),
+                version=modlist.version)
+            # Fingerprint the very bytes this profile was built from. Only a
+            # plain inline file is the raw payload a later backfill reads; a
+            # remapped one isn't, so it gets no fingerprint.
+            curated = next((d for d in plan.profile_directives
+                            if d.to == f"{mo2_profile}/modlist.txt"), None)
+            built = profile_scratch / mo2_profile / "modlist.txt"
+            if type(curated) is InlineFileDirective and built.is_file():
+                from .wabbajack_update import CURATED_MODLIST_ID
+                fields[CURATED_MODLIST_ID] = hashlib.sha256(built.read_bytes()).hexdigest()
             provenance[dest] = fields
             kept_choices.extend((dest.name, entry) for entry in choices)
         if mod_choices is not None:
             report.kept_choices = len(kept_choices)
-            log(f"Wabbajack update: kept {report.kept_choices} user enable/disable choice(s)")
+            log(f"Wabbajack: kept {report.kept_choices} user enable/disable choice(s)")
             for profile, entry in kept_choices:
                 state = "enabled" if entry.enabled else "disabled"
-                log(f"Wabbajack update:   {profile}: {entry.name} ({state})")
+                log(f"Wabbajack:   {profile}: {entry.name} ({state})")
     finally:
         index.close()
         wabbajack_file.close_open_containers()

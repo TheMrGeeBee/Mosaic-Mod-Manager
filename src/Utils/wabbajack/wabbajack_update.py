@@ -50,6 +50,12 @@ from .wabbajack_manifest import CreateBSADirective, ModList
 BACKUP_DIR = "wabbajack_update_backup"
 BUILT_ARCHIVES = ".wabbajack_archives.json"
 _LIST_MODLIST_HASH = "list_modlist_sha256"
+# Which modlist.txt of the source the install used, by the sha256 of its
+# raw payload in the .wabbajack (not the manifest's hash: Wabbajack can
+# rewrite the file and keep the old one): a backfill only trusts a source at
+# the recorded path that still carries that file, not a re-published build
+# with the same version.
+CURATED_MODLIST_ID = "curated_modlist_sha256"
 
 
 @dataclass
@@ -247,6 +253,12 @@ def backfill_list_modlist(profile_dir: Path, game, log, *, info: dict | None = N
             curated = Path(tmp) / "modlist.txt"
             if not wabbajack_file.extract_inline_file(source, directive.source_data_id, curated):
                 return False
+            digest = hashlib.sha256(curated.read_bytes()).hexdigest()
+            expected = info.get(CURATED_MODLIST_ID)
+            if expected and digest != expected:
+                log(f"Wabbajack: couldn't backfill {profile_dir.name}: the modlist at "
+                    f"{source} isn't the one it was installed from")
+                return False
             limit_to_profile_mods(plan, {e.name for e in read_modlist(curated)})
             layout = layout_root_builder_mods(plan, modlist, game)
             names = {d.to.split("/", 1)[0] for d in plan.mod_directives}
@@ -257,6 +269,7 @@ def backfill_list_modlist(profile_dir: Path, game, log, *, info: dict | None = N
             log(f"Wabbajack: couldn't backfill {profile_dir.name}: source changed while reading")
             return False
         fields = record_list_modlist(profile_dir, entries)
+        fields[CURATED_MODLIST_ID] = digest
         write_wabbajack_modlist_info(profile_dir, {**info, **fields})
         log(f"Wabbajack: backfilled list mod states for {profile_dir.name} ({version})")
         return True
@@ -388,6 +401,30 @@ def _move_aside(path: Path, staging: Path, backup: Path, log) -> bool:
         return False
 
 
+def capture_user_choices(profiles, game, staging: Path, list_name: str, log, *,
+                         manifests: "dict | None" = None
+                         ) -> "tuple[dict[Path, ModChoices], dict[Path, list], set[str]]":
+    """What the user made of each profile in ``profiles`` (profile dirs) since
+    the list installed it, read before an Update or a Repair rewrites
+    ``modlist.txt``: ``(choices, kept, list_mods)`` -- their enable/disable
+    changes against the curator's baseline, the mods they added themselves,
+    and the mod folders the list built."""
+    choices: "dict[Path, ModChoices]" = {}
+    manifests = {} if manifests is None else manifests
+    for profile_dir in profiles:
+        profile_dir = Path(profile_dir)
+        if backfill_list_modlist(profile_dir, game, log, manifests=manifests):
+            choices[profile_dir] = ModChoices(
+                _mod_states(read_modlist(profile_dir / WABBAJACK_LIST_MODLIST)),
+                _mod_states(read_modlist(profile_dir / "modlist.txt")))
+        else:
+            log(f"Wabbajack: couldn't compare your enable/disable choices for "
+                f"{profile_dir.name}; using the list's states")
+    list_mods = stamped_mods(staging, list_name)
+    kept = {Path(p): kept_entries(Path(p), list_mods) for p in profiles}
+    return choices, kept, list_mods
+
+
 def prepare_update(modlist: ModList, wabbajack_path, game,
                    profiles: "list[tuple[Path, str | None]]", staging: Path, *,
                    list_name: str, old_version: str, log=lambda _m: None,
@@ -400,19 +437,8 @@ def prepare_update(modlist: ModList, wabbajack_path, game,
 
     staging = Path(staging)
     prep = UpdatePrep()
-    manifests = {}
-    for profile_dir, _mo2 in profiles:
-        profile_dir = Path(profile_dir)
-        if backfill_list_modlist(profile_dir, game, log, manifests=manifests):
-            prep.choices[profile_dir] = ModChoices(
-                _mod_states(read_modlist(profile_dir / WABBAJACK_LIST_MODLIST)),
-                _mod_states(read_modlist(profile_dir / "modlist.txt")))
-        else:
-            log(f"Wabbajack update: couldn't compare your enable/disable choices for "
-                f"{profile_dir.name}; using the new list's states")
-    list_mods = stamped_mods(staging, list_name)
-    for profile_dir, _mo2 in profiles:
-        prep.kept[Path(profile_dir)] = kept_entries(profile_dir, list_mods)
+    prep.choices, prep.kept, list_mods = capture_user_choices(
+        [p for p, _mo2 in profiles], game, staging, list_name, log)
     prep.user_updated = user_updated_mods(staging, list_mods,
                                           list_mod_versions(modlist, wabbajack_path))
     by_lower = {m.lower(): m for m in list_mods}

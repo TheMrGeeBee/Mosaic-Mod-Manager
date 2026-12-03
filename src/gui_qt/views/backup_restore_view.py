@@ -105,6 +105,9 @@ class BackupRestoreView(QWidget):
         self._list.setStyleSheet(
             f"QListWidget {{ background:{_c(p,'BG_DEEP')}; border:none; padding:6px; }}"
             "QListWidget::item { border:none; }"
+            # The card covers its row, so the row's own highlight showed only
+            # in the card's rounded corners: the card draws the selection.
+            "QListWidget::item:selected { background:transparent; }"
         )
         self._list.itemSelectionChanged.connect(self._on_selection)
         v.addWidget(self._list, 1)
@@ -156,6 +159,7 @@ class BackupRestoreView(QWidget):
         user = [(dt, b) for dt, b in all_backups if is_backup_user_made(b)]
         auto = [(dt, b) for dt, b in all_backups if not is_backup_user_made(b)]
         self._row_backups = []
+        self._cards: "dict[int, tuple[QWidget, Path]]" = {}
         self._list.clear()
         self._add_section(
             self.tr("User backups"), user,
@@ -184,6 +188,7 @@ class BackupRestoreView(QWidget):
             item.setSizeHint(card.sizeHint())
             self._list.addItem(item)
             self._list.setItemWidget(item, card)
+            self._cards[len(self._row_backups)] = (card, bdir)
             self._row_backups.append((dt, bdir))
 
     def _add_widget_row(self, widget):
@@ -202,13 +207,8 @@ class BackupRestoreView(QWidget):
         stats = backup_stats(bdir)
 
         card = QWidget()
-        accent = _c(p, 'ACCENT') if is_backup_user_made(bdir) else _c(p, 'BORDER')
-        card.setStyleSheet(
-            f"QWidget#bcard {{ background:{_c(p,'BG_PANEL')};"
-            f" border:1px solid {_c(p,'BORDER')};"
-            f" border-left:3px solid {accent}; border-radius:6px; }}"
-        )
         card.setObjectName("bcard")
+        self._style_card(card, bdir, selected=False)
         g = QGridLayout(card)
         g.setContentsMargins(12, 8, 12, 8)
         g.setHorizontalSpacing(6)
@@ -232,7 +232,7 @@ class BackupRestoreView(QWidget):
         row = 1
         if label:
             sub = QLabel(date_str)
-            sub.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; font-size:11px;")
+            sub.setObjectName("bdim")      # coloured by _style_card
             g.addWidget(sub, row, 0, 1, 2)
             row += 1
 
@@ -243,13 +243,35 @@ class BackupRestoreView(QWidget):
         if stats["separators"]:
             parts.append(self.tr("{0} separators").format(stats["separators"]))
         stat = QLabel("   •   ".join(parts))
-        stat.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; font-size:11px;")
+        stat.setObjectName("bdim")         # coloured by _style_card
         g.addWidget(stat, row, 0, 1, 2)
         return card
 
+    @staticmethod
+    def _style_card(card: QWidget, bdir: Path, *, selected: bool) -> None:
+        """A selected card gets the selection background and an accent border
+        all round, so which backup Restore will use is plain to see."""
+        p = active_palette()
+        accent = _c(p, 'ACCENT') if is_backup_user_made(bdir) else _c(p, 'BORDER')
+        if selected:
+            card.setStyleSheet(
+                f"QWidget#bcard {{ background:{_c(p,'BG_SELECT')};"
+                f" border:2px solid {_c(p,'ACCENT')}; border-left:5px solid {_c(p,'ACCENT')};"
+                " border-radius:6px; }"
+                f"QLabel#bdim {{ color:{_c(p,'TEXT_MAIN')}; font-size:11px; }}")
+        else:
+            card.setStyleSheet(
+                f"QWidget#bcard {{ background:{_c(p,'BG_PANEL')};"
+                f" border:1px solid {_c(p,'BORDER')};"
+                f" border-left:3px solid {accent}; border-radius:6px; }}"
+                f"QLabel#bdim {{ color:{_c(p,'TEXT_DIM')}; font-size:11px; }}")
+
     def _selected_backup(self):
-        """Return (datetime, backup_dir) for the selected row, or None."""
-        row = self._list.currentRow()
+        """Return (datetime, backup_dir) for the selected row, or None.
+        The selection, not the current row: that one stays set after the
+        selection is cleared (Ctrl+click)."""
+        selected = self._list.selectedItems()
+        row = self._list.row(selected[0]) if selected else -1
         if 0 <= row < len(self._row_backups):
             return self._row_backups[row]
         return None
@@ -264,6 +286,9 @@ class BackupRestoreView(QWidget):
     # ---- handlers ---------------------------------------------------------
     def _on_selection(self):
         sel = self._selected_backup()
+        current = self._list.row(self._list.selectedItems()[0]) if sel is not None else -1
+        for row, (card, bdir) in getattr(self, "_cards", {}).items():
+            self._style_card(card, bdir, selected=row == current)
         self._restore_btn.setEnabled(sel is not None)
         self._rename_btn.setEnabled(sel is not None)
         self._remove_btn.setEnabled(sel is not None)

@@ -904,6 +904,14 @@ class WabbajackController(QObject):
                 # The same backup can still hold sources after an interrupted update.
                 reuse_sources.append(prep.backup or backup_dir_for(
                     Path(game.get_effective_mod_staging_path()), self._modlist.name, update["old"]))
+            elif resume:
+                # A Repair rewrites modlist.txt too: keep what the user made of
+                # it (their enable/disable changes, the mods they added).
+                from Utils.wabbajack.wabbajack_update import capture_user_choices
+                mod_choices, kept, _list_mods = capture_user_choices(
+                    list(targets.values()), game,
+                    Path(game.get_effective_mod_staging_path()), self._modlist.name,
+                    lambda m: callbacks.on_log(f"[wabbajack] {m}"))
 
             # Deleting a profile does not delete shared staging, so a re-import
             # can usually reuse most of what the last run built. Offer that
