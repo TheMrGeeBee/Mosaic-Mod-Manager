@@ -635,6 +635,10 @@ class MainWindow:
             if label == "Wizard":
                 self._wizard_btn = b
                 b._menu.aboutToShow.connect(self._rebuild_wizard_menu)
+            elif label == "Wabbajack":
+                menu = b._menu
+                menu.aboutToShow.connect(
+                    lambda m=menu: self._gate_wabbajack_profile_actions(m))
             self._action_buttons.append(b)
             h.addWidget(b)
 
@@ -649,6 +653,25 @@ class MainWindow:
 
         self._left_header_widget = header
         return header
+
+    def _gate_wabbajack_profile_actions(self, menu) -> None:
+        """Wabbajack menu: grey out "Check this profile's files…" and "Update
+        this profile's modlist…" unless the active profile was installed from
+        a Wabbajack modlist -- on any other profile they could only say so."""
+        from Utils.profile.profile_state import read_wabbajack_modlist_info
+        labels = {self.tr("Check this profile's files…"),
+                  self.tr("Update this profile's modlist…")}
+        enabled = False
+        try:
+            game, profile = self._gs.game, self._gs.profile
+            if game is not None and profile and game.is_configured():
+                profile_dir = Path(game.get_profile_root()) / "profiles" / profile
+                enabled = bool(read_wabbajack_modlist_info(profile_dir))
+        except Exception:
+            enabled = False
+        for act in menu.actions():
+            if act.text() in labels:
+                act.setEnabled(enabled)
 
     def _icon_square_button(self, icon_name: str, tooltip: str = "",
                             tint: str | None = None) -> QToolButton:

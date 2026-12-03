@@ -10170,6 +10170,21 @@ msgstr ""
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
+msgid "That's {0}, a different file this modlist also uses. This one needs {1} ({2})."
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is {0}, but the modlist expects {1} at {2}: probably a different version. The download page may now offer a newer version than the one the modlist was made with; look for this exact one among the older files."
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is the right size, but its contents don't match what the modlist expects: a different version or a damaged download."
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
 msgid "Download needed"
 msgstr ""
 
@@ -10226,6 +10241,16 @@ msgstr ""
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
 msgid "Choose the downloaded file"
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Checking {0}…"
+msgstr ""
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Couldn't read {0}."
 msgstr ""
 
 #: gui_qt/wabbajack/manual_download_queue.py
@@ -10335,7 +10360,7 @@ msgstr ""
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "That file doesn't match what the modlist expects — check you picked the right one."
+msgid "Couldn't read {0}."
 msgstr ""
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py

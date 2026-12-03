@@ -11,9 +11,11 @@ without asking.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from . import wabbajack_hash
 from .wabbajack_hash import hash_file, hashes_match
 
 # Browsers' in-progress download names: never a finished file.
@@ -89,6 +91,40 @@ class DownloadFinder:
                 except OSError:
                     continue
         return None
+
+
+@dataclass(frozen=True)
+class PickCheck:
+    """What a hand-picked file turned out to be (see :func:`check_picked_file`)."""
+    ok: bool                 # the file is the archive asked for
+    size: int                # the picked file's size in bytes
+    other: object = None     # another archive of the modlist the file is, if any
+
+
+def check_picked_file(archive, path: "str | Path", others=()) -> PickCheck:
+    """Check a file the user chose for ``archive``.
+
+    A wrong file is usually another version of the right one: a download
+    page that now serves a newer release than the list was built with, or
+    a list that uses two versions of the same mod (the VtMB "Fashionista -
+    Steam" list needs both BLOODLINES_EXTREME 2.2.11 and v2.2.12, from the
+    same ModDB link). So beyond yes/no this says which of ``others`` (the
+    list's other archives) the file is, so the user can be told what they
+    picked. A size mismatch is settled without hashing unless one of the
+    others has that size."""
+    picked = Path(path)
+    size = picked.stat().st_size
+    same_size = [a for a in others
+                 if a.hash and a.hash != archive.hash and int(a.size or 0) == size]
+    wanted = int(archive.size or 0)
+    if wanted and size != wanted and not same_size:
+        return PickCheck(False, size)
+    # Through the module, not the name imported above: tests slow it down.
+    digest = wabbajack_hash.hash_file(picked)
+    if (not wanted or size == wanted) and hashes_match(archive.hash, digest):
+        return PickCheck(True, size)
+    other = next((a for a in same_size if hashes_match(a.hash, digest)), None)
+    return PickCheck(False, size, other)
 
 
 def find_downloaded(archive, folders: "list[Path] | None" = None) -> "Path | None":

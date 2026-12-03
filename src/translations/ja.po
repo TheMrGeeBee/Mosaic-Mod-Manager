@@ -10449,6 +10449,21 @@ msgstr "クイック更新（mod.io）: 更新できなかった MOD: {0}。ロ�
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
+msgid "That's {0}, a different file this modlist also uses. This one needs {1} ({2})."
+msgstr "それは {0} で、このモッドリストが別に使用しているファイルです。ここで必要なのは {1}（{2}）です。"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is {0}, but the modlist expects {1} at {2}: probably a different version. The download page may now offer a newer version than the one the modlist was made with; look for this exact one among the older files."
+msgstr "このファイルは {0} ですが、モッドリストが求めているのは {2} の {1} です。おそらく別のバージョンです。ダウンロードページでは、モッドリスト作成時より新しいバージョンが配布されている可能性があります。古いファイルの中からこのファイルを探してください。"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is the right size, but its contents don't match what the modlist expects: a different version or a damaged download."
+msgstr "ファイルサイズは正しいものの、内容がモッドリストの想定と一致しません。別のバージョンか、ダウンロードが破損しています。"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
 msgid "Download needed"
 msgstr "ダウンロードが必要です"
 
@@ -10506,6 +10521,16 @@ msgstr "ファイルを選択…"
 msgctxt "ManualDownloadOverlay"
 msgid "Choose the downloaded file"
 msgstr "ダウンロードしたファイルを選択"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Checking {0}…"
+msgstr "{0} を確認中…"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Couldn't read {0}."
+msgstr "{0} を読み込めませんでした。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
@@ -10614,8 +10639,8 @@ msgstr "ダウンロードしたファイルを選択"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "That file doesn't match what the modlist expects — check you picked the right one."
-msgstr "そのファイルは Modlist が想定するものと一致しません。正しいファイルを選んだか確認してください。"
+msgid "Couldn't read {0}."
+msgstr "{0} を読み込めませんでした。"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"

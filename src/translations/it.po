@@ -10448,6 +10448,21 @@ msgstr "Aggiornamento rapido (mod.io): mod non aggiornate: {0}; vedi il log."
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
+msgid "That's {0}, a different file this modlist also uses. This one needs {1} ({2})."
+msgstr "Questo è {0}, un altro file usato anche da questa modlist. Qui serve {1} ({2})."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is {0}, but the modlist expects {1} at {2}: probably a different version. The download page may now offer a newer version than the one the modlist was made with; look for this exact one among the older files."
+msgstr "Questo file è di {0}, ma la modlist si aspetta {1} da {2}: probabilmente una versione diversa. La pagina di download potrebbe ora offrire una versione più recente di quella con cui è stata creata la modlist; cerca esattamente questa tra i file più vecchi."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is the right size, but its contents don't match what the modlist expects: a different version or a damaged download."
+msgstr "La dimensione del file è corretta, ma il contenuto non corrisponde a quello che la modlist si aspetta: una versione diversa o un download danneggiato."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
 msgid "Download needed"
 msgstr "Download necessario"
 
@@ -10505,6 +10520,16 @@ msgstr "Scegli file…"
 msgctxt "ManualDownloadOverlay"
 msgid "Choose the downloaded file"
 msgstr "Scegli il file scaricato"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Checking {0}…"
+msgstr "Verifica di {0}…"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Couldn't read {0}."
+msgstr "Impossibile leggere {0}."
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
@@ -10613,8 +10638,8 @@ msgstr "Scegli il file scaricato"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "That file doesn't match what the modlist expects — check you picked the right one."
-msgstr "Quel file non corrisponde a quanto si aspetta la modlist: controlla di aver scelto quello giusto."
+msgid "Couldn't read {0}."
+msgstr "Impossibile leggere {0}."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"

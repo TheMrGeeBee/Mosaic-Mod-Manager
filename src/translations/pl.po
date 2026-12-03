@@ -10448,6 +10448,21 @@ msgstr "Szybka aktualizacja (mod.io): niezaktualizowane mody: {0} — zobacz dzi
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
+msgid "That's {0}, a different file this modlist also uses. This one needs {1} ({2})."
+msgstr "To jest {0}, inny plik, którego ta lista modów też używa. Tutaj potrzebny jest {1} ({2})."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is {0}, but the modlist expects {1} at {2}: probably a different version. The download page may now offer a newer version than the one the modlist was made with; look for this exact one among the older files."
+msgstr "Ten plik ma {0}, ale lista modów oczekuje {1} o rozmiarze {2}: prawdopodobnie inna wersja. Strona pobierania może teraz oferować nowszą wersję niż ta, z którą utworzono listę; poszukaj dokładnie tej wśród starszych plików."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is the right size, but its contents don't match what the modlist expects: a different version or a damaged download."
+msgstr "Rozmiar pliku się zgadza, ale jego zawartość nie odpowiada temu, czego oczekuje lista modów: inna wersja lub uszkodzone pobieranie."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
 msgid "Download needed"
 msgstr "Wymagane pobranie"
 
@@ -10505,6 +10520,16 @@ msgstr "Wybierz plik…"
 msgctxt "ManualDownloadOverlay"
 msgid "Choose the downloaded file"
 msgstr "Wybierz pobrany plik"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Checking {0}…"
+msgstr "Sprawdzanie {0}…"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Couldn't read {0}."
+msgstr "Nie można odczytać {0}."
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
@@ -10613,8 +10638,8 @@ msgstr "Wybierz pobrany plik"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "That file doesn't match what the modlist expects — check you picked the right one."
-msgstr "Ten plik nie zgadza się z tym, czego oczekuje lista modów — sprawdź, czy wybrano właściwy."
+msgid "Couldn't read {0}."
+msgstr "Nie można odczytać {0}."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"

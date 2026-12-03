@@ -992,8 +992,10 @@ class WabbajackController(QObject):
                 result = None
             self._answer(payload, result)
 
+        modlist = self._modlist
         ManualDownloadOverlay.show_over(
-            self._win, payload["archive"], payload["reason"], done)
+            self._win, payload["archive"], payload["reason"], done,
+            others=modlist.archives if modlist is not None else ())
 
     def _on_ask_resume(self, payload) -> None:
         """Offer to reuse mod folders a previous run already built."""

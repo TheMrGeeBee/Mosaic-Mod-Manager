@@ -82,6 +82,13 @@ class _LockBox(QWidget):
         super().mouseReleaseEvent(event)
 
 
+# Profile folders being removed right now. Several views can start a remove
+# (the Profile Settings tab, the selector's "Remove current profile…", each
+# with its own confirm overlays), so the guard is shared, not per view.
+_REMOVING: "set[Path]" = set()
+_REMOVING_LOCK = threading.Lock()
+
+
 class ProfileSettingsView(QWidget):
     """Hosted as a modlist-scoped tab. Callbacks let the app refresh the profile
     selector + reload when the active profile is renamed / removed."""
@@ -482,6 +489,12 @@ class ProfileSettingsView(QWidget):
             self._notify(self.tr("A deploy is in progress — try again shortly."), "warning")
             return
         profile_dir = self._get_profile_dir(profile)
+        with _REMOVING_LOCK:
+            if profile_dir in _REMOVING:
+                # A second confirmation of the same remove: two workers would
+                # race to delete one folder and the loser reports a failure.
+                return
+            _REMOVING.add(profile_dir)
         if is_deployed:
             win._deploy_running = True
             win._op_is_restore = True
@@ -515,7 +528,11 @@ class ProfileSettingsView(QWidget):
                     if heir is not None:
                         self._log(f"Moved the mods shared with other profiles "
                                   f"to '{heir.name}'.")
-                    shutil.rmtree(profile_dir)
+                    try:
+                        shutil.rmtree(profile_dir)
+                    except FileNotFoundError:
+                        if profile_dir.exists():
+                            raise
                 if shared_dir is not None:
                     self._sweep_shared_mods(profile_dir.parent, shared_dir)
             except Exception as exc:
@@ -523,6 +540,8 @@ class ProfileSettingsView(QWidget):
                 self._log(f"Remove failed: {exc}")
             finally:
                 win._deploy_running = False
+                with _REMOVING_LOCK:
+                    _REMOVING.discard(profile_dir)
                 safe_emit(self._remove_finished, profile, ok)
 
         threading.Thread(target=worker, daemon=True, name="profile-remove").start()

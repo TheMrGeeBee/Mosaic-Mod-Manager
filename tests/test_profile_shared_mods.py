@@ -271,3 +271,53 @@ def test_restoring_a_backup_keeps_a_share_that_is_still_real(tmp_path):
     restore_backup(b, backup)
 
     assert read_profile_settings(b, None).get("mods_shared_from") == "A"
+
+
+def test_confirming_one_remove_twice_starts_one_worker(tmp_path, monkeypatch):
+    """Real case (2026-12-02): "Profile 'Fashionista' removed." and "Remove
+    failed: [Errno 2] No such file or directory" a moment apart -- two
+    workers raced to delete one profile folder."""
+    from gui_qt.views import profile_settings_view as psv
+
+    a = _profile(tmp_path, "A")
+    started = []
+
+    class _Thread:
+        def __init__(self, target, **_kw):
+            self._target = target
+
+        def start(self):
+            started.append(self._target)
+
+    class _Signal:
+        def __init__(self):
+            self.emitted = []
+
+        def emit(self, *args):
+            self.emitted.append(args)
+
+    class _Stub:
+        _game_name = "nope"
+
+        def __init__(self):
+            self._window = type("W", (), {"_deploy_running": False})()
+            self._remove_finished = _Signal()
+            self.logged = []
+
+        def _get_profile_dir(self, _name):
+            return a
+
+        def _log(self, msg):
+            self.logged.append(msg)
+
+    monkeypatch.setattr(psv.threading, "Thread", _Thread)
+    first, second = _Stub(), _Stub()
+    psv.ProfileSettingsView._start_remove_worker(first, "A", False)
+    psv.ProfileSettingsView._start_remove_worker(second, "A", False)
+    assert len(started) == 1
+
+    started[0]()
+    assert not a.exists()
+    assert first._remove_finished.emitted == [("A", True)]
+    assert first.logged == [] and second._remove_finished.emitted == []
+    assert a not in psv._REMOVING        # a later remove isn't blocked

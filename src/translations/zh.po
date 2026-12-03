@@ -10449,6 +10449,21 @@ msgstr "快速更新（mod.io）：未能更新的模组：{0}——请查看日
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
+msgid "That's {0}, a different file this modlist also uses. This one needs {1} ({2})."
+msgstr "这是 {0}，是此模组列表另外使用的文件。这里需要的是 {1}（{2}）。"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is {0}, but the modlist expects {1} at {2}: probably a different version. The download page may now offer a newer version than the one the modlist was made with; look for this exact one among the older files."
+msgstr "该文件大小为 {0}，但模组列表需要 {2} 的 {1}：可能是不同版本。下载页面现在可能提供比制作模组列表时更新的版本；请在旧文件中查找这个确切的文件。"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is the right size, but its contents don't match what the modlist expects: a different version or a damaged download."
+msgstr "文件大小正确，但内容与模组列表的预期不符：可能是不同版本或下载已损坏。"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
 msgid "Download needed"
 msgstr "需要下载"
 
@@ -10506,6 +10521,16 @@ msgstr "选择文件…"
 msgctxt "ManualDownloadOverlay"
 msgid "Choose the downloaded file"
 msgstr "选择已下载的文件"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Checking {0}…"
+msgstr "正在检查 {0}…"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Couldn't read {0}."
+msgstr "无法读取 {0}。"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
@@ -10614,8 +10639,8 @@ msgstr "选择已下载的文件"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "That file doesn't match what the modlist expects — check you picked the right one."
-msgstr "该文件与模组列表的要求不符——请确认选择了正确的文件。"
+msgid "Couldn't read {0}."
+msgstr "无法读取 {0}。"
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"

@@ -462,7 +462,7 @@ def test_picking_a_file_shows_it_being_checked(
             assert pane._watch.text() == ""
         else:
             assert _wait(lambda: pane._watch.text() == watching)
-            assert "That file doesn't match" in pane._note.text()
+            assert "contents don't match" in pane._note.text()
     finally:
         release_hash.set()
         pane.stop()
@@ -557,3 +557,41 @@ def test_manual_settings_default_to_the_old_behaviour(isolated_settings):
     from Utils.ui_config import load_wabbajack_manual_settings
     assert not isolated_settings.exists()
     assert load_wabbajack_manual_settings() == {"auto_open": False, "tabs_at_once": 1}
+
+
+def test_a_late_check_says_nothing_under_the_next_archive(
+        app, isolated_settings, tmp_path, monkeypatch):
+    """Hashing a picked file takes a while; if the user skips on meanwhile,
+    the verdict on the old pick must not show under the new archive."""
+    from Utils.wabbajack import wabbajack_hash
+    from Utils.wine_proton import portal_filechooser
+
+    _watch(monkeypatch)
+    candidate = tmp_path / "Picked.7z"
+    candidate.write_bytes(b"candidate")
+    size = candidate.stat().st_size
+    _modlist, manual = _manual(("wanted1", "One.7z", size), ("wanted2", "Two.7z", 999))
+    release_hash = Event()
+
+    def slow_hash(path):
+        release_hash.wait(15)
+        return hash_file(path)
+
+    monkeypatch.setattr(wabbajack_hash, "hash_file", slow_hash)
+    monkeypatch.setattr(portal_filechooser, "pick_file",
+                        lambda _t, cb, *, filters: cb(candidate))
+    pane = ManualDownloadQueue(manual)
+    try:
+        pane._pick_btn.click()
+        assert _wait(lambda: pane._watch.text() == "Checking Picked.7z…")
+        pane._skip_current()
+        assert pane._current().name == "Two.7z"
+        note = pane._note.text()
+        release_hash.set()
+        assert _wait(lambda: "Checking" not in pane._watch.text())
+        app.processEvents()
+        assert pane._note.text() == note
+        assert "match" not in pane._note.text()
+    finally:
+        release_hash.set()
+        pane.stop()

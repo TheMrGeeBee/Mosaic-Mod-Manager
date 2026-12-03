@@ -75,3 +75,41 @@ def test_page_url_drops_a_note_after_the_link():
             " # MiscHairstyles1.6"))
     assert archive_page_url(a) == ("http://www.mediafire.com/file/kfac38dni6d53rp/"
                                    "MiscHairstyle1.6_by_Atherisz.7z/file")
+
+
+@pytest.mark.parametrize("picked_bytes,expect", [
+    (b"version two-two-twelve", "That's BLOODLINES_EXTREME_v2.2.12.zip"),
+    (b"a much newer release of it", "probably a different version"),
+])
+def test_a_wrong_picked_file_keeps_the_prompt_open(qapp, tmp_path, monkeypatch,
+                                                   picked_bytes, expect):
+    """A picked file is checked before the install gets it: a wrong one used
+    to be accepted and only fail at the end of the download phase."""
+    from gui_qt.wabbajack.manual_download_overlay import ManualDownloadOverlay
+    from Utils.wine_proton import portal_filechooser
+    monkeypatch.setattr(manual_downloads, "download_folders", lambda: [])
+    state = ManualState(url="https://www.moddb.com/downloads/start/132997")
+    wanted = Archive(hash=hash_bytes(b"version two-two-eleven"),
+                     name="BLOODLINES_EXTREME_2.2.11.zip", size=22, state=state)
+    other = Archive(hash=hash_bytes(b"version two-two-twelve"),
+                    name="BLOODLINES_EXTREME_v2.2.12.zip", size=22, state=state)
+    picked = tmp_path / "picked.zip"
+    picked.write_bytes(picked_bytes)
+    monkeypatch.setattr(portal_filechooser, "pick_file",
+                        lambda _t, cb, *, filters: cb(picked))
+    results = []
+    host = QMainWindow()
+    host.resize(900, 600)
+    host.show()
+    try:
+        ov = ManualDownloadOverlay.show_over(host, wanted, "", results.append,
+                                             others=[wanted, other])
+        ov._choose.click()
+        _wait_until(qapp, lambda: expect in ov._problem.text())
+        assert results == [] and ov._choose.isEnabled()
+
+        picked.write_bytes(b"version two-two-eleven")
+        ov._choose.click()
+        _wait_until(qapp, lambda: results == [picked])
+    finally:
+        _teardown(qapp, host)

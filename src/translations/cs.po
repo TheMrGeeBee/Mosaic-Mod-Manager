@@ -10448,6 +10448,21 @@ msgstr "Rychlá aktualizace (mod.io): mody, které se nepodařilo aktualizovat: 
 
 #: gui_qt/wabbajack/manual_download_overlay.py
 msgctxt "ManualDownloadOverlay"
+msgid "That's {0}, a different file this modlist also uses. This one needs {1} ({2})."
+msgstr "To je {0}, jiný soubor, který tento modlist také používá. Tady je potřeba {1} ({2})."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is {0}, but the modlist expects {1} at {2}: probably a different version. The download page may now offer a newer version than the one the modlist was made with; look for this exact one among the older files."
+msgstr "Tento soubor má {0}, ale modlist očekává {1} o velikosti {2}: nejspíš jiná verze. Stránka ke stažení teď možná nabízí novější verzi, než se kterou byl modlist vytvořen; hledejte přesně tuto mezi staršími soubory."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "That file is the right size, but its contents don't match what the modlist expects: a different version or a damaged download."
+msgstr "Velikost souboru sedí, ale jeho obsah neodpovídá tomu, co modlist očekává: jiná verze nebo poškozené stažení."
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
 msgid "Download needed"
 msgstr "Je potřeba stažení"
 
@@ -10505,6 +10520,16 @@ msgstr "Vybrat soubor…"
 msgctxt "ManualDownloadOverlay"
 msgid "Choose the downloaded file"
 msgstr "Vybrat stažený soubor"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Checking {0}…"
+msgstr "Kontroluje se {0}…"
+
+#: gui_qt/wabbajack/manual_download_overlay.py
+msgctxt "ManualDownloadOverlay"
+msgid "Couldn't read {0}."
+msgstr "Soubor {0} nelze přečíst."
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
@@ -10613,8 +10638,8 @@ msgstr "Vybrat stažený soubor"
 
 #: gui_qt/wabbajack/manual_download_queue.py
 msgctxt "ManualDownloadQueue"
-msgid "That file doesn't match what the modlist expects — check you picked the right one."
-msgstr "Tento soubor neodpovídá tomu, co modlist očekává — zkontrolujte, že jste vybrali správný."
+msgid "Couldn't read {0}."
+msgstr "Soubor {0} nelze přečíst."
 
 #: gui_qt/overlays/mewgenics_deploy_overlay.py
 msgctxt "MewgenicsDeployChoiceOverlay"

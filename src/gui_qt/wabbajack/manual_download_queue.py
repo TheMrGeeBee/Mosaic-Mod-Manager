@@ -496,21 +496,22 @@ class ManualDownloadQueue(QWidget):
         if self._stopped:
             return
         self._picking = False
+        if not path:
+            return                      # picker cancelled: nothing to say
         token = object()
         checking, verified = self._pick_checking, self._verified
+        others = list(self._archives)
 
         def work():
-            ok = None
+            from Utils.wabbajack.manual_downloads import check_picked_file
+            picked = Path(path)
+            check = None
             try:
-                if path:
-                    from Utils.wabbajack.wabbajack_hash import hash_file, hashes_match
-                    picked = Path(path)
-                    safe_emit(checking, token, picked)
-                    if hashes_match(archive.hash, hash_file(picked)):
-                        ok = picked
+                safe_emit(checking, token, picked)
+                check = check_picked_file(archive, picked, others)
             except Exception:
-                ok = None
-            safe_emit(verified, (token, archive, ok))
+                check = None
+            safe_emit(verified, (token, archive, picked, check))
 
         threading.Thread(target=work, daemon=True,
                          name="wabbajack-verify-manual").start()
@@ -524,14 +525,18 @@ class ManualDownloadQueue(QWidget):
     def _on_verified(self, payload) -> None:
         if self._stopped:
             return
-        token, archive, path = payload
+        token, archive, path, check = payload
         self._picked_paths.pop(token, None)
         self._render_watch()
-        if path is None:
-            if self._current() is not None:
-                self._note.setText(self.tr(
-                    "That file doesn't match what the modlist expects — "
-                    "check you picked the right one."))
+        if check is None or not check.ok:
+            # Only under the archive it was picked for: hashing takes a while,
+            # and the queue may have moved on (skipped, or the file arrived).
+            current = self._current()
+            if current is not None and current.hash == archive.hash:
+                from gui_qt.wabbajack.manual_download_overlay import pick_mismatch_text
+                self._note.setText(
+                    pick_mismatch_text(archive, check) if check is not None else
+                    self.tr("Couldn't read {0}.").format(path.name))
             return
         self._finder.resolve(archive)
         self._resolve(archive.hash, path)

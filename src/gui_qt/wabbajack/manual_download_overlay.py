@@ -8,7 +8,9 @@ file with the right size and hash appears there, which is how LoversLab and
 MediaFire files in real lists get downloaded. Picking the file by hand still
 works. ``on_done(Path)`` with the file, ``on_done(None)`` to skip it,
 ``on_done(CANCEL_INSTALL)`` to stop the whole install. The installer checks
-the file against the modlist's hash.
+the file against the modlist's hash too, but a picked file is checked here
+first: a wrong one keeps the prompt open and says what was picked, instead
+of being accepted and failing at the end of the download phase.
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import QCoreApplication, Qt, QTimer, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QWidget
 
 from gui_qt.overlay_base import OverlayBase
@@ -39,6 +41,31 @@ from Utils.wabbajack.wabbajack_manifest import (
 CANCEL_INSTALL = "cancel-install"   # on_done() value: stop the whole install
 
 
+def pick_mismatch_text(archive: Archive, check) -> str:
+    """Why a hand-picked file was turned down, for a
+    ``manual_downloads.PickCheck`` that isn't ok. Shared by this prompt and
+    the import view's manual-download queue."""
+    name = archive.name or archive.hash
+    if check.other is not None:
+        return QCoreApplication.translate(
+            "ManualDownloadOverlay",
+            "That's {0}, a different file this modlist also uses. "
+            "This one needs {1} ({2}).").format(
+            check.other.name or check.other.hash, name, fmt_size(archive.size))
+    if archive.size and check.size != int(archive.size):
+        return QCoreApplication.translate(
+            "ManualDownloadOverlay",
+            "That file is {0}, but the modlist expects {1} at {2}: "
+            "probably a different version. The download page may now "
+            "offer a newer version than the one the modlist was made "
+            "with; look for this exact one among the older files.").format(
+            fmt_size(check.size), name, fmt_size(archive.size))
+    return QCoreApplication.translate(
+        "ManualDownloadOverlay",
+        "That file is the right size, but its contents don't match what "
+        "the modlist expects: a different version or a damaged download.")
+
+
 def archive_page_url(archive: Archive) -> str:
     """Where a person would go to download ``archive`` by hand ('' if unknown)."""
     s = archive.state
@@ -57,16 +84,22 @@ def archive_page_url(archive: Archive) -> str:
 
 class ManualDownloadOverlay(OverlayBase):
     CARD_W = 620
-    CARD_H = 330
+    CARD_H = 390
     ESC_RESULT = None
 
     _picked = Signal(object)  # Path | None from the portal picker (worker thread)
     _found = Signal(object)   # Path | None from a download-folder scan (worker thread)
+    _checked = Signal(object, object)  # (Path, PickCheck | None) for a picked file
     SCAN_MS = 1500
 
-    def __init__(self, host: QWidget, archive: Archive, reason: str, on_done):
+    def __init__(self, host: QWidget, archive: Archive, reason: str, on_done,
+                 others=()):
+        """*others* are the modlist's other archives: a picked file that is
+        one of them is named as such (see ``check_picked_file``)."""
         super().__init__(host, on_done=on_done)
         p = active_palette()
+        self._archive = archive
+        self._others = list(others)
         self._url = archive_page_url(archive)
         _card, v = self._make_card("WabbajackManualCard")
 
@@ -104,6 +137,11 @@ class ManualDownloadOverlay(OverlayBase):
         self._watch.setWordWrap(True)
         self._watch.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; font-size:12px; font-style:italic;")
         v.addWidget(self._watch)
+        self._problem = QLabel("")
+        self._problem.setWordWrap(True)
+        self._problem.setStyleSheet(f"color:{_c(p,'TEXT_WARN')}; font-size:12px;")
+        self._problem.hide()
+        v.addWidget(self._problem)
         v.addStretch(1)
 
         bar = QHBoxLayout()
@@ -135,6 +173,7 @@ class ManualDownloadOverlay(OverlayBase):
 
         self._picked.connect(self._on_picked)
         self._found.connect(self._on_found)
+        self._checked.connect(self._on_checked)
         self._timer = QTimer(self)
         self._timer.setInterval(self.SCAN_MS)
         self._timer.timeout.connect(self._scan)
@@ -143,9 +182,9 @@ class ManualDownloadOverlay(OverlayBase):
         self._present()
 
     @classmethod
-    def show_over(cls, host, archive, reason, on_done):
+    def show_over(cls, host, archive, reason, on_done, others=()):
         top = host.window() if host is not None else None
-        return cls(top or host, archive, reason, on_done)
+        return cls(top or host, archive, reason, on_done, others=others)
 
     def _open_page(self):
         from Utils.xdg import open_url
@@ -206,6 +245,33 @@ class ManualDownloadOverlay(OverlayBase):
     def _on_picked(self, path):
         if self._done:
             return
+        if not path:
+            self._choose.setEnabled(True)
+            return
+        picked = Path(path)
+        self._problem.setText(self.tr("Checking {0}…").format(picked.name))
+        self._problem.show()
+        archive, others, checked = self._archive, self._others, self._checked
+
+        def work():
+            from Utils.wabbajack.manual_downloads import check_picked_file
+            try:
+                result = check_picked_file(archive, picked, others)
+            except OSError:
+                result = None
+            safe_emit(checked, picked, result)
+
+        threading.Thread(target=work, daemon=True,
+                         name="wabbajack-check-manual").start()
+
+    def _on_checked(self, path, check):
+        if self._done:
+            return
         self._choose.setEnabled(True)
-        if path:
+        if check is not None and check.ok:
             self._finish(Path(path))
+            return
+        self._problem.setText(
+            pick_mismatch_text(self._archive, check) if check is not None else
+            self.tr("Couldn't read {0}.").format(Path(path).name))
+        self._problem.show()
