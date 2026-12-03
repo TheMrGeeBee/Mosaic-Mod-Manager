@@ -110,20 +110,20 @@ def check_picked_file(archive, path: "str | Path", others=()) -> PickCheck:
     Steam" list needs both BLOODLINES_EXTREME 2.2.11 and v2.2.12, from the
     same ModDB link). So beyond yes/no this says which of ``others`` (the
     list's other archives) the file is, so the user can be told what they
-    picked. A size mismatch is settled without hashing unless one of the
-    others has that size."""
+    picked.
+
+    The hash decides, as it does for the install itself: a list that records
+    a wrong size still gets the file it names. The digest is remembered for
+    this run (``cached_hash_file``, not written beside the file), so the
+    install's own check of the same file doesn't read it a second time."""
     picked = Path(path)
     size = picked.stat().st_size
-    same_size = [a for a in others
-                 if a.hash and a.hash != archive.hash and int(a.size or 0) == size]
-    wanted = int(archive.size or 0)
-    if wanted and size != wanted and not same_size:
-        return PickCheck(False, size)
-    # Through the module, not the name imported above: tests slow it down.
-    digest = wabbajack_hash.hash_file(picked)
-    if (not wanted or size == wanted) and hashes_match(archive.hash, digest):
+    # Through the module, not a name imported here: tests slow it down.
+    digest = wabbajack_hash.cached_hash_file(picked, persist=False)
+    if hashes_match(archive.hash, digest):
         return PickCheck(True, size)
-    other = next((a for a in same_size if hashes_match(a.hash, digest)), None)
+    other = next((a for a in others if a.hash and a.hash != archive.hash
+                  and hashes_match(a.hash, digest)), None)
     return PickCheck(False, size, other)
 
 

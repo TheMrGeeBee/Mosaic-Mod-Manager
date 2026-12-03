@@ -71,14 +71,44 @@ def test_check_picked_file_names_the_other_archive_it_is(tmp_path):
     assert not check.ok and check.other is have and check.size == len(new)
 
 
-def test_check_picked_file_skips_hashing_a_file_of_another_size(tmp_path, monkeypatch):
+def test_check_picked_file_trusts_the_hash_over_a_wrong_recorded_size(tmp_path):
+    """The install accepts a file whose hash matches whatever size the list
+    records, so the picker must too."""
+    from Utils.wabbajack.wabbajack_manifest import Archive, ManualState
+    data = b"the exact file"
+    f = tmp_path / "exact.zip"
+    f.write_bytes(data)
+    archive = Archive(hash=hash_bytes(data), name="exact.zip", size=len(data) + 7,
+                      state=ManualState(url="https://example.invalid"))
+    assert md.check_picked_file(archive, f).ok
+
+
+def test_check_picked_file_names_another_version_of_another_size(tmp_path):
+    new = b"a newer release, longer"
+    wanted, other = _archive(b"old", "old.zip"), _archive(new, "new.zip")
+    f = tmp_path / "new.zip"
+    f.write_bytes(new)
+    check = md.check_picked_file(wanted, f, [wanted, other])
+    assert not check.ok and check.other is other and check.size == len(new)
+
+
+def test_the_install_reuses_the_pickers_hash(tmp_path, monkeypatch):
+    """A 1.3 GB pick is read once: the install's own check of the same,
+    unchanged file takes the digest the picker already worked out."""
     from Utils.wabbajack import wabbajack_hash
-    f = tmp_path / "newer.zip"
-    f.write_bytes(b"a newer release")
-    monkeypatch.setattr(wabbajack_hash, "hash_file",
-                        lambda p: (_ for _ in ()).throw(AssertionError("hashed")))
-    check = md.check_picked_file(_archive(b"old", "old.zip"), f)
-    assert not check.ok and check.other is None and check.size == len(b"a newer release")
+    from Utils.wabbajack.wabbajack_install import _verified
+    data = b"picked by hand"
+    f = tmp_path / "Downloads" / "picked.zip"
+    f.parent.mkdir()
+    f.write_bytes(data)
+    archive = _archive(data, "picked.zip")
+    reads = []
+    real = wabbajack_hash.hash_file
+    monkeypatch.setattr(wabbajack_hash, "hash_file", lambda p: reads.append(p) or real(p))
+    assert md.check_picked_file(archive, f).ok
+    assert _verified(f, archive, persist=False)
+    assert reads == [f]
+    assert not (f.parent / wabbajack_hash.HASH_CACHE_NAME).exists()
 
 
 def test_check_picked_file_same_size_other_contents(tmp_path):

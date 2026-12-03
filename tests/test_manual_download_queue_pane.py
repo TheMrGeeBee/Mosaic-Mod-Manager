@@ -595,3 +595,27 @@ def test_a_late_check_says_nothing_under_the_next_archive(
     finally:
         release_hash.set()
         pane.stop()
+
+
+def test_a_wrong_pick_is_named_from_the_whole_modlist(app, isolated_settings,
+                                                      tmp_path, monkeypatch):
+    """The queue holds only the manual archives the chosen profiles use; a
+    pick that is another archive of the list (here an automatic one) is
+    still named."""
+    from Utils.wine_proton import portal_filechooser
+
+    _watch(monkeypatch)
+    picked = tmp_path / "Repack.7z"
+    picked.write_bytes(b"the CDN repack")
+    modlist, manual = _manual(("wanted", "Wanted.zip", 99))
+    other = modlist.archives[0].__class__(
+        hash=hash_file(picked), name="BLOODLINES_EXTREME_2.2.1 - Repack.7z",
+        size=picked.stat().st_size)
+    monkeypatch.setattr(portal_filechooser, "pick_file",
+                        lambda _t, cb, *, filters: cb(picked))
+    pane = ManualDownloadQueue(manual, others=[*manual, other])
+    try:
+        pane._pick_btn.click()
+        assert _wait(lambda: "That's BLOODLINES_EXTREME_2.2.1 - Repack.7z" in pane._note.text())
+    finally:
+        pane.stop()

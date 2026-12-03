@@ -1759,6 +1759,31 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
                 if not isinstance(d, CreateBSADirective)]
              + [(d, profile_scratch) for d in plan.profile_directives]
              + [(d, bsa_root) for d in plan.bsa_inputs])
+    # An archive that couldn't be had: build what it can from identical files
+    # in a related archive of the list (wabbajack_substitute).
+    if any(a.hash not in have for a in modlist.archives if a.hash in needed):
+        from .wabbajack_substitute import fill_missing_archives
+        by_size: "dict[int, list[Path]] | None" = None
+
+        def locate(archive: Archive) -> "Path | None":
+            nonlocal by_size
+            if by_size is None:
+                by_size = _cache_by_size(download_dir)
+            return _cached(archive, download_dir, by_size)
+
+        try:
+            filled = fill_missing_archives(
+                [d for d, _ in files], modlist.archives, have, locate,
+                work_root / "substitute", log, cancel)
+        except Exception as exc:
+            # Only a fallback: its files fail as they would have without it.
+            log(f"Wabbajack: couldn't look for the missing archives' files "
+                f"elsewhere: {exc}")
+            filled = {}
+        for h, path in filled.items():
+            have[h] = path
+            index.add_archive(h, path)
+        flush_hash_cache()
     # Downloaded archives are built in parallel, each by one worker: every file
     # from one archive is built together, its 7z/rar extracts only the members
     # the install uses, and its scratch files are deleted once its last file is

@@ -91,9 +91,11 @@ class ManualDownloadQueue(QWidget):
     _verified = Signal(object)   # (token, archive, Path | None) from a hand-picked file
 
     def __init__(self, archives, *, on_resolved=None, on_changed=None,
-                 cache_dir=None, parent=None):
+                 cache_dir=None, others=None, parent=None):
         """*cache_dir* is the game's download cache: archives an earlier
-        install already moved there count as downloaded."""
+        install already moved there count as downloaded. *others* is every
+        archive of the modlist (default: *archives*): a wrong pick that is
+        one of them is named, whatever its source or profile."""
         super().__init__(parent)
         from Utils.ui_config import WJ_TABS_AT_ONCE_MAX, load_wabbajack_manual_settings
         from Utils.wabbajack.manual_downloads import (
@@ -105,6 +107,7 @@ class ManualDownloadQueue(QWidget):
         self._on_resolved = on_resolved
         self._on_changed = on_changed
         self._archives = list(archives)
+        self._others = list(others) if others is not None else self._archives
         self._total = len(self._archives)
         self._resolved: "dict[str, Path]" = {}
         self._skipped: "set[str]" = set()
@@ -500,7 +503,7 @@ class ManualDownloadQueue(QWidget):
             return                      # picker cancelled: nothing to say
         token = object()
         checking, verified = self._pick_checking, self._verified
-        others = list(self._archives)
+        others = self._others
 
         def work():
             from Utils.wabbajack.manual_downloads import check_picked_file

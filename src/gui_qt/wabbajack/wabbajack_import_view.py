@@ -343,7 +343,8 @@ class WabbajackImportView(QWidget):
             archives,
             on_resolved=(lambda h, p: self._on_manual(h, p)) if self._on_manual else None,
             on_changed=self._on_checks_changed,
-            cache_dir=self._download_cache)
+            cache_dir=self._download_cache,
+            others=self._modlist.archives)
         self._manual_panes[self._new_profile] = self._manual_pane
         return self._manual_pane
 
