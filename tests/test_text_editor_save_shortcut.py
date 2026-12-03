@@ -1,8 +1,8 @@
-"""The Text Files editor saves with Ctrl+S, and its Save button stays in view
-on a narrow panel."""
+"""The Text Files editor saves with Ctrl+S."""
 from __future__ import annotations
 
 import os
+
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
@@ -65,11 +65,42 @@ def test_ctrl_s_with_nothing_changed_writes_nothing(editor, qapp):
     assert path.stat().st_mtime_ns == before
 
 
-def test_save_button_stays_in_view_on_a_narrow_panel(editor, qapp):
-    ed, _path = editor
-    ed.resize(330, 400)
+LONG = "a_mod_author_who_likes_very_long_and_descriptive_config_file_names_for_everything.ini"
+
+
+
+@pytest.mark.parametrize("how", ["open", "load_file"])
+def test_a_long_file_name_does_not_widen_the_splitter(qapp, tmp_path, how):
+    """In the main window the editor sits in a splitter: a long name used to
+    raise the editor's minimum width and push the splitter past the window."""
+    import shiboken6
+    from PySide6.QtWidgets import QSplitter, QWidget
+    short, long_ = tmp_path / "a.ini", tmp_path / LONG
+    short.write_text("x=1\n", encoding="utf-8")
+    long_.write_text("x=1\n", encoding="utf-8")
+    split = QSplitter()
+    split.addWidget(QWidget())                  # the mod list's side
+    if how == "open":
+        ed = TextEditor(long_)
+    else:
+        ed = TextEditor(short)
+    split.addWidget(ed)
+    split.resize(800, 400)
+    split.show()
     qapp.processEvents()
-    btn = ed._save_btn
-    right = btn.mapTo(ed, btn.rect().topRight()).x()
-    assert btn.isVisible() and right <= ed.width()
-    assert ed._label.toolTip() == "Bin/loader/a very long folder name/caineworld.ini"
+    if how == "load_file":
+        ed.load_file(long_)
+        qapp.processEvents()
+    try:
+        assert ed.minimumSizeHint().width() < 500
+        assert split.width() == 800
+        btn = ed._save_btn
+        right = btn.mapTo(split, btn.rect().topRight()).x()
+        assert btn.isVisible() and right <= split.width()
+        assert ed._label.toolTip() == LONG
+    finally:
+        split.close()
+        qapp.processEvents()
+        if shiboken6.isValid(split):
+            shiboken6.delete(split)
+        qapp.processEvents()

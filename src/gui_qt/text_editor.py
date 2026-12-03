@@ -168,7 +168,8 @@ class TextEditor(QWidget):
         self._label = QLabel(self._name)
         self._label.setStyleSheet(f"color:{_c(p,'TEXT_MAIN')}; font-weight:600;")
         # The name gives way on a narrow panel (cut off, full name in the
-        # tooltip) so Revert/Save never get pushed out of view.
+        # tooltip): a long file name must not widen the editor, and with it
+        # the main window's splitter, or push Revert/Save out of view.
         self._label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self._label.setMinimumWidth(40)
         self._label.setToolTip(self._name)
@@ -177,6 +178,8 @@ class TextEditor(QWidget):
         self._find.setPlaceholderText(self.tr("Find…"))
         self._find.setClearButtonEnabled(True)
         self._find.setMaximumWidth(200)
+        # A fixed minimum, so the Find box's own size hint (which can depend
+        # on the theme) never decides the editor's minimum width.
         self._find.setMinimumWidth(60)
         self._find.textChanged.connect(self._on_find)
         self._find.returnPressed.connect(self._find_next)
