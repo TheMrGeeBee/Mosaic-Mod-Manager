@@ -21,6 +21,7 @@ decky/
 .mcp.json
 **/__pycache__/
 /tools/*
+/.codex/
 # The translation tool is part of the project (see src/translations/README.md).
 !/tools/i18n.py
 MosaicModManager-AppImage/
@@ -45,3 +46,4 @@ stale-local-tags-backup.txt
 /src/wrappers/ucrtbase.dll
 /src/wrappers/wine-COPYING.LIB
 /src/wrappers/wine-musl-COPYRIGHT
+/AGENTS.md
