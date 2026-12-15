@@ -148,3 +148,69 @@ def test_find_root_payload_leaves_a_data_mod_alone(tmp_path):
     root = _tree(tmp_path, "python/cheat.py", "materials/a.vmt")
     assert find_root_payload(root, _vtmb()) is None
     assert find_root_payload(root, SimpleNamespace()) is None
+
+
+# ---- loose game-root files (VTMB: patched Vampire.exe, HD Overhaul's d3d9.dll)
+
+from Utils.mods.mod_install import _split_root_files  # noqa: E402
+
+ROOT_EXTS = {".exe", ".dll"}
+
+
+def test_loose_root_files_next_to_bin_are_a_root_payload():
+    files = _files("Vampire.exe", "Bin/engine.dll", "readme.txt")
+    assert detect_root_folder_signal(files, {"bin"}, ROOT_EXTS)
+    assert not detect_root_folder_signal(files, {"bin"})        # setting off
+    assert detect_root_folder_signal(_files("d3d9.dll", "dxgi.dll"), {"bin"}, ROOT_EXTS)
+
+
+def test_loose_root_files_next_to_data_folders_are_not_root_only():
+    files = _files("Vampire.exe", "Bin/engine.dll", "maps/a.bsp")
+    assert not detect_root_folder_signal(files, {"bin"}, ROOT_EXTS)
+
+
+def test_the_split_sends_loose_root_files_to_root():
+    files = _files("Vampire.exe", "Loader.exe", "d3d9.dll", "Bin/engine.dll",
+                   "dlls/vampire.dll", "maps/a.bsp", "Loader.txt", "Version.inf")
+    data, root = _split_root_files(files, {"bin"}, ROOT_EXTS)
+    assert sorted(d for _s, d, _f in root) == [
+        "Bin/engine.dll", "Loader.exe", "Vampire.exe", "d3d9.dll"]
+    assert sorted(d for _s, d, _f in data) == [
+        "Loader.txt", "Version.inf", "dlls/vampire.dll", "maps/a.bsp"]
+    # Without the setting only bin/ moves, as before.
+    _data, root = _split_root_files(files, {"bin"})
+    assert [d for _s, d, _f in root] == ["Bin/engine.dll"]
+
+
+def test_find_root_payload_uses_the_games_root_exts(tmp_path):
+    root = _tree(tmp_path, "Vampire.exe", "Bin/engine.dll")
+    game = SimpleNamespace(mod_root_folder_signal_dirs={"bin"},
+                           mod_root_loose_file_exts=ROOT_EXTS)
+    assert find_root_payload(root, game) == (root, "")
+    assert find_root_payload(root, SimpleNamespace(
+        mod_root_folder_signal_dirs={"bin"})) is None
+
+
+@pytest.mark.parametrize("paths", [
+    ("dlls/vampire.dll",),                       # the -game folder's own DLL
+    ("dlls/vampire.dll", "dlls/readme.txt"),
+    ("Pack/dlls/vampire.dll",),
+])
+def test_root_detection_never_unwraps_a_data_folder(tmp_path, paths):
+    root = _tree(tmp_path, *paths)
+    game = SimpleNamespace(mod_root_folder_signal_dirs={"bin"},
+                           mod_root_loose_file_exts=ROOT_EXTS,
+                           mod_root_loose_file_dests=LOADER,
+                           mod_required_top_level_folders={"dlls", "python", "maps"})
+    assert find_root_payload(root, game) is None
+
+
+
+def test_a_loader_plugin_in_a_data_named_folder_still_goes_to_bin_loader(tmp_path):
+    # A .vtm is only read from bin/loader, whatever folder wraps it.
+    root = _tree(tmp_path, "python/hook.vtm", "python/hook.ini")
+    game = SimpleNamespace(mod_root_folder_signal_dirs={"bin"},
+                           mod_root_loose_file_exts=ROOT_EXTS,
+                           mod_root_loose_file_dests=LOADER,
+                           mod_required_top_level_folders={"dlls", "python", "maps"})
+    assert find_root_payload(root, game) == (str(tmp_path / "python"), "bin/loader")

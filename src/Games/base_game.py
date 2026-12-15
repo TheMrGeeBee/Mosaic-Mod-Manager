@@ -453,6 +453,24 @@ class BaseGame(ABC):
         return set()
 
     @property
+    def mod_root_loose_file_exts(self) -> set[str]:
+        """
+        Lowercase extensions of files that belong in the game ROOT when they
+        sit loose at an archive's top level. In a mixed archive they go to
+        the "<mod> - Root" folder along with the root signal dirs; an archive
+        of only such files and signal dirs is a Root Folder mod.
+
+        Only for games whose mods never put these at the top of their data
+        folder. Example: VTMB overhauls ship a patched Vampire.exe and
+        Loader.exe next to maps/ and materials/; the HD Overhaul ships
+        d3d9.dll and dxgi.dll. Source mod folders keep their DLLs in bin/,
+        cl_dlls/ and dlls/, never loose.
+
+        Return an empty set (the default) to disable this.
+        """
+        return set()
+
+    @property
     def mod_root_loose_file_dests(self) -> dict[str, str]:
         """
         Lowercase extension -> game-root folder, for plugins that ship as

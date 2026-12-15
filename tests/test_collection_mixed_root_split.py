@@ -303,3 +303,19 @@ def test_a_flagged_root_mod_with_a_dll_beside_its_plugin_stays_as_shipped(tmp_pa
     assert (staging / NAME / "d3d9.dll").is_file()
     assert (staging / NAME / "hook.vtm").is_file()
     assert not (staging / NAME / "bin").exists()
+
+
+
+def test_collection_split_sends_loose_dlls_to_the_root_folder(tmp_path, quiet, monkeypatch):
+    # VTMB HD Overhaul: d3d9.dll / dxgi.dll beside materials/.
+    monkeypatch.setattr(_VtmbGame, "mod_root_loose_file_exts", {".exe", ".dll"},
+                        raising=False)
+    name, staging, _, logs = _install(tmp_path, {
+        "d3d9.dll": "x", "dxgi.dll": "y", "Readme.txt": "r",
+        "materials/fx/light.vmt": "vmt"})
+    assert name == NAME, logs
+    assert (staging / ROOT / "d3d9.dll").is_file()
+    assert (staging / ROOT / "dxgi.dll").is_file()
+    assert (staging / NAME / "materials" / "fx" / "light.vmt").is_file()
+    assert (staging / NAME / "Readme.txt").is_file()
+    assert not (staging / NAME / "d3d9.dll").exists()

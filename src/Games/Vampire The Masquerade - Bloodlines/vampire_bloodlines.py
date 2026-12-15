@@ -169,6 +169,14 @@ class VampireBloodlines(BaseGame):
         return {"bin"}
 
     @property
+    def mod_root_loose_file_exts(self) -> set[str]:
+        # Overhauls ship a patched Vampire.exe / Loader.exe beside maps/ and
+        # materials/; the HD Overhaul ships d3d9.dll, dxgi.dll... The -game
+        # folder never holds a loose .exe or .dll (its DLLs live in cl_dlls/
+        # and dlls/), so at an archive's top level these are game-root files.
+        return {".exe", ".dll"}
+
+    @property
     def mod_root_loose_file_dests(self) -> dict[str, str]:
         # A Loader plugin shipped as bare files (VTMB Cheat Menu 0.8:
         # cheat_menu.vtm + cheat_menu.ini). The Loader reads both from

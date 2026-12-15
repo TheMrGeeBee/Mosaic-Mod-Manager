@@ -49,6 +49,7 @@ def _game(staging: Path):
         mod_auto_strip_until_required=True,
         mod_root_folder_signal_dirs={"bin"},
         mod_root_loose_file_dests={".vtm": "bin/loader"},
+        mod_root_loose_file_exts={".exe", ".dll"},
         game_id="vampire_bloodlines",
     )
 
@@ -231,6 +232,134 @@ def test_loose_plugin_flagged_root_still_goes_under_bin_loader(tmp_path, indexed
     assert (staging / NAME / "bin" / "loader" / "caineworld.vtm").is_file()
     assert (staging / NAME / "bin" / "loader" / "caineworld.ini").is_file()
     assert not (staging / NAME / "caineworld.vtm").exists()
+
+
+# Real-world shape: VTMB overhauls (Camarilla Edition, Clan Quest UPgraded...)
+# ship a patched Vampire.exe and Loader.exe beside maps/ and Bin/; the HD
+# Overhaul ships d3d9.dll and dxgi.dll beside materials/. Only bin/ went to
+# "- Root", so an update put the exe and DLLs into the -game folder.
+OVERHAUL = {
+    "Vampire.exe": "patched", "Loader.exe": "loader", "d3d9.dll": "dxvk",
+    "Bin/engine.dll": "engine", "Loader.txt": "readme",
+    "maps/a.bsp": "map", "dlls/vampire.dll": "game dll",
+}
+
+
+def test_mixed_update_sends_loose_exes_and_dlls_to_the_root_companion(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    _wabbajack_install(staging)
+    p = _prepared(tmp_path, _game(staging), OVERHAUL)
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") == NAME
+
+    root = staging / ROOT
+    assert (root / "Vampire.exe").read_text() == "patched"
+    assert (root / "Loader.exe").is_file()
+    assert (root / "d3d9.dll").is_file()
+    assert (root / "Bin" / "engine.dll").is_file()
+    plain = staging / NAME
+    assert (plain / "maps" / "a.bsp").is_file()
+    assert (plain / "dlls" / "vampire.dll").is_file()     # the game's own DLL folder
+    assert (plain / "Loader.txt").is_file()
+    assert not (plain / "Vampire.exe").exists()
+    assert not (plain / "d3d9.dll").exists()
+
+
+def test_exe_and_bin_alone_install_as_a_root_folder_mod(tmp_path, indexed):
+    # ATM crash fix minus its data part: Vampire.exe + Bin/engine.dll.
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging),
+                  {"Vampire.exe": "patched", "Bin/engine.dll": "engine"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / NAME / "Vampire.exe").is_file()
+    assert (staging / NAME / "Bin" / "engine.dll").is_file()
+    assert read_meta(staging / NAME / "meta.ini").root_folder is True
+
+
+def test_root_files_survive_the_auto_strip_of_a_wrapped_data_folder(tmp_path, indexed):
+    # Vampire.exe + Bin/ at the top, the data one folder down: stripping
+    # "Overhaul/" to expose maps/ used to drop the exes and flatten Bin/.
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {
+        "Vampire.exe": "patched", "Loader.exe": "loader",
+        "Bin/engine.dll": "engine", "Overhaul/maps/a.bsp": "map",
+        "Overhaul/materials/x.vmt": "vmt"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    root = staging / ROOT
+    assert (root / "Vampire.exe").read_text() == "patched"
+    assert (root / "Loader.exe").is_file()
+    assert (root / "Bin" / "engine.dll").is_file()
+    plain = staging / NAME
+    assert (plain / "maps" / "a.bsp").is_file()
+    assert (plain / "materials" / "x.vmt").is_file()
+    assert not (plain / "engine.dll").exists()
+    assert not (plain / "Overhaul").exists()
+
+
+def test_stage_file_list_keeps_root_files_out_of_the_strip(tmp_path):
+    for rel in ("Vampire.exe", "Bin/engine.dll", "Overhaul/maps/a.bsp"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("x")
+    files = mi.stage_file_list(_game(tmp_path / "unused"), str(tmp_path),
+                               on_need_prefix=_no_prompt)
+    assert sorted(d for _s, d, _f in files) == [
+        "Bin/engine.dll", "Vampire.exe", "maps/a.bsp"]
+
+
+def test_root_files_survive_a_shared_outer_wrapper(tmp_path, indexed):
+    # Everything under "Pack/": the root files sit one level down.
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {
+        "Pack/Vampire.exe": "patched", "Pack/Bin/engine.dll": "engine",
+        "Pack/Overhaul/maps/a.bsp": "map", "Pack/readme.txt": "r"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / ROOT / "Vampire.exe").read_text() == "patched"
+    assert (staging / ROOT / "Bin" / "engine.dll").is_file()
+    assert (staging / NAME / "maps" / "a.bsp").is_file()
+    assert not (staging / NAME / "engine.dll").exists()
+
+
+def test_shared_wrappers_are_left_alone_without_root_exts(tmp_path):
+    # A Bannerlord-style Module/bin/ is the module's own folder.
+    for rel in ("MyModule/SubModule.xml", "MyModule/bin/Win64/x.dll"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("x")
+    game = SimpleNamespace(mod_root_folder_signal_dirs={"bin"})
+    files = mi.stage_file_list(game, str(tmp_path), on_need_prefix=_no_prompt)
+    assert sorted(d for _s, d, _f in files) == [
+        "MyModule/SubModule.xml", "MyModule/bin/Win64/x.dll"]
+
+
+@pytest.mark.parametrize("files", [
+    ("dlls/vampire.dll", "dlls/extra/x.txt"),        # the game's own DLL folder
+    ("Pack/dlls/vampire.dll", "Pack/dlls/extra/x.txt"),
+])
+def test_a_data_folder_is_never_unwrapped(tmp_path, files):
+    for rel in files:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("x")
+    staged = mi.stage_file_list(_game(tmp_path / "unused"), str(tmp_path),
+                                on_need_prefix=_no_prompt)
+    assert sorted(d for _s, d, _f in staged) == [
+        "dlls/extra/x.txt", "dlls/vampire.dll"]
+    _data, root = mi._split_root_files(staged, {"bin"}, {".exe", ".dll"})
+    assert root == []
+
+
+def test_shared_wrapper_depth():
+    files = [(p, p, False) for p in ("A/B/x", "A/B/C/y", "a/b/z")]
+    assert mi._shared_wrapper_depth(files) == 2
+    assert mi._shared_wrapper_depth([("x", "x", False), ("A/y", "A/y", False)]) == 0
 
 
 def test_companion_needs_the_root_folder_flag(tmp_path):
