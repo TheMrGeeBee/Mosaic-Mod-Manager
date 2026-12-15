@@ -10,7 +10,14 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$here/../.."
 bash "$here/build.sh" --test >/dev/null
 wine="${WINE:-$(ls -d ~/.local/share/Steam/compatibilitytools.d/*/files/bin/wine 2>/dev/null | tail -1)}"
-export WINEPREFIX="$here/build/pfx" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
+# The prefix lives outside the repository: its dosdevices/z: links to "/",
+# and a file watcher that follows links (PyCharm's agent sessions do) then
+# walks the whole filesystem from the project folder -- PyCharm grew ~2 GB a
+# minute until systemd-oomd killed it (2026-12-15).
+export WINEPREFIX="${MOSAIC_PATH_INDEX_PFX:-${XDG_CACHE_HOME:-$HOME/.cache}/mosaic-path-index-pfx}"
+export WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
+# Wine creates the prefix itself, but not a missing folder above it.
+mkdir -p "$(dirname "$WINEPREFIX")"
 fail=0
 game="$here/build/game"
 
