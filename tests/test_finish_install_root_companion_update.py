@@ -48,6 +48,7 @@ def _game(staging: Path):
         mod_required_top_level_folders=VTMB_DATA_DIRS,
         mod_auto_strip_until_required=True,
         mod_root_folder_signal_dirs={"bin"},
+        mod_root_loose_file_dests={".vtm": "bin/loader"},
         game_id="vampire_bloodlines",
     )
 
@@ -176,6 +177,60 @@ def test_wrapped_root_layout_fresh_install_is_a_root_folder_mod(tmp_path, indexe
     assert (staging / NAME / "bin" / "loader" / "caineworld.vtm").read_text() == "1.7.3"
     assert read_meta(staging / NAME / "meta.ini").root_folder is True
     assert not (staging / ROOT).exists()
+
+
+# Real-world trigger: VTMB Cheat Menu 0.8 ships just cheat_menu.vtm and
+# cheat_menu.ini, loose. Both went into "<mod>"; deploy routed the .vtm to
+# Bin/loader but left the .ini in the -game folder, so the user had to move
+# them into "<mod> - Root" by hand.
+LOOSE = {"caineworld.vtm": "1.7.3", "caineworld.ini": "ini"}
+
+
+def test_loose_plugin_update_goes_into_the_root_companion(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    _wabbajack_install(staging)
+    p = _prepared(tmp_path, _game(staging), LOOSE)
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") == NAME
+
+    loader = staging / ROOT / "bin" / "loader"
+    assert (loader / "caineworld.vtm").read_text() == "1.7.3"
+    assert (loader / "caineworld.ini").read_text() == "ini"
+    assert not (loader / "caineworld_1_2_only.txt").exists()
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["bin", "meta.ini"]
+    assert read_meta(staging / NAME / "meta.ini").version == "1.7.3.0"
+    assert sorted(c.name for c in (staging / NAME).iterdir()) == ["meta.ini"]
+    assert indexed == [ROOT]
+
+
+def test_loose_plugin_fresh_install_is_a_root_folder_mod(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging),
+                  {f"CaineWorld-1.7.3/{k}": v for k, v in LOOSE.items()})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    loader = staging / NAME / "bin" / "loader"
+    assert (loader / "caineworld.vtm").read_text() == "1.7.3"
+    assert (loader / "caineworld.ini").is_file()
+    assert sorted(c.name for c in (staging / NAME).iterdir()) == ["bin", "meta.ini"]
+    assert read_meta(staging / NAME / "meta.ini").root_folder is True
+
+
+def test_loose_plugin_flagged_root_still_goes_under_bin_loader(tmp_path, indexed):
+    # The meta already says rootFolder (e.g. from a collection manifest).
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), LOOSE)
+    p.prebuilt_meta.root_folder = True
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / NAME / "bin" / "loader" / "caineworld.vtm").is_file()
+    assert (staging / NAME / "bin" / "loader" / "caineworld.ini").is_file()
+    assert not (staging / NAME / "caineworld.vtm").exists()
 
 
 def test_companion_needs_the_root_folder_flag(tmp_path):

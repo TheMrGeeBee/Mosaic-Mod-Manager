@@ -453,6 +453,22 @@ class BaseGame(ABC):
         return set()
 
     @property
+    def mod_root_loose_file_dests(self) -> dict[str, str]:
+        """
+        Lowercase extension -> game-root folder, for plugins that ship as
+        bare loose files. An archive of loose files only (no folders) that
+        holds at least one such file installs as a Root Folder mod with all
+        its files under that folder, companions such as an .ini included.
+
+        Example: VTMB Loader plugins (.vtm) and their .ini belong in
+        bin/loader; VTMB Cheat Menu 0.8 ships just cheat_menu.vtm and
+        cheat_menu.ini.
+
+        Return an empty dict (the default) to disable this detection.
+        """
+        return {}
+
+    @property
     def mod_auto_strip_until_required(self) -> bool:
         """
         When True and mod_required_top_level_folders is non-empty, the

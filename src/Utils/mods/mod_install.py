@@ -311,6 +311,99 @@ def find_root_signal_dir(extract_dir: str, signal_dirs: "set[str]",
     return None
 
 
+# A loose plugin's own settings file, matched by name (cheat_menu.ini next to
+# cheat_menu.vtm). Settings only: a same-named .dll or .exe may belong in the
+# game root and is never moved.
+_LOOSE_PLUGIN_SETTINGS_EXTS = {".ini", ".cfg", ".json", ".toml", ".txt"}
+
+
+def loose_root_prefix(file_list: "list[tuple[str, str, bool]]",
+                      loose_dests: "dict[str, str]") -> "str | None":
+    """The root folder a loose-file payload belongs in, or None.
+
+    A match is an archive of loose files only (no folders) holding at least
+    one file whose extension is in *loose_dests*, where every other file is
+    that plugin's own companion: its settings file under the same name
+    (``cheat_menu.ini`` next to ``cheat_menu.vtm``) or an incidental readme /
+    licence. The whole archive then goes to that extension's folder. VTMB
+    Cheat Menu 0.8 ships just those two files, and the Loader reads both from
+    ``bin/loader`` -- see BaseGame.mod_root_loose_file_dests.
+
+    Anything else beside the plugin (a d3d9.dll, an .exe, even one named
+    like the plugin) leaves the archive alone: such a file may belong in the
+    game root itself, so moving it into the plugin's folder could break the
+    mod."""
+    if not loose_dests or not file_list:
+        return None
+    dests = {e.lower(): d for e, d in loose_dests.items()}
+    names: "list[str]" = []
+    for _src, dst, _is_folder in file_list:
+        dst = dst.replace("\\", "/").strip("/")
+        if "/" in dst:
+            return None
+        names.append(dst)
+    found: "str | None" = None
+    plugin_stems: "set[str]" = set()
+    for name in names:
+        dest = dests.get(Path(name).suffix.lower())
+        if dest is None:
+            continue
+        if found is not None and dest != found:
+            return None             # two plugin kinds, two homes: unclear
+        found = dest
+        plugin_stems.add(Path(name).stem.lower())
+    if found is None:
+        return None
+    for name in names:
+        if Path(name).suffix.lower() in dests:
+            continue
+        p = Path(name)
+        if ((p.stem.lower() in plugin_stems
+             and p.suffix.lower() in _LOOSE_PLUGIN_SETTINGS_EXTS)
+                or _is_incidental_loose_file(name)):
+            continue
+        return None
+    return found
+
+
+def find_root_payload(extract_dir: str, game, max_depth: int = 3
+                      ) -> "tuple[str, str] | None":
+    """``(folder, prefix)`` when the archive under *extract_dir* is a
+    root-folder payload: *folder* is where its files start (single-folder
+    wrappers stepped through) and *prefix* is the root folder to put them
+    under ("" when the files already carry it). None for a normal mod.
+
+    Two shapes count: the game's root signal dirs making up the whole top
+    level (find_root_signal_dir), or loose plugin files that belong in a
+    known root folder (loose_root_prefix)."""
+    signal_dirs = getattr(game, "mod_root_folder_signal_dirs", None) or set()
+    found = find_root_signal_dir(extract_dir, signal_dirs, max_depth)
+    if found is not None:
+        return found, ""
+    loose_dests = getattr(game, "mod_root_loose_file_dests", None) or {}
+    if not loose_dests:
+        return None
+    current = extract_dir
+    for _ in range(max_depth + 1):
+        prefix = loose_root_prefix(resolve_direct_files(current), loose_dests)
+        if prefix is not None:
+            return current, prefix.strip("/")
+        inner = unwrap_single_folder(current)
+        if inner == current:
+            return None
+        current = inner
+    return None
+
+
+def _prefix_file_list(file_list: "list[tuple[str, str, bool]]",
+                      prefix: str) -> "list[tuple[str, str, bool]]":
+    """Put every destination of *file_list* under *prefix*."""
+    if not prefix:
+        return file_list
+    return [(s, f"{prefix}/{d.replace(chr(92), '/').lstrip('/')}", f)
+            for s, d, f in file_list]
+
+
 def unwrap_single_folder(extract_dir: str) -> str:
     """If *extract_dir* has exactly one subdirectory and no files, return that
     subdirectory (archives wrapped in a single ModName/ folder)."""
@@ -1917,22 +2010,36 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
     # would have stripped the required bin/ folder.
     is_plain = not (p.is_fomod() or p.is_bain() or p.is_bundle())
     is_root = False
+    root_prefix = ""
     stage_root = str(p.extract_dir)
     signal_dirs = {s.lower() for s in
                    getattr(p.game, "mod_root_folder_signal_dirs", None) or ()}
     if is_plain:
         is_root = bool(getattr(p.prebuilt_meta, "root_folder", False)
                        if p.prebuilt_meta is not None else False)
-        if not is_root:
-            root_dir = find_root_signal_dir(stage_root, signal_dirs)
-            if root_dir is not None:
+        if is_root:
+            # Already flagged root (e.g. a collection manifest): loose plugin
+            # files still need their folder (VTMB Cheat Menu 0.8).
+            payload = find_root_payload(stage_root, p.game)
+            if payload is not None and payload[1]:
+                stage_root, root_prefix = payload
+                log_fn(f"Loose plugin file(s) — placing them under "
+                       f"'{root_prefix}/'.")
+        else:
+            payload = find_root_payload(stage_root, p.game)
+            if payload is not None:
                 is_root = True
+                root_dir, root_prefix = payload
                 if root_dir != stage_root:
                     log_fn(f"Unwrapped '{Path(root_dir).relative_to(stage_root).as_posix()}/' "
                            f"from the archive.")
                     stage_root = root_dir
-                log_fn("Detected a root-folder-only archive structure — "
-                       "installing as a Root Folder mod.")
+                if root_prefix:
+                    log_fn(f"Loose plugin file(s) — placing them under "
+                           f"'{root_prefix}/' as a Root Folder mod.")
+                else:
+                    log_fn("Detected a root-folder-only archive structure — "
+                           "installing as a Root Folder mod.")
 
     # Updating a mod that a Wabbajack/MO2 Root Builder install split in two
     # ("<mod>" with the Nexus meta + "<mod> - Root" with the game-root files):
@@ -2059,6 +2166,7 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             if file_list is None:
                 cancelled = True
             else:
+                file_list = _prefix_file_list(file_list, root_prefix)
                 root_list: "list[tuple[str, str, bool]]" = []
                 if split_companion is not None:
                     file_list, root_list = _split_root_files(file_list, signal_dirs)
@@ -2837,11 +2945,24 @@ def install_collection_archive(
             # path. dinput mods (prebuilt_meta.root_folder) install verbatim.
             is_root = bool(getattr(prebuilt_meta, "root_folder", False))
             keep_split = False
-            if not is_root:
-                _signal_dirs = getattr(game, "mod_root_folder_signal_dirs", set())
-                _root_dir = find_root_signal_dir(stage_src_root, _signal_dirs)
-                if _root_dir is not None:
+            _root_prefix = ""
+            if is_root:
+                # Flagged root by the manifest (an exported collection marks
+                # Root Folder mods "dinput"): the files still need their
+                # folder when they ship loose (VTMB Cheat Menu 0.8).
+                _payload = find_root_payload(stage_src_root, game)
+                if _payload is not None and _payload[1]:
+                    stage_src_root, _root_prefix = _payload
+                    log_fn(f"'{prepared.mod_name}': loose plugin file(s) — "
+                           f"placing them under '{_root_prefix}/'.")
+            else:
+                _payload = find_root_payload(stage_src_root, game)
+                if _payload is not None:
                     is_root = True
+                    _root_dir, _root_prefix = _payload
+                    if _root_prefix:
+                        log_fn(f"'{prepared.mod_name}': loose plugin file(s) — "
+                               f"placing them under '{_root_prefix}/'.")
                     if _root_dir != stage_src_root:
                         log_fn(f"'{prepared.mod_name}': unwrapped "
                                f"'{Path(_root_dir).relative_to(stage_src_root).as_posix()}/' "
@@ -2864,6 +2985,8 @@ def install_collection_archive(
             staged = stage_file_list(
                 game, stage_src_root, is_root_install=is_root,
                 mod_name=prepared.mod_name, on_need_prefix=None, log_fn=log_fn)
+            if staged is not None:
+                staged = _prefix_file_list(staged, _root_prefix)
             if staged is None:
                 # stage_file_list only returns None when a prefix was required
                 # but no resolver was supplied — for a collection mod that means

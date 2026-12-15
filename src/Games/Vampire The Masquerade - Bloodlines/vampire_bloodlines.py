@@ -168,6 +168,13 @@ class VampireBloodlines(BaseGame):
         # is a root-folder payload.
         return {"bin"}
 
+    @property
+    def mod_root_loose_file_dests(self) -> dict[str, str]:
+        # A Loader plugin shipped as bare files (VTMB Cheat Menu 0.8:
+        # cheat_menu.vtm + cheat_menu.ini). The Loader reads both from
+        # Bin/loader; the .vtm routing rule below would move only the .vtm.
+        return {".vtm": "bin/loader"}
+
     def _routing_rules(self, profile: str | None = None) -> list[CustomRule]:
         return [
             # Loader plug-ins are read from <game root>/Bin/loader, not from the

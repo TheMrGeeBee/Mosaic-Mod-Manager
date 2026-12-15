@@ -91,3 +91,60 @@ def test_a_wrapped_mixed_archive_is_not_root(tmp_path):
 def test_no_signal_dirs_means_no_root(tmp_path):
     root = _tree(tmp_path, *CAINEPAD)
     assert find_root_signal_dir(root, set()) is None
+
+
+# ---- loose Loader plugins (VTMB Cheat Menu 0.8) ------------------------------
+
+from types import SimpleNamespace  # noqa: E402
+
+from Utils.mods.mod_install import find_root_payload, loose_root_prefix  # noqa: E402
+
+LOADER = {".vtm": "bin/loader"}
+
+
+def test_loose_plugin_files_belong_in_the_loader_folder():
+    assert loose_root_prefix(_files("cheat_menu.vtm", "cheat_menu.ini"),
+                             LOADER) == "bin/loader"
+    assert loose_root_prefix(_files("X.VTM"), LOADER) == "bin/loader"
+    assert loose_root_prefix(_files("cheat_menu.vtm", "Cheat_Menu.INI",
+                                    "README.md", "LICENSE"), LOADER) == "bin/loader"
+
+
+@pytest.mark.parametrize("paths", [
+    ("cheat_menu.ini", "readme.txt"),               # no plugin file
+    ("cheat_menu.vtm", "python/cheat.py"),          # a folder next to it
+    ("bin/loader/cheat_menu.vtm",),                 # already placed: not loose
+    ("cheat_menu.vtm", "d3d9.dll"),                 # a root file of its own
+    ("cheat_menu.vtm", "Loader.exe"),
+    ("cheat_menu.vtm", "other.ini"),                # not the plugin's companion
+    ("hook.vtm", "hook.dll"),                       # same name, but not settings
+    ("hook.vtm", "hook.exe"),
+])
+def test_anything_but_loose_plugin_files_is_not_matched(paths):
+    assert loose_root_prefix(_files(*paths), LOADER) is None
+
+
+def test_no_loose_dests_means_no_match():
+    assert loose_root_prefix(_files("cheat_menu.vtm"), {}) is None
+
+
+def _vtmb():
+    return SimpleNamespace(mod_root_folder_signal_dirs={"bin"},
+                           mod_root_loose_file_dests=LOADER)
+
+
+def test_find_root_payload_prefers_a_signal_dir_layout(tmp_path):
+    root = _tree(tmp_path, *CAINEPAD)
+    assert find_root_payload(root, _vtmb()) == (root, "")
+
+
+def test_find_root_payload_finds_wrapped_loose_plugin_files(tmp_path):
+    root = _tree(tmp_path, "Cheat Menu/cheat_menu.vtm", "Cheat Menu/cheat_menu.ini")
+    assert find_root_payload(root, _vtmb()) == (str(tmp_path / "Cheat Menu"),
+                                                "bin/loader")
+
+
+def test_find_root_payload_leaves_a_data_mod_alone(tmp_path):
+    root = _tree(tmp_path, "python/cheat.py", "materials/a.vmt")
+    assert find_root_payload(root, _vtmb()) is None
+    assert find_root_payload(root, SimpleNamespace()) is None

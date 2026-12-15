@@ -29,6 +29,7 @@ class _VtmbGame:
     mod_required_top_level_folders = {"materials", "models", "python", "sound"}
     mod_auto_strip_until_required = True
     mod_root_folder_signal_dirs = {"bin"}
+    mod_root_loose_file_dests = {".vtm": "bin/loader"}
     game_id = "vampire_bloodlines"
 
     def __init__(self, staging: Path):
@@ -55,16 +56,16 @@ def _archive(tmp_path: Path, files: dict) -> Path:
 MIXED = {"bin/loader/cainelight.vtm": "2.4.1", "materials/fx/light.vmt": "vmt"}
 
 
-def _install(tmp_path, files=MIXED, **kw):
+def _install(tmp_path, files=MIXED, root_folder=False, **kw):
     staging = tmp_path / "mods"
     profile = tmp_path / "profile"
     profile.mkdir(exist_ok=True)
     logs = []
+    meta = NexusModMeta(mod_name=NAME, mod_id=1, file_id=2, version="2.4.1")
+    meta.root_folder = root_folder
     name = mi.install_collection_archive(
         str(_archive(tmp_path, files)), _VtmbGame(staging), profile, log_fn=logs.append,
-        preferred_name=NAME,
-        prebuilt_meta=NexusModMeta(mod_name=NAME, mod_id=1, file_id=2, version="2.4.1"),
-        **kw)
+        preferred_name=NAME, prebuilt_meta=meta, **kw)
     return name, staging, profile, logs
 
 
@@ -266,3 +267,39 @@ def test_root_folder_follows_its_mods_place_and_state(tmp_path):
     entries = read_modlist(modlist)
     assert [e.name for e in entries] == ["A", NAME, ROOT, "B"]
     assert entries[2].enabled is False                   # disabled with its mod
+
+
+# -- loose Loader plugins (VTMB Cheat Menu 0.8: cheat_menu.vtm + .ini, loose) -------
+
+LOOSE = {"cheat_menu.vtm": "0.8", "cheat_menu.ini": "ini"}
+
+
+@pytest.mark.parametrize("root_folder", [False, True])
+def test_loose_plugin_files_go_under_bin_loader(tmp_path, quiet, root_folder):
+    # root_folder=True: an exported collection marks Root Folder mods
+    # "dinput", so the re-install arrives already flagged root.
+    name, staging, _, logs = _install(tmp_path, LOOSE, root_folder=root_folder)
+    assert name == NAME, logs
+    loader = staging / NAME / "bin" / "loader"
+    assert (loader / "cheat_menu.vtm").read_text() == "0.8"
+    assert (loader / "cheat_menu.ini").read_text() == "ini"
+    assert sorted(c.name for c in (staging / NAME).iterdir()) == ["bin", "meta.ini"]
+    assert read_meta(staging / NAME / "meta.ini").root_folder
+    assert not (staging / ROOT).exists()
+
+
+def test_a_flagged_root_mod_with_other_loose_files_stays_as_shipped(tmp_path, quiet):
+    # A dinput-style root mod without a Loader plugin keeps its layout.
+    _, staging, _, _ = _install(tmp_path, {"d3d9.dll": "x", "d3d9.ini": "y"},
+                                root_folder=True)
+    assert (staging / NAME / "d3d9.dll").is_file()
+    assert not (staging / NAME / "bin").exists()
+
+
+def test_a_flagged_root_mod_with_a_dll_beside_its_plugin_stays_as_shipped(tmp_path, quiet):
+    # The .dll may belong in the game root: nothing is moved into bin/loader.
+    _, staging, _, _ = _install(tmp_path, {"d3d9.dll": "x", "hook.vtm": "y"},
+                                root_folder=True)
+    assert (staging / NAME / "d3d9.dll").is_file()
+    assert (staging / NAME / "hook.vtm").is_file()
+    assert not (staging / NAME / "bin").exists()
