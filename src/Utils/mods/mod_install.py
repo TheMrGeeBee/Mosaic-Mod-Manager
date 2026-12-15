@@ -287,6 +287,30 @@ def detect_root_folder_signal(file_list: list[tuple[str, str, bool]],
     return saw_signal
 
 
+def find_root_signal_dir(extract_dir: str, signal_dirs: "set[str]",
+                         max_depth: int = 3) -> "str | None":
+    """The folder under *extract_dir* whose contents are a root-folder-only
+    payload (see detect_root_folder_signal), or None.
+
+    *extract_dir* itself is tried first. After that, single-folder wrappers are
+    stepped through, e.g. CainePad 1.9.1 ships
+    ``CainePad-1.9.1-loader/bin/loader/cainepad.vtm``. A wrapper that is itself
+    a signal dir is never unwrapped: CET's lone ``bin/`` holds ``bin/x64``, and
+    stripping it would lose the folder the payload needs."""
+    if not signal_dirs:
+        return None
+    signal_lower = {s.lower() for s in signal_dirs}
+    current = extract_dir
+    for _ in range(max_depth + 1):
+        if detect_root_folder_signal(resolve_direct_files(current), signal_lower):
+            return current
+        inner = unwrap_single_folder(current)
+        if inner == current or Path(inner).name.lower() in signal_lower:
+            return None
+        current = inner
+    return None
+
+
 def unwrap_single_folder(extract_dir: str) -> str:
     """If *extract_dir* has exactly one subdirectory and no files, return that
     subdirectory (archives wrapped in a single ModName/ folder)."""
@@ -1900,9 +1924,13 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         is_root = bool(getattr(p.prebuilt_meta, "root_folder", False)
                        if p.prebuilt_meta is not None else False)
         if not is_root:
-            if signal_dirs and detect_root_folder_signal(
-                    resolve_direct_files(stage_root), signal_dirs):
+            root_dir = find_root_signal_dir(stage_root, signal_dirs)
+            if root_dir is not None:
                 is_root = True
+                if root_dir != stage_root:
+                    log_fn(f"Unwrapped '{Path(root_dir).relative_to(stage_root).as_posix()}/' "
+                           f"from the archive.")
+                    stage_root = root_dir
                 log_fn("Detected a root-folder-only archive structure — "
                        "installing as a Root Folder mod.")
 
@@ -2811,9 +2839,14 @@ def install_collection_archive(
             keep_split = False
             if not is_root:
                 _signal_dirs = getattr(game, "mod_root_folder_signal_dirs", set())
-                if _signal_dirs and detect_root_folder_signal(
-                        resolve_direct_files(stage_src_root), _signal_dirs):
+                _root_dir = find_root_signal_dir(stage_src_root, _signal_dirs)
+                if _root_dir is not None:
                     is_root = True
+                    if _root_dir != stage_src_root:
+                        log_fn(f"'{prepared.mod_name}': unwrapped "
+                               f"'{Path(_root_dir).relative_to(stage_src_root).as_posix()}/' "
+                               f"from the archive.")
+                        stage_src_root = _root_dir
                     # Installed before as "<mod>" + "<mod> - Root": keep that
                     # shape (the companion's files are replaced below), so the
                     # old "- Root" folder isn't left deploying stale copies.

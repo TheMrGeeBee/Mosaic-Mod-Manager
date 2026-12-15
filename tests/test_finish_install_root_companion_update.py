@@ -138,6 +138,46 @@ def test_root_layout_without_a_companion_flags_the_mod_itself(tmp_path, indexed)
     assert read_meta(staging / NAME / "meta.ini").root_folder is True
 
 
+# Real-world trigger: CainePad 1.9.1 wraps its Loader plugin in a version
+# folder (CainePad-1.9.1-loader/bin/loader/...); the update stopped at the
+# Set-Prefix prompt.
+WRAPPED = {
+    "CaineWorld-1.7.3-loader/bin/loader/caineworld.vtm": "1.7.3",
+    "CaineWorld-1.7.3-loader/bin/loader/CaineWorld-README.md": "readme",
+}
+
+
+def test_wrapped_root_layout_update_goes_into_the_root_companion(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    _wabbajack_install(staging)
+    p = _prepared(tmp_path, _game(staging), WRAPPED)
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") == NAME
+
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["bin", "meta.ini"]
+    loader = staging / ROOT / "bin" / "loader"
+    assert (loader / "caineworld.vtm").read_text() == "1.7.3"
+    assert (loader / "CaineWorld-README.md").is_file()
+    assert not (loader / "caineworld_1_2_only.txt").exists()
+    assert read_meta(staging / NAME / "meta.ini").version == "1.7.3.0"
+    assert sorted(c.name for c in (staging / NAME).iterdir()) == ["meta.ini"]
+    assert indexed == [ROOT]
+
+
+def test_wrapped_root_layout_fresh_install_is_a_root_folder_mod(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), WRAPPED)
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert sorted(c.name for c in (staging / NAME).iterdir()) == ["bin", "meta.ini"]
+    assert (staging / NAME / "bin" / "loader" / "caineworld.vtm").read_text() == "1.7.3"
+    assert read_meta(staging / NAME / "meta.ini").root_folder is True
+    assert not (staging / ROOT).exists()
+
+
 def test_companion_needs_the_root_folder_flag(tmp_path):
     (tmp_path / ROOT).mkdir()
     (tmp_path / ROOT / "meta.ini").write_text("[General]\nmodid=1\n")
