@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import configparser
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -37,6 +38,7 @@ import threading
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
+from Nexus.nexus_meta import _read_ini
 from Utils.mods.modlist import ModEntry, read_modlist, write_modlist
 from Utils.profile.profile_state import (
     WABBAJACK_LIST_MODLIST,
@@ -123,8 +125,10 @@ def stamped_mods(staging: Path, list_name: str) -> "set[str]":
         cp = configparser.ConfigParser(interpolation=None, strict=False)
         cp.optionxform = str
         try:
-            cp.read(meta, encoding="utf-8")
-        except (configparser.Error, OSError, UnicodeDecodeError):
+            # UTF-8 (BOM too) or Latin-1: MO2 can leave a meta.ini that isn't
+            # UTF-8, and its mod is still the list's.
+            _read_ini(cp, str(meta))
+        except configparser.Error:
             continue
         if cp.get("Wabbajack", "modlist", fallback=None) == list_name:
             out.add(mod.name)
@@ -318,10 +322,19 @@ def backfill_profiles_using_source(destination: Path, game, log) -> None:
 ROOT_SUFFIX = " - Root"
 
 
-def _meta_version(text: str) -> str:
+def _meta_version(data: bytes) -> str:
+    """``[General] version`` of a meta.ini's bytes. Decoded as UTF-8 (a BOM
+    dropped) or Latin-1, like _read_ini: a BOM left in would hide the
+    [General] section, and a user-updated mod would look unversioned."""
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("latin-1")
     cp = configparser.ConfigParser(interpolation=None, strict=False)
     try:
-        cp.read_string(text)
+        # newline=None: universal newlines (CRLF and CR-only files too), as
+        # reading the file as text gave.
+        cp.read_file(io.StringIO(text, newline=None))
     except configparser.Error:
         return ""
     return (cp.get("General", "version", fallback="") or "").strip()
@@ -347,7 +360,7 @@ def list_mod_versions(modlist: ModList, wabbajack_path) -> "dict[str, str]":
                 name = next((n for n in (data_id, data_id.lstrip("/")) if n in names), None)
                 if name is None:
                     continue
-                version = _meta_version(zf.read(name).decode("utf-8", "replace"))
+                version = _meta_version(zf.read(name))
                 if version:
                     out[mod] = version
     except (OSError, zipfile.BadZipFile):
@@ -366,8 +379,7 @@ def user_updated_mods(staging: Path, list_mods: "set[str]",
         if not want:
             continue
         try:
-            have = _meta_version((Path(staging) / mod / "meta.ini").read_text(
-                encoding="utf-8", errors="replace"))
+            have = _meta_version((Path(staging) / mod / "meta.ini").read_bytes())
         except OSError:
             continue
         if have and newer_version(want, have):

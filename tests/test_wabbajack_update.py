@@ -474,3 +474,33 @@ def test_prepare_update_backfills_only_from_the_installed_version(
                           resume=True, kept_entries=prep.kept, mod_choices=prep.choices)
     assert report.ok
     assert _states(live) == {"Optional": matching, "Optional - Root": matching, "Switch": False}
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "latin-1"])
+def test_stamped_mods_reads_meta_ini_in_any_mo2_encoding(tmp_path, encoding):
+    # MO2 can leave a Latin-1 meta.ini; its mod is still the list's, or an
+    # update would move it aside as if the user had added it.
+    mod = tmp_path / "Mod"
+    mod.mkdir()
+    (mod / "meta.ini").write_bytes(
+        "[General]\nnotes=Café crème\n\n[Wabbajack]\nmodlist = Fashionista - Steam\n"
+        .encode(encoding))
+    (tmp_path / "Other").mkdir()
+    (tmp_path / "Other" / "meta.ini").write_text("[General]\nversion=1\n")
+    assert wu.stamped_mods(tmp_path, "Fashionista - Steam") == {"Mod"}
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "latin-1"])
+def test_a_user_updated_mod_is_found_in_any_mo2_encoding(tmp_path, encoding):
+    # A BOM used to hide [General]: the version read as empty, and the
+    # user's newer version would have been replaced by the list's.
+    mod = tmp_path / "CaineWorld"
+    mod.mkdir()
+    (mod / "meta.ini").write_bytes(
+        "[General]\nversion=1.7.3\nnotes=Café\n\n[Wabbajack]\nmodlist = L\n"
+        .encode(encoding))
+    assert wu.user_updated_mods(tmp_path, {"CaineWorld"}, {"caineworld": "1.7.0"}) \
+        == {"CaineWorld": ("1.7.3", "1.7.0")}
+    for nl in ("\n", "\r\n", "\r"):                     # CR-only files too
+        text = f"[General]{nl}version=2.0{nl}"
+        assert wu._meta_version(text.encode(encoding)) == "2.0", repr(nl)
