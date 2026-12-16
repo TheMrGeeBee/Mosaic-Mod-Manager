@@ -2569,12 +2569,21 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                 log_fn(f"Removing {len(listed)} file(s) the new archive doesn't "
                        f"contain (Wabbajack-built mod).")
 
+    carried_collection = ""
     if replacing is not None:
-        # The "- Root" folder's meta.ini (rootFolder=true) isn't in the archive.
         old_meta = replacing / "meta.ini"
-        if meta_root is not None and old_meta.is_file() \
-                and not (dest_root / "meta.ini").exists():
-            shutil.copy2(old_meta, dest_root / "meta.ini")
+        if meta_root is not None:
+            # The "- Root" folder's meta.ini (rootFolder=true) isn't in the
+            # archive; "<mod>"'s own is updated in place below.
+            if old_meta.is_file() and not (dest_root / "meta.ini").exists():
+                shutil.copy2(old_meta, dest_root / "meta.ini")
+            try:
+                from Nexus.nexus_meta import read_meta
+                carried_collection = read_meta(meta_root / "meta.ini").from_collection or ""
+            except Exception:
+                carried_collection = ""
+        else:
+            carried_collection = _seed_meta_from(old_meta, dest_root)
         try:
             _swap_in_staged(replacing, dest_root, final_root, swap_dir)
         except OSError as exc:
@@ -2659,7 +2668,8 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                         is_fomod=p.is_fomod(),
                         is_bain=bain_selected is not None,
                         fomod_pending_deps=fomod_pending_deps,
-                        fomod_active_deps=fomod_active_deps)
+                        fomod_active_deps=fomod_active_deps,
+                        from_collection=carried_collection)
     # Persist the BAIN sub-package selection (global + profile) so a re-install
     # restores the user's choices (Tk parity).
     if bain_selected is not None:
@@ -3228,6 +3238,7 @@ def install_collection_archive(
         _preserved_endorsed = False
         _preserved_root_folder = False
         old_bundle_spec = None
+        _old_meta_file: "Path | None" = None
         if dest_root.exists():
             # Collections pre-disambiguate folder names, so a collision means a
             # genuine replace: silent when overwrite_existing is True/None.
@@ -3242,7 +3253,7 @@ def install_collection_archive(
                 old_bundle_spec = _read_old_bundle_spec(dest_root)
             log_fn(f"Replacing existing mod folder: {prepared.mod_name}")
             # Moved aside, not deleted: put back if this install fails.
-            parked.park(dest_root)
+            _old_meta_file = parked.park(dest_root) / "meta.ini"
         # From here on the folder at dest_root is this install's own.
         parked.created(dest_root)
 
@@ -3434,6 +3445,9 @@ def install_collection_archive(
                f"(file_list={'explicit' if file_list is not None else 'auto'}).")
         parked.restore(log_fn)              # put the replaced folders back
         return None
+    carried_collection = ""
+    if _old_meta_file is not None:                       # before the old one goes
+        carried_collection = _seed_meta_from(_old_meta_file, dest_root)
     parked.discard()
 
     _write_install_meta(dest_root, archive, game, log_fn,
@@ -3441,7 +3455,8 @@ def install_collection_archive(
                         root_folder=_preserved_root_folder,
                         is_fomod=is_fomod_install,
                         fomod_pending_deps=fomod_pending_deps,
-                        fomod_active_deps=fomod_active_deps)
+                        fomod_active_deps=fomod_active_deps,
+                        from_collection=carried_collection)
     with _commit_lock:
         if not skip_index_update:
             _pp(0, 0, "Indexing")
@@ -3951,6 +3966,66 @@ def _clear_meta_key(meta_path: Path, ini_key: str) -> None:
         pass
 
 
+# Keys and sections of a replaced install's meta.ini that describe its old
+# archive, not the mod: dropped when the new install starts from that file.
+_STALE_META_KEYS = (
+    "FOMOD", "BAIN", "fomodPendingDeps", "fomodActiveDeps",   # how it was installed
+    "xeditModifiedPlugins",     # the edited plugins are replaced by the update
+    "fromCollectionBundled", "fromCollectionPatched",  # no longer the collection's copy
+)
+_STALE_META_SECTIONS = ("Bundle",)
+
+
+def _seed_meta_from(old_meta: Path, dest_dir: Path) -> str:
+    """Carry a replaced install's meta.ini into the new one, so what isn't
+    about the archive survives the update: the ``[Wabbajack]`` stamp a list
+    update relies on (a mod that lost it is rebuilt as the list's older
+    version), notes, other tools' sections. Keys about the old archive
+    (_STALE_META_KEYS) are dropped. A meta.ini the new install already has
+    (a bundle's [Bundle] spec, one shipped in the archive) is merged into,
+    its own keys winning; _write_install_meta then writes the new version
+    over the rest.
+
+    Returns the replaced install's collection link (``fromCollection``, ""
+    for none), for _write_install_meta: it is taken from the replaced mod
+    only, never from a meta.ini that came with the new files."""
+    import configparser
+
+    from Nexus.nexus_meta import _read_ini      # UTF-8 (BOM too) or Latin-1, as MO2 writes
+    if not old_meta.is_file():
+        return ""
+    old = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        _read_ini(old, str(old_meta))
+    except configparser.Error:
+        return ""
+    from_collection = old.get("General", "fromCollection", fallback="").strip()
+    dest = dest_dir / "meta.ini"
+    new = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        _read_ini(new, str(dest))
+    except configparser.Error:
+        return from_collection       # leave a meta.ini we can't parse alone
+    stale_keys = {k.lower() for k in _STALE_META_KEYS}
+    for section in old.sections():
+        if section in _STALE_META_SECTIONS:
+            continue
+        if not new.has_section(section):
+            new.add_section(section)
+        for key, value in old.items(section, raw=True):
+            if section == "General" and (key.lower() in stale_keys
+                                         or key.lower() == "fromcollection"):
+                continue
+            if not new.has_option(section, key):
+                new.set(section, key, value)
+    try:
+        with open(dest, "w", encoding="utf-8") as f:
+            new.write(f)
+    except OSError:
+        pass
+    return from_collection
+
+
 def _write_install_meta(dest_root: Path, archive: Path, game, log_fn: LogFn,
                         prebuilt_meta=None, endorsed: bool = False,
                         ignored_reqs: str = "",
@@ -3958,7 +4033,10 @@ def _write_install_meta(dest_root: Path, archive: Path, game, log_fn: LogFn,
                         is_fomod: bool = False,
                         is_bain: bool = False,
                         fomod_pending_deps: str = "",
-                        fomod_active_deps: str = "") -> None:
+                        fomod_active_deps: str = "",
+                        from_collection: str = "") -> None:
+    """*from_collection*: the replaced install's collection link
+    (_seed_meta_from), kept when the new metadata names none."""
     try:
         from datetime import datetime
 
@@ -3987,6 +4065,12 @@ def _write_install_meta(dest_root: Path, archive: Path, game, log_fn: LogFn,
                 meta = None
         if meta is None:
             meta = NexusModMeta()
+        # Keep the collection link of the install being replaced: write_meta
+        # would otherwise blank it, and the collection would no longer count
+        # the mod as its own. Only ever the replaced mod's (never a link a
+        # meta.ini in the new archive claims): collection removal goes by it.
+        if from_collection and not getattr(meta, "from_collection", ""):
+            meta.from_collection = from_collection
         # Always stamp the local install fields.
         meta.installation_file = archive.name
         try:

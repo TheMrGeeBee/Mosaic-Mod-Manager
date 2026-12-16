@@ -78,7 +78,9 @@ def test_confirmed_replace_swaps_in_new_files(tmp_path, no_commit):
                              on_exists=lambda name, conflict: "replace") == "CaineCam"
 
     assert (old / "bin" / "loader" / "cainecam.vtm").read_text() == "new"
-    assert not (old / "meta.ini").exists()  # rewritten by _write_install_meta
+    # The old meta.ini is carried over (then updated by _write_install_meta,
+    # stubbed here), so its stamps and notes survive the update.
+    assert "version = 1.6.0" in (old / "meta.ini").read_text()
     assert _no_swap_leftovers(game_dir, staging)
 
 
