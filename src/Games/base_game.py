@@ -466,7 +466,22 @@ class BaseGame(ABC):
         d3d9.dll and dxgi.dll. Source mod folders keep their DLLs in bin/,
         cl_dlls/ and dlls/, never loose.
 
+        Only takes effect together with mod_root_folder_signal_dirs: the
+        root detection and the "- Root" split are keyed on the signal dirs,
+        so without them these files stay in the data folder.
+
         Return an empty set (the default) to disable this.
+        """
+        return set()
+
+    @property
+    def mod_root_loose_file_skip_names(self) -> set[str]:
+        """
+        Lowercase file names that are never game-root files, even with an
+        extension in mod_root_loose_file_exts: the game's own DLLs that live
+        in a data or engine folder. A patch that ships one loose (VTMB's
+        vampire.dll, which belongs in dlls/) is then not taken for a Root
+        Folder mod; the user is asked where it goes.
         """
         return set()
 

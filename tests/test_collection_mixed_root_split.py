@@ -26,9 +26,10 @@ ROOT = NAME + " - Root"
 class _VtmbGame:
     supports_bain = False
     plugin_extensions = None
-    mod_required_top_level_folders = {"materials", "models", "python", "sound"}
+    mod_required_top_level_folders = {"maps", "materials", "models", "python", "sound"}
     mod_auto_strip_until_required = True
     mod_root_folder_signal_dirs = {"bin"}
+    mod_root_loose_file_exts = {".exe", ".dll"}
     mod_root_loose_file_dests = {".vtm": "bin/loader"}
     game_id = "vampire_bloodlines"
 
@@ -102,10 +103,51 @@ def test_a_folder_in_the_way_that_isnt_a_root_mod_keeps_the_archive_whole(tmp_pa
 
 
 def test_a_root_folder_mod_installed_whole_stays_whole(tmp_path, quiet):
+    # Its other folder isn't a data folder: the mod is game-root content.
     (tmp_path / "mods" / NAME).mkdir(parents=True)
     (tmp_path / "mods" / NAME / "meta.ini").write_text("[General]\nrootFolder=true\n")
-    _, staging, _, _ = _install(tmp_path)
+    _, staging, _, _ = _install(tmp_path, files={
+        "bin/loader/cainelight.vtm": "2.4.1", "Unofficial_Patch/cfg/x.cfg": "c"})
     assert not (staging / ROOT).exists()
+    assert (staging / NAME / "Unofficial_Patch" / "cfg" / "x.cfg").is_file()
+    assert read_meta(staging / NAME / "meta.ini").root_folder
+
+
+@pytest.mark.parametrize("files", [
+    MIXED,
+    {"Vampire.exe": "patched", "maps/a.bsp": "map"},
+])
+def test_a_root_folder_mod_with_data_folders_is_split_on_reinstall(
+        tmp_path, quiet, files):
+    """Kept whole, its data folders would deploy to the game root, where
+    the game never reads them."""
+    (tmp_path / "mods" / NAME).mkdir(parents=True)
+    (tmp_path / "mods" / NAME / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    name, staging, _, logs = _install(tmp_path, files=files)
+    assert name == NAME, logs
+    assert read_meta(staging / ROOT / "meta.ini").root_folder
+    assert not read_meta(staging / NAME / "meta.ini").root_folder
+    data = next(k for k in files if not k.startswith(("bin/", "Vampire.exe")))
+    assert (staging / NAME / data).is_file()
+    assert not (staging / NAME / "bin").exists()
+    assert not (staging / NAME / "Vampire.exe").exists()
+
+
+def test_a_blocked_split_keeps_the_previous_version(tmp_path, quiet):
+    # A "- Root" folder that isn't a Root Folder mod is in the way. Kept
+    # whole, either half of the archive would deploy to the wrong place, so
+    # the reinstall stops and the old mod is put back.
+    (tmp_path / "mods" / NAME).mkdir(parents=True)
+    (tmp_path / "mods" / NAME / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    (tmp_path / "mods" / NAME / "old.txt").write_text("1.0")
+    (tmp_path / "mods" / ROOT).mkdir()
+    (tmp_path / "mods" / ROOT / "mine.txt").write_text("user's")
+    name, staging, _, logs = _install(tmp_path)
+    assert name is None
+    assert any("is in the way" in m for m in logs), logs
+    assert sorted(c.name for c in (staging / NAME).iterdir()) == ["meta.ini", "old.txt"]
+    assert read_meta(staging / NAME / "meta.ini").root_folder
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["mine.txt"]
 
 
 @pytest.mark.parametrize("extra", [{"LICENSE": "gpl", "NOTICE": "n"}, {}])
@@ -319,3 +361,75 @@ def test_collection_split_sends_loose_dlls_to_the_root_folder(tmp_path, quiet, m
     assert (staging / NAME / "materials" / "fx" / "light.vmt").is_file()
     assert (staging / NAME / "Readme.txt").is_file()
     assert not (staging / NAME / "d3d9.dll").exists()
+
+
+def test_a_root_companion_mod_is_never_split_again(tmp_path, quiet):
+    # "<x> - Root" is itself the Root Folder half: no "<x> - Root - Root",
+    # no stop over a folder that doesn't exist. A root-only archive updates it.
+    name = ROOT
+    staging = tmp_path / "mods"
+    (staging / name).mkdir(parents=True)
+    (staging / name / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    got, logs = _install_as(tmp_path, name, {
+        "bin/loader/cainelight.vtm": "2.4.1", "Unofficial_Patch/cfg/x.cfg": "c"})
+    assert got == name, logs
+    assert not any("in the way" in m for m in logs), logs
+    assert not (staging / (name + " - Root")).exists()
+    assert (staging / name / "bin" / "loader" / "cainelight.vtm").is_file()
+    assert read_meta(staging / name / "meta.ini").root_folder
+
+
+def test_a_root_companion_given_a_mixed_archive_keeps_its_version(tmp_path, quiet):
+    # Whole in "<x> - Root", materials/ would deploy to the game root.
+    name = ROOT
+    staging = tmp_path / "mods"
+    (staging / name).mkdir(parents=True)
+    (staging / name / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    (staging / name / "old.txt").write_text("1.0")
+    got, logs = _install_as(tmp_path, name, MIXED)
+    assert got is None
+    assert any(f"Install it as '{NAME}' instead" in m for m in logs), logs
+    assert sorted(c.name for c in (staging / name).iterdir()) == ["meta.ini", "old.txt"]
+    assert not (staging / (name + " - Root")).exists()
+
+
+def test_a_fresh_mixed_install_named_in_lowercase_still_splits(tmp_path, quiet):
+    # Collections look folders up by exact name: "<x> - root" is a mod of
+    # its own, split like any other (as before).
+    name = NAME + " - root"
+    got, logs = _install_as(tmp_path, name, MIXED)
+    staging = tmp_path / "mods"
+    assert got == name, logs
+    assert (staging / name / "materials" / "fx" / "light.vmt").is_file()
+    assert (staging / (name + " - Root") / "bin" / "loader" / "cainelight.vtm").is_file()
+
+
+@pytest.mark.parametrize("files", [
+    MIXED,
+    {"Pack/" + k: v for k, v in MIXED.items()},     # inside a wrapper
+    {"Outer/README.txt": "r",                       # a readme between wrappers
+     **{"Outer/Pack/" + k: v for k, v in MIXED.items()}},
+])
+def test_a_root_companion_check_ignores_the_manifest_flag(tmp_path, quiet, files):
+    # Marked a Root Folder mod ("dinput") by the manifest: still not given
+    # the data folders.
+    staging = tmp_path / "mods"
+    (staging / ROOT).mkdir(parents=True)
+    (staging / ROOT / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    (staging / ROOT / "old.txt").write_text("1.0")
+    got, logs = _install_as(tmp_path, ROOT, files, root_folder=True)
+    assert got is None
+    assert any("Install it as" in m for m in logs), logs
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["meta.ini", "old.txt"]
+
+
+def _install_as(tmp_path, name, files, root_folder=False):
+    profile = tmp_path / "profile"
+    profile.mkdir(exist_ok=True)
+    logs = []
+    meta = NexusModMeta(mod_name=name, mod_id=1, file_id=2, version="2.4.1")
+    meta.root_folder = root_folder
+    got = mi.install_collection_archive(
+        str(_archive(tmp_path, files)), _VtmbGame(tmp_path / "mods"), profile,
+        log_fn=logs.append, preferred_name=name, prebuilt_meta=meta)
+    return got, logs

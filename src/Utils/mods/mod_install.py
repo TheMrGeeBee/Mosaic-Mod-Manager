@@ -31,7 +31,7 @@ import threading
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Iterable, Optional
 
 from Utils.archive_tools import find_7z
 from Utils.extract_budget import get_uncompressed_size
@@ -254,21 +254,59 @@ _ROOT_SIGNAL_INCIDENTAL_NAMES = {
 def _is_incidental_loose_file(name: str) -> bool:
     # A known name only with no extension or a documentation one: README.res
     # or LICENSE.dll is a payload file, not paperwork.
+    # Also as _unwrap_level renames one on a name clash: "Outer_LICENSE",
+    # "LICENSE (2).pdf".
     p = Path(name)
     suffix = p.suffix.lower()
+    stem = re.sub(r" \(\d+\)$", "", p.stem.lower())
     return (suffix in _ROOT_SIGNAL_INCIDENTAL_EXTS
-            or (p.stem.lower() in _ROOT_SIGNAL_INCIDENTAL_NAMES
-                and suffix in _ROOT_SIGNAL_DOC_EXTS))
+            or (suffix in _ROOT_SIGNAL_DOC_EXTS
+                and (stem in _ROOT_SIGNAL_INCIDENTAL_NAMES
+                     or stem.rsplit("_", 1)[-1] in _ROOT_SIGNAL_INCIDENTAL_NAMES)))
 
 
 _ROOT_SIGNAL_DOC_EXTS = {"", ".txt", ".md", ".nfo", ".rtf", ".pdf", ".html", ".htm"}
 
 
+class _RootExts(frozenset):
+    """Lowercase game-root extensions (BaseGame.mod_root_loose_file_exts)
+    plus the lowercase file names that never count as game-root files
+    (``skip``, BaseGame.mod_root_loose_file_skip_names)."""
+    skip: "frozenset[str]" = frozenset()
+
+    def __new__(cls, exts=(), skip=()):
+        obj = super().__new__(cls, (e.lower() for e in exts))
+        obj.skip = frozenset(n.lower() for n in skip)
+        return obj
+
+
+def _as_root_exts(root_exts) -> _RootExts:
+    """*root_exts* as a _RootExts (a plain set of extensions has no skip
+    names)."""
+    if isinstance(root_exts, _RootExts):
+        return root_exts
+    return _RootExts(root_exts or ())
+
+
+def _game_root_exts(game) -> _RootExts:
+    """The game's loose game-root file rule. Empty unless the game also has
+    root signal dirs: every step that routes these files to the game root
+    (root detection, the "- Root" split) is keyed on the signal dirs."""
+    if not (getattr(game, "mod_root_folder_signal_dirs", None) or ()):
+        return _RootExts()
+    return _RootExts(getattr(game, "mod_root_loose_file_exts", None) or (),
+                     getattr(game, "mod_root_loose_file_skip_names", None) or ())
+
+
 def _is_loose_root_file(dst: str, root_exts: "set[str]") -> bool:
     """True for a top-level file whose extension marks it as a game-root file
-    (BaseGame.mod_root_loose_file_exts, lowercase), e.g. VTMB's Vampire.exe."""
+    (BaseGame.mod_root_loose_file_exts, lowercase), e.g. VTMB's Vampire.exe,
+    unless its name is one of the game's own data-folder files (the skip
+    names of a _RootExts, e.g. VTMB's vampire.dll, which lives in dlls/)."""
     dst = dst.replace("\\", "/").strip("/")
-    return bool(root_exts) and "/" not in dst and Path(dst).suffix.lower() in root_exts
+    if not root_exts or "/" in dst or Path(dst).suffix.lower() not in root_exts:
+        return False
+    return Path(dst).name.lower() not in getattr(root_exts, "skip", ())
 
 
 def detect_root_folder_signal(file_list: list[tuple[str, str, bool]],
@@ -283,7 +321,7 @@ def detect_root_folder_signal(file_list: list[tuple[str, str, bool]],
     if not signal_dirs or not file_list:
         return False
     signal_lower = {s.lower() for s in signal_dirs}
-    exts = {e.lower() for e in (root_exts or ())}
+    exts = _as_root_exts(root_exts)
     saw_signal = False
     for _src, dst, _is_folder in file_list:
         dst = dst.replace("\\", "/")
@@ -393,7 +431,7 @@ def find_root_payload(extract_dir: str, game, max_depth: int = 3
     level (find_root_signal_dir), or loose plugin files that belong in a
     known root folder (loose_root_prefix)."""
     signal_dirs = getattr(game, "mod_root_folder_signal_dirs", None) or set()
-    root_exts = getattr(game, "mod_root_loose_file_exts", None) or set()
+    root_exts = _game_root_exts(game)
     data_dirs = {d.lower() for d in
                  getattr(game, "mod_required_top_level_folders", None) or ()}
     found = find_root_signal_dir(extract_dir, signal_dirs, max_depth, root_exts,
@@ -479,6 +517,7 @@ def try_auto_strip_top_level(
     required: set[str],
     max_strip_depth: int = 20,
     protected_exts: "set[str] | None" = None,
+    protected_names: "set[str] | None" = None,
 ) -> tuple[list[tuple[str, str, bool]], bool]:
     """Strip leading path segments until at least one file's top-level folder is in
     *required*. Returns (new_list, True) on success, else (original, False).
@@ -486,7 +525,9 @@ def try_auto_strip_top_level(
     Stripping DISCARDS every file shallower than the strip depth, so a depth is
     refused when it would drop real game content — a file whose extension is in
     *protected_exts* (the game's ``mod_required_file_types``), or a folder
-    already named in *required*.
+    already named in *required*, or a file named in *protected_names*
+    (lowercase; e.g. VTMB's own vampire.dll shipped loose beside a wrapped
+    maps/ folder).
 
     Without that guard an archive holding both root-level content and a nested
     Data-shaped folder loses the root half silently. Observed on
@@ -506,6 +547,7 @@ def try_auto_strip_top_level(
     and installs the archive as-is — the correct outcome."""
     required_lower = {r.lower() for r in required}
     prot = {e.lower() for e in (protected_exts or ())}
+    prot_names = {n.lower() for n in (protected_names or ())}
     if check_mod_top_level(file_list, required_lower):
         return (file_list, True)
 
@@ -513,6 +555,8 @@ def try_auto_strip_top_level(
         """True when dropping this entry would lose recognised game content."""
         name = parts[-1].lower()
         if prot and any(name.endswith(e) for e in prot):
+            return True
+        if name in prot_names:
             return True
         return parts[0].lower() in required_lower
 
@@ -599,6 +643,78 @@ def _shared_wrapper_depth(file_list: "list[tuple[str, str, bool]]") -> int:
     return depth
 
 
+def _norm_dst(d: str) -> str:
+    return d.replace("\\", "/").strip("/")
+
+
+def _is_incidental_entry(entry: "tuple[str, str, bool]") -> bool:
+    """A readme / licence file, wherever it sits."""
+    return not entry[2] and _is_incidental_loose_file(_norm_dst(entry[1]).split("/")[-1])
+
+
+def _wrapper_path(file_list: "list[tuple[str, str, bool]]") -> "list[str]":
+    """The folders every non-readme entry of *file_list* shares, outermost
+    first. Readmes and licences don't count: one beside or between wrapper
+    folders (readme.txt + Pack/..., Outer/README + Outer/Pack/...) must not
+    hide the wrapper."""
+    core = [e for e in file_list if not _is_incidental_entry(e)]
+    depth = _shared_wrapper_depth(core)
+    return _norm_dst(core[0][1]).split("/")[:depth] if core else []
+
+
+_NAME_MAX_BYTES = 255
+
+
+def _fit_name(stem: str, tail: str) -> str:
+    """``stem + tail`` cut from the front of *stem* until it fits a file
+    name (255 bytes). The end of *stem* is kept: for a renamed readme that
+    is the readme's own name ("..._LICENSE"); *tail* is the " (2)" counter
+    and the extension."""
+    # os.fsencode: a Linux name may hold bytes that aren't UTF-8 (kept as
+    # surrogate escapes); measure it as the file system stores it.
+    while stem and len(os.fsencode(stem + tail)) > _NAME_MAX_BYTES:
+        stem = stem[1:]
+    return stem + tail
+
+
+def _unwrap_level(file_list: "list[tuple[str, str, bool]]", depth: int
+                  ) -> "list[tuple[str, str, bool]]":
+    """*file_list* with *depth* wrapper folders (_wrapper_path) removed. A
+    readme above that level moves to the top; when its name is taken
+    (Outer/LICENSE.txt beside Outer/Pack/LICENSE.txt) its folders go in
+    front of it (Outer_LICENSE.txt), so no file is lost."""
+    out: "list[tuple[str, str, bool] | None]" = []
+    lifted: "list[tuple[int, str, list[str], bool]]" = []
+    taken: "set[str]" = set()
+    for s_, d, f in file_list:
+        parts = _norm_dst(d).split("/")
+        if len(parts) > depth:
+            dst = "/".join(parts[depth:])
+            taken.add(dst.lower())
+            out.append((s_, dst, f))
+        else:
+            lifted.append((len(out), s_, parts, f))
+            out.append(None)
+    # Deepest first, so a readme that was nearer the payload keeps its name.
+    for i, s_, parts, f in sorted(lifted, key=lambda e: -len(e[2])):
+        # The folders in front have their dots replaced ("Mod.v1/LICENSE" ->
+        # "Mod_v1_LICENSE"), so the name keeps the licence's own extension
+        # and still reads as paperwork (_is_incidental_loose_file).
+        dst = parts[-1]
+        if dst.lower() in taken and len(parts) > 1:
+            own = Path(parts[-1])
+            dst = _fit_name("_".join([q.replace(".", "_") for q in parts[:-1]]
+                                     + [own.stem]), own.suffix)
+        n = 2
+        base = Path(dst)
+        while dst.lower() in taken:
+            dst = _fit_name(base.stem, f" ({n}){base.suffix}")
+            n += 1
+        taken.add(dst.lower())
+        out[i] = (s_, dst, f)
+    return out  # type: ignore[return-value]
+
+
 def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
                     mod_name: str = "", on_need_prefix=None,
                     log_fn: LogFn = lambda _m: None
@@ -616,6 +732,11 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
     install (this function returns None). With no callback, an unrecognised mod is
     installed as-is. Returns the final file_list (or None if cancelled)."""
     file_list = resolve_direct_files(extract_dir)
+    if not file_list:
+        # Nothing to stage: no layout to check, nothing to ask about. The
+        # callers report it (finish_install: "nothing was staged"; the
+        # multi-mod installer skips the part).
+        return []
 
     strip_prefixes = getattr(game, "mod_folder_strip_prefixes", set())
     if strip_prefixes and not is_root_install:
@@ -665,10 +786,11 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
     # than the strip) and turn Bin/engine.dll into a loose engine.dll. The
     # caller sends them to "<mod> - Root".
     held_root: "list[tuple[str, str, bool]]" = []
+    held_beside: "list[tuple[str, str, bool]]" = []
+    root_exts = _game_root_exts(game)
     if not is_root_install:
         root_signal = {s.lower() for s in
                        getattr(game, "mod_root_folder_signal_dirs", None) or ()}
-        root_exts = getattr(game, "mod_root_loose_file_exts", None) or set()
         if root_signal or root_exts:
             data_part, held = _split_root_files(file_list, root_signal, root_exts)
             if data_part and held:
@@ -679,25 +801,30 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
                 # root files (VTMB): a Bannerlord Module/bin/ must stay put.
                 # A shared data folder (dlls/, maps/) or signal dir is not a
                 # wrapper: stepping into dlls/ would make vampire.dll look
-                # like a loose game-root DLL.
+                # like a loose game-root DLL. A readme / licence beside the
+                # wrapper (readme.txt + Pack/...) doesn't stop the search; it
+                # is kept out of the strip below, at the mod's top.
                 not_wrappers = required_lower | root_signal
-                first = file_list[0][1].replace("\\", "/").strip("/").split("/")
-                for depth in range(1, _shared_wrapper_depth(file_list) + 1):
-                    if first[depth - 1].lower() in not_wrappers:
+                wrapper = _wrapper_path(file_list)
+                for depth in range(1, len(wrapper) + 1):
+                    if wrapper[depth - 1].lower() in not_wrappers:
                         break
-                    unwrapped = [(s_, "/".join(d.replace("\\", "/").strip("/")
-                                               .split("/")[depth:]), f)
-                                 for s_, d, f in file_list]
+                    unwrapped = _unwrap_level(file_list, depth)
                     data_part, held = _split_root_files(unwrapped, root_signal,
                                                         root_exts)
                     if data_part and held:
-                        file_list, held_root = data_part, held
+                        # Readmes at the top stay out of the strip below.
+                        held_beside = [e for e in data_part if "/" not in e[1]
+                                       and _is_incidental_entry(e)]
+                        file_list = [e for e in data_part if e not in held_beside]
+                        held_root = held
                         break
 
     if required and not check_mod_top_level(file_list, required):
         if auto_strip:
             file_list, did_auto_strip = try_auto_strip_top_level(
-                file_list, required, protected_exts=required_file_types)
+                file_list, required, protected_exts=required_file_types,
+                protected_names=root_exts.skip)
             if did_auto_strip:
                 log_fn("Auto-stripped top-level folder(s) so mod matches expected structure.")
         if not did_auto_strip and required_file_types:
@@ -745,7 +872,32 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
     if post_strip_prefixes and not is_root_install:
         file_list = apply_strip_prefixes_to_file_list(file_list, post_strip_prefixes)
 
-    return file_list + held_root
+    return file_list + _free_names(held_beside, file_list + held_root) + held_root
+
+
+def _free_names(entries: "list[tuple[str, str, bool]]",
+                others: "list[tuple[str, str, bool]]"
+                ) -> "list[tuple[str, str, bool]]":
+    """*entries* (top-level readmes held out of the strip), each renamed
+    "name (2).ext", "name (3).ext"... when its destination is already taken
+    by *others* (the final staged paths, and the top folders they imply) or
+    an earlier entry, so the copy step never overwrites a file or a folder."""
+    taken = set()
+    for _s, d, _f in others:
+        dst = _norm_dst(d).lower()
+        taken.add(dst)
+        taken.add(dst.split("/", 1)[0])
+    out = []
+    for s_, d, f in entries:
+        dst = _norm_dst(d)
+        base = Path(dst)
+        n = 2
+        while dst.lower() in taken:
+            dst = _fit_name(base.stem, f" ({n}){base.suffix}")
+            n += 1
+        taken.add(dst.lower())
+        out.append((s_, dst, f))
+    return out
 
 
 # ---------------------------------------------------------------- temp location
@@ -1785,13 +1937,90 @@ def _split_root_files(file_list: "list[tuple[str, str, bool]]",
     whose destination's top folder is one of *signal_dirs* (lowercase), and
     top-level files with an extension in *root_exts* (lowercase; VTMB's
     patched Vampire.exe, the HD Overhaul's d3d9.dll), go to root, unchanged."""
-    exts = {e.lower() for e in (root_exts or ())}
+    exts = _as_root_exts(root_exts)
     data, root = [], []
     for entry in file_list:
         top = entry[1].replace("\\", "/").split("/", 1)[0].lower()
         is_root = top in signal_dirs or _is_loose_root_file(entry[1], exts)
         (root if is_root else data).append(entry)
     return data, root
+
+
+def _tops_are_data(tops: "Iterable[tuple[str, bool]]", game) -> bool:
+    """True when the top-level entries *tops* (name, is_folder) are only the
+    game's data folders (BaseGame.mod_required_top_level_folders), besides
+    meta.ini and readmes, with at least one data folder."""
+    required = {r.lower() for r in
+                getattr(game, "mod_required_top_level_folders", None) or ()}
+    if not required:
+        return False
+    saw_data = False
+    for name, is_folder in tops:
+        if is_folder:
+            if name.lower() not in required:
+                return False
+            saw_data = True
+        elif name.lower() != "meta.ini" and not _is_incidental_loose_file(name):
+            return False
+    return saw_data
+
+
+def _is_data_layout(mod_dir: Path, game) -> bool:
+    """True when *mod_dir* holds only the game's data folders (_tops_are_data)."""
+    try:
+        return _tops_are_data(((e.name, e.is_dir()) for e in mod_dir.iterdir()), game)
+    except OSError:
+        return False
+
+
+def _file_list_is_data_layout(file_list: "list[tuple[str, str, bool]]", game) -> bool:
+    """_tops_are_data for a staged (src, dst, is_folder) list."""
+    tops: "dict[str, bool]" = {}
+    for _s, dst, is_folder in file_list:
+        parts = dst.replace("\\", "/").strip("/").split("/")
+        if parts == [""]:
+            continue
+        tops[parts[0]] = tops.get(parts[0], False) or len(parts) > 1 or is_folder
+    return _tops_are_data(tops.items(), game)
+
+
+def _root_beside_data(file_list: "list[tuple[str, str, bool]]", game) -> bool:
+    """True when *file_list* is game-root files beside a plain data layout
+    (VTMB: Vampire.exe or bin/ next to maps/): an archive that belongs split
+    into "<mod>" and "<mod> - Root", never whole in one of them."""
+    signal = {s.lower() for s in
+              getattr(game, "mod_root_folder_signal_dirs", None) or ()}
+    if not signal:
+        return False
+    exts = _game_root_exts(game)
+    # Also inside folders every file shares (Pack/bin/ + Pack/materials/; a
+    # root install keeps them), but never inside a data or signal folder.
+    not_wrappers = signal | {r.lower() for r in
+                             getattr(game, "mod_required_top_level_folders", None) or ()}
+
+    wrapper = _wrapper_path(file_list)
+    for depth in range(0, len(wrapper) + 1):
+        if depth and wrapper[depth - 1].lower() in not_wrappers:
+            break
+        data, root = _split_root_files(_unwrap_level(file_list, depth), signal, exts)
+        if root and _file_list_is_data_layout(data, game):
+            return True
+    return False
+
+
+def _is_root_companion_name(name: str) -> bool:
+    """True for a "<mod> - Root" folder name, in any letter case (the mods
+    folder is looked up case-insensitively)."""
+    return name.lower().endswith(_ROOT_COMPANION_SUFFIX.lower())
+
+
+def _companion_gets_data_msg(mod_name: str) -> str:
+    base = mod_name[:-len(_ROOT_COMPANION_SUFFIX)]
+    return (f"'{mod_name}' not installed: the archive also holds data "
+            f"folders, which would deploy to the game root from this Root "
+            f"Folder mod. Install it as '{base}' instead; that splits it "
+            f"between '{base}' and its '{_ROOT_COMPANION_SUFFIX.strip()}' "
+            f"folder. Any previous version was kept.")
 
 
 def _stage_root_companion(game, staging_root: Path, mod_name: str,
@@ -1811,7 +2040,7 @@ def _stage_root_companion(game, staging_root: Path, mod_name: str,
     if not signal_dirs or mod_name.endswith(_ROOT_COMPANION_SUFFIX):
         return None, staged
     data, root = _split_root_files(
-        staged, signal_dirs, getattr(game, "mod_root_loose_file_exts", None))
+        staged, signal_dirs, _game_root_exts(game))
     # keep_split: the mod is already "<mod>" + "<mod> - Root", so even an
     # archive that is all root files refreshes the "- Root" folder.
     if not root or (not data and not keep_split):
@@ -2141,9 +2370,10 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
     # only the candidate); root_swap holds the staged root files.
     split_companion: "Path | None" = None
     companion_is_new = False
+    split_blocked = False
     root_swap: "Path | None" = None
     if (is_plain and not is_root and signal_dirs
-            and not p.mod_name.endswith(_ROOT_COMPANION_SUFFIX)):
+            and not _is_root_companion_name(p.mod_name)):
         split_companion = _root_companion_folder(staging_root, p.mod_name)
         companion_name = p.mod_name + _ROOT_COMPANION_SUFFIX
         if split_companion is None and \
@@ -2152,6 +2382,7 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
             companion_is_new = True
         # else: a same-named folder that isn't a Root Folder mod; leave the
         # archive whole rather than mix files into it.
+        split_blocked = split_companion is None
 
     # On a Replace, build the new install in a scratch folder; dest_root goes
     # back to final_root once it's swapped in.
@@ -2243,11 +2474,32 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                 cancelled = True
             else:
                 file_list = _prefix_file_list(file_list, root_prefix)
+                if ((getattr(p, "_preserved_root_folder", False) or is_root)
+                        and _is_root_companion_name(p.mod_name)
+                        and _root_beside_data(file_list, p.game)):
+                    # The "- Root" half given the whole mixed archive.
+                    log_fn(f"Install stopped: "
+                           f"{_companion_gets_data_msg(p.mod_name)}")
+                    cancelled = True
+                elif (split_blocked
+                        and getattr(p, "_preserved_root_folder", False)):
+                    # A Root Folder mod being replaced by game-root files
+                    # beside data folders, with its "- Root" name taken:
+                    # kept whole, either half would deploy to the wrong place.
+                    if _root_beside_data(file_list, p.game):
+                        log_fn(f"Install stopped: '{p.mod_name}' has game-root "
+                               f"files that need the '{p.mod_name}"
+                               f"{_ROOT_COMPANION_SUFFIX}' folder, and a folder "
+                               f"of that name that isn't a Root Folder mod is "
+                               f"in the way. Rename or remove it, then "
+                               f"reinstall.")
+                        cancelled = True
+            if file_list is not None and not cancelled:
                 root_list: "list[tuple[str, str, bool]]" = []
                 if split_companion is not None:
                     file_list, root_list = _split_root_files(
                         file_list, signal_dirs,
-                        getattr(p.game, "mod_root_loose_file_exts", None))
+                        _game_root_exts(p.game))
                 dest_root.mkdir(parents=True, exist_ok=True)
                 _copy_file_list(file_list, stage_root, dest_root, log_fn)
                 if root_list:
@@ -2383,6 +2635,17 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         except Exception as exc:
             log_fn(f"FOMOD dep scan skipped ({exc}).")
 
+    # A Root Folder flag carried over from the replaced install, while the new
+    # archive staged as a plain data layout (VTMB: dlls/vampire.dll, mapped
+    # through the Set-Prefix prompt): deployed to the game root, those files
+    # would sit where the game never reads them. An earlier version wrongly
+    # took such a loose game DLL for a Root Folder mod.
+    if (getattr(p, "_preserved_root_folder", False) and is_plain and not is_root
+            and meta_root is None and signal_dirs
+            and _is_data_layout(dest_root, p.game)):
+        p._preserved_root_folder = False
+        log_fn(f"'{p.mod_name}' now holds only data folders — no longer a "
+               f"Root Folder mod.")
     if meta_root is not None:
         others = [c.name for c in meta_root.iterdir() if c.name != "meta.ini"]
         if others:
@@ -3092,17 +3355,67 @@ def install_collection_archive(
                 # files under the game's root signal dirs go to "<mod> - Root",
                 # a Root Folder mod, like finish_install's fresh installs. Not
                 # for a mod installed whole as a Root Folder mod before.
-                if not _preserved_root_folder:
+                # A flag carried over from the replaced install, while the
+                # new archive is game-root files beside a plain data layout
+                # (Vampire.exe + maps/): split it like a fresh install, or
+                # maps/ would deploy to the game root.
+                # The flag is only dropped once the split happened: when a
+                # folder in the way keeps the archive whole, it stays a Root
+                # Folder mod.
+                # The "- Root" half given the whole mixed archive (also when
+                # the manifest marks it a Root Folder mod, "dinput"): its data
+                # folders would deploy to the game root.
+                _try_split = False
+                if (_preserved_root_folder or is_root) \
+                        and _is_root_companion_name(prepared.mod_name) \
+                        and _root_beside_data(staged, game):
+                    log_fn(f"Collection install: "
+                           f"{_companion_gets_data_msg(prepared.mod_name)}")
+                    cancelled = True
+                elif _preserved_root_folder and not is_root \
+                        and _root_beside_data(staged, game):
+                    _try_split = True
+                if not cancelled and (not _preserved_root_folder or _try_split):
                     root_companion, staged = _stage_root_companion(
                         game, staging_root, prepared.mod_name, staged,
                         stage_src_root, log_fn, keep_split=keep_split,
                         parked=parked)
+                    if _try_split and root_companion is not None:
+                        _preserved_root_folder = False
+                        log_fn(f"'{prepared.mod_name}': game-root files beside "
+                               f"data folders — split into "
+                               f"'{root_companion.name}' instead of keeping it "
+                               f"a Root Folder mod.")
+                    elif _try_split and _root_companion_folder(
+                            staging_root, prepared.mod_name) is None and \
+                            _find_existing_mod_folder(
+                                staging_root, prepared.mod_name
+                                + _ROOT_COMPANION_SUFFIX) is not None:
+                        # A folder in the way: kept whole, either half would
+                        # deploy to the wrong place. Put the old mod back.
+                        log_fn(f"Collection install: '{prepared.mod_name}' not "
+                               f"reinstalled — its game-root files need the "
+                               f"'{prepared.mod_name}{_ROOT_COMPANION_SUFFIX}' "
+                               f"folder, and a folder of that name that isn't a "
+                               f"Root Folder mod is in the way. Rename or remove "
+                               f"it, then reinstall. The previous version was "
+                               f"kept.")
+                        cancelled = True
+            if not cancelled:
                 dest_root.mkdir(parents=True, exist_ok=True)
                 if not staged:
                     log_fn(f"Collection install: '{prepared.mod_name}' — "
                            f"stage_file_list produced an EMPTY file list "
                            f"(0 files to copy).")
                 _copy_file_list(staged, stage_src_root, dest_root, log_fn)
+                # As in finish_install: a Root Folder flag carried over from
+                # the replaced install doesn't fit a plain data layout.
+                if (_preserved_root_folder and not is_root
+                        and getattr(game, "mod_root_folder_signal_dirs", None)
+                        and _is_data_layout(dest_root, game)):
+                    _preserved_root_folder = False
+                    log_fn(f"'{prepared.mod_name}' now holds only data "
+                           f"folders — no longer a Root Folder mod.")
     except BaseException as exc:
         stuck = parked.restore(log_fn)      # put the replaced folders back
         if stuck and isinstance(exc, Exception):    # (an interrupt stays one; logged)

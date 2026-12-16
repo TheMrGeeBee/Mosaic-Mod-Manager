@@ -173,8 +173,27 @@ class VampireBloodlines(BaseGame):
         # Overhauls ship a patched Vampire.exe / Loader.exe beside maps/ and
         # materials/; the HD Overhaul ships d3d9.dll, dxgi.dll... The -game
         # folder never holds a loose .exe or .dll (its DLLs live in cl_dlls/
-        # and dlls/), so at an archive's top level these are game-root files.
+        # and dlls/), so at an archive's top level these are game-root files
+        # -- except the game's own DLLs (mod_root_loose_file_skip_names).
         return {".exe", ".dll"}
+
+    @property
+    def mod_root_loose_file_skip_names(self) -> set[str]:
+        # The game's own DLLs, which a patch may ship loose: the -game
+        # folder's (dlls/vampire.dll, cl_dlls/client.dll + gameui.dll) and
+        # the engine's in Bin/. In the game root they would be ignored, so
+        # such an archive gets the Set-Prefix prompt instead.
+        return {
+            "vampire.dll", "client.dll", "gameui.dll",
+            "binkw32.dll", "engine.dll", "filesystem_stdio.dll", "launcher.dll",
+            "materialsystem.dll", "mss32.dll", "mss32a.dll", "msvcirt.dll",
+            "msvcp60.dll", "msvcrt.dll", "shaderapidx9.dll",
+            "shaderapiempty.dll", "stdshader_dbg.dll", "stdshader_dx6.dll",
+            "stdshader_dx7.dll", "stdshader_dx8.dll", "stdshader_dx9.dll",
+            "studiorender.dll", "tier0.dll", "vampire_python21.dll",
+            "vaudio_miles.dll", "vgui2.dll", "vguimatsurface.dll",
+            "voice_miles.dll", "vphysics.dll", "vstdlib.dll", "zlib1.dll",
+        }
 
     @property
     def mod_root_loose_file_dests(self) -> dict[str, str]:

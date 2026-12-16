@@ -50,6 +50,7 @@ def _game(staging: Path):
         mod_root_folder_signal_dirs={"bin"},
         mod_root_loose_file_dests={".vtm": "bin/loader"},
         mod_root_loose_file_exts={".exe", ".dll"},
+        mod_root_loose_file_skip_names={"vampire.dll", "client.dll"},
         game_id="vampire_bloodlines",
     )
 
@@ -329,6 +330,117 @@ def test_root_files_survive_a_shared_outer_wrapper(tmp_path, indexed):
     assert not (staging / NAME / "engine.dll").exists()
 
 
+def test_root_files_survive_a_wrapper_with_a_readme_beside_it(tmp_path, indexed):
+    # The readme sits next to "Pack/", not in it: Pack/ is still the wrapper.
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {
+        "readme.txt": "r", "Pack/Vampire.exe": "patched",
+        "Pack/Bin/engine.dll": "engine", "Pack/Overhaul/maps/a.bsp": "map"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / ROOT / "Vampire.exe").read_text() == "patched"
+    assert (staging / ROOT / "Bin" / "engine.dll").is_file()
+    assert (staging / NAME / "maps" / "a.bsp").is_file()
+    assert not (staging / NAME / "engine.dll").exists()
+    assert (staging / NAME / "readme.txt").read_text() == "r"
+
+
+@pytest.mark.parametrize("dll", ["vampire.dll", "Client.dll"])
+def test_a_loose_game_dll_is_not_a_root_folder_mod(tmp_path, indexed, dll):
+    # A patch shipping the -game folder's own DLL loose: in the game root it
+    # would be ignored, so the user is asked where it goes.
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {dll: "patched", "readme.txt": "r"})
+    asked = []
+    p.on_need_prefix = lambda *a: asked.append(a) or "dlls"
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert asked
+    assert (staging / NAME / "dlls" / dll).read_text() == "patched"
+    assert not (staging / ROOT).exists()
+    assert read_meta(staging / NAME / "meta.ini").root_folder is False
+
+
+def test_a_proxy_dll_still_is_a_root_folder_mod(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {"d3d9.dll": "proxy", "readme.txt": "r"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / NAME / "d3d9.dll").is_file()
+    assert read_meta(staging / NAME / "meta.ini").root_folder is True
+
+
+def test_stage_file_list_handles_an_archive_without_files(tmp_path):
+    # Used to raise IndexError in the wrapper scan, and before that to open
+    # the Set-Prefix prompt: nothing to stage, nothing to ask about.
+    (tmp_path / "empty" / "folder").mkdir(parents=True)
+    assert mi.stage_file_list(_game(tmp_path / "unused"), str(tmp_path / "empty"),
+                              on_need_prefix=_no_prompt) == []
+
+
+def test_a_loose_game_dll_beside_a_wrapped_data_folder_is_not_dropped(tmp_path):
+    # Stripping "Overhaul/" to expose maps/ would discard vampire.dll; the
+    # strip is refused and the user is asked instead.
+    for rel in ("vampire.dll", "Overhaul/maps/a.bsp"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("x")
+    asked = []
+    files = mi.stage_file_list(_game(tmp_path / "unused"), str(tmp_path),
+                               on_need_prefix=lambda *a: asked.append(a) or "")
+    assert asked
+    assert sorted(d for _s, d, _f in files) == ["Overhaul/maps/a.bsp", "vampire.dll"]
+
+
+def test_reinstall_drops_a_root_flag_that_no_longer_fits(tmp_path, indexed):
+    # An earlier version installed a loose vampire.dll as a Root Folder mod;
+    # reinstalled and mapped to dlls/, it is a plain data mod again.
+    staging = tmp_path / "mods"
+    (staging / NAME).mkdir(parents=True)
+    (staging / NAME / "vampire.dll").write_text("old")
+    (staging / NAME / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    p = _prepared(tmp_path, _game(staging), {"vampire.dll": "new", "readme.txt": "r"})
+    p.on_need_prefix = lambda *a: "dlls"
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") == NAME
+
+    assert (staging / NAME / "dlls" / "vampire.dll").read_text() == "new"
+    assert read_meta(staging / NAME / "meta.ini").root_folder is False
+
+
+def test_reinstall_keeps_a_root_flag_on_a_non_data_layout(tmp_path, indexed):
+    # The user's own Root Folder toggle on a mod of loose files stays.
+    staging = tmp_path / "mods"
+    (staging / NAME).mkdir(parents=True)
+    (staging / NAME / "tool.cfg").write_text("old")
+    (staging / NAME / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    p = _prepared(tmp_path, _game(staging), {"tool.cfg": "new"})
+    p.on_need_prefix = lambda *a: ""
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") == NAME
+
+    assert read_meta(staging / NAME / "meta.ini").root_folder is True
+
+
+def test_root_exts_need_root_signal_dirs(tmp_path):
+    # Without signal dirs nothing routes the files to the game root, so they
+    # are not held out of the data layout either.
+    for rel in ("Pack/Tool.exe", "Pack/Data/x.txt"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("x")
+    game = SimpleNamespace(mod_root_loose_file_exts={".exe"})
+    assert not mi._game_root_exts(game)
+    files = mi.stage_file_list(game, str(tmp_path), on_need_prefix=_no_prompt)
+    assert sorted(d for _s, d, _f in files) == ["Pack/Data/x.txt", "Pack/Tool.exe"]
+
+
 def test_shared_wrappers_are_left_alone_without_root_exts(tmp_path):
     # A Bannerlord-style Module/bin/ is the module's own folder.
     for rel in ("MyModule/SubModule.xml", "MyModule/bin/Win64/x.dll"):
@@ -522,3 +634,183 @@ def test_insert_mod_after_places_it_below_the_anchor(tmp_path):
     assert ml.read_text().splitlines() == ["+A", "-B", "-B - Root", "+C"]
     insert_mod_after(ml, "D - Root", "D")  # anchor missing: on top
     assert ml.read_text().splitlines()[0] == "+D - Root"
+
+
+def test_update_stops_when_a_folder_blocks_the_split(tmp_path, indexed):
+    # A Root Folder mod replaced by Vampire.exe + maps/, with "<mod> - Root"
+    # taken by a folder that isn't a Root Folder mod: kept whole, maps/ would
+    # deploy to the game root; split into "<mod>", Vampire.exe would deploy
+    # to the -game folder. Nothing changes.
+    staging = tmp_path / "mods"
+    (staging / NAME).mkdir(parents=True)
+    (staging / NAME / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    (staging / NAME / "old.txt").write_text("1.0")
+    (staging / ROOT).mkdir()
+    (staging / ROOT / "mine.txt").write_text("user's")
+    p = _prepared(tmp_path, _game(staging),
+                  {"Vampire.exe": "patched", "maps/a.bsp": "map"})
+    logs = []
+
+    assert mi.finish_install(p, None, log_fn=logs.append,
+                             on_exists=lambda name, conflict: "replace") is None
+
+    assert any("is in the way" in m for m in logs), logs
+    assert sorted(c.name for c in (staging / NAME).iterdir()) == ["meta.ini", "old.txt"]
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["mine.txt"]
+    assert not any(d.name.startswith(".mosaic-replace-") for d in tmp_path.iterdir())
+    assert not any(d.name.startswith(".mosaic-replace-") for d in staging.iterdir())
+
+
+def test_a_root_companion_given_a_mixed_archive_keeps_its_version(tmp_path, indexed):
+    # Reinstalling "<mod> - Root" from the whole mixed archive: maps/ would
+    # deploy to the game root, so it stops and names the mod to install as.
+    staging = tmp_path / "mods"
+    (staging / ROOT).mkdir(parents=True)
+    (staging / ROOT / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    (staging / ROOT / "old.txt").write_text("1.0")
+    p = _prepared(tmp_path, _game(staging),
+                  {"Vampire.exe": "patched", "maps/a.bsp": "map"})
+    p.mod_name = ROOT
+    logs = []
+
+    assert mi.finish_install(p, None, log_fn=logs.append,
+                             on_exists=lambda name, conflict: "replace") is None
+
+    assert any(f"Install it as '{NAME}' instead" in m for m in logs), logs
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["meta.ini", "old.txt"]
+
+
+@pytest.mark.parametrize("name,flagged", [(NAME + " - root", False), (ROOT, True)])
+def test_a_root_companion_check_ignores_case_and_the_prebuilt_flag(
+        tmp_path, indexed, name, flagged):
+    staging = tmp_path / "mods"
+    (staging / ROOT).mkdir(parents=True)
+    (staging / ROOT / "meta.ini").write_text("[General]\nrootFolder=true\n")
+    (staging / ROOT / "old.txt").write_text("1.0")
+    p = _prepared(tmp_path, _game(staging),
+                  {"Vampire.exe": "patched", "maps/a.bsp": "map"})
+    p.mod_name = name
+    p.prebuilt_meta.root_folder = flagged
+    logs = []
+
+    assert mi.finish_install(p, None, log_fn=logs.append,
+                             on_exists=lambda n, conflict: "replace") is None
+
+    assert any("Install it as" in m for m in logs), logs
+    assert sorted(c.name for c in (staging / ROOT).iterdir()) == ["meta.ini", "old.txt"]
+
+
+def test_root_files_survive_a_readme_between_wrappers(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {
+        "Outer/README.txt": "r", "Outer/Pack/Vampire.exe": "patched",
+        "Outer/Pack/Bin/engine.dll": "engine",
+        "Outer/Pack/Overhaul/maps/a.bsp": "map"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / ROOT / "Vampire.exe").read_text() == "patched"
+    assert (staging / ROOT / "Bin" / "engine.dll").is_file()
+    assert (staging / NAME / "maps" / "a.bsp").is_file()
+    assert (staging / NAME / "README.txt").read_text() == "r"
+
+
+def test_held_readmes_never_take_a_folder_name():
+    others = [("a", "Outer_LICENSE/asset.dat", False), ("b", "maps/a.bsp", False)]
+    got = mi._free_names([("c", "Outer_LICENSE", False), ("d", "maps", False)], others)
+    assert [d for _s, d, _f in got] == ["Outer_LICENSE (2)", "maps (2)"]
+
+
+def test_unwrapping_keeps_readmes_whose_names_collide():
+    files = [(f, f, False) for f in (
+        "LICENSE.txt", "Outer/LICENSE.txt", "Outer/Pack/LICENSE.txt",
+        "Outer/Pack/Vampire.exe")]
+    got = [d for _s, d, _f in mi._unwrap_level(files, 2)]
+    assert len({d.lower() for d in got}) == 4
+    assert got[2] == "LICENSE.txt"          # the payload's own keeps its name
+    assert got[3] == "Vampire.exe"
+
+
+def test_root_files_survive_colliding_licences_between_wrappers(tmp_path, indexed):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {
+        "Outer/LICENSE.txt": "outer", "Outer/Pack/LICENSE.txt": "pack",
+        "Outer/Pack/Vampire.exe": "patched",
+        "Outer/Pack/Overhaul/maps/a.bsp": "map"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / ROOT / "Vampire.exe").read_text() == "patched"
+    texts = sorted(f.read_text() for f in (staging / NAME).iterdir()
+                   if f.is_file() and f.name != "meta.ini")
+    assert texts == ["outer", "pack"]
+
+
+@pytest.mark.parametrize("outer", ["Outer", "Mod.v1"])
+@pytest.mark.parametrize("lic", ["LICENSE", "LICENSE.pdf"])
+def test_renamed_licences_survive_the_strip(tmp_path, indexed, lic, outer):
+    # Renamed on a clash ("Outer_LICENSE"; "Mod.v1/" gives "Mod_v1_LICENSE"),
+    # a licence must still count as paperwork, or the auto-strip after the
+    # unwrap drops it.
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {
+        f"{outer}/{lic}": "outer", f"{outer}/Pack/{lic}": "pack",
+        f"{outer}/Pack/Vampire.exe": "patched",
+        f"{outer}/Pack/Overhaul/maps/a.bsp": "map",
+        # Exposed by the auto-strip under the name the outer licence gets.
+        f"{outer}/Pack/Overhaul/{outer.replace('.', '_')}_{lic}": "data"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    assert (staging / ROOT / "Vampire.exe").read_text() == "patched"
+    assert (staging / NAME / "maps" / "a.bsp").is_file()
+    texts = sorted(f.read_text() for f in (staging / NAME).iterdir()
+                   if f.is_file() and f.name != "meta.ini")
+    assert texts == ["data", "outer", "pack"]
+
+
+def test_a_renamed_licence_never_replaces_a_payload_folder(tmp_path, indexed):
+    # The auto-strip exposes a folder under the name the outer licence gets.
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), {
+        "Mod.v1/LICENSE": "outer", "Mod.v1/Pack/LICENSE": "pack",
+        "Mod.v1/Pack/Vampire.exe": "patched",
+        "Mod.v1/Pack/Overhaul/maps/a.bsp": "map",
+        "Mod.v1/Pack/Overhaul/Mod_v1_LICENSE/asset.dat": "asset"})
+
+    assert mi.finish_install(p, None, log_fn=lambda _m: None) == NAME
+
+    plain = staging / NAME
+    assert (plain / "Mod_v1_LICENSE" / "asset.dat").read_text() == "asset"
+    texts = sorted(f.read_text() for f in plain.iterdir()
+                   if f.is_file() and f.name != "meta.ini")
+    assert texts == ["outer", "pack"]
+
+
+def test_renamed_readmes_fit_a_file_name():
+    long = "W" * 120
+    files = [(f, f, False) for f in (
+        f"{long}/LICENSE.pdf", f"{long}/{long}/LICENSE.pdf",
+        f"{long}/{long}/Vampire.exe")]
+    got = [d for _s, d, _f in mi._unwrap_level(files, 2)]
+    assert got[1] == "LICENSE.pdf"
+    assert all(len(d.encode()) <= 255 for d in got)
+    assert got[0].endswith("_LICENSE.pdf")
+    assert mi._is_incidental_loose_file(got[0])
+    full = "L" * 251 + ".txt"
+    freed = mi._free_names([("a", full, False)], [("b", full, False)])
+    assert len(freed[0][1].encode()) <= 255 and freed[0][1].endswith(" (2).txt")
+
+
+def test_renamed_readmes_handle_names_that_arent_utf8():
+    odd = b"Pack\xff".decode("utf-8", "surrogateescape")
+    files = [(f, f, False) for f in (
+        f"{odd}/LICENSE", f"{odd}/{odd}/LICENSE", f"{odd}/{odd}/Vampire.exe")]
+    got = [d for _s, d, _f in mi._unwrap_level(files, 2)]
+    assert got[1] == "LICENSE" and got[0].endswith("_LICENSE")
+    freed = mi._free_names([("a", got[0], False)], [("b", got[0], False)])
+    assert freed[0][1].endswith(" (2)")
