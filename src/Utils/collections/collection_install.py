@@ -3368,24 +3368,27 @@ def _shared_titles(schema_mods) -> "set[str]":
 
 
 def _place_bundled_folder(src: Path, dest: Path, general: "dict[str, str]", log) -> None:
-    """Copy a bundled mod to *dest* with its meta.ini. A folder already there (the
-    old version, see ``BundleFolders``) is moved aside first and put back if the
-    copy fails."""
-    from Utils.mods.mod_install import _ParkedFolders
-    parked = _ParkedFolders(dest.parent)
-    if dest.exists():
-        parked.park(dest)
-    parked.created(dest)
+    """Install a bundled mod as *dest*, with its meta.ini. A folder already there
+    (the old version, see ``BundleFolders``) is replaced once the copy is done."""
+    from Utils.mods.mod_install import (
+        _drop_scratch,
+        _folder_id,
+        _make_swap_dir,
+        _swap_in_staged,
+    )
+    old = dest if dest.exists() else None
+    old_id = _folder_id(old)
+    swap_dir = _make_swap_dir(dest.parent)
     try:
-        _shutil.copytree(str(src), str(dest))
+        new = swap_dir / "new"
+        _shutil.copytree(str(src), str(new))
         cp = _cpi.ConfigParser(interpolation=None)
         cp["General"] = general
-        with open(dest / "meta.ini", "w", encoding="utf-8") as mf:
+        with open(new / "meta.ini", "w", encoding="utf-8") as mf:
             cp.write(mf)
-    except BaseException:
-        parked.restore(log)
-        raise
-    parked.discard()
+        _swap_in_staged(old, new, dest, swap_dir, old_id=old_id)
+    finally:
+        _drop_scratch([swap_dir])
 
 
 # ---------------------------------------------------------------------------

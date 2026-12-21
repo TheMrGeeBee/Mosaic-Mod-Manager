@@ -17,6 +17,7 @@ Public API:
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import json
 import os
@@ -31,7 +32,7 @@ import threading
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Callable, Iterable, Optional
+from typing import Callable, Iterable, NamedTuple, Optional
 
 from Utils.archive_tools import find_7z
 from Utils.extract_budget import get_uncompressed_size
@@ -2051,13 +2052,22 @@ def _companion_gets_data_msg(mod_name: str) -> str:
             f"folder. Any previous version was kept.")
 
 
+class _RootPart(NamedTuple):
+    """A mod's staged "- Root" folder: *old* is the one it replaces, if any."""
+    folder: Path
+    old: "Path | None"
+    old_id: "tuple[int, int] | None"
+    swap_dir: Path
+
+
 def _stage_root_companion(game, staging_root: Path, mod_name: str,
                           staged: "list[tuple[str, str, bool]]", src_root: str,
                           log_fn: LogFn, *, keep_split: bool = False,
-                          parked: "_ParkedFolders | None" = None) -> "tuple[Path | None, list[tuple[str, str, bool]]]":
-    """Collection install of a plain archive: copy its files under the game's
-    root signal dirs into ``"<mod_name> - Root"`` (a Root Folder mod) and
-    return ``(that folder, the rest of staged)``; ``(None, staged)`` when
+                          scratch: "list[Path]") -> "tuple[_RootPart | None, list[tuple[str, str, bool]]]":
+    """Collection install of a plain archive: stage its files under the game's
+    root signal dirs for ``"<mod_name> - Root"`` (a Root Folder mod), in a new
+    scratch folder that is added to *scratch*, and return ``(that part, the
+    rest of staged)``; ``(None, staged)`` when
     there is nothing to split or a same-named folder that isn't a Root Folder
     mod is in the way (the archive then installs whole, as before).
 
@@ -2073,7 +2083,8 @@ def _stage_root_companion(game, staging_root: Path, mod_name: str,
     # archive that is all root files refreshes the "- Root" folder.
     if not root or (not data and not keep_split):
         return None, staged
-    companion = _root_companion_folder(staging_root, mod_name)
+    old = companion = _root_companion_folder(staging_root, mod_name)
+    old_id = _folder_id(old)
     old_meta = None
     if companion is None:
         if _find_existing_mod_folder(staging_root,
@@ -2083,107 +2094,45 @@ def _stage_root_companion(game, staging_root: Path, mod_name: str,
                    f"archive whole.")
             return None, staged
         companion = staging_root / (mod_name + _ROOT_COMPANION_SUFFIX)
-        if parked is not None:
-            parked.created(companion)
     else:
         try:
             old_meta = (companion / "meta.ini").read_bytes()
         except OSError:
             old_meta = None
-        if parked is not None:
-            parked.park(companion)      # put back if the install fails
-        else:
-            shutil.rmtree(companion, ignore_errors=True)
-    companion.mkdir(parents=True, exist_ok=True)
-    _copy_file_list(root, src_root, companion, log_fn)
+    swap_dir = _make_swap_dir(staging_root)
+    scratch.append(swap_dir)
+    new = swap_dir / "new"
+    new.mkdir()
+    _copy_file_list(root, src_root, new, log_fn)
     if old_meta is not None:
-        (companion / "meta.ini").write_bytes(old_meta)
+        (new / "meta.ini").write_bytes(old_meta)
     else:
-        (companion / "meta.ini").write_text("[General]\nrootFolder=true\n", encoding="utf-8")
-    log_fn(f"'{mod_name}': {len(root)} game-root file(s) installed as "
+        (new / "meta.ini").write_text("[General]\nrootFolder=true\n", encoding="utf-8")
+    log_fn(f"'{mod_name}': {len(root)} game-root file(s) go to "
            f"'{companion.name}' (a Root Folder mod).")
-    return companion, data
+    return _RootPart(companion, old, old_id, swap_dir), data
 
 
-class _ParkedFolders:
-    """Mod folders a collection reinstall replaces, moved aside (not deleted)
-    until the new files are in: :meth:`restore` puts them back after a
-    failure or cancel, :meth:`discard` drops them after a success."""
-
-    def __init__(self, staging_root: Path):
-        self._staging_root = staging_root
-        self._parked: "list[tuple[Path, Path, Path]]" = []    # (orig, parked, swap)
-        self._created: "list[Path]" = []    # new folders, removed by restore()
-
-    def created(self, folder: Path) -> None:
-        self._created.append(folder)
-
-    def park(self, folder: Path) -> Path:
-        """Move *folder* aside; returns where it now is. Tried next to the
-        staging root, then inside it (always the same filesystem). If it
-        can't be moved at all, OSError is raised and the install stops with
-        the installed mod untouched: it is never deleted to make room."""
-        last: "OSError | None" = None
-        for parent in (self._staging_root.parent, self._staging_root):
-            swap = None
-            try:
-                swap = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=parent))
-                target = swap / "old" / folder.name     # see modlist._set_aside
-                target.parent.mkdir()
-                os.rename(folder, target)
-            except OSError as exc:
-                last = exc
-                if swap is not None:
-                    shutil.rmtree(swap, ignore_errors=True)   # our empty scratch folder
-                continue
-            self._parked.append((folder, target, swap))
-            return target
-        assert last is not None
-        raise OSError(last.errno, f"couldn't move '{folder.name}' aside to replace it "
-                                  f"({last.strerror}); left as it was", str(folder))
-
-    def restore(self, log_fn: "LogFn | None" = None) -> "list[str]":
-        """Put the parked folders back. Never raises: a folder that can't be
-        put back stays in its backup folder, and the returned messages (also
-        logged) say where, so the user can move it back by hand."""
-        for folder in self._created:
+def _drop_scratch(folders: "Iterable[Path | None]") -> None:
+    """Delete these scratch folders, except one an old mod folder had to stay in
+    (:class:`_OldFolderKept`)."""
+    for folder in folders:
+        if folder is not None and not any(folder.glob("old/*")):
             shutil.rmtree(folder, ignore_errors=True)
-        self._created.clear()
-        failed: "list[str]" = []
-        for orig, target, swap in reversed(self._parked):
-            try:
-                if orig.exists():
-                    shutil.rmtree(orig)             # the half-made replacement
-                os.rename(target, orig)
-            except OSError as exc:
-                failed.append(f"couldn't put '{orig.name}' back ({exc.strerror or exc}); "
-                              f"it is kept at {target} -- move it back to {orig}")
-                continue
-            shutil.rmtree(swap, ignore_errors=True)
-        self._parked.clear()
-        for msg in failed:
-            if log_fn is not None:
-                log_fn(f"Collection install: {msg}")
-        return failed
-
-    def discard(self) -> None:
-        for _orig, _target, swap in self._parked:
-            shutil.rmtree(swap, ignore_errors=True)
-        self._parked.clear()
-        self._created.clear()
 
 
 def _make_swap_dir(staging_root: Path) -> Path:
-    """Hidden scratch folder for a Replace install: the new files are staged in
-    ``<swap>/new`` while the old mod folder stays in place.
+    """Hidden scratch folder for an install: the new files are staged in
+    ``<swap>/new``, away from the mods, until :func:`_swapped_in`.
 
-    Created next to (not inside) the staging root: the filemap scan and the
-    modlist sync treat every folder inside it as a mod. Same parent → same
-    filesystem, so the final swap is a rename. Falls back to the staging root
-    itself if its parent isn't writable."""
+    Created next to the staging root, or inside it (scans skip it there, see
+    modlist.is_scratch_folder) if its parent isn't writable or is on another
+    filesystem: putting the files in place is then a rename, not a copy."""
     last_exc: "OSError | None" = None
     for parent in (staging_root.parent, staging_root):
         try:
+            if os.stat(parent).st_dev != os.stat(staging_root).st_dev:
+                continue
             return Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=parent))
         except OSError as exc:
             last_exc = exc
@@ -2191,60 +2140,125 @@ def _make_swap_dir(staging_root: Path) -> Path:
     raise last_exc
 
 
+# Held while folders are put in place, or back: a folder an install has just
+# placed, and may take out again, can't be replaced by another one meanwhile.
+# Reentrant for a mod and its "- Root" folder.
+_place_lock = threading.RLock()
+
+
 class _OldFolderKept(OSError):
     """A swap failed and the old mod folder couldn't be put back either. The
     message says where it is kept."""
 
 
-def _swap_in_staged(old_root: Path, new_root: Path, final_root: Path,
-                    swap_dir: Path) -> None:
-    """Replace *old_root* with the fully staged *new_root*, landing it at
-    *final_root* (same folder, possibly different casing). The old folder is
-    only deleted once the new one is in place. On failure it is put back, or was
-    never moved; if it can't be put back it stays in its scratch folder and
-    :class:`_OldFolderKept` says where. *swap_dir* is removed otherwise."""
-    scratch = [swap_dir]
+class _NewFolderLeft(OSError):
+    """An install failed and its new folder couldn't be taken out again. The
+    message says which."""
+
+
+_UNKNOWN_FOLDER = (0, 0)
+
+
+def _folder_id(folder: "Path | None") -> "tuple[int, int] | None":
+    """Tells a folder from another one that has its name later on. None only for
+    no folder; one that can't be read is _UNKNOWN_FOLDER, the same as no other."""
+    if folder is None:
+        return None
+    try:
+        st = os.stat(folder)
+    except OSError:
+        return _UNKNOWN_FOLDER
+    return st.st_dev, st.st_ino
+
+
+def _move_into_place(src: Path, dst: Path) -> None:
+    """Rename *src* to *dst*, all at once; never onto or into another folder."""
+    if os.path.lexists(dst):        # a rename would replace an empty one
+        raise FileExistsError(17, "a folder with that name is in the way", str(dst))
+    os.rename(src, dst)
+
+
+def _swap_in_staged(old_root: "Path | None", new_root: Path, final_root: Path,
+                    swap_dir: Path, *, old_id: "tuple[int, int] | None" = None) -> None:
+    """:func:`_swapped_in` with nothing else depending on it."""
+    with _swapped_in(old_root, new_root, final_root, swap_dir, old_id=old_id):
+        pass
+
+
+@contextlib.contextmanager
+def _swapped_in(old_root: "Path | None", new_root: Path, final_root: Path, swap_dir: Path,
+                *, old_id: "tuple[int, int] | None" = None):
+    """Put the fully staged *new_root* at *final_root*, in place of *old_root*
+    (the same folder, possibly in different casing; None for a new mod), then
+    run the block: whatever must succeed together with this. The old folder is
+    only deleted after that. On a failure, the block's too, the new folder is
+    taken out again and the old one put back, or they were never moved.
+    If the old one can't be put back it stays in its scratch folder and
+    :class:`_OldFolderKept` says where. *swap_dir* is removed otherwise.
+
+    Only scratch folders are ever deleted: another install may have made a mod
+    folder of any name meanwhile. For the same reason *old_id* is the
+    :func:`_folder_id` of *old_root* from before the new files were staged: if
+    it is another folder now (the mod was updated meanwhile), that one stays
+    and this install fails."""
+    home = swap_dir                     # the scratch folder everything moves through
+    scratch = [home]
     parked: "Path | None" = None        # where the old folder is, while moved aside
+    swapped = False
+
+    def begin() -> None:
+        nonlocal parked, swapped
+        if old_root is None:
+            _move_into_place(new_root, final_root)
+            swapped = True
+        else:
+            if old_id is not None and (old_id == _UNKNOWN_FOLDER
+                                       or _folder_id(old_root) != old_id):
+                raise FileExistsError(17, "another install replaced or removed it meanwhile",
+                                      str(old_root))
+            (home / "old").mkdir()
+            os.rename(old_root, home / "old" / old_root.name)
+            parked = home / "old" / old_root.name
+
+    _place_lock.acquire()
     try:
         try:
-            (swap_dir / "old").mkdir()
-            os.rename(old_root, swap_dir / "old" / old_root.name)
-            parked = swap_dir / "old" / old_root.name
-        except OSError:
-            # swap_dir is on another filesystem (the staging root is its own
-            # mount), so swap from a scratch folder next to the old one. The new
-            # files are copied there first: that can fail, or take long.
-            near = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=old_root.parent))
-            scratch.append(near)
-            shutil.move(str(new_root), str(near / "new"))
-            new_root = near / "new"
-            (near / "old").mkdir()
-            os.rename(old_root, near / "old" / old_root.name)
-            parked = near / "old" / old_root.name
-        if os.path.lexists(final_root):     # not ours: move() would put it inside
-            raise FileExistsError(17, "a folder with that name is in the way",
-                                  str(final_root))
-        try:
-            shutil.move(str(new_root), str(final_root))
-        except BaseException:
-            # A cross-filesystem move can leave a partial copy behind.
-            shutil.rmtree(final_root, ignore_errors=True)
+            begin()
+        except FileExistsError:
             raise
-        parked = None
+        except OSError:
+            # swap_dir may be on another filesystem: use a scratch folder next
+            # to the mod. The new files are copied there first: that can fail,
+            # or take long.
+            home = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX, dir=final_root.parent))
+            scratch.append(home)
+            shutil.move(str(new_root), str(home / "new"))
+            new_root = home / "new"
+            begin()
+        if not swapped:
+            _move_into_place(new_root, final_root)
+            swapped = True
+        yield
+        parked, swapped = None, False
     except BaseException as exc:
-        if parked is not None:
-            try:
-                if os.path.lexists(old_root):   # rename would replace an empty one
-                    raise FileExistsError(17, "a folder with that name is in the way")
-                os.rename(parked, old_root)
-            except OSError as back:
-                scratch.remove(parked.parent.parent)
-                raise _OldFolderKept(
-                    f"{exc}; couldn't put '{old_root.name}' back either "
-                    f"({back.strerror or back}). It is kept at {parked} -- move it "
-                    f"back to {old_root}") from exc
+        try:
+            if swapped:
+                os.rename(final_root, home / "undone")
+            if parked is not None:
+                _move_into_place(parked, old_root)
+        except OSError as back:
+            why = back.strerror or back
+            if parked is None:
+                raise _NewFolderLeft(
+                    f"{exc}; couldn't take '{final_root.name}' out again either "
+                    f"({why}) -- delete {final_root}") from exc
+            scratch.remove(home)
+            raise _OldFolderKept(
+                f"{exc}; couldn't put '{old_root.name}' back either ({why}). It is "
+                f"kept at {parked} -- move it back to {old_root}") from exc
         raise
     finally:
+        _place_lock.release()
         for folder in scratch:
             shutil.rmtree(folder, ignore_errors=True)
 
@@ -2443,13 +2457,13 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         # archive whole rather than mix files into it.
         split_blocked = split_companion is None
 
-    # On a Replace, build the new install in a scratch folder; dest_root goes
-    # back to final_root once it's swapped in.
+    # Build the install in a scratch folder; dest_root goes back to final_root
+    # once it's in place.
+    replacing_id = _folder_id(replacing)
+    companion_id = _folder_id(split_companion)
     final_root = dest_root
-    swap_dir: "Path | None" = None
-    if replacing is not None:
-        swap_dir = _make_swap_dir(staging_root)
-        dest_root = swap_dir / "new"
+    swap_dir = _make_swap_dir(staging_root)
+    dest_root = swap_dir / "new"
 
     cancelled = False
     bain_selected: "list[str] | None" = None
@@ -2574,7 +2588,7 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         p.cleanup()
 
     if cancelled:
-        shutil.rmtree(swap_dir or dest_root, ignore_errors=True)
+        shutil.rmtree(swap_dir, ignore_errors=True)
         if replacing is not None:
             log_fn(f"The existing '{replacing.name}' folder was left as it was.")
         return None
@@ -2583,14 +2597,9 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
         log_fn(f"Install failed: nothing was staged for '{p.mod_name}'.")
         if root_swap is not None:
             shutil.rmtree(root_swap, ignore_errors=True)
-        if swap_dir is not None:
-            shutil.rmtree(swap_dir, ignore_errors=True)
+        shutil.rmtree(swap_dir, ignore_errors=True)
+        if replacing is not None:
             log_fn(f"The existing '{replacing.name}' folder was left as it was.")
-        else:
-            try:
-                dest_root.rmdir()
-            except OSError:
-                pass
         return None
 
     # Replacing a Wabbajack-built mod: the list author may have built it from
@@ -2643,47 +2652,37 @@ def finish_install(prepared: "PreparedInstall", fomod_selections, *,
                 carried_collection = ""
         else:
             carried_collection = _seed_meta_from(old_meta, dest_root)
-        try:
-            _swap_in_staged(replacing, dest_root, final_root, swap_dir)
-        except OSError as exc:
-            if root_swap is not None:
-                shutil.rmtree(root_swap, ignore_errors=True)
-            log_fn(f"Install failed: couldn't swap in the new files for "
-                   f"'{p.mod_name}' ({exc})."
-                   + ("" if isinstance(exc, _OldFolderKept)
-                      else " The existing folder was left as it was."))
-            return None
-        dest_root = final_root
 
-    # Mixed archive: now the "- Root" folder (see split_companion above).
-    root_updated: "Path | None" = None
-    if root_swap is not None and split_companion is not None and companion_is_new:
-        root_new = root_swap / "new"
-        (root_new / "meta.ini").write_text("[General]\nrootFolder=true\n",
-                                           encoding="utf-8")
-        try:
-            shutil.move(str(root_new), str(split_companion))
-            root_updated = split_companion
-            log_fn(f"Game-root files installed as '{split_companion.name}' "
-                   f"(a Root Folder mod).")
-        except OSError as exc:
-            shutil.rmtree(split_companion, ignore_errors=True)
-            log_fn(f"Couldn't create '{split_companion.name}' ({exc}); the "
-                   f"archive's game-root files were not installed.")
-        finally:
-            shutil.rmtree(root_swap, ignore_errors=True)
-    elif root_swap is not None and split_companion is not None:
-        root_new = root_swap / "new"
-        if (split_companion / "meta.ini").is_file():
-            shutil.copy2(split_companion / "meta.ini", root_new / "meta.ini")
-        try:
-            _swap_in_staged(split_companion, root_new, split_companion, root_swap)
-            root_updated = split_companion
-            log_fn(f"Game-root files replaced in '{split_companion.name}'.")
-        except OSError as exc:
-            log_fn(f"Couldn't replace the files in '{split_companion.name}' ({exc})"
-                   + ("." if isinstance(exc, _OldFolderKept)
-                      else "; it still holds the previous version's files."))
+    # Put the new files in place. A mixed archive's two folders ("<mod>" and
+    # "- Root", see split_companion above) change together or not at all: one
+    # on the old version and one on the new could break the game.
+    root_updated = split_companion if root_swap is not None else None
+    try:
+        with _swapped_in(replacing, dest_root, final_root, swap_dir, old_id=replacing_id):
+            if root_updated is not None:
+                root_new = root_swap / "new"
+                if companion_is_new:
+                    (root_new / "meta.ini").write_text("[General]\nrootFolder=true\n",
+                                                       encoding="utf-8")
+                elif (root_updated / "meta.ini").is_file():
+                    shutil.copy2(root_updated / "meta.ini", root_new / "meta.ini")
+                _swap_in_staged(None if companion_is_new else root_updated,
+                                root_new, root_updated, root_swap, old_id=companion_id)
+    except OSError as exc:
+        log_fn(f"Install failed: couldn't put the new files in place for "
+               f"'{p.mod_name}' ({exc})."
+               + ("" if isinstance(exc, (_OldFolderKept, _NewFolderLeft))
+                  else " The previous version was left as it was."
+                  if replacing is not None or not companion_is_new and root_updated is not None
+                  else " Nothing was installed."))
+        return None
+    finally:
+        _drop_scratch([root_swap])
+    dest_root = final_root
+    if root_updated is not None:
+        log_fn(f"Game-root files installed as '{root_updated.name}' (a Root Folder mod)."
+               if companion_is_new else
+               f"Game-root files replaced in '{root_updated.name}'.")
 
     # For FOMOD installs, record the fileDependency plugins on options the user
     # did NOT select — the modlist flags a rerun if any of them appears in the
@@ -3064,7 +3063,7 @@ def install_collection_archive(
     file_list: "list[tuple[str, str, bool]] | None" = None
     stage_src_root = str(prepared.extract_dir)   # copier's src root
     cancelled = False
-    parked = _ParkedFolders(staging_root)
+    scratch: "list[Path]" = []
 
     try:
         # ---- FOMOD --------------------------------------------------------
@@ -3295,11 +3294,11 @@ def install_collection_archive(
 
         # ---- stage --------------------------------------------------------
         dest_root = staging_root / prepared.mod_name
-        root_companion: "Path | None" = None
+        root_part: "_RootPart | None" = None
         _preserved_endorsed = False
         _preserved_root_folder = False
         old_bundle_spec = None
-        _old_meta_file: "Path | None" = None
+        replacing: "Path | None" = None
         if dest_root.exists():
             # Collections pre-disambiguate folder names, so a collision means a
             # genuine replace: silent when overwrite_existing is True/None.
@@ -3313,12 +3312,15 @@ def install_collection_archive(
             if prepared.is_bundle():
                 old_bundle_spec = _read_old_bundle_spec(dest_root)
             log_fn(f"Replacing existing mod folder: {prepared.mod_name}")
-            # Moved aside, not deleted: put back if this install fails.
-            _old_meta_file = parked.park(dest_root) / "meta.ini"
-        # From here on the folder at dest_root is this install's own.
-        parked.created(dest_root)
-
+            replacing = dest_root
+        replacing_id = _folder_id(replacing)
+        # Built in a scratch folder; the installed mod stays until it's done.
         staging_root.mkdir(parents=True, exist_ok=True)
+        final_root = dest_root
+        swap_dir = _make_swap_dir(staging_root)
+        scratch.append(swap_dir)
+        dest_root = swap_dir / "new"
+
         if file_list is not None:
             # FOMOD / BAIN produced an explicit src→dst list.
             dest_root.mkdir(parents=True, exist_ok=True)
@@ -3448,15 +3450,15 @@ def install_collection_archive(
                         and _root_beside_data(staged, game):
                     _try_split = True
                 if not cancelled and (not _preserved_root_folder or _try_split):
-                    root_companion, staged = _stage_root_companion(
+                    root_part, staged = _stage_root_companion(
                         game, staging_root, prepared.mod_name, staged,
                         stage_src_root, log_fn, keep_split=keep_split,
-                        parked=parked)
-                    if _try_split and root_companion is not None:
+                        scratch=scratch)
+                    if _try_split and root_part is not None:
                         _preserved_root_folder = False
                         log_fn(f"'{prepared.mod_name}': game-root files beside "
                                f"data folders — split into "
-                               f"'{root_companion.name}' instead of keeping it "
+                               f"'{root_part.folder.name}' instead of keeping it "
                                f"a Root Folder mod.")
                     elif _try_split and _root_companion_folder(
                             staging_root, prepared.mod_name) is None and \
@@ -3464,7 +3466,7 @@ def install_collection_archive(
                                 staging_root, prepared.mod_name
                                 + _ROOT_COMPANION_SUFFIX) is not None:
                         # A folder in the way: kept whole, either half would
-                        # deploy to the wrong place. Put the old mod back.
+                        # deploy to the wrong place.
                         log_fn(f"Collection install: '{prepared.mod_name}' not "
                                f"reinstalled — its game-root files need the "
                                f"'{prepared.mod_name}{_ROOT_COMPANION_SUFFIX}' "
@@ -3488,28 +3490,36 @@ def install_collection_archive(
                     _preserved_root_folder = False
                     log_fn(f"'{prepared.mod_name}' now holds only data "
                            f"folders — no longer a Root Folder mod.")
-    except BaseException as exc:
-        stuck = parked.restore(log_fn)      # put the replaced folders back
-        if stuck and isinstance(exc, Exception):    # (an interrupt stays one; logged)
-            raise OSError("; ".join([str(exc)] + stuck)) from exc
+    except BaseException:
+        _drop_scratch(scratch)
         raise
     finally:
         prepared.cleanup()
 
     if cancelled:
-        parked.restore(log_fn)              # put the replaced folders back
+        _drop_scratch(scratch)
         return None
     # With a "- Root" folder, "<mod>" may hold no files of its own: it still
     # keeps the mod's meta.ini (as finish_install's root-layout update does).
-    if root_companion is None and (not dest_root.is_dir() or not any(dest_root.iterdir())):
+    if root_part is None and (not dest_root.is_dir() or not any(dest_root.iterdir())):
         log_fn(f"Collection install: nothing staged for '{prepared.mod_name}' "
                f"(file_list={'explicit' if file_list is not None else 'auto'}).")
-        parked.restore(log_fn)              # put the replaced folders back
+        _drop_scratch(scratch)
         return None
+    # Put the new files in place, both folders or none (see finish_install).
     carried_collection = ""
-    if _old_meta_file is not None:                       # before the old one goes
-        carried_collection = _seed_meta_from(_old_meta_file, dest_root)
-    parked.discard()
+    try:
+        if replacing is not None:
+            carried_collection = _seed_meta_from(replacing / "meta.ini", dest_root)
+        with _swapped_in(replacing, dest_root, final_root, swap_dir, old_id=replacing_id):
+            if root_part is not None:
+                _swap_in_staged(root_part.old, root_part.swap_dir / "new",
+                                root_part.folder, root_part.swap_dir,
+                                old_id=root_part.old_id)
+    finally:
+        _drop_scratch(scratch)
+    dest_root = final_root
+    root_companion = root_part.folder if root_part is not None else None
 
     _write_install_meta(dest_root, archive, game, log_fn,
                         prebuilt_meta=prebuilt_meta, endorsed=_preserved_endorsed,
@@ -3970,19 +3980,19 @@ def _install_multi_mod(p: "PreparedInstall", log_fn: LogFn, _pp) -> str | None:
                 log_fn(f"  '{m_name}': nothing to install — skipped.")
                 continue
             m_dest = staging_root / m_name
-            if m_dest.exists():
+            replacing = m_dest if m_dest.exists() else None
+            replacing_id = _folder_id(replacing)
+            if replacing is not None:
                 log_fn(f"Replacing existing mod folder: {m_name}")
-                swap_dir = _make_swap_dir(staging_root)
-                try:
-                    (swap_dir / "new").mkdir()
-                    _copy_file_list(file_list, m_path, swap_dir / "new", log_fn)
-                except BaseException:
-                    shutil.rmtree(swap_dir, ignore_errors=True)
-                    raise
-                _swap_in_staged(m_dest, swap_dir / "new", m_dest, swap_dir)
-            else:
-                m_dest.mkdir(parents=True)
-                _copy_file_list(file_list, m_path, m_dest, log_fn)
+            swap_dir = _make_swap_dir(staging_root)
+            try:
+                (swap_dir / "new").mkdir()
+                _copy_file_list(file_list, m_path, swap_dir / "new", log_fn)
+            except BaseException:
+                shutil.rmtree(swap_dir, ignore_errors=True)
+                raise
+            _swap_in_staged(replacing, swap_dir / "new", m_dest, swap_dir,
+                            old_id=replacing_id)
             _write_install_meta(m_dest, p.archive, p.game, log_fn,
                                 prebuilt_meta=getattr(p, "prebuilt_meta", None))
             with _commit_lock:

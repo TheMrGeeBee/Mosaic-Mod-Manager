@@ -755,6 +755,23 @@ def test_a_failed_bundle_copy_puts_the_old_one_back(tmp_path, monkeypatch):
     assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
 
 
+def test_a_bundled_mod_never_replaces_a_folder_made_meanwhile(tmp_path, monkeypatch):
+    src, dest = tmp_path / "src", tmp_path / "mods" / "Tweaks"
+    src.mkdir()
+    dest.parent.mkdir()
+    real = ci._shutil.copytree
+
+    def copytree(*a, **k):
+        real(*a, **k)
+        dest.mkdir()
+        (dest / "theirs.txt").write_text("theirs")
+    monkeypatch.setattr(ci._shutil, "copytree", copytree)
+    with pytest.raises(OSError, match="in the way"):
+        ci._place_bundled_folder(src, dest, {"modname": "Tweaks"}, lambda _m: None)
+    assert [p.name for p in dest.iterdir()] == ["theirs.txt"]
+    assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
+
+
 def test_an_offsite_mod_the_user_must_fetch_keeps_its_old_copy(world):
     world.old_mod("ENB Pack", 0, 0, {"e.txt": "old"})
     world.old_mod("Old Offsite", 0, 0, {"o.txt": "old"})

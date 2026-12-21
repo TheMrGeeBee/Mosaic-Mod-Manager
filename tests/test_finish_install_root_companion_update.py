@@ -814,3 +814,169 @@ def test_renamed_readmes_handle_names_that_arent_utf8():
     assert got[1] == "LICENSE" and got[0].endswith("_LICENSE")
     freed = mi._free_names([("a", got[0], False)], [("b", got[0], False)])
     assert freed[0][1].endswith(" (2)")
+
+
+def _snapshot(folder: Path) -> dict:
+    return {f.relative_to(folder).as_posix(): f.read_bytes()
+            for f in sorted(folder.rglob("*")) if f.is_file()}
+
+
+def _refuse(monkeypatch, refuses):
+    """os.rename (shutil.move uses it too) that fails where refuses(src, dst)."""
+    import os
+    real = os.rename
+
+    def rename(src, dst, *a, **kw):
+        if refuses(Path(src), Path(dst)):
+            raise PermissionError(13, "Permission denied", str(src))
+        return real(src, dst, *a, **kw)
+    monkeypatch.setattr(os, "rename", rename)
+    real_move = mi.shutil.move
+
+    def move(src, dst, *a, **kw):       # else it copies when the rename fails
+        if refuses(Path(src), Path(dst)):
+            raise PermissionError(13, "Permission denied", str(src))
+        return real_move(src, dst, *a, **kw)
+    monkeypatch.setattr(mi.shutil, "move", move)
+
+
+def _mixed_update(tmp_path, monkeypatch, refuses, *, companion=True):
+    """(result, log, mods folder before, after) of a mixed update over the
+    Wabbajack install, where some moves are refused."""
+    import shutil
+    staging = tmp_path / "mods"
+    _wabbajack_install(staging)
+    if not companion:
+        shutil.move(str(staging / ROOT), str(tmp_path / "elsewhere"))
+    p = _prepared(tmp_path, _game(staging), MIXED)
+    before = _snapshot(staging)
+    _refuse(monkeypatch, lambda s, d: refuses(staging, s, d))
+    log: "list[str]" = []
+    got = mi.finish_install(p, None, log_fn=log.append,
+                            on_exists=lambda name, conflict: "replace")
+    monkeypatch.undo()
+    return got, log, before, _snapshot(staging)
+
+
+@pytest.mark.parametrize("refuses", [
+    lambda mods, s, d: s == mods / ROOT,                            # old one can't move
+    lambda mods, s, d: d == mods / ROOT and s.name == "new",        # new one can't
+    lambda mods, s, d: s == mods / NAME,                            # the same for <mod>
+    lambda mods, s, d: d == mods / NAME and s.name == "new",
+])
+def test_a_mixed_update_changes_both_folders_or_none(tmp_path, indexed, monkeypatch, refuses):
+    got, log, before, after = _mixed_update(tmp_path, monkeypatch, refuses)
+    assert got is None
+    assert after == before
+    assert "Permission denied" in log[-1] and "left as it was" in log[-1]
+    assert indexed == []
+    assert not list(tmp_path.rglob(".mosaic-replace-*"))
+
+
+def test_a_mixed_update_that_cant_create_the_root_folder(tmp_path, indexed, monkeypatch):
+    got, _log, before, after = _mixed_update(
+        tmp_path, monkeypatch, lambda mods, s, d: d == mods / ROOT, companion=False)
+    assert got is None and after == before and indexed == []
+    assert not list(tmp_path.rglob(".mosaic-replace-*"))
+
+
+@pytest.mark.parametrize("half", [NAME, ROOT])
+def test_a_half_that_cant_be_put_back_is_kept(tmp_path, indexed, monkeypatch, half):
+    """The "- Root" folder can't be replaced, and one of them can't go back."""
+    got, log, before, after = _mixed_update(
+        tmp_path, monkeypatch,
+        lambda mods, s, d: (d == mods / ROOT and s.name == "new")
+        or (d == mods / half and s.parent.name == "old"))
+    assert got is None and indexed == []
+    kept, = tmp_path.glob(".mosaic-replace-*/old/*")
+    assert str(kept) in log[-1] and "left as it was" not in log[-1]
+    assert _snapshot(kept) == {k.removeprefix(f"{half}/"): v for k, v in before.items()
+                               if k.startswith(f"{half}/")}
+    assert after == {k: v for k, v in before.items() if not k.startswith(f"{half}/")}
+
+
+def test_a_fresh_mixed_install_installs_both_folders_or_none(tmp_path, indexed, monkeypatch):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), MIXED)
+    _refuse(monkeypatch, lambda s, d: d == staging / ROOT)
+    log: "list[str]" = []
+    assert mi.finish_install(p, None, log_fn=log.append) is None
+    assert "Nothing was installed" in log[-1]
+    assert list(staging.iterdir()) == [] and indexed == []
+    assert not list(tmp_path.glob(".mosaic-replace-*"))
+
+
+def test_the_log_names_a_new_folder_that_cant_be_removed(tmp_path, indexed, monkeypatch):
+    """The "- Root" folder can't be created, and "<mod>" can't be taken out."""
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), MIXED)
+    _refuse(monkeypatch, lambda s, d: d == staging / ROOT or s == staging / NAME)
+    log: "list[str]" = []
+    assert mi.finish_install(p, None, log_fn=log.append) is None
+    assert "Permission denied" in log[-1] and f"delete {staging / NAME}" in log[-1]
+    assert "Nothing was installed" not in log[-1]
+    assert [d.name for d in staging.iterdir()] == [NAME] and indexed == []
+
+
+def test_a_root_folder_another_install_made_is_not_touched(tmp_path, indexed, monkeypatch):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), MIXED)
+    real = mi._copy_file_list
+
+    def copy(*a):
+        real(*a)
+        (staging / ROOT).mkdir(exist_ok=True)
+        (staging / ROOT / "theirs.txt").write_text("theirs")
+    monkeypatch.setattr(mi, "_copy_file_list", copy)
+    log: "list[str]" = []
+    assert mi.finish_install(p, None, log_fn=log.append) is None
+    assert "in the way" in log[-1] and "Nothing was installed" in log[-1]
+    assert _snapshot(staging) == {f"{ROOT}/theirs.txt": b"theirs"}
+    assert not list(tmp_path.glob(".mosaic-replace-*"))
+
+
+def test_a_new_install_that_fails_while_copying_leaves_nothing(tmp_path, indexed, monkeypatch):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    p = _prepared(tmp_path, _game(staging), MIXED)
+    real = mi._copy_file_list
+
+    def copy(files, src, dest, log):
+        real(files[:1], src, dest, log)
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(mi, "_copy_file_list", copy)
+    with pytest.raises(OSError, match="No space left"):
+        mi.finish_install(p, None, log_fn=lambda _m: None)
+    assert list(staging.iterdir()) == []
+    assert not list(tmp_path.glob(".mosaic-replace-*"))
+
+
+def test_undoing_never_takes_a_mod_another_install_just_placed(tmp_path, indexed, monkeypatch):
+    """While the "- Root" half fails, another install replaces "<mod>"."""
+    import threading
+    staging = tmp_path / "mods"
+    _wabbajack_install(staging)
+    p = _prepared(tmp_path, _game(staging), MIXED)
+    theirs = mi._make_swap_dir(staging)
+    (theirs / "new").mkdir()
+    (theirs / "new" / "theirs.txt").write_text("theirs")
+    other = threading.Thread(target=mi._swap_in_staged, args=(
+        staging / NAME, theirs / "new", staging / NAME, theirs))
+
+    def refuse(src, dst):
+        if threading.current_thread() is other or src != staging / ROOT:
+            return False
+        if not other.ident:
+            other.start()
+            other.join(0.3)
+            assert other.is_alive()         # waits until ours is undone
+        return True
+    _refuse(monkeypatch, refuse)
+    assert mi.finish_install(p, None, log_fn=lambda _m: None,
+                             on_exists=lambda name, conflict: "replace") is None
+    other.join(5)
+    assert [f.name for f in (staging / NAME).iterdir()] == ["theirs.txt"]
+    assert not list(tmp_path.rglob(".mosaic-replace-*"))

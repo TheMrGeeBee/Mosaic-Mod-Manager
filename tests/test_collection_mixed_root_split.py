@@ -211,7 +211,7 @@ def test_a_folder_that_cant_be_moved_aside_is_never_deleted(tmp_path, quiet, mon
             raise OSError(16, "Device or resource busy", os.fspath(src))
         return real_rename(src, dst, *a, **kw)
     monkeypatch.setattr(os, "rename", failing_rename)
-    with pytest.raises(OSError, match="couldn't move"):
+    with pytest.raises(OSError, match="busy"):
         _install(tmp_path, {**MIXED, "bin/loader/cainelight.vtm": "2.5"})
     monkeypatch.undo()
     after = {p.relative_to(tmp_path): p.read_bytes()
@@ -234,7 +234,7 @@ def test_a_mod_that_cant_be_put_back_is_reported_with_its_backup_path(
         s, d = os.fspath(src), os.fspath(dst)
         if os.path.basename(s) == ROOT:                       # can't park "- Root"
             raise OSError(16, "Device or resource busy", s)
-        if os.path.basename(d) == NAME and ".mosaic-replace-" in s:   # can't restore
+        if os.path.basename(d) == NAME and "/old/" in s:       # can't restore
             raise OSError(5, "Input/output error", s)
         return real_rename(src, dst, *a, **kw)
     monkeypatch.setattr(os, "rename", failing_rename)
@@ -242,7 +242,7 @@ def test_a_mod_that_cant_be_put_back_is_reported_with_its_backup_path(
         _install(tmp_path, {**MIXED, "bin/loader/cainelight.vtm": "2.5"})
     monkeypatch.undo()
     msg = str(err.value)
-    assert "couldn't move" in msg and f"couldn't put '{NAME}' back" in msg
+    assert "busy" in msg and f"couldn't put '{NAME}' back" in msg
     kept = [p for p in tmp_path.glob(f".mosaic-replace-*/old/{NAME}")]
     assert len(kept) == 1 and str(kept[0]) in msg
     assert (kept[0] / "materials" / "fx" / "light.vmt").read_text() == "vmt"
@@ -433,3 +433,52 @@ def _install_as(tmp_path, name, files, root_folder=False):
         str(_archive(tmp_path, files)), _VtmbGame(tmp_path / "mods"), profile,
         log_fn=logs.append, preferred_name=name, prebuilt_meta=meta)
     return got, logs
+
+
+@pytest.mark.parametrize("which", [NAME, ROOT])
+@pytest.mark.parametrize("fails", [False, True])
+def test_a_folder_another_install_made_meanwhile_is_not_touched(
+        tmp_path, quiet, monkeypatch, which, fails):
+    """A mod installed by hand while the collection's is being copied."""
+    theirs = tmp_path / "mods" / which
+    real_copy = mi._copy_file_list
+
+    def copy(*a):
+        real_copy(*a)
+        theirs.mkdir(parents=True, exist_ok=True)
+        (theirs / "theirs.txt").write_text("theirs")
+        if fails:
+            raise OSError(28, "No space left on device")
+    monkeypatch.setattr(mi, "_copy_file_list", copy)
+    with pytest.raises(OSError, match="No space left" if fails else "in the way"):
+        _install(tmp_path)
+    assert [p.relative_to(tmp_path / "mods").as_posix()
+            for p in (tmp_path / "mods").rglob("*") if p.is_file()] == [f"{which}/theirs.txt"]
+    assert not list(tmp_path.rglob(".mosaic-replace-*"))
+
+
+@pytest.mark.parametrize("which", [NAME, ROOT])
+def test_a_mod_updated_by_hand_meanwhile_is_kept(tmp_path, quiet, monkeypatch, which):
+    """The user updates it while the collection's version is being copied."""
+    _install(tmp_path)
+    staging = tmp_path / "mods"
+    before = {p.relative_to(staging): p.read_bytes()
+              for p in staging.rglob("*") if p.is_file()}
+    real_copy, by_hand = mi._copy_file_list, []
+
+    def copy(*a):
+        real_copy(*a)
+        if not by_hand:
+            swap = mi._make_swap_dir(staging)
+            by_hand.append(swap)
+            (swap / "new").mkdir()
+            (swap / "new" / "mine.txt").write_text("mine")
+            mi._swap_in_staged(staging / which, swap / "new", staging / which, swap)
+    monkeypatch.setattr(mi, "_copy_file_list", copy)
+    with pytest.raises(OSError, match="meanwhile"):
+        _install(tmp_path, {**MIXED, "bin/loader/cainelight.vtm": "2.5"})
+    after = {p.relative_to(staging): p.read_bytes()
+             for p in staging.rglob("*") if p.is_file()}
+    assert after == {**{k: v for k, v in before.items() if k.parts[0] != which},
+                     Path(which, "mine.txt"): b"mine"}
+    assert not list(tmp_path.rglob(".mosaic-replace-*"))

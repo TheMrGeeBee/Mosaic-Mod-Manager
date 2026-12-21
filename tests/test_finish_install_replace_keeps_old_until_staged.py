@@ -94,9 +94,7 @@ def test_swap_failure_puts_old_folder_back(tmp_path, monkeypatch):
     new.mkdir()
     (new / "a.txt").write_text("new")
 
-    def boom(*_a, **_k):
-        raise OSError("disk on fire")
-    monkeypatch.setattr(mi.shutil, "move", boom)
+    _failing_rename(monkeypatch, lambda src, dst: "disk on fire" if src.name == "new" else "")
 
     with pytest.raises(OSError):
         mi._swap_in_staged(old, new, staging / "Mod", swap)
@@ -218,9 +216,9 @@ def test_a_folder_in_the_way_is_not_touched(tmp_path):
 def test_the_log_says_where_the_old_folder_is(tmp_path, no_commit, monkeypatch):
     _game_dir, _staging, _old, p = _setup(tmp_path, lambda *a: "")
 
-    def kept(*_a):
+    def kept(*_a, **_k):
         raise mi._OldFolderKept("It is kept at /somewhere")
-    monkeypatch.setattr(mi, "_swap_in_staged", kept)
+    monkeypatch.setattr(mi, "_swapped_in", kept)
     log: "list[str]" = []
     assert mi.finish_install(p, None, log_fn=log.append) is None
     assert "/somewhere" in log[-1] and "left as it was" not in log[-1]
@@ -397,3 +395,98 @@ def test_an_archive_with_several_mods_keeps_one_it_cant_stage(tmp_path, no_commi
         mi.finish_install(p, None, log_fn=lambda _m: None)
     assert [(staging / n / "a.txt").read_text() for n in ("One", "Two")] == ["new", "old"]
     assert _no_swap_leftovers(game_dir, staging)
+
+
+@pytest.mark.parametrize("fails", [False, True])
+@pytest.mark.parametrize("several", [False, True])
+def test_a_new_mod_never_touches_one_another_install_made(tmp_path, no_commit, monkeypatch,
+                                                          several, fails):
+    """Both install "Fresh" at once; the other one is done first."""
+    game_dir, staging, p = _several_mods(tmp_path, monkeypatch)
+    p.mod_name = "Fresh"
+    p.multi_mods = [("Fresh", p.multi_mods[0][1])] if several else None
+    fresh = staging / "Fresh"
+    real = mi._copy_file_list
+
+    def copy(*a, **k):
+        assert not fresh.exists()           # nothing half done among the mods
+        real(*a, **k)
+        fresh.mkdir()
+        (fresh / "theirs.txt").write_text("theirs")
+        if fails:
+            raise OSError(28, "No space left on device")
+    monkeypatch.setattr(mi, "_copy_file_list", copy)
+    try:
+        assert mi.finish_install(p, None, log_fn=lambda _m: None) is None
+    except OSError as exc:
+        assert ("No space left" if fails else "in the way") in str(exc)
+    assert [f.name for f in fresh.iterdir()] == ["theirs.txt"]
+    assert _no_swap_leftovers(game_dir, staging)
+
+
+def test_a_new_mod_across_filesystems(tmp_path, monkeypatch):
+    staging, _old, new, swap = _staged(tmp_path)
+    _failing_rename(monkeypatch, _other_filesystem(swap))
+    mi._swap_in_staged(None, new, staging / "Fresh", swap)
+    assert (staging / "Fresh" / "a.txt").read_text() == "new"
+    assert _no_swap_leftovers(tmp_path, staging)
+
+
+def test_the_scratch_folder_is_on_the_mods_own_filesystem(tmp_path, monkeypatch):
+    staging = tmp_path / "mods"
+    staging.mkdir()
+    real = os.stat
+    monkeypatch.setattr(mi.os, "stat", lambda path, *a, **k: SimpleNamespace(st_dev=1)
+                        if path == tmp_path else real(path, *a, **k))
+    swap = mi._make_swap_dir(staging)
+    monkeypatch.undo()
+    assert swap.parent == staging
+
+
+@pytest.mark.parametrize("several", [False, True])
+def test_a_mod_another_install_updated_meanwhile_is_kept(tmp_path, no_commit, monkeypatch,
+                                                         several):
+    game_dir, staging, p = _several_mods(tmp_path, monkeypatch)
+    if not several:
+        p.multi_mods, p.mod_name = None, "One"
+        (p.extract_dir / "a.txt").write_text("new")
+    real, done = mi._copy_file_list, []
+
+    def copy(*a, **k):
+        real(*a, **k)
+        if not done:
+            done.append(1)
+            swap = mi._make_swap_dir(staging)
+            (swap / "new").mkdir()
+            (swap / "new" / "theirs.txt").write_text("theirs")
+            mi._swap_in_staged(staging / "One", swap / "new", staging / "One", swap)
+    monkeypatch.setattr(mi, "_copy_file_list", copy)
+    log: "list[str]" = []
+    try:
+        assert mi.finish_install(p, None, log_fn=log.append) is None
+    except OSError as exc:
+        log.append(str(exc))
+    assert "meanwhile" in log[-1]
+    assert [f.name for f in (staging / "One").iterdir()] == ["theirs.txt"]
+    assert _no_swap_leftovers(game_dir, staging)
+
+
+@pytest.mark.parametrize("unreadable", ["before", "at the swap", "both"])
+def test_a_folder_that_cant_be_identified_is_not_replaced(tmp_path, monkeypatch, unreadable):
+    staging, old, new, swap = _staged(tmp_path)
+    real = os.stat
+    failing = False
+
+    def stat(path, *a, **k):
+        if failing and path == old:
+            raise OSError(5, "Input/output error", str(path))
+        return real(path, *a, **k)
+    monkeypatch.setattr(mi.os, "stat", stat)
+    failing = unreadable != "at the swap"
+    old_id = mi._folder_id(old)
+    failing = unreadable != "before"
+    with pytest.raises(OSError, match="meanwhile"):
+        mi._swap_in_staged(old, new, old, swap, old_id=old_id)
+    failing = False
+    assert (old / "a.txt").read_text() == "old"
+    assert _no_swap_leftovers(tmp_path, staging)
