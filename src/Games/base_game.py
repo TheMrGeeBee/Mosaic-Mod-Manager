@@ -410,6 +410,13 @@ class BaseGame(ABC):
         """
         return set()
 
+    def known_game_files(self) -> "frozenset[str]":
+        """The game's own data files, lowercased and relative to where mods'
+        files go. When a mod has no recognised folders, the installer looks
+        its files up here to find where they belong before asking. Default:
+        none known."""
+        return frozenset()
+
     @property
     def mod_required_top_level_folders(self) -> set[str]:
         """

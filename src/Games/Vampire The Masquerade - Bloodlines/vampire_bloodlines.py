@@ -158,6 +158,25 @@ class VampireBloodlines(BaseGame):
         # Pre-Loader mods ship a renamed copy of the vanilla "Vampire" tree.
         return {"vampire", _PATCH_DIR.lower()}
 
+    def known_game_files(self) -> "frozenset[str]":
+        """Everything in Vampire/: its packs' contents and its loose files.
+        Read once per change of those packs (about 0.05 s for the 71,000)."""
+        if self._game_path is None:
+            return frozenset()
+        vanilla = self._game_path / _VANILLA_DIR
+        try:
+            stamp = (str(vanilla), tuple(sorted(
+                (p.name, p.stat().st_size, p.stat().st_mtime_ns)
+                for p in vanilla.iterdir() if p.suffix.lower() == ".vpk")))
+        except OSError:
+            return frozenset()
+        cached = getattr(self, "_known_files_cache", None)
+        if cached is None or cached[0] != stamp:
+            from Utils.modding_tools.vtmb_vpk import game_files
+            cached = (stamp, game_files(vanilla))
+            self._known_files_cache = cached
+        return cached[1]
+
     @property
     def mod_required_top_level_folders(self) -> set[str]:
         return {

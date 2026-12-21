@@ -839,7 +839,10 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
                 if did_auto_strip:
                     log_fn("Auto-stripped top-level folder(s) to expose recognised file type(s).")
         if not did_auto_strip:
-            if install_as_is:
+            placed = _place_with_game_files(game, file_list, log_fn)
+            if placed is not None:
+                file_list = placed
+            elif install_as_is:
                 log_fn("Mod structure unrecognised — installing as-is (no prefix applied).")
             else:
                 prefix = on_need_prefix(required, file_list, mod_name) if on_need_prefix else None
@@ -858,7 +861,10 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
             if did_auto_strip:
                 log_fn("Auto-stripped top-level folder(s) to expose recognised file type(s).")
         if not did_auto_strip:
-            if install_as_is:
+            placed = _place_with_game_files(game, file_list, log_fn)
+            if placed is not None:
+                file_list = placed
+            elif install_as_is:
                 log_fn("Mod structure unrecognised — installing as-is (no prefix applied).")
             else:
                 prefix = on_need_prefix(set(), file_list, mod_name) if on_need_prefix else None
@@ -875,6 +881,105 @@ def stage_file_list(game, extract_dir: str, *, is_root_install: bool = False,
         file_list = apply_strip_prefixes_to_file_list(file_list, post_strip_prefixes)
 
     return file_list + _free_names(held_beside, file_list + held_root) + held_root
+
+
+_PAPERWORK_NAME = re.compile(
+    r"read[ _-]?me|licen[cs]e|notice|copying|install|instruction|credit|"
+    r"change[ _-]?log|changes|authors|guidance|technical[ _-]?notes|sha256sums",
+    re.IGNORECASE)
+
+
+def _place_with_game_files(game, file_list, log_fn):
+    """place_by_known_files with this game's files; the new list, or None."""
+    try:
+        known = game.known_game_files() if hasattr(game, "known_game_files") \
+            else frozenset()
+    except Exception as exc:            # only a hint: ask as before
+        log_fn(f"Could not read the game's own file list: {exc}")
+        return None
+    placed = place_by_known_files(file_list, known)
+    if placed is None:
+        return None
+    file_list, place = placed
+    log_fn(f"The mod replaces the game's own files in '{place}/': installed there.")
+    return file_list
+
+
+def place_by_known_files(file_list: "list[tuple[str, str, bool]]",
+                         known: "frozenset[str]"
+                         ) -> "tuple[list[tuple[str, str, bool]], str] | None":
+    """Where a mod with no recognised folders belongs, from the game's own files.
+
+    Each file is looked up in *known* (the game's data files, lowercased),
+    with and without the folders every file shares (a wrapper such as
+    MalkWhispers/), keeping as much of each path as still matches. Only when
+    every file but the readmes replaces a game file, and all of them agree on
+    one place, is the answer given: the file list
+    moved there, and that place for the log. Anything less (a single new file,
+    two possible places) returns None, and the user is asked as before."""
+    if not known:
+        return None
+    by_name: "dict[str, list[str]]" = {}
+    for path in known:
+        by_name.setdefault(path.rsplit("/", 1)[-1], []).append(path)
+    # Paperwork: a document named like one (readme, licence, install notes)
+    # that the game has no file of that name of, at the mod's top (checked
+    # below, once the place is known). Any other unknown file is content: a
+    # new schemes/x.txt must not be taken for a readme, as the game's own sound
+    # schemes are .txt files too.
+    shared = _shared_wrapper_depth(file_list)
+
+    def paperwork(d: str) -> bool:
+        rel = Path(_norm_dst(d))
+        return (rel.suffix.lower() in _ROOT_SIGNAL_DOC_EXTS
+                and rel.name.lower() not in by_name
+                and _PAPERWORK_NAME.search(rel.stem) is not None)
+    core = [e for e in file_list if not e[2] and not paperwork(e[1])]
+    if not core:
+        return None
+    found = None
+    for depth in range(shared + 1):
+        places = None
+        for _s, d, _f in core:
+            tail = "/".join(_norm_dst(d).split("/")[depth:]).lower()
+            if not tail:
+                return None
+            here = {p[:-len(tail)].rstrip("/")
+                    for p in by_name.get(tail.rsplit("/", 1)[-1], ())
+                    if p == tail or p.endswith("/" + tail)}
+            places = here if places is None else places & here
+            if not places:
+                break
+        places = {p for p in places or () if p or depth}   # "" at depth 0: in place
+        if len(places) > 1:
+            return None                 # two places fit, and less below
+        if places:
+            found = (depth, places.pop())
+            break                       # the longest match: folders and name
+    if found is None:
+        return None
+    depth, place = found
+    core_ids = {id(e) for e in core}
+    for e in file_list:
+        if id(e) not in core_ids and not e[2] \
+                and len(_norm_dst(e[1]).split("/")[depth:]) > 1:
+            return None     # "credits.txt" inside schemes/: content, and new
+    # Paperwork above the content goes to the mod's top. One beside it (a
+    # flat Mod/609.txt + Mod/credits.txt) could be content as well, and goes
+    # with it: a readme there does no harm, a scheme at the top would be lost.
+    top = min(len(_norm_dst(d).split("/")[depth:]) for _s, d, _f in core)
+    moved, papers = [], []
+    for e in file_list:
+        s, d, f = e
+        if id(e) in core_ids or f or len(_norm_dst(d).split("/")[depth:]) >= top:
+            parts = _norm_dst(d).split("/")
+            moved.append((s, "/".join(filter(None, [place] + parts[depth:])), f))
+        else:                           # readmes stay at the mod's top
+            papers.append((s, _norm_dst(d).rsplit("/", 1)[-1], f))
+    out = moved + _free_names(papers, moved)
+    if len({d.lower() for _s, d, _f in out}) != len(out):
+        return None     # two files the game would see as one (609.txt, 609.TXT)
+    return out, place
 
 
 def _free_names(entries: "list[tuple[str, str, bool]]",
