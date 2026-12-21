@@ -250,6 +250,19 @@ class VampireBloodlines(BaseGame):
         # The Unofficial Patch locks config.cfg on purpose; mods must not fight over it.
         return {"config.cfg"}
 
+    @property
+    def excluded_loose_filenames(self) -> set[str]:
+        # Readmes and licences that mods leave loose at their top: nothing reads
+        # them there, and with names many mods share (LICENSE, README.md) they
+        # only showed up as conflicts. Documents only (text, Markdown, HTML, or
+        # the usual names without an extension): anything else a mod puts there
+        # (gameinfo.txt, pack*.vpk, Vampire.exe, a picture, a .dll) still deploys.
+        names = ("*readme*", "*license*", "*licence*", "notice", "*changelog*",
+                 "*credits*", "install", "installation*", "instructions",
+                 "*references", "technical_notes", "sha256sums")
+        return ({n + ext for n in names for ext in (".txt", ".md", ".html")}
+                | {"license", "licence", "notice", "readme", "copying"})
+
     # -----------------------------------------------------------------------
     # Paths
     # -----------------------------------------------------------------------

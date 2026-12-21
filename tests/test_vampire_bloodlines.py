@@ -817,3 +817,27 @@ def test_manifest_writes_survive_a_profile_folder_that_cant_be_checked(monkeypat
     monkeypatch.setattr(Path, "is_dir", denied)
     VampireBloodlines._save_state_manifest(tmp_path / "p", [])   # no exception
     VampireBloodlines._save_manifest(tmp_path / "p", {})
+
+
+def test_loose_readmes_and_licences_are_left_out(tmp_path):
+    """Many mods ship them loose under the same names, all counted as conflicts."""
+    from Utils.deploy.deploy_pipeline import _build_filemap_for_game
+    g = _game(tmp_path)
+    docs = ["LICENSE", "NOTICE", "NOTICE.txt", "BLSE-LICENSE.txt", "README.md",
+            "Auspex Audio README.txt", "CHANGELOG.md", "x20-scripts-references.txt",
+            "Installation & Credits.txt", "INSTALL.txt", "readme.html", "SHA256SUMS.txt"]
+    kept = ["gameinfo.txt", "pack103.vpk", "Vampire.exe", "Version.inf", "therese_body.vmt",
+            "Preview.jpg", "x20icon.ico", "license_check.dll", "readme.cfg", "notice.vpk",
+            "Poster Set Maker.html",
+            "python/readme_script.py", "materials/models/items/license/license.vmt",
+            "materials/posters/a.png", "sound/notice.txt"]
+    for mod in ("A", "B"):
+        for rel in docs + kept:
+            f = g.get_mod_staging_path() / mod / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(mod)
+    (g._active_profile_dir / "modlist.txt").write_text("+B\n+A\n")
+    _build_filemap_for_game(g, "default", log_fn=print, rescan_index=True)
+    rows = dict(line.rstrip("\n").split("\t")[:2]
+                for line in g.get_effective_filemap_path().read_text().splitlines())
+    assert {k.lower() for k in rows} == {k.lower() for k in kept}
