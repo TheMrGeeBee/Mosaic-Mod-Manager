@@ -399,6 +399,8 @@ class ModioAPI:
         from Utils.cache_journal import changing as _changing
         with _changing(dest_path, "overwritten", "mod.io: same file name downloaded again"):
             tmp_path.replace(dest_path)
+        from Utils.downloads import archive_claims
+        archive_claims.claim(dest_path)     # a collection install must not delete it
         return dest_path
 
     def test_key(self) -> bool:

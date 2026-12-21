@@ -54,6 +54,7 @@ class MainWindow:
         just-installed profile on a worker, then reload on the UI thread."""
         game = self._gs.game
         if game is None:
+            self._end_col_install()
             self._select_installed_collection_profile(profile_name)
             return
         profile_dir = game.get_profile_root() / "profiles" / profile_name
@@ -91,6 +92,7 @@ class MainWindow:
 
     def _on_import_bundle_done(self, payload):
         profile_name, installed, total, skipped_n = payload
+        self._end_col_install()
         ov = self._col_install_overlay
         if ov is not None:
             ov.finish(self.tr("Imported — {0}/{1} installed.").format(installed, total))

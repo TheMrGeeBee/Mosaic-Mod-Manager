@@ -60,6 +60,8 @@ class Harness(QMainWindow):
 
 
 Harness._on_col_finished = MainWindow._on_col_finished
+Harness._end_col_install = MainWindow._end_col_install
+Harness._release_after_col_install = lambda self: None
 Harness._resume_collection_install = MainWindow._resume_collection_install
 
 

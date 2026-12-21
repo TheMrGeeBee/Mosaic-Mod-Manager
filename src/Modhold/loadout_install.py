@@ -400,6 +400,8 @@ def run_loadout_install(
                 cb.on_progress(done / total)
                 continue
             job.path = str(res.file_path)
+            if not res.from_cache:
+                ctl.own_archives.add(job.path)
             prebuilt = (job.prebuilt if job.pick is not None
                         else prebuilt_nexus_meta(meta_for(job, loadout)))
             cb.on_extract_add(job.key, job.name)

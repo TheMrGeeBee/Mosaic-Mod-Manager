@@ -26,6 +26,7 @@ from typing import Callable
 
 from Nexus.nexus_download import _find_cached_archive, _get_downloads_dir
 from Utils.app_log import noop_log
+from Utils.downloads import archive_claims
 from Utils.downloads.download_locations import (
     is_default_downloads_disabled,
     load_extra_download_locations,
@@ -190,8 +191,11 @@ def move_into_cache(path: Path, cache_dir: "Path | None") -> Path:
             return path
         cache_dir.mkdir(parents=True, exist_ok=True)
         dest = cache_dir / path.name
+        # Claimed first: a collection install must not delete the cached copy
+        # once this one is gone.
+        archive_claims.claim(dest)
         if dest.exists():
-            if dest.stat().st_size != path.stat().st_size:
+            if not dest.is_file() or dest.stat().st_size != path.stat().st_size:
                 return path
             path.unlink()               # same archive already cached
             return dest
@@ -261,8 +265,15 @@ def start_manual_install(
     watcher is already started; keep it for cancel support."""
     from Nexus.nexus_meta import build_meta_from_download
 
-    already = find_existing_archive(
-        mod_id, files, extra_dirs=[cache_dir] if cache_dir else ()) is not None
+    # A collection install passes no cache_dir. For the user's own installs an
+    # archive counts as found once it is claimed: until then a collection install
+    # that ends meanwhile may delete it from the cache.
+    def _claim(path) -> bool:
+        return cache_dir is None or archive_claims.claim(path)
+
+    existing = find_existing_archive(
+        mod_id, files, extra_dirs=[cache_dir] if cache_dir else ())
+    already = existing is not None and _claim(existing[0])
     label = log_label or (_match_name(files[0]) if files else "")
     if not already and not scan_download_dirs():
         # Say so BEFORE the user downloads something nobody is watching for;
@@ -323,7 +334,7 @@ def start_manual_install(
     watcher = ManualDownloadWatcher(
         mod_id=mod_id, files=files, on_found=_found,
         on_progress=on_progress, on_timeout=on_timeout, on_quiet=_quiet,
-        extra_dirs=[cache_dir] if cache_dir else ())
+        accept=_claim, extra_dirs=[cache_dir] if cache_dir else ())
     watcher.start()
     return watcher, already
 
@@ -351,12 +362,14 @@ class ManualDownloadWatcher:
                  on_progress: Callable[[int, int], None] = lambda d, t: None,
                  on_timeout: Callable[[], None] = lambda: None,
                  on_quiet: Callable[[list], None] = lambda dirs: None,
+                 accept: Callable[[Path], bool] = lambda _p: True,
                  extra_dirs=(),
                  poll_s: float = _POLL_S,
                  idle_timeout_s: float = _IDLE_TIMEOUT_S):
         self._mod_id = int(mod_id or 0)
         self._files = [f for f in (files or []) if _match_name(f)]
         self._on_found = on_found
+        self._accept = accept
         self._on_progress = on_progress
         self._on_timeout = on_timeout
         self._on_quiet = on_quiet
@@ -449,6 +462,8 @@ class ManualDownloadWatcher:
                         folder, _match_name(f), exp, self._mod_id,
                         int(getattr(f, "file_id", 0) or 0))
                     if found is not None:
+                        if complete and not self._accept(found):
+                            continue            # deleted just now: keep watching
                         if complete:
                             if not self._stop.is_set():
                                 self._on_found(found, f)

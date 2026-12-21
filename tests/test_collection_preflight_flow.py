@@ -103,7 +103,8 @@ class Harness(QMainWindow):
         return True
 
 
-for _name in ("_collection_preflight", "_preflight_dirs", "_preflight_gather",
+Harness._release_after_col_install = lambda self: None
+for _name in ("_end_col_install", "_collection_preflight", "_preflight_dirs", "_preflight_gather",
               "_preflight_check_worker", "_on_preflight_ev", "_preflight_finish",
               "_preflight_fix", "_preflight_prepare_worker", "_preflight_apply",
               "_preflight_restore_then_apply"):

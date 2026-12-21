@@ -38,7 +38,7 @@ import requests
 
 from Utils.app_log import app_log
 from Utils.ca_bundle import resolve_ca_bundle
-from Utils.downloads import bandwidth_limit
+from Utils.downloads import archive_claims, bandwidth_limit
 from Utils.file_hash import md5_cache_forget, md5_matches
 
 from .nexus_api import NexusAPI, NexusAPIError, NexusDownloadLink
@@ -100,6 +100,7 @@ def delete_archive_and_sidecar(archive_path: Path, reason: str = "deleted by Mos
             archive_path.unlink(missing_ok=True)
         _fileid_sidecar(archive_path).unlink(missing_ok=True)
         md5_cache_forget(archive_path)
+        archive_claims.release(archive_path)
     except Exception:
         pass
 
@@ -362,11 +363,15 @@ class NexusDownloader:
         An authenticated API client instance.
     download_dir : Path | None
         Where to save downloaded files. Defaults to ~/Downloads.
+    claim : bool
+        Keep what it returns from collection installs (Utils.downloads.archive_claims).
+        False for the downloader of a collection install itself.
     """
 
     def __init__(self, api: NexusAPI,
-                 download_dir: Path | None = None):
+                 download_dir: Path | None = None, *, claim: bool = True):
         self._api = api
+        self._claim = claim
         self._download_dir = download_dir or _get_downloads_dir()
         self._download_dir.mkdir(parents=True, exist_ok=True)
 
@@ -381,8 +386,7 @@ class NexusDownloader:
 
     # -- Cache reuse --------------------------------------------------------
 
-    @staticmethod
-    def _reuse_cached(dest: Path, file_name: str, expected_size_bytes: int,
+    def _reuse_cached(self, dest: Path, file_name: str, expected_size_bytes: int,
                       game_domain: str, mod_id: int, file_id: int
                       ) -> "DownloadResult | None":
         """A finished result for an archive already in *dest*, else None.
@@ -397,6 +401,8 @@ class NexusDownloader:
         if cached is None:
             return None
         if is_complete:
+            if self._claim and not archive_claims.claim(cached):
+                return None             # a collection install just deleted it
             app_log(f"Skipping download — cached archive found: {cached.name}")
             return DownloadResult(
                 success=True,
@@ -775,6 +781,8 @@ class NexusDownloader:
         app_log(f"Downloaded {file_name} ({downloaded} bytes) → {dest}")
         if file_id > 0:
             _write_sidecar_file_id(dest, file_id)
+        if self._claim:
+            archive_claims.claim(dest)
 
         return DownloadResult(
             success=True,

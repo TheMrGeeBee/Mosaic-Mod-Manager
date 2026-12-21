@@ -413,6 +413,12 @@ class MainWindow:
         from Utils.config_paths import get_download_cache_dir_for_game
         from Utils.exe_launch.game_helpers import _create_profile
 
+        # (One may have started since the loadout was picked.)
+        if any(getattr(self, name, None) for name in (
+                "_col_install_running", "_install_running", "_pending_install_batches",
+                "_staged_finish_running", "_staged_finish_queue")):
+            self._notify(self.tr("Another install is already running."), "warning")
+            return
         game = self._gs.game
         if continue_existing:
             profile_dir = game.get_profile_root() / "profiles" / profile_name
@@ -454,11 +460,12 @@ class MainWindow:
         def _worker():
             try:
                 cache_dir = get_download_cache_dir_for_game(game.name or "")
-                downloader = ModholdDownloader(ModholdAPI(key), cache_dir)
+                downloader = ModholdDownloader(ModholdAPI(key), cache_dir, claim=False)
                 nexus_downloader = None
                 if nexus_api is not None:
                     from Nexus.nexus_download import NexusDownloader
-                    nexus_downloader = NexusDownloader(nexus_api, download_dir=cache_dir)
+                    nexus_downloader = NexusDownloader(
+                        nexus_api, download_dir=cache_dir, claim=False)
                 run_loadout_install(
                     game=game, loadout=loadout, plan=plan, downloader=downloader,
                     profile_dir=profile_dir, callbacks=callbacks, control=control,

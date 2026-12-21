@@ -214,9 +214,11 @@ class MainWindow:
             self._notify(self.tr("A collection install is already running."), "warning")
             return
         # A collection install swaps the shared game to a fresh profile — don't
-        # start one while a detached-wizard staging job is still touching the
-        # shared game (the wrong-profile hazard).
-        if getattr(self, "_staged_finish_running", False) \
+        # start one while an install or a detached-wizard staging job is still
+        # touching the shared game (the wrong-profile hazard).
+        if getattr(self, "_install_running", False) \
+                or getattr(self, "_pending_install_batches", None) \
+                or getattr(self, "_staged_finish_running", False) \
                 or self._staged_finish_queue:
             self._notify(self.tr("An install is finishing — try the collection "
                                  "again in a moment."), "warning")
@@ -493,7 +495,7 @@ class MainWindow:
         if go:
             ctx["proceed"]()
         else:
-            self._col_install_running = False
+            self._end_col_install()
             self._notify(self.tr("Collection install cancelled."), "info")
 
     def _preflight_fix(self, ctx, overlay):
@@ -515,7 +517,7 @@ class MainWindow:
                 downloader = None
                 if info.get("ok") and info.get("api") is not None:
                     from Nexus.nexus_download import NexusDownloader
-                    downloader = NexusDownloader(info["api"])
+                    downloader = NexusDownloader(info["api"], claim=False)
                 search, dest = self._preflight_dirs(game)
                 domain = info.get("domain") or "skyrimspecialedition"
                 mod = info["runtime_swap_mod"]
@@ -599,7 +601,7 @@ class MainWindow:
 
         def _done(result):
             if result is None:
-                self._col_install_running = False
+                self._end_col_install()
                 self._notify(self.tr("Collection install cancelled."), "info")
                 return
             info["mode_result"] = result
@@ -630,7 +632,7 @@ class MainWindow:
         except Exception:
             pname = None
         if not pname:
-            self._col_install_running = False
+            self._end_col_install()
             self._notify(self.tr("Could not find the paused profile."), "error")
             return
         profile_dir = game.get_profile_root() / "profiles" / pname
@@ -656,7 +658,7 @@ class MainWindow:
         except Exception:
             pname = None
         if not pname:
-            self._col_install_running = False
+            self._end_col_install()
             self._notify(self.tr("Could not find the installed collection profile."), "error")
             return
         profile_dir = game.get_profile_root() / "profiles" / pname
@@ -665,7 +667,7 @@ class MainWindow:
         # removal is out of scope, matching Tk).
         active = getattr(game, "_active_profile_dir", None)
         if active is None or Path(active).resolve() != profile_dir.resolve():
-            self._col_install_running = False
+            self._end_col_install()
             self._notify(self.tr("Switch to profile '{0}' first, then Update.").format(pname),
                          "warning")
             return
@@ -701,7 +703,7 @@ class MainWindow:
                 installed_names_lower=installed_names_lower,
                 collection_slug=slug)
         except Exception as exc:
-            self._col_install_running = False
+            self._end_col_install()
             self._notify(self.tr("Could not compute update diff: {0}").format(exc), "error")
             return
 
@@ -727,7 +729,7 @@ class MainWindow:
 
         def _done(apply_it):
             if not apply_it:
-                self._col_install_running = False
+                self._end_col_install()
                 self._notify(self.tr("Collection update cancelled."), "info")
                 return
             self._apply_collection_update(info, profile_dir, pname, slug, diff)
@@ -775,7 +777,7 @@ class MainWindow:
         info = payload["info"]; profile_dir = payload["profile_dir"]
         plan = payload["plan"]
         if plan is None:
-            self._col_install_running = False
+            self._end_col_install()
             self._notify(self.tr("The update couldn't start. No mod was changed; "
                                  "see the log."), "error")
             return
@@ -860,7 +862,7 @@ class MainWindow:
                 profile_dir = Path(_create_profile(
                     game.name, profile_name, profile_specific_mods=True))
             except Exception as exc:
-                self._col_install_running = False
+                self._end_col_install()
                 self._notify(self.tr("Could not create profile: {0}").format(exc), "error")
                 return
             # New/continue claim the collection: record URL + revision.
@@ -870,7 +872,7 @@ class MainWindow:
             # append / continue → install into an existing profile.
             profile_dir = game.get_profile_root() / "profiles" / append_profile_name
             if not profile_dir.is_dir():
-                self._col_install_running = False
+                self._end_col_install()
                 self._notify(self.tr("Profile '{0}' not found.").format(append_profile_name), "error")
                 return
             if mode == "append":
@@ -947,7 +949,8 @@ class MainWindow:
             from Utils.collections.collection_install import run_collection_install
             from Utils.config_paths import get_download_cache_dir_for_game
             downloader = NexusDownloader(
-                api, download_dir=get_download_cache_dir_for_game(game.name or ""))
+                api, download_dir=get_download_cache_dir_for_game(game.name or ""),
+                claim=False)
             try:
                 run_collection_install(
                     game=game, api=api, downloader=downloader, mods=mods,
@@ -1261,6 +1264,19 @@ class MainWindow:
             cancel_label=self.tr("Keep Going"))
 
     # ---- completion ------------------------------------------------------
+    def _end_col_install(self):
+        """The collection run is over, or never got going: start what waited for
+        it, once the caller has switched to the profile it leaves open."""
+        self._col_install_running = False
+        QTimer.singleShot(0, self._release_after_col_install)
+
+    def _release_after_col_install(self):
+        """Mods installed by hand, finished wizards and Deploy/Restore wait for a
+        collection install; each of these checks what is still running."""
+        self._run_staged_finish()
+        self._drain_pending_installs()
+        self._drain_pending_after_staged()
+
     def _on_col_finished(self, kind, payload):
         """UI thread: handle the premium gate result AND the terminal states."""
         if kind == "_wabbajack_file":
@@ -1298,7 +1314,12 @@ class MainWindow:
             return
 
         # Terminal states.
-        self._col_install_running = False
+        bundle_zip = (getattr(self, "_col_bundle_zip", "") or "") if kind == "done" else ""
+        importing = bool(bundle_zip) and Path(bundle_zip).is_file()
+        if kind != "cancelled" and not importing:
+            # (Those two still work on the profile: the cleanup ends the run with
+            # "_cancel_cleaned", the import with _on_import_bundle_done.)
+            self._end_col_install()
         # run_collection_install checked the download cache for every off-site
         # (manifest source.type "browse"/"direct") mod and auto-installed any
         # it found there — control.unresolved_offsite is what's ACTUALLY still
@@ -1331,13 +1352,8 @@ class MainWindow:
             self._col_warnings.append(self.tr(
                 "The update isn't finished: the files bundled with the collection couldn't "
                 "all be installed. Press Update Collection again to retry."))
+        own_archives = sorted(getattr(self._col_install_control, "own_archives", ()))
         self._col_install_control = None
-        # A detached-wizard staging job may have been held off while this
-        # collection install ran (see _run_staged_finish guard) — drain it now.
-        if self._staged_finish_queue:
-            QTimer.singleShot(0, self._run_staged_finish)
-        # Release any Deploy/Restore deferred behind this collection install.
-        self._drain_pending_after_staged()
         ov = self._col_install_overlay
 
         if kind == "failed":
@@ -1384,7 +1400,7 @@ class MainWindow:
                     cleanup_cancelled_install(
                         game, Path(pd) if pd else None,
                         delete_profile=delete_profile,
-                        clear_cache=bool(load_clear_archive_after_install()),
+                        archives=own_archives if load_clear_archive_after_install() else (),
                         log_fn=lambda m: self._op_log.emit(str(m)))
                 except Exception as exc:
                     self._op_log.emit(f"[collection] cancel cleanup failed: {exc}")
@@ -1446,9 +1462,8 @@ class MainWindow:
         # Local-manifest import: extract bundled mods + profile files from the
         # .mosaic over the freshly-installed profile, then reload. Handled on a
         # worker (unzipping can be sizeable) → reload marshaled back via a Signal.
-        bundle_zip = getattr(self, "_col_bundle_zip", "") or ""
         self._col_bundle_zip = ""
-        if bundle_zip and Path(bundle_zip).is_file():
+        if importing:
             self._finish_import_bundle(bundle_zip, profile_name, ov,
                                        installed, total, skipped_n)
             return

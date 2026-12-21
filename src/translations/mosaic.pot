@@ -8429,6 +8429,11 @@ msgctxt "MainWindow"
 msgid "Install failed — see log."
 msgstr ""
 
+#: gui_qt/app_parts/app_install.py
+msgctxt "MainWindow"
+msgid "Not installed: {0}. It was queued for the profile '{1}' — switch to it and install the archive again."
+msgstr ""
+
 #: gui_qt/app_parts/app_log.py
 msgctxt "MainWindow"
 msgid "Log"

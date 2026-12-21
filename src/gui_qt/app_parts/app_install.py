@@ -47,25 +47,33 @@ class MainWindow:
             self._notify(self.tr("No configured game selected."), "warning")
             return
         # Queue behind a running install OR deploy OR a detached-wizard staging
-        # job. All three mutate the SAME shared game object (_active_profile_dir +
-        # load_paths → get_effective_*_path); a deploy swaps the active profile to
+        # job OR a collection install. All of them mutate the SAME shared game
+        # object (_active_profile_dir + load_paths → get_effective_*_path); a deploy swaps the active profile to
         # last_deployed/target mid-flight (deploy_pipeline), so an install started
         # concurrently can stage its mod + write modindex.bin into the WRONG
         # profile's tree — the mod then appears only after a Refresh (the
         # intermittent "manual install didn't take" bug). Serialize instead.
-        # _on_install_done, _on_op_done (deploy) AND _on_wizard_finish_done (staged
-        # finish) all drain the queue.
+        # _on_install_done, _on_op_done (deploy), _on_wizard_finish_done (staged
+        # finish) AND _end_col_install all drain the queue.
+        # A collection install also decides at its start which mods the user has
+        # their own version of: one installed later would be replaced again.
         if getattr(self, "_install_running", False) \
                 or getattr(self, "_deploy_running", False) \
+                or getattr(self, "_col_install_running", False) \
                 or getattr(self, "_staged_finish_running", False) \
                 or self._staged_finish_queue:
+            from Utils.downloads import archive_claims
+            for path in paths:          # not to be deleted by the collection install
+                archive_claims.claim(path)
             self._pending_install_batches.append({
                 "paths": list(paths), "metas": metas,
+                "target": (game.name, self._gs.profile),
                 "previous_mod_name": previous_mod_name,
                 "preferred_names": preferred_names,
                 "on_all_done": on_all_done,
                 "clear_archives": clear_archives})
             if getattr(self, "_deploy_running", False) \
+                    and not getattr(self, "_col_install_running", False) \
                     and not getattr(self, "_install_running", False):
                 _queued = self.tr("Install queued — {0} will install after the "
                                   "current deploy finishes.")
@@ -1226,17 +1234,33 @@ class MainWindow:
 
     def _drain_pending_installs(self):
         """Start the next install batch queued while an earlier install OR
-        deploy OR a detached-wizard staging job ran. If a callback/coalesced
-        deploy already started work in the meantime, leave the queue for the next
+        deploy OR a detached-wizard staging job OR a collection install ran. If a
+        callback/coalesced deploy already started work in the meantime, leave the queue for the next
         _on_install_done / _on_op_done / _on_wizard_finish_done to drain (all
         call here)."""
         if not self._pending_install_batches \
                 or getattr(self, "_install_running", False) \
                 or getattr(self, "_deploy_running", False) \
+                or getattr(self, "_col_install_running", False) \
                 or getattr(self, "_staged_finish_running", False) \
                 or self._staged_finish_queue:
             return
         b = self._pending_install_batches.pop(0)
+        game = self._gs.game
+        if b["target"] != (game.name if game is not None else None, self._gs.profile):
+            # Another profile is open now (a new collection opens its own): the
+            # mod wasn't meant for that one. Its archive is still there.
+            files = ", ".join(Path(p).name for p in b["paths"])
+            self._append_log(f"[install] not installed: {files} — queued for profile "
+                             f"'{b['target'][1]}' ({b['target'][0]}), which isn't open")
+            self._notify(self.tr("Not installed: {0}. It was queued for the profile '{1}' — "
+                                 "switch to it and install the archive again.").format(
+                                     files, b["target"][1]), "warning", sticky=True)
+            if b["on_all_done"] is not None:
+                b["on_all_done"](0, len(b["paths"]), [])
+            QTimer.singleShot(0, self._drain_pending_installs)
+            self._drain_pending_after_staged()
+            return
         self._install_paths(b["paths"], metas=b["metas"],
                             previous_mod_name=b["previous_mod_name"],
                             preferred_names=b["preferred_names"],

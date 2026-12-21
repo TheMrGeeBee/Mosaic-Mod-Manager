@@ -41,7 +41,7 @@ import tempfile as _tf
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
 
 from Nexus.manual_download_watch import (
     DOWNLOAD_RETRY_DELAYS,  # noqa: F401 -- re-exported for callers and tests
@@ -66,6 +66,7 @@ from Utils.collections.collection_reset import (
     _resolve_collection_priorities,
 )
 from Utils.config_paths import get_download_cache_dir_for_game, list_all_cache_dirs
+from Utils.downloads import archive_claims
 from Utils.downloads.download_locations import (
     is_default_downloads_disabled,
     load_extra_download_locations,
@@ -727,6 +728,13 @@ class CollectionInstallCallbacks:
     resolve_bain: "Callable | None" = None     # (subpkgs, root, name) -> {"selected":[...]}|None
 
 
+def _remove_archive(path: Path, reason: str) -> bool:
+    """Delete an archive this install is done with, unless one of the user's own
+    installs needs it."""
+    return archive_claims.remove_unclaimed(
+        path, lambda: delete_archive_and_sidecar(path, reason))
+
+
 @dataclass
 class CollectionInstallControl:
     cancel: threading.Event = field(default_factory=threading.Event)
@@ -757,6 +765,8 @@ class CollectionInstallControl:
     update_complete: "bool | None" = None
     # Bundled mods the manifest lists but the collection archive doesn't contain.
     missing_bundled: "list[str]" = field(default_factory=list)
+    # The archives this run downloaded: all that a cancel may clear from the cache.
+    own_archives: "set[str]" = field(default_factory=set)
 
 
 def _audit_profile(game, profile_dir, modlist_path, staging_path, log_fn=_noop) -> "list[str]":
@@ -923,14 +933,17 @@ def write_install_report(profile_dir: "Path | None", report: dict) -> "Path | No
 # ---------------------------------------------------------------------------
 def cleanup_cancelled_install(game, profile_dir: "Path | None", *,
                               delete_profile: bool = True,
-                              clear_cache: bool = False, log_fn=_noop) -> None:
+                              archives: Iterable[str] = (), log_fn=_noop) -> None:
     """Restore any deployed files, optionally delete the collection profile
-    dir, and optionally clear this game's download cache.
+    dir, and delete *archives*, those the install downloaded, from the cache.
 
     ``delete_profile`` must be True ONLY when the cancelled install created
     the profile itself (a fresh new-profile install). Continue/append/resume/
     update installs target a pre-existing profile — deleting it would destroy
-    the user's mods and settings (GH#278)."""
+    the user's mods and settings (GH#278).
+
+    Nothing else in the cache is touched: a mod being downloaded or updated by
+    hand meanwhile has its archive there too."""
     if profile_dir is not None and Path(profile_dir).is_dir() and game is not None \
             and getattr(game, "is_configured", lambda: True)():
         # Whatever profile the user was actually on before this install — put it
@@ -982,25 +995,27 @@ def cleanup_cancelled_install(game, profile_dir: "Path | None", *,
                 log_fn(f"Cancel: failed to delete profile dir: {exc}")
         else:
             log_fn(f"Cancel: kept pre-existing profile dir {profile_dir}")
-    if clear_cache:
+    if archives:
         try:
-            game_cache = get_download_cache_dir_for_game(getattr(game, "name", "") or "")
-            if game_cache and game_cache.is_dir():
-                from Utils.cache_journal import changing_folder
-                with changing_folder(
-                        game_cache, "removed",
-                        'collection install cancelled, "Clear archive after install" on'):
-                    for item in game_cache.iterdir():
-                        try:
-                            if item.is_file() or item.is_symlink():
-                                item.unlink()
-                            elif item.is_dir():
-                                shutil.rmtree(str(item), ignore_errors=True)
-                        except Exception:
-                            pass
-                log_fn("Cancel: cleared download cache")
+            from Modhold.modhold_download import (
+                delete_archive_and_sidecar as _delete_modhold,
+            )
+            cache = get_download_cache_dir_for_game(getattr(game, "name", "") or "").resolve()
+            removed = 0
+            for path in map(Path, archives):
+                # (Never one the user keeps elsewhere, such as in ~/Downloads.)
+                if not path.is_file() or cache not in path.resolve().parents:
+                    continue
+                if not _remove_archive(path, "collection install cancelled, "
+                                             '"Clear archive after install" on'):
+                    log_fn(f"Cancel: kept {path.name} — another install needs it")
+                    continue
+                if not path.exists():
+                    _delete_modhold(path)               # its sidecar
+                    removed += 1
+            log_fn(f"Cancel: removed {removed} archive(s) this install had downloaded")
         except Exception as exc:
-            log_fn(f"Cancel: failed to clear download cache: {exc}")
+            log_fn(f"Cancel: failed to remove downloaded archives: {exc}")
 
 
 def verify_download_md5(result, expected_md5: str, redownload=None,
@@ -1749,6 +1764,8 @@ def run_collection_install(
             if result and result.success and result.file_path:
                 _akey = str(result.file_path)
                 state.archive_use_count[_akey] = state.archive_use_count.get(_akey, 0) + 1
+                if not result.from_cache:
+                    ctl.own_archives.add(_akey)
             _inst_done = state.install_counters["done"]
         _set_status(f"Downloaded {_pre_done + done}/{total}, "
                     f"installed {_pre_done + _inst_done}/{total}…")
@@ -1925,7 +1942,8 @@ def run_collection_install(
         if (state.archive_use_count[archive_path] == 0 and _should_clear
                 and archive_path not in state.external_archive_paths):
             try:
-                delete_archive_and_sidecar(Path(archive_path), "collection: installed, archive no longer needed")
+                _remove_archive(Path(archive_path),
+                                "collection: installed, archive no longer needed")
             except Exception as _del_exc:
                 log(f"Collection install: could not remove archive '{archive_path}': {_del_exc}")
 
@@ -2190,6 +2208,8 @@ def run_collection_install(
                     _offsite_unresolved.append((_osname, _osurl))
                     continue
                 _dl_path = Path(_odl_result.file_path)
+                if not _odl_result.from_cache:
+                    ctl.own_archives.add(str(_dl_path))
                 # Verify it's actually the version the collection author
                 # tested against — a "direct" URL can drift (a maintainer
                 # replacing a GitHub release asset in place, a redirect

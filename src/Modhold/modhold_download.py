@@ -38,7 +38,7 @@ from Modhold.modhold_api import (
 )
 from Utils.app_log import app_log
 from Utils.ca_bundle import resolve_ca_bundle
-from Utils.downloads import bandwidth_limit
+from Utils.downloads import archive_claims, bandwidth_limit
 from Utils.file_hash import file_digest
 
 ProgressCallback = Callable[[int, int], None]
@@ -184,11 +184,13 @@ def find_cached(dest_dir: Path, name: str, file_id: int, sha256: str,
 
 
 class ModholdDownloader:
-    """Downloads Modhold files. ``session`` is injectable for tests."""
+    """Downloads Modhold files. ``session`` is injectable for tests; ``claim`` as
+    for NexusDownloader."""
 
     def __init__(self, api: ModholdAPI, download_dir: Path,
-                 session: Optional[requests.Session] = None):
+                 session: Optional[requests.Session] = None, *, claim: bool = True):
         self._api = api
+        self._claim = claim
         self._dir = Path(download_dir)
         self._dir.mkdir(parents=True, exist_ok=True)
         self._session = session or requests.Session()
@@ -211,7 +213,7 @@ class ModholdDownloader:
         if known_name and known_sha256:
             hit = find_cached(self._dir, _safe_name(known_name, file_id),
                               file_id, known_sha256, known_size)
-            if hit:
+            if hit and self._keep(hit):
                 app_log(f"Modhold: reusing cached {hit.name}")
                 return ModholdDownloadResult(True, hit, hit.name, file_id=file_id,
                                              bytes_downloaded=hit.stat().st_size,
@@ -240,7 +242,7 @@ class ModholdDownloader:
         sha = link.sha256 or (known_sha256 or "").lower()
         # The link's own name/hash can differ from what the page showed.
         hit = find_cached(self._dir, name, file_id, sha, size)
-        if hit:
+        if hit and self._keep(hit):
             return ModholdDownloadResult(True, hit, hit.name, file_id=file_id,
                                          bytes_downloaded=hit.stat().st_size,
                                          from_cache=True)
@@ -250,6 +252,7 @@ class ModholdDownloader:
             try:
                 path = self._stream(link.url, name, size, sha, file_id,
                                     progress_cb, cancel)
+                self._keep(path)
                 return ModholdDownloadResult(True, path, path.name, file_id=file_id,
                                              bytes_downloaded=path.stat().st_size)
             except DownloadCancelled:
@@ -262,6 +265,10 @@ class ModholdDownloader:
                                      file_id=file_id)
 
     # ------------------------------------------------------------- internals
+
+    def _keep(self, path: Path) -> bool:
+        """Claim an archive; False when a collection install just deleted it."""
+        return not self._claim or archive_claims.claim(path)
 
     def _stream(self, url: str, name: str, size: int, sha256: str, file_id: int,
                 progress_cb: Optional[ProgressCallback],
