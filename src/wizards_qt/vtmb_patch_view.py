@@ -19,7 +19,14 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QPushButton, QWidget
+from PySide6.QtWidgets import (
+    QComboBox,
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QWidget,
+)
 
 from gui_qt.safe_emit import safe_emit
 from gui_qt.theme.theme_qt import err_text, ok_text
@@ -80,6 +87,23 @@ class VtmbPatchView(WizardViewBase):
         lay.addSpacing(8)
         lay.addWidget(self._check_label)
         self._check_status = self._make_status(lay)
+
+        variant_row = QWidget()
+        vh = QHBoxLayout(variant_row)
+        vh.setContentsMargins(0, 8, 0, 0)
+        vh.setSpacing(8)
+        vh.addStretch(1)
+        vh.addWidget(QLabel(self.tr("Version to install:")))
+        labels = {
+            "plus": self.tr("Plus: fixes, tweaks and a lot of extra content"),
+            "basic": self.tr("Basic: mostly fixes, close to the original game"),
+        }
+        self._variant_box = QComboBox()
+        for v in self._core.VARIANTS:       # the default is first
+            self._variant_box.addItem(labels[v], v)
+        vh.addWidget(self._variant_box)
+        vh.addStretch(1)
+        lay.addWidget(variant_row)
         lay.addStretch(1)
 
         row = QWidget()
@@ -199,6 +223,7 @@ class VtmbPatchView(WizardViewBase):
             self._done_btn.setEnabled(False)
             self._set_status(self._run_status, self.tr("Unpacking the patch…"))
             threading.Thread(target=self._apply_worker, daemon=True,
+                             args=(self._variant_box.currentData(),),
                              name="vtmb-patch").start()
 
     def _scan_and_apply(self):
@@ -250,14 +275,14 @@ class VtmbPatchView(WizardViewBase):
             find_fn=lambda: self._core.find_installer([roots()[-1]]))
 
     # ---- worker -------------------------------------------------------------------
-    def _apply_worker(self):
+    def _apply_worker(self, variant: str):
         core = self._core
         try:
             installer = self._archive_path
             if installer is None or not installer.is_file():
                 raise core.PatchError(self.tr("Installer not found."))
             core.install_patch(
-                installer, self._game_root,
+                installer, self._game_root, variant=variant,
                 log_fn=lambda m: self._log(f"Unofficial Patch Wizard: {m}"),
                 progress_fn=lambda d, t: safe_emit(
                     self._run_status_sig,

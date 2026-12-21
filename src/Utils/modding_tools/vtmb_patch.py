@@ -15,6 +15,15 @@ modded Bloodlines on the stock exe, so no backup is kept — Steam's "Verify
 integrity" restores it if ever wanted). The vanilla ``Vampire/`` folder and
 ``Bin/*.dll`` are never written. Pure logic — no Qt — so it can be tested
 against the real installer.
+
+The installer has two variants: *Basic* is always installed, *Plus* adds files
+and replaces some of Basic's (see :func:`plan_variant`).
+
+It can also be installed as a mod (:func:`extract_as_mod`): the same files, laid
+out as a mod archive. The installer can't be staged as it is. Its ``Vampire/``
+and ``Unofficial_Patch/`` trees would both deploy into the -game folder and share
+104 paths, so ``Vampire/``'s 26 KB ``vamputil.py`` could replace the patch's
+195 KB one.
 """
 
 from __future__ import annotations
@@ -44,6 +53,10 @@ _APP = "app"                      # the installer's {app} directory
 ALLOWED = ("Unofficial_Patch", "Patch_Extras", "Loader.exe", "Bin/loader")
 PATCHED_EXE_IN_INSTALLER = "Vampire.exe"     # handled by install_exe(), not copied
 _VANILLA = "vampire"
+_PATCH_DIR = "Unofficial_Patch"
+VARIANTS = ("plus", "basic")      # the first one is the default
+# innoextract --collisions=rename-all: "stats.txt#plus", "comfort_1.wav$1"
+_MEMBER_RE = re.compile(r"^(?P<base>.+?)(?:#(?P<component>[^#$]+))?(?:\$(?P<n>\d+))?$")
 _LAA = 0x20                       # IMAGE_FILE_LARGE_ADDRESS_AWARE
 
 
@@ -55,6 +68,12 @@ def find_innoextract() -> str | None:
     return shutil.which("innoextract")
 
 
+def is_installer(path: Path) -> bool:
+    """True for a ``VTMBup*.exe`` file name."""
+    name = path.name.lower()
+    return name.startswith(INSTALLER_PREFIX) and name.endswith(".exe")
+
+
 def find_installer(directories, mod_id: int = NEXUS_MOD_ID) -> Path | None:
     """Newest ``VTMBup*.exe`` in *directories* (Mosaic's cache, Downloads)."""
     best: tuple[float, Path] | None = None
@@ -64,8 +83,7 @@ def find_installer(directories, mod_id: int = NEXUS_MOD_ID) -> Path | None:
         except OSError:
             continue
         for p in entries:
-            if not (p.is_file() and p.suffix.lower() == ".exe"
-                    and p.name.lower().startswith(INSTALLER_PREFIX)):
+            if not (p.is_file() and is_installer(p)):
                 continue
             try:
                 mtime = p.stat().st_mtime
@@ -276,43 +294,202 @@ def assess(game_root: Path) -> dict:
 # Extraction
 # ---------------------------------------------------------------------------
 
-def _list_files(installer: Path, tool: str) -> list[str]:
-    """Installer-relative-to-app file paths, via ``innoextract --list``."""
-    try:
-        r = subprocess.run([tool, "--list", "--silent", str(installer)],
-                           capture_output=True, text=True, errors="replace")
-    except OSError as exc:
-        raise PatchError(f"Could not run innoextract ({tool}): {exc}") from exc
-    if r.returncode != 0:
-        raise PatchError(
-            "That file isn't a readable Inno Setup installer: "
-            + (r.stderr.strip().splitlines() or ["innoextract failed"])[-1])
-    prefix = _APP + "/"
-    out = []
-    for line in r.stdout.splitlines():
-        m = re.match(r'\s*(?:- )?"?(.+?)"?(?:\s+\(.*)?$', line)
-        name = (m.group(1) if m else line).strip().strip('"')
-        if name.startswith(prefix):
-            out.append(name[len(prefix):])
-    return out
-
-
-def install_patch(installer: Path, game_root: Path, tool: str | None = None,
-                  *, log_fn=None, progress_fn=None) -> int:
-    """Extract the allow-listed parts of *installer* into *game_root* and make
-    the game exe the patched one.
-
-    Returns the number of files written (the exe counts as one when it was
-    installed or updated). Existing patch files are overwritten in place (this
-    is also the update path); ``Vampire/`` is never touched.
-    """
-    log = log_fn or (lambda _m: None)
+def _require_tool(tool: "str | None") -> str:
     tool = tool or find_innoextract()
     if tool is None:
         raise PatchError(
             "innoextract is required to unpack the patch installer but wasn't "
             "found. Install it (e.g. `sudo pacman -S innoextract`, "
             "`sudo apt install innoextract`) and try again.")
+    return tool
+
+
+def _extract(installer: Path, out: Path, tool: str, members, *,
+             progress_fn=None, cancel=None) -> bool:
+    """Unpack *members* (paths below ``{app}``) into *out*, every variant of a
+    file under its own name. False when cancelled."""
+    from Utils.mods.mod_install import _run_extractor_cancellable
+    from Utils.ui_config import load_extraction_settings
+    cmd = [tool, "--exclude-temp", "--collisions=rename-all", "--silent",
+           "--color=0", "--progress=1", "-d", str(out)]
+    for m in members:
+        cmd += ["-I", f"{_APP}/{m}"]
+    cmd.append(str(installer))
+    try:
+        low_priority = bool(load_extraction_settings().get("low_priority", False))
+    except Exception:
+        low_priority = False
+    try:
+        rc, err, killed = _run_extractor_cancellable(
+            cmd, cancel, progress_cb=progress_fn, low_priority=low_priority)
+    except OSError as exc:
+        raise PatchError(f"Could not run innoextract ({tool}): {exc}") from exc
+    if killed:
+        return False
+    if rc != 0:
+        tail = [ln.strip() for ln in err.splitlines() if ln.strip()][-3:]
+        raise PatchError("innoextract failed: " + (" | ".join(tail) or f"exit {rc}"))
+    if not (out / _APP / _PATCH_DIR).is_dir():
+        raise PatchError("This installer doesn't contain Unofficial_Patch/ — "
+                         "is it the Bloodlines Unofficial Patch (VTMBup*.exe)?")
+    return True
+
+
+def plan_variant(src_root: Path, installer: Path, variant: str,
+                 ) -> "tuple[dict[str, Path], dict[str, Path]]":
+    """``(kept, dropped)`` for *variant*: ``{path below {app}: unpacked file}``.
+
+    Plus keeps everything except Basic's version of a file both have. Basic also
+    drops the ~360 files only Plus has; innoextract doesn't mark those, so they
+    come from the installer's header (``inno_components``).
+
+    16 car models are spelled differently in the two variants (``copcar.mdl``,
+    ``CopCar.mdl``): separate files on Linux, one file to the game. The other
+    variant's spelling is in *dropped*.
+    """
+    if variant not in VARIANTS:
+        raise PatchError(f"Unknown patch variant: {variant}")
+    components: "dict[str, set[str]]" = {}
+    if variant == "basic":
+        from Utils.modding_tools.inno_components import file_components
+        components = file_components(installer, _PATCH_DIR)
+        if {"plus"} not in components.values():
+            raise PatchError("Couldn't read which files of this installer belong "
+                             "to the Basic patch. Choose Plus instead.")
+    kept: "dict[str, tuple[int, Path]]" = {}
+    dropped: "dict[str, Path]" = {}
+    for dirpath, _dirs, files in os.walk(src_root):
+        for fn in files:
+            src = Path(dirpath) / fn
+            m = _MEMBER_RE.match(fn)
+            component = m["component"]
+            rel = (Path(dirpath) / m["base"]).relative_to(src_root).as_posix()
+            if component is not None and component not in VARIANTS:
+                raise PatchError(f"This installer has a variant Mosaic doesn't "
+                                 f"know: {component} ({rel})")
+            wanted = component in (None, variant)
+            if component is None and variant == "basic":
+                owners = components.get(rel.lower())
+                if owners is None:
+                    raise PatchError("Couldn't tell whether this file belongs to "
+                                     f"the Basic patch: {rel}")
+                wanted = owners != {"plus"}
+            if not wanted:
+                dropped[rel] = src
+                continue
+            # "$0", "$1": the same file listed twice; the last one installs.
+            n = int(m["n"] or 0)
+            if rel not in kept or n >= kept[rel][0]:
+                kept[rel] = (n, src)
+    return ({rel: src for rel, (_n, src) in kept.items()},
+            {rel: src for rel, src in dropped.items() if rel not in kept})
+
+
+class _GameFolderSwap:
+    """Moves files in and out of the game folder so that a failure half-way can
+    be undone: whatever a file replaces is kept in *aside* until then."""
+
+    def __init__(self, game_root: Path, aside: Path):
+        self._root = game_root
+        self._aside = aside
+        # (path in the game folder, where its old file went or None), in order
+        self._done: "list[tuple[Path, Path | None]]" = []
+        self._new_dirs: "list[Path]" = []
+
+    def _make_parents(self, path: Path) -> None:
+        missing = []
+        folder = path.parent
+        while not folder.exists():
+            missing.append(folder)
+            folder = folder.parent
+        for folder in reversed(missing):
+            folder.mkdir()
+            self._new_dirs.append(folder)
+
+    def take_out(self, rel: str, to: "Path | None" = None) -> None:
+        old = self._root / rel
+        dest = (to or self._aside) / rel
+        self._make_parents(dest)
+        os.replace(old, dest)
+        self._done.append((old, dest))
+
+    def put(self, src: Path, rel: str) -> None:
+        dest = self._root / rel
+        if dest.is_dir() and not dest.is_symlink():
+            # Never replaced: everything in it would go with the old files.
+            raise PatchError(f"A folder is in the way of the patch's file {rel}. "
+                             f"Move it out of the game folder and try again.")
+        if os.path.lexists(dest):
+            self.take_out(rel)
+        self._make_parents(dest)
+        os.replace(src, dest)
+        self._done.append((dest, None))
+
+    def undo(self) -> None:
+        while self._done:
+            path, old = self._done[-1]
+            if old is None:
+                path.unlink(missing_ok=True)
+            else:
+                os.replace(old, path)
+            self._done.pop()
+        for folder in reversed(self._new_dirs):
+            try:
+                folder.rmdir()          # only removes an empty folder
+            except OSError:
+                pass
+        self._new_dirs.clear()
+
+
+def _backup_dir(game_root: Path) -> Path:
+    """A folder name not in use yet, for files the user may have edited."""
+    n = 1
+    while True:
+        path = game_root / (f"{_PATCH_DIR}_backup" + (f"_{n}" if n > 1 else ""))
+        if not os.path.lexists(path):
+            return path
+        n += 1
+
+
+def _take_out_other_variant(dropped: "dict[str, Path]", game_root: Path,
+                            swap: _GameFolderSwap, log) -> None:
+    """Take out the other variant's files left by an earlier install, which would
+    otherwise stay mixed in with the chosen one. One that isn't this installer's
+    own (edited, or from another patch version) is kept in a backup folder."""
+    backup = _backup_dir(game_root)
+    removed = backed_up = 0
+    for rel, src in dropped.items():
+        old = game_root / rel
+        if not is_allowed(rel) or not old.is_file():
+            continue
+        if _sha1(old) == _sha1(src):
+            swap.take_out(rel)
+            removed += 1
+        elif rel.startswith(_PATCH_DIR + "/"):
+            swap.take_out(rel, backup)
+            backed_up += 1
+        else:
+            # Bin/loader/ also holds other mods' plugins and their settings.
+            log(f"Left {rel} in place: it differs from this installer's file.")
+    if removed:
+        log(f"Removing {removed} file(s) of the other patch variant.")
+    if backed_up:
+        log(f"Moving {backed_up} changed file(s) of the other patch variant to "
+            f"{backup.name}/.")
+
+
+def install_patch(installer: Path, game_root: Path, tool: str | None = None,
+                  *, variant: str = VARIANTS[0], log_fn=None, progress_fn=None) -> int:
+    """Extract the allow-listed parts of *installer* into *game_root* and make
+    the game exe the patched one.
+
+    Returns the number of files written (the exe counts as one when it was
+    installed or updated). Existing patch files are replaced (this is also the
+    update path); ``Vampire/`` is never touched. When it fails half-way, the
+    earlier files are put back. *progress_fn* gets ``(percent, 100)``.
+    """
+    log = log_fn or (lambda _m: None)
+    tool = _require_tool(tool)
     if not installer.is_file():
         raise PatchError("Installer not found.")
     if not (game_root / "Vampire").is_dir():
@@ -322,61 +499,74 @@ def install_patch(installer: Path, game_root: Path, tool: str | None = None,
         raise PatchError("vampire.exe was not found in the game folder — "
                          "check the game path.")
 
-    listed = _list_files(installer, tool)
-    members = [m for m in listed if is_allowed(m)]
-    if not any(m.lower().startswith("unofficial_patch/") for m in members):
-        raise PatchError("This installer doesn't contain Unofficial_Patch/ — "
-                         "is it the Bloodlines Unofficial Patch (VTMBup*.exe)?")
-    if PATCHED_EXE_IN_INSTALLER not in listed:
-        raise PatchError("This installer doesn't contain the patched Vampire.exe.")
-    total = len(members)
-    log(f"Installer holds {total} allow-listed file(s); extracting…")
-
+    log(f"Extracting the {variant.capitalize()} patch…")
     # Stage inside the game folder so the final moves are same-filesystem renames.
     stage = Path(tempfile.mkdtemp(prefix=".mosaic-vtmb-", dir=game_root))
+    keep_stage = False
     try:
-        cmd = [tool, "--exclude-temp", "-d", str(stage)]
-        for a in (*ALLOWED, PATCHED_EXE_IN_INSTALLER):
-            cmd += ["-I", f"{_APP}/{a}"]
-        cmd.append(str(installer))
+        _extract(installer, stage, tool, (*ALLOWED, PATCHED_EXE_IN_INSTALLER),
+                 progress_fn=(lambda pct: progress_fn(pct, 100)) if progress_fn else None)
+        kept, dropped = plan_variant(stage / _APP, installer, variant)
+        patched = kept.pop(PATCHED_EXE_IN_INSTALLER, None)
+        if patched is None:
+            raise PatchError("This installer doesn't contain the patched Vampire.exe.")
+        swap = _GameFolderSwap(game_root, stage / "replaced")
         try:
-            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE,
-                                    stderr=subprocess.STDOUT, text=True,
-                                    errors="replace")
-        except OSError as exc:
-            raise PatchError(f"Could not run innoextract ({tool}): {exc}") from exc
-        done = 0
-        tail: list[str] = []
-        for line in proc.stdout:               # type: ignore[union-attr]
-            tail = (tail + [line.rstrip()])[-6:]
-            if ' - "' in line or line.lstrip().startswith("- "):
-                done += 1
-                if progress_fn and done % 200 == 0:
-                    progress_fn(min(done, total), total)
-        if proc.wait() != 0:
-            raise PatchError("innoextract failed: " + " | ".join(tail[-3:]))
-
-        src_root = stage / _APP
-        if not src_root.is_dir():
-            raise PatchError("Extraction produced no files.")
-        written = 0
-        for dirpath, _dirs, files in os.walk(src_root):
-            for fn in files:
-                src = Path(dirpath) / fn
-                rel = src.relative_to(src_root).as_posix()
+            _take_out_other_variant(dropped, game_root, swap, log)
+            written = 0
+            for rel, src in kept.items():
                 if not is_allowed(rel):          # belt and braces
                     continue
-                dest = game_root / rel
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(src, dest)
+                swap.put(src, rel)
                 written += 1
-        patched = src_root / PATCHED_EXE_IN_INSTALLER
-        if patched.is_file():
             if install_exe(patched, game_root, log) != "unchanged":
                 written += 1
-        if progress_fn:
-            progress_fn(total, total)
+        except BaseException as exc:
+            try:
+                swap.undo()
+            except OSError as undo_exc:
+                keep_stage = True        # it holds the files not put back
+                raise PatchError(
+                    f"The install failed ({exc}) and the earlier patch couldn't be "
+                    f"put back completely ({undo_exc}). The remaining files are in "
+                    f"{stage / 'replaced'}.") from exc
+            log("The install failed; the game folder is back as it was.")
+            raise
         log(f"Wrote {written} file(s) into the game folder.")
-        return written
     finally:
-        shutil.rmtree(stage, ignore_errors=True)
+        if not keep_stage:
+            shutil.rmtree(stage, ignore_errors=True)
+    if progress_fn:
+        progress_fn(100, 100)
+    return written
+
+
+def extract_as_mod(installer: Path, dest: Path, variant: str = VARIANTS[0],
+                   tool: str | None = None, *, log_fn=None, progress_fn=None,
+                   cancel=None) -> bool:
+    """Unpack *installer* into *dest* laid out as a mod archive: the contents of
+    ``Unofficial_Patch/`` at the top, beside ``Vampire.exe`` and ``Bin/loader/``
+    (which the mod installer moves to the mod's "- Root" folder).
+
+    ``Vampire/`` and ``Bin/*.dll`` stay out, as in :func:`install_patch`, and so
+    do the tools and walkthroughs in ``Patch_Extras/``: a mod's files all deploy
+    into the -game folder. Returns False when *cancel* was set. *progress_fn*
+    gets a percent.
+    """
+    log = log_fn or (lambda _m: None)
+    tool = _require_tool(tool)
+    members = [a for a in ALLOWED if a != "Patch_Extras"]
+    log(f"Extracting the {variant.capitalize()} patch…")
+    if not _extract(installer, dest, tool, (*members, PATCHED_EXE_IN_INSTALLER),
+                    progress_fn=progress_fn, cancel=cancel):
+        return False
+    src_root = dest / _APP
+    kept, _dropped = plan_variant(src_root, installer, variant)
+    if PATCHED_EXE_IN_INSTALLER not in kept:
+        raise PatchError("This installer doesn't contain the patched Vampire.exe.")
+    for rel, src in kept.items():
+        target = dest / rel.removeprefix(_PATCH_DIR + "/")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(src, target)
+    shutil.rmtree(src_root)          # the other variant's files
+    return True

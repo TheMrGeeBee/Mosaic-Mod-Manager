@@ -210,6 +210,36 @@ class MainWindow:
         FilesDroppedOverlay.show_over(
             self, payload["mod_name"], payload["files"], _done)
 
+    def _make_installer_variant_cb(self):
+        """Return an on_installer_variant(mod_name, variants) callback for
+        prepare_archive. Runs on the WORKER thread → shows the Choose-a-Version
+        overlay on the UI thread and BLOCKS until the user picks one (None =
+        cancel), mirroring _make_exists_cb."""
+
+        def _cb(mod_name, variants):
+            holder = {"result": None}
+            ev = threading.Event()
+            self._installer_variant.emit({
+                "mod_name": mod_name, "variants": list(variants),
+                "holder": holder, "event": ev})
+            ev.wait()
+            return holder["result"]
+
+        return _cb
+
+    def _on_installer_variant_ui(self, payload):
+        """UI thread: show the Choose-a-Version overlay; unblock the worker."""
+        if self._progress_popup is not None:
+            self._progress_popup.clear()
+        from gui_qt.overlays.installer_variant_overlay import InstallerVariantOverlay
+
+        def _done(result):
+            payload["holder"]["result"] = result
+            payload["event"].set()
+
+        InstallerVariantOverlay.show_over(
+            self, payload["mod_name"], payload["variants"], _done)
+
     def _make_variant_choice_cb(self):
         """Return an on_variant_choice(existing_name, new_name) callback for
         prepare_archive. Runs on the WORKER thread → shows the Same-Mod-Page-
@@ -325,7 +355,8 @@ class MainWindow:
                     preferred_name=forced_name,
                     on_need_prefix=self._make_need_prefix_cb(),
                     on_variant_choice=self._make_variant_choice_cb(),
-                    on_files_dropped=self._make_files_dropped_cb())
+                    on_files_dropped=self._make_files_dropped_cb(),
+                    on_installer_variant=self._make_installer_variant_cb())
             except Exception as exc:
                 self._op_log.emit(f"Prepare error ({Path(path).name}): {exc}")
                 prepared = None
@@ -351,6 +382,7 @@ class MainWindow:
         raw_exists_cb = self._make_exists_cb()
         raw_variant_cb = self._make_variant_choice_cb()
         raw_dropped_cb = self._make_files_dropped_cb()
+        raw_installer_cb = self._make_installer_variant_cb()
 
         def _serialized(cb):
             def inner(*a, **k):
@@ -362,6 +394,7 @@ class MainWindow:
         exists_cb = _serialized(raw_exists_cb)
         variant_cb = _serialized(raw_variant_cb)
         dropped_cb = _serialized(raw_dropped_cb)
+        installer_cb = _serialized(raw_installer_cb)
 
         def driver():
             from Utils.extract_budget import (
@@ -413,7 +446,8 @@ class MainWindow:
                         prebuilt_meta=meta, preferred_name=forced,
                         on_need_prefix=prefix_cb,
                         on_variant_choice=None if forced else variant_cb,
-                        on_files_dropped=dropped_cb)
+                        on_files_dropped=dropped_cb,
+                        on_installer_variant=installer_cb)
                     if prepared is None:
                         return
                     if (prepared.is_fomod() and prepared.fomod_has_steps()) \

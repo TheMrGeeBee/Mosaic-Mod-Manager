@@ -1351,7 +1351,8 @@ def _run_extractor_cancellable(cmd: list, cancel,
         err_parts.append(proc.stderr.read() or b"")
 
     def _scan_stdout():
-        pct_re = re.compile(rb"(\d{1,3})%")
+        # 7z prints "47%", innoextract "47.3%".
+        pct_re = re.compile(rb"(\d{1,3})(?:\.\d+)?%")
         last = -1
         tail = b""
         while True:
@@ -1536,7 +1537,8 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
                     preferred_name: str = "", prebuilt_meta=None,
                     on_need_prefix=None, on_variant_choice=None, cancel=None,
                     concurrent_workers: int = 1,
-                    on_files_dropped=None) -> PreparedInstall | None:
+                    on_files_dropped=None,
+                    on_installer_variant=None) -> PreparedInstall | None:
     """Extract *archive_path* to a kept temp dir and detect FOMOD. The caller
     either runs the wizard (is_fomod) then `finish_install(prepared, selections)`,
     or just calls `finish_install(prepared, None)` for a plain/default install.
@@ -1559,7 +1561,13 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
     default, used by every non-interactive caller) preserves the old
     always-merge behaviour.
 
-    *concurrent_workers* — see ``_extract_archive``; passed straight through."""
+    *concurrent_workers* — see ``_extract_archive``; passed straight through.
+
+    *on_installer_variant* — optional ``(mod_name, variants) -> str | None``
+    callback, consulted for an installer .exe the game unpacks itself
+    (``BaseGame.installer_variants``) when it has more than one variant.
+    Return one of *variants*, or None to cancel the install. Without a callback
+    the first (default) variant is installed."""
     archive = Path(archive_path)
     if not archive.is_file():
         log_fn(f"Install: archive not found: {archive_path}")
@@ -1645,6 +1653,19 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
         if progress_fn is not None:
             progress_fn(done, total, phase)
 
+    # An installer .exe the game knows how to unpack (VTMB's Unofficial Patch).
+    variants = game.installer_variants(archive) \
+        if hasattr(game, "installer_variants") else ()
+    variant = variants[0] if variants else None
+    if len(variants) > 1:
+        if on_installer_variant is not None:
+            variant = on_installer_variant(mod_name, list(variants))
+            if variant not in variants:
+                log_fn("Install cancelled.")
+                return None
+        else:
+            log_fn(f"Installing the default variant: {variant}.")
+
     _p(0, 0, "Extracting")
 
     def _extract_progress(pct: int) -> None:
@@ -1660,10 +1681,18 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
                                         dir=str(parent) if parent else None))
     _log_extract_location(extract_dir, log_fn)
     extract_errors: list[str] = []
-    extracted = _extract_archive(str(archive), str(extract_dir), log_fn,
-                                 cancel=cancel, error_sink=extract_errors,
-                                 progress_cb=_extract_progress,
-                                 concurrent_workers=concurrent_workers)
+
+    def _extract_to(dest: Path) -> bool:
+        if variant is not None:
+            return game.extract_installer(
+                archive, dest, variant, log_fn=log_fn, cancel=cancel,
+                error_sink=extract_errors, progress_cb=_extract_progress)
+        return _extract_archive(str(archive), str(dest), log_fn,
+                                cancel=cancel, error_sink=extract_errors,
+                                progress_cb=_extract_progress,
+                                concurrent_workers=concurrent_workers)
+
+    extracted = _extract_to(extract_dir)
     if not extracted and (cancel is None or not cancel.is_set()):
         # The size estimate can undershoot (a solid .7z with no `7z` binary to
         # probe falls back to 15× compressed — extreme texture packs reach 30×),
@@ -1687,11 +1716,7 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
                 tmp_reserved = 0
                 extract_dir = new_dir
                 _log_extract_location(extract_dir, log_fn)
-                extracted = _extract_archive(str(archive), str(extract_dir),
-                                             log_fn, cancel=cancel,
-                                             error_sink=extract_errors,
-                                             progress_cb=_extract_progress,
-                                             concurrent_workers=concurrent_workers)
+                extracted = _extract_to(extract_dir)
     if not extracted:
         if cancel is not None and cancel.is_set():
             log_fn("Install: extraction cancelled — removing temp files.")
@@ -1704,6 +1729,8 @@ def prepare_archive(archive_path: str, game, profile_dir: Path, *,
             log_fn(f"Install failed: the archive appears incomplete or "
                    f"truncated{got} — the download was likely interrupted. "
                    f"Re-download {archive.name} and try again.")
+        elif variant is not None and extract_errors:
+            log_fn(f"Install failed: {extract_errors[-1]}")
         else:
             log_fn("Install failed: could not extract the archive.")
         shutil.rmtree(extract_dir, ignore_errors=True)

@@ -7146,6 +7146,21 @@ msgctxt "InstallNamePatternsView"
 msgid "Result: {0}"
 msgstr "Výsledek: {0}"
 
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "Choose a Version"
+msgstr "Vyberte verzi"
+
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "The installer for '{0}' contains several versions of the mod. Which one do you want to install?"
+msgstr "Instalátor modu '{0}' obsahuje několik verzí. Kterou chcete nainstalovat?"
+
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "Cancel"
+msgstr "Zrušit"
+
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Auto"
@@ -19762,6 +19777,21 @@ msgid ""
 "also replaces Steam's vampire.exe with the 4 GB-patched one. The\n"
 "vanilla Vampire/ folder and the Bin/ DLLs are never modified."
 msgstr "Neoficiální patch je základní vrstva, na které staví téměř každý mod pro Bloodlines. Rozbalí se do složky Unofficial_Patch/ vedle Vampire/ spolu s Loaderem. Stejně jako oficiální instalátor také nahradí vampire.exe ze Steamu verzí s patchem na 4 GB. Původní složka Vampire/ a knihovny DLL v Bin/ se nikdy nemění."
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Version to install:"
+msgstr "Verze k instalaci:"
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Plus: fixes, tweaks and a lot of extra content"
+msgstr "Plus: opravy, úpravy a spousta obsahu navíc"
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Basic: mostly fixes, close to the original game"
+msgstr "Basic: převážně opravy, blízko původní hře"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"

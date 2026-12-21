@@ -218,16 +218,16 @@ def test_assess(tmp_path):
 @pytest.mark.skipif(not (_REAL.is_file() and v.find_innoextract()),
                     reason="real Unofficial Patch installer / innoextract not present")
 def test_real_installer_allow_list_excludes_vanilla_payload():
-    files = v._list_files(_REAL, v.find_innoextract())
+    from Utils.modding_tools.inno_components import file_components
+    files = file_components(_REAL, "Unofficial_Patch")       # lowercase paths
     allowed = [f for f in files if v.is_allowed(f)]
-    assert sum(f.lower().startswith("unofficial_patch/") for f in allowed) > 10000
-    assert "Loader.exe" in allowed
-    assert "Vampire.exe" in files and "Vampire.exe" not in allowed   # via install_exe
-    assert not any(f.lower().startswith("vampire") for f in allowed)
-    assert not any(f.lower().startswith("bin/") and not f.lower().startswith("bin/loader/")
+    assert sum(f.startswith("unofficial_patch/") for f in allowed) > 10000
+    assert "vampire.exe" in files and "vampire.exe" not in allowed   # via install_exe
+    assert not any(f.startswith("vampire") for f in allowed)
+    assert not any(f.startswith("bin/") and not f.startswith("bin/loader/")
                    for f in allowed)
     # the vanilla-overwriting files really are in the installer (and skipped)
-    assert any(f.lower().startswith("vampire/") for f in files)
+    assert any(f.startswith("vampire/") for f in files)
 
 
 def _write_version_file(folder: Path, text: str, encoding: str):

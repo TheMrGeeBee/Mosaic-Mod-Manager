@@ -583,6 +583,25 @@ class BaseGame(ABC):
         """
         return False
 
+    def installer_variants(self, archive: Path) -> "tuple[str, ...]":
+        """
+        For an installer .exe this game can unpack into a mod itself, the
+        variants it offers, the default one first. The user is asked when there
+        are several. Empty (the default) means *archive* is extracted like any
+        other archive.
+        """
+        return ()
+
+    def extract_installer(self, archive: Path, dest: Path, variant: str, *,
+                          log_fn, progress_cb=None, cancel=None,
+                          error_sink: "list[str] | None" = None) -> bool:
+        """
+        Unpack *variant* of an installer named by ``installer_variants`` into
+        *dest*, laid out as a mod archive. Returns False on failure (the reason
+        appended to *error_sink*) or when *cancel* was set.
+        """
+        raise NotImplementedError
+
     @property
     def supports_bain(self) -> bool:
         """

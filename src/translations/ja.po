@@ -7147,6 +7147,21 @@ msgctxt "InstallNamePatternsView"
 msgid "Result: {0}"
 msgstr "結果: {0}"
 
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "Choose a Version"
+msgstr "バージョンを選択"
+
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "The installer for '{0}' contains several versions of the mod. Which one do you want to install?"
+msgstr "'{0}' のインストーラーには複数のバージョンが含まれています。どれをインストールしますか？"
+
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "Cancel"
+msgstr "キャンセル"
+
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Auto"
@@ -19764,6 +19779,21 @@ msgid ""
 "also replaces Steam's vampire.exe with the 4 GB-patched one. The\n"
 "vanilla Vampire/ folder and the Bin/ DLLs are never modified."
 msgstr "非公式パッチは、ほぼすべての Bloodlines Mod の土台となるベースレイヤーです。Vampire/ の隣の Unofficial_Patch/ フォルダーに Loader と一緒に展開されます。公式インストーラーと同じく、Steam の vampire.exe も 4 GB パッチ済みのものに置き換えます。バニラの Vampire/ フォルダーと Bin/ の DLL は一切変更されません。"
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Version to install:"
+msgstr "インストールするバージョン:"
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Plus: fixes, tweaks and a lot of extra content"
+msgstr "Plus: 修正、調整、多数の追加コンテンツ"
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Basic: mostly fixes, close to the original game"
+msgstr "Basic: 主に修正のみ、オリジナルに近い内容"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"

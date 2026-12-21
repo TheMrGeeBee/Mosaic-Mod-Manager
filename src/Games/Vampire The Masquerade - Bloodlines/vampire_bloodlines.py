@@ -219,6 +219,24 @@ class VampireBloodlines(BaseGame):
 
     supports_bain = True
 
+    def installer_variants(self, archive: Path) -> "tuple[str, ...]":
+        """The Unofficial Patch (VTMBup….exe) installed as a mod instead of
+        through the wizard, e.g. to keep a patch version per profile."""
+        from Utils.modding_tools.vtmb_patch import VARIANTS, is_installer
+        return tuple(v.capitalize() for v in VARIANTS) if is_installer(archive) else ()
+
+    def extract_installer(self, archive: Path, dest: Path, variant: str, *,
+                          log_fn, progress_cb=None, cancel=None,
+                          error_sink: "list[str] | None" = None) -> bool:
+        from Utils.modding_tools.vtmb_patch import PatchError, extract_as_mod
+        try:
+            return extract_as_mod(archive, dest, variant.lower(), log_fn=log_fn,
+                                  progress_fn=progress_cb, cancel=cancel)
+        except (PatchError, OSError) as exc:
+            if error_sink is not None:
+                error_sink.append(str(exc))
+            return False
+
     @property
     def conflict_ignore_filenames(self) -> set[str]:
         # The Unofficial Patch locks config.cfg on purpose; mods must not fight over it.

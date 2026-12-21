@@ -7147,6 +7147,21 @@ msgctxt "InstallNamePatternsView"
 msgid "Result: {0}"
 msgstr "结果：{0}"
 
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "Choose a Version"
+msgstr "选择版本"
+
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "The installer for '{0}' contains several versions of the mod. Which one do you want to install?"
+msgstr "“{0}”的安装程序包含该模组的多个版本。要安装哪一个？"
+
+#: gui_qt/overlays/installer_variant_overlay.py
+msgctxt "InstallerVariantOverlay"
+msgid "Cancel"
+msgstr "取消"
+
 #: gui_qt/overlays/launcher_settings_overlay.py
 msgctxt "LauncherSettingsOverlay"
 msgid "Auto"
@@ -19764,6 +19779,21 @@ msgid ""
 "also replaces Steam's vampire.exe with the 4 GB-patched one. The\n"
 "vanilla Vampire/ folder and the Bin/ DLLs are never modified."
 msgstr "非官方补丁是几乎所有 Bloodlines Mod 所依赖的基础层。它会与 Loader 一起解压到 Vampire/ 旁边的 Unofficial_Patch/ 文件夹中。和官方安装程序一样，它也会把 Steam 的 vampire.exe 替换为打过 4 GB 补丁的版本。原版 Vampire/ 文件夹和 Bin/ 中的 DLL 永远不会被修改。"
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Version to install:"
+msgstr "要安装的版本："
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Plus: fixes, tweaks and a lot of extra content"
+msgstr "Plus：修复、调整和大量额外内容"
+
+#: wizards_qt/vtmb_patch_view.py
+msgctxt "VtmbPatchView"
+msgid "Basic: mostly fixes, close to the original game"
+msgstr "Basic：以修复为主，接近原版游戏"
 
 #: wizards_qt/vtmb_patch_view.py
 msgctxt "VtmbPatchView"
