@@ -120,6 +120,17 @@ def is_allowed(rel: str) -> bool:
 # may carry it elsewhere, so the vanilla Vampire/ folder is checked too.
 _VERSION_FILE = ("resource", "gameui_english.txt")
 _VERSION_DIRS = ("Unofficial_Patch", "Vampire")
+# A mod can replace that file with its own (Bloodlines Extreme shows its own name
+# there). The patch's gameinfo.txt then tells: the game has none, and a mod built
+# on the patch has its own title in it. As it could be a copy, the maps the patch
+# adds to the game must be there too (whoever's version of them; its vampire.dll
+# is no proof, being the same as the game's).
+_GAMEINFO = "gameinfo.txt"
+_ADDED_MAPS = ("hw_chateau_1", "hw_warrens_2b", "la_bradbury_1", "la_library_1",
+               "la_malkavian_3b", "sm_coffee_1", "sm_smoke_1")
+_GAMEINFO_TITLE_RE = re.compile(r'^\s*"?Title"?\s+"Unofficial Patch"\s*$',
+                                re.IGNORECASE | re.MULTILINE)
+_GAMEINFO_HINT_RE = re.compile(r'^\s*"?Hint"?\s+"([^"]*)"', re.IGNORECASE | re.MULTILINE)
 _PATCH_KEY_RE = re.compile(r'"GameUI_Patch"\s+"([^"]*)"', re.IGNORECASE)
 _VERSION_RE = re.compile(r"Unofficial Patch\s+v?(\d+(?:\.\d+)*)", re.IGNORECASE)
 
@@ -177,21 +188,43 @@ def read_installed_version(game_root: Path,
     copy of the patch inside the profile's ``-game`` folder rather than
     installing the wizard's ``Unofficial_Patch/`` layer, so the caller passes
     that folder to have it recognised as installed.
+
+    If a mod replaced the file that has the version, the patch's gameinfo.txt
+    counts, together with the maps the patch adds.
     """
     for folder in (*extra_dirs, *_VERSION_DIRS):
         node = find_child_ci(game_root, folder)
         for part in _VERSION_FILE:
             node = find_child_ci(node, part) if node is not None else None
-        if node is None or not node.is_file():
+        if node is None or not os.path.isfile(node):
             continue
         try:
             text = _decode(node.read_bytes())
         except OSError:
             continue
-        version = parse_version(text)
+        version = parse_version(text) or _gameinfo_version(find_child_ci(game_root, folder))
         if version:
             return version, folder
     return None
+
+
+def _gameinfo_version(folder: Path) -> str | None:
+    info, maps = find_child_ci(folder, _GAMEINFO), find_child_ci(folder, "maps")
+    if info is None or maps is None:
+        return None
+    try:
+        wanted = {f"{name}.bsp" for name in _ADDED_MAPS}
+        # isfile() follows links: one whose mod folder is gone doesn't count.
+        # Path.is_file() raises for an unreadable target before Python 3.14.
+        have = {p.name.lower() for p in maps.iterdir()
+                if p.name.lower() in wanted and os.path.isfile(p)}
+        if have != wanted:
+            return None
+        text = _decode(info.read_bytes())
+    except OSError:
+        return None
+    hint = _GAMEINFO_HINT_RE.search(text)
+    return parse_version(hint.group(1)) if hint and _GAMEINFO_TITLE_RE.search(text) else None
 
 
 def installer_version(installer: Path, tool: str | None = None) -> str | None:

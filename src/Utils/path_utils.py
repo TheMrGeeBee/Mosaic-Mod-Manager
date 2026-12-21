@@ -75,7 +75,7 @@ def find_child_ci(directory: "str | Path", name: str, *,
     directory = Path(directory)
     if listings is None:
         direct = directory / name
-        if direct.exists():
+        if os.path.exists(direct):      # Path.exists() can raise before Python 3.14
             return direct
     names = _listing(directory, listings).get(name.lower())
     if not names:

@@ -291,6 +291,96 @@ def test_no_version_when_the_file_is_missing_or_has_no_patch_line(tmp_path):
     assert v.assess(root)["patch_version"] is None
 
 
+_BE_UI = ('"GameUI_mod_BE" "BLOODLINES  EXTREME  2.2.12"\r\n'
+          '"GameUI_BaseGame" "Troika  |  Unofficial Patch (by Wesp5)"\r\n')
+_GAMEINFO = ('"GameInfo"\r\n{\r\n    Game\t"Vampire: The Masquerade - Bloodlines Unofficial Patch"'
+             '\r\n    Title\t"Unofficial Patch"\r\n    Hint\t"Unofficial Patch 12.0: Bug Fixes '
+             'and Restored Content."\r\n}\r\n')
+
+
+def _patch_under_a_mod(folder: Path, gameinfo=_GAMEINFO, maps=v._ADDED_MAPS):
+    _write_version_file(folder, _BE_UI, "utf-8")
+    (folder / "GameInfo.txt").write_bytes(gameinfo.encode())
+    for d in "dlls", "Maps":
+        (folder / d).mkdir(exist_ok=True)
+    (folder / "dlls" / "vampire.dll").write_bytes(b"MZ")        # the game has it too
+    for name in ("sm_hub_1", *maps):
+        (folder / "Maps" / f"{name.title()}.bsp").write_bytes(b"VBSP")
+
+
+def test_a_mod_that_replaces_the_version_file_doesnt_hide_the_patch(tmp_path):
+    """Real case: Bloodlines Extreme on top of the patch in Fashionista."""
+    root = _game_root(tmp_path)
+    _patch_under_a_mod(root / "Mosaic_Fashionista")
+    assert v.read_installed_version(root) is None
+    assert v.read_installed_version(root, ("Mosaic_Fashionista",)) == (
+        "12.0", "Mosaic_Fashionista")
+
+
+@pytest.mark.parametrize("kw", [
+    {"maps": ()},                                                       # copied gameinfo
+    {"maps": v._ADDED_MAPS[1:]},
+    {"gameinfo": _GAMEINFO.replace('Title\t"Unofficial Patch"',         # built on the patch
+                                   'Title\t"Clan Quest UPgraded 9"')},
+    {"gameinfo": '"GameInfo"\r\n{\r\n    Title "Mod"\r\n}\r\n'},
+])
+@pytest.mark.parametrize("folder", ["Vampire", "Mosaic_X"])
+def test_only_the_patchs_own_gameinfo_counts(tmp_path, folder, kw):
+    root = _game_root(tmp_path)
+    _patch_under_a_mod(root / folder, **kw)
+    assert v.read_installed_version(root, ("Mosaic_X",)) is None
+
+
+def test_deployed_map_links_count_only_while_their_mod_is_there(tmp_path):
+    root = _game_root(tmp_path)
+    folder = root / "Mosaic_X"
+    _patch_under_a_mod(folder, maps=())
+    mod = tmp_path / "mods" / "Unofficial Patch Plus"
+    mod.mkdir(parents=True)
+    for name in v._ADDED_MAPS:
+        (mod / f"{name}.bsp").write_bytes(b"VBSP")
+        (folder / "Maps" / f"{name}.bsp").symlink_to(mod / f"{name}.bsp")
+    assert v.read_installed_version(root, ("Mosaic_X",)) == ("12.0", "Mosaic_X")
+    mod.rename(tmp_path / "gone")
+    assert v.read_installed_version(root, ("Mosaic_X",)) is None
+
+
+def test_an_unreadable_map_link_of_another_mod_doesnt_hide_the_patch(tmp_path, monkeypatch):
+    """Python 3.12 (the Flatpak): Path.is_file() raises when the target is off limits."""
+    root = _game_root(tmp_path)
+    folder = root / "Mosaic_X"
+    _patch_under_a_mod(folder)
+    (folder / "Maps" / "other.bsp").symlink_to("/off/limits.bsp")
+    real = Path.is_file
+
+    def is_file(self, **kw):
+        if self.is_symlink():
+            raise PermissionError(13, "Permission denied", str(self))
+        return real(self, **kw)
+
+    monkeypatch.setattr(Path, "is_file", is_file)
+    monkeypatch.setattr(Path, "exists", is_file)
+    assert v.read_installed_version(root, ("Mosaic_X",)) == ("12.0", "Mosaic_X")
+    added = folder / "Maps" / f"{v._ADDED_MAPS[0].title()}.bsp"
+    added.rename(added.with_suffix(".old"))
+    added.symlink_to("/off/limits.bsp")
+    assert v.read_installed_version(root, ("Mosaic_X",)) is None
+    (folder / "GameInfo.txt").rename(folder / "old.txt")
+    (folder / "gameinfo.txt").symlink_to("/off/limits.txt")
+    assert v.read_installed_version(root, ("Mosaic_X",)) is None
+
+
+@pytest.mark.parametrize("folder", ["Vampire", "Mosaic_X"])
+def test_the_patchs_readme_is_not_the_patch(tmp_path, folder):
+    """Other mods ship it as documentation."""
+    root = _game_root(tmp_path)
+    _write_version_file(root / folder, _BE_UI, "utf-8")
+    (root / folder / "dlls").mkdir(exist_ok=True)
+    (root / folder / "dlls" / "vampire.dll").write_bytes(b"MZ")
+    (root / folder / "vtmbup-readme.txt").write_text("Unofficial Patch\nv12.0      30.11.2026\n")
+    assert v.read_installed_version(root, ("Mosaic_X",)) is None
+
+
 def test_version_lookup_is_case_insensitive(tmp_path):
     root = _game_root(tmp_path)
     f = root / "unofficial_patch" / "Resource"
