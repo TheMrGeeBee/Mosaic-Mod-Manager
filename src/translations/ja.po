@@ -19608,6 +19608,11 @@ msgstr "削除・更新される MOD は再インストールされます。現�
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
+msgid "Keep your own version"
+msgstr "自分のバージョンを維持"
+
+#: gui_qt/collections/collection_update_overlay.py
+msgctxt "UpdateOverlay"
 msgid "Remove"
 msgstr "削除"
 

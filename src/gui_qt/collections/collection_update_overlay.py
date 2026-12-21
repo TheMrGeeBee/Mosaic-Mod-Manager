@@ -39,7 +39,7 @@ class UpdateOverlay(OverlayBase):
     def __init__(self, host: QWidget, *, profile_name: str,
                  from_rev, to_rev, to_remove: "list[str]",
                  to_update: "list[str]", to_add: "list[str]",
-                 orphans: "list[str]", on_done):
+                 orphans: "list[str]", on_done, kept: "list[str] | None" = None):
         super().__init__(host, on_done=on_done)
         self._p = active_palette()
         self._profile_name = profile_name or ""
@@ -49,6 +49,7 @@ class UpdateOverlay(OverlayBase):
         self._to_update = list(to_update or [])
         self._to_add = list(to_add or [])
         self._orphans = list(orphans or [])
+        self._kept = list(kept or [])
 
         self._build()
         self._present()
@@ -109,6 +110,8 @@ class UpdateOverlay(OverlayBase):
         blay = QVBoxLayout(body)
         blay.setContentsMargins(10, 8, 10, 8)
         blay.setSpacing(8)
+        if self._kept:
+            self._add_section(blay, self.tr("Keep your own version"), self._kept)
         self._add_section(blay, self.tr("Remove"), self._to_remove)
         self._add_section(blay, self.tr("Update"), self._to_update)
         self._add_section(blay, self.tr("Add"), self._to_add)

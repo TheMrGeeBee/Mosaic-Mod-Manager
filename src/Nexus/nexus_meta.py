@@ -75,6 +75,9 @@ class NexusModMeta:
     is_bain: bool = False              # True if installed via BAIN sub-package installer
     root_folder: bool = False          # True if files should deploy to game root
     from_collection: str = ""          # slug of the collection that installed this mod
+    from_collection_revision: str = "" # revision that installed this very file ("" once the user installs another)
+    replaces_collection_file: int = 0  # file id of the collection's file the user put this one in place of
+    kept_for_collection: str = ""      # the user's own mod an update kept instead of this collection's file (no ownership)
     from_collection_bundled: bool = False  # True for mods extracted from collection bundled/ folder
     from_collection_patched: bool = False  # True for mods that received BSDIFF40 patches from a collection
     xedit_modified_plugins: str = ""   # semicolon-separated plugin names edited in xEdit (set on restore)
@@ -162,6 +165,9 @@ _KEY_MAP: dict[str, str] = {
     "BAIN":              "is_bain",
     "rootFolder":        "root_folder",
     "fromCollection":    "from_collection",
+    "fromCollectionRevision": "from_collection_revision",
+    "replacesCollectionFile": "replaces_collection_file",
+    "keptForCollection": "kept_for_collection",
     "fromCollectionBundled": "from_collection_bundled",
     "fromCollectionPatched": "from_collection_patched",
     "xeditModifiedPlugins": "xedit_modified_plugins",
@@ -170,7 +176,8 @@ _KEY_MAP: dict[str, str] = {
 }
 
 # Attributes that are ints
-_INT_FIELDS = {"mod_id", "file_id", "category_id", "latest_file_id", "file_size"}
+_INT_FIELDS = {"mod_id", "file_id", "category_id", "latest_file_id", "file_size",
+               "replaces_collection_file"}
 
 # Attributes that are bools
 _BOOL_FIELDS = {
@@ -308,7 +315,8 @@ def write_meta(meta_ini_path: Path, meta: NexusModMeta) -> None:
                 continue
             # Same for the uploader: stamped by the install lookup / update
             # check; a fresh NexusModMeta without it must not blank the value.
-            if attr == "uploaded_by" and not value:
+            if attr in ("uploaded_by", "from_collection_revision",
+                        "kept_for_collection", "replaces_collection_file") and not value:
                 continue
             cp.set(_SECTION, ini_key, str(value).replace("%", "%%"))
 

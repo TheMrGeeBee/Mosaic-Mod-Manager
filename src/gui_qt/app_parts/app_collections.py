@@ -714,6 +714,14 @@ class MainWindow:
         to_add_labels = [fid_to_name.get(fid, str(fid))
                          for fid in diff.to_install_fids]
 
+        fid_to_version = {getattr(m, "file_id", 0): getattr(m, "version", "") for m in mods}
+        kept_labels = [
+            f"{own.folder}: {own.version or '?'}  "
+            f"({fid_to_name.get(fid, fid)}: {fid_to_version.get(fid) or '?'})"
+            for fid, own in diff.kept.items()]
+        kept_labels += [f"{own.folder}: {own.version or '?'}" for own in diff.kept_dropped
+                        if not own.folder.endswith(" - Root")]     # goes with its mod
+
         from_rev = read_collection_revision(profile_dir)
         to_rev = info["revision"]
 
@@ -728,7 +736,8 @@ class MainWindow:
         UpdateOverlay.show_over(
             self, profile_name=pname, from_rev=from_rev, to_rev=to_rev,
             to_remove=list(diff.to_remove), to_update=to_update_labels,
-            to_add=to_add_labels, orphans=list(diff.orphans), on_done=_done)
+            to_add=to_add_labels, orphans=list(diff.orphans), on_done=_done,
+            kept=kept_labels)
 
     def _apply_collection_update(self, info, profile_dir, pname, slug, diff):
         """UI thread: user confirmed — plan which folders the update replaces in

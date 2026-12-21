@@ -3999,6 +3999,7 @@ _STALE_META_KEYS = (
     "FOMOD", "BAIN", "fomodPendingDeps", "fomodActiveDeps",   # how it was installed
     "xeditModifiedPlugins",     # the edited plugins are replaced by the update
     "fromCollectionBundled", "fromCollectionPatched",  # no longer the collection's copy
+    "fromCollectionRevision",
 )
 _STALE_META_SECTIONS = ("Bundle",)
 
@@ -4096,8 +4097,18 @@ def _write_install_meta(dest_root: Path, archive: Path, game, log_fn: LogFn,
         # would otherwise blank it, and the collection would no longer count
         # the mod as its own. Only ever the replaced mod's (never a link a
         # meta.ini in the new archive claims): collection removal goes by it.
-        if from_collection and not getattr(meta, "from_collection", ""):
+        # Installed by a collection, not by the user (before the link is carried
+        # over: *meta* can be *prebuilt_meta* itself).
+        by_collection = bool(getattr(meta, "from_collection", ""))
+        if from_collection and not by_collection:
             meta.from_collection = from_collection
+            # The user's own file in place of the collection's: note which one, for
+            # its next update (meta.ini still holds the replaced install's ids).
+            from Nexus.nexus_meta import read_meta
+            before = read_meta(meta_path)
+            if (before.file_id and before.file_id != getattr(meta, "file_id", 0)
+                    and not before.replaces_collection_file):
+                meta.replaces_collection_file = before.file_id
         # Always stamp the local install fields.
         meta.installation_file = archive.name
         try:
@@ -4135,6 +4146,14 @@ def _write_install_meta(dest_root: Path, archive: Path, game, log_fn: LogFn,
         if is_bain:
             meta.is_bain = True
         write_meta(meta_path, meta)
+        if not getattr(meta, "from_collection_revision", ""):
+            # Not a collection's install: this is the user's own version now, also
+            # when the old meta.ini was updated in place.
+            _clear_meta_key(meta_path, "fromCollectionRevision")
+        if by_collection:
+            # A collection's own copy now, whatever was here before.
+            _clear_meta_key(meta_path, "keptForCollection")
+            _clear_meta_key(meta_path, "replacesCollectionFile")
         # A Modhold install knows its own ids, so the caller rides a ModholdMeta
         # on the prebuilt meta (``modhold_info``) instead of the archive being
         # sniffed for a Nexus id.

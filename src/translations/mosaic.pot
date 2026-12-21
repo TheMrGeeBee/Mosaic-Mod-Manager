@@ -19052,6 +19052,11 @@ msgstr ""
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
+msgid "Keep your own version"
+msgstr ""
+
+#: gui_qt/collections/collection_update_overlay.py
+msgctxt "UpdateOverlay"
 msgid "Remove"
 msgstr ""
 

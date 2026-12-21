@@ -19607,6 +19607,11 @@ msgstr "Os mods removidos e atualizados serão reinstalados. Sua ordem de carreg
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
+msgid "Keep your own version"
+msgstr "Manter sua própria versão"
+
+#: gui_qt/collections/collection_update_overlay.py
+msgctxt "UpdateOverlay"
 msgid "Remove"
 msgstr "Remover"
 

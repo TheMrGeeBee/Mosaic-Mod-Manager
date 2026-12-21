@@ -19608,6 +19608,11 @@ msgstr "被移除和更新的模组将重新安装。现有的加载顺序会尽
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
+msgid "Keep your own version"
+msgstr "保留你自己的版本"
+
+#: gui_qt/collections/collection_update_overlay.py
+msgctxt "UpdateOverlay"
 msgid "Remove"
 msgstr "移除"
 

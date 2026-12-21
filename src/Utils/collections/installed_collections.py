@@ -104,7 +104,7 @@ def resolve_owned_mod_names(game, profile_dir: Path, record: dict) -> list[str]:
     """Mod folder names in the profile's modlist owned by *record*'s collection.
 
     Owned = meta.ini ``fromCollection`` == slug, OR (no fromCollection tag AND
-    fileid present in the record's saved manifest). Same safety rule as
+    no keptForCollection note AND fileid present in the record's saved manifest). Same safety rule as
     collection_diff: mods from other collections / manual installs are skipped.
     """
     slug = str(record.get("slug") or "")
@@ -120,7 +120,7 @@ def resolve_owned_mod_names(game, profile_dir: Path, record: dict) -> list[str]:
         if entry.is_separator:
             continue
         meta_ini = staging / entry.name / "meta.ini"
-        origin = ""
+        origin = kept_for = ""
         file_id = 0
         if meta_ini.is_file():
             cp = configparser.ConfigParser()
@@ -128,13 +128,15 @@ def resolve_owned_mod_names(game, profile_dir: Path, record: dict) -> list[str]:
                 cp.read(str(meta_ini), encoding="utf-8")
                 if cp.has_section("General"):
                     origin = cp.get("General", "fromCollection", fallback="").strip()
+                    kept_for = cp.get("General", "keptForCollection", fallback="").strip()
                     try:
                         file_id = int(cp.get("General", "fileid", fallback="0") or "0")
                     except ValueError:
                         pass
             except Exception:
                 pass
-        if origin == slug or (not origin and file_id > 0 and file_id in manifest_fids):
+        if origin == slug or (
+                not origin and not kept_for and file_id > 0 and file_id in manifest_fids):
             owned.append(entry.name)
     return owned
 

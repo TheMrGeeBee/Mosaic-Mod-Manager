@@ -19606,6 +19606,11 @@ msgstr "Odebrané a aktualizované mody se znovu nainstalují. Stávající poř
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
+msgid "Keep your own version"
+msgstr "Ponechat vaši vlastní verzi"
+
+#: gui_qt/collections/collection_update_overlay.py
+msgctxt "UpdateOverlay"
 msgid "Remove"
 msgstr "Odebrat"
 

@@ -19607,6 +19607,11 @@ msgstr "Удалённые и обновлённые моды будут пер�
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
+msgid "Keep your own version"
+msgstr "Оставить вашу версию"
+
+#: gui_qt/collections/collection_update_overlay.py
+msgctxt "UpdateOverlay"
 msgid "Remove"
 msgstr "Удалить"
 

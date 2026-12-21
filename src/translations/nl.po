@@ -19607,6 +19607,11 @@ msgstr "Verwijderde en bijgewerkte mods worden opnieuw geïnstalleerd. Je huidig
 
 #: gui_qt/collections/collection_update_overlay.py
 msgctxt "UpdateOverlay"
+msgid "Keep your own version"
+msgstr "Je eigen versie behouden"
+
+#: gui_qt/collections/collection_update_overlay.py
+msgctxt "UpdateOverlay"
 msgid "Remove"
 msgstr "Verwijderen"
 

@@ -40,6 +40,10 @@ class UpdatePlan:
     replace: "dict[str, set[int]]" = field(default_factory=dict)  # folder -> its new file ids
     obsolete: "set[str]" = field(default_factory=set)
     bundled: "set[str]" = field(default_factory=set)
+    # Mods the user has their own version of: the file the new revision asks for
+    # -> the folder that stays instead.
+    kept: "dict[int, str]" = field(default_factory=dict)
+    users_own: "list[str]" = field(default_factory=list)    # these, and any other
 
     @property
     def folders(self) -> "list[str]":
@@ -89,7 +93,10 @@ def build_update_plan(diff: CollectionDiff, new_mods: Iterable, snapshot: "list[
                       staging: Path, slug: str) -> UpdatePlan:
     """The plan for applying *diff*. Bundled and patched mods of this collection
     are always reinstalled: their contents or patches may have changed."""
-    plan = UpdatePlan(snapshot=list(snapshot))
+    plan = UpdatePlan(snapshot=list(snapshot),
+                      kept={fid: mod.folder for fid, mod in diff.kept.items()},
+                      users_own=list(diff.users_own))
+    keep = {*plan.kept.values(), *plan.users_own}
     page_fids: "dict[int, set[int]]" = {}
     for mod in new_mods:
         fid, mid = getattr(mod, "file_id", 0) or 0, getattr(mod, "mod_id", 0) or 0
@@ -103,7 +110,8 @@ def build_update_plan(diff: CollectionDiff, new_mods: Iterable, snapshot: "list[
         return plan
     for path in sorted(staging.iterdir()):
         name = path.name
-        if name.lower() not in listed or not path.is_dir() or _is_half_of_a_mod(staging, name):
+        if name in keep or name.lower() not in listed or not path.is_dir() \
+                or _is_half_of_a_mod(staging, name):
             continue
         general = _general(path)
         ours = bool(slug_lower) and \
@@ -121,6 +129,35 @@ def build_update_plan(diff: CollectionDiff, new_mods: Iterable, snapshot: "list[
             if fid.isdigit() and int(fid) > 0:
                 plan.replace[name] = {int(fid)}
     return plan
+
+
+def note_kept(staging: Path, plan: UpdatePlan, slug: str) -> "list[str]":
+    """Note on the user's own versions which collection they stand in for. Later
+    runs can't always tell: a revision may ask for the very file, or drop the mod.
+    Says nothing about ownership (the collection link does), and goes when the
+    collection installs its own copy there. Also which file of the new revision
+    each stands in for. Returns those it couldn't note."""
+    from Nexus.nexus_meta import read_meta, write_meta
+    failed = []
+    stands_for = {folder: fid for fid, folder in plan.kept.items()}
+    for name in plan.users_own:
+        path = staging / name / "meta.ini"
+        try:
+            meta = read_meta(path)
+            fid = stands_for.get(name) or meta.replaces_collection_file
+            if slug and (meta.kept_for_collection, meta.replaces_collection_file) \
+                    != (slug, fid):
+                meta.kept_for_collection = slug
+                meta.replaces_collection_file = fid
+                write_meta(path, meta)
+        except (OSError, configparser.Error):
+            failed.append(name)
+    return failed
+
+
+def is_users_own(folder: Path) -> bool:
+    """True for a mod note_kept marked."""
+    return bool(str(_general(folder).get("keptForCollection", "") or "").strip())
 
 
 def is_complete(ordered_mods: Iterable, installed_fids, outcomes: "dict[int, dict]") -> bool:

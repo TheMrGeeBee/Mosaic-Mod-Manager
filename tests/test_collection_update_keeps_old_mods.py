@@ -151,7 +151,8 @@ class World:
         """One "Update Collection" run: diff, plan, install."""
         self.asked.clear()
         self.control = ci.CollectionInstallControl()
-        mods = [NexusCollectionMod(mod_id=m, file_id=f, mod_name=n, file_name=n)
+        mods = [NexusCollectionMod(mod_id=m, file_id=f, mod_name=n, file_name=n,
+                                   version=n.split()[-1])
                 for n, m, f in self.new]
         snapshot = read_modlist(self.profile / "modlist.txt")
         diff = diff_collection(

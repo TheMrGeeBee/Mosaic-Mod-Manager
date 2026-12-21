@@ -87,7 +87,8 @@ def _tag_mod_as_patched(
     if not cp.has_section("General"):
         cp.add_section("General")
     cp["General"]["fromCollectionPatched"] = "true"
-    if slug and not cp["General"].get("fromCollection"):
+    if slug and not cp["General"].get("fromCollection") \
+            and not cp["General"].get("keptForCollection"):     # the user's own mod
         cp["General"]["fromCollection"] = slug
     if revision:
         cp["General"]["fromCollectionRevision"] = revision

@@ -60,6 +60,7 @@ from Nexus.nexus_meta import _read_ini, build_meta_from_download
 from Utils.app_log import noop_log as _noop
 from Utils.atomic_write import write_atomic_text
 from Utils.collections import collection_update as _cu
+from Utils.collections.collection_diff import user_versions
 from Utils.collections.collection_reset import (
     _apply_collection_groups,
     _resolve_collection_priorities,
@@ -537,6 +538,36 @@ def _resolve_existing_folder(idx: CollectionSchemaIndex, mod, already_by_ids: di
     return _name_fallback_folder(idx, mod, staging_lower_map, staging_folder_fid)
 
 
+def _users_folders(staging: Path, user_versions: "dict[int, str]",
+                   replaced: "set[str]") -> "set[str]":
+    """The folders holding the user's own versions, but those the update replaces."""
+    own = set(user_versions.values())
+    if staging.is_dir():
+        own |= {p.name for p in staging.iterdir() if p.is_dir() and _cu.is_users_own(p)}
+    return own - replaced
+
+
+def _keep_off_users_mods(idx: CollectionSchemaIndex, to_download: list, staging: Path,
+                         own: "set[str]", log) -> None:
+    """Number the folder of every mod that would otherwise be installed over one
+    of *own*, the user's own versions."""
+    own_lower = {name.lower() for name in own}
+    if not own_lower:
+        return
+    taken = {p.name.lower() for p in staging.iterdir()}
+    for mod in to_download:
+        names = [*_name_candidates(idx, mod), _preferred_name(idx, mod)]
+        if not own_lower & {n.lower() for n in names}:
+            continue
+        n = 2
+        while any(f"{name} ({n})".lower() in taken for name in names):
+            n += 1
+        idx.file_id_to_suffix[mod.file_id] = f" ({n})"
+        taken |= {f"{name} ({n})".lower() for name in names}
+        log(f"Collection install: '{mod.mod_name}' goes in a folder of its own, "
+            f"numbered ({n}): the name is taken by your own mod")
+
+
 def _manual_domain(idx: CollectionSchemaIndex, game_domain: str, mod) -> str:
     """Nexus domain for *mod*, honouring cross-domain manifest entries."""
     return ((getattr(mod, "domain_name", "") or "").strip()
@@ -554,7 +585,7 @@ def _manual_url(idx: CollectionSchemaIndex, game_domain: str, mod) -> str:
 
 
 def _build_prebuilt_meta(idx: CollectionSchemaIndex, slug: str, mod,
-                         effective_domain: str):
+                         effective_domain: str, revision: str = ""):
     """meta.ini contents to write alongside *mod* once installed, or None."""
     try:
         _effective_mod_id = idx.file_id_to_mod_id.get(mod.file_id, 0) or mod.mod_id
@@ -562,6 +593,7 @@ def _build_prebuilt_meta(idx: CollectionSchemaIndex, slug: str, mod,
             game_domain=effective_domain, mod_id=_effective_mod_id,
             file_id=mod.file_id, archive_name=mod.file_name or "",
             from_collection=slug)
+        pmeta.from_collection_revision = revision
         pmeta.nexus_name = mod.mod_name or ""
         pmeta.author = mod.mod_author or ""
         pmeta.uploaded_by = mod.uploaded_by or ""
@@ -1120,6 +1152,7 @@ def run_collection_install(
                    or getattr(game, "game_id", "") or "")
 
     _slug = collection_slug or ""
+    _rev_str = str(int(revision_number)) if revision_number is not None else ""
     _set_status = cb.on_status
     _set_progress = cb.on_progress
 
@@ -1185,6 +1218,19 @@ def run_collection_install(
         log("WARNING: collection manifest unavailable — install order falls "
             "back to GraphQL and FOMOD/BAIN choices canNOT be auto-applied "
             "(installers will prompt at the end)")
+
+    # Mods the user has their own version of: file the collection asks for -> folder.
+    # (Before the profile's manifest is replaced: that tells which these are.)
+    _user_versions: "dict[int, str]" = {}
+    if update_context is not None:
+        _user_versions = update_context.kept
+        for _name in _cu.note_kept(Path(staging_path), update_context, _slug):
+            log(f"Collection update: couldn't note in '{_name}' that it is kept")
+    elif not _is_append_run:
+        try:
+            _user_versions = user_versions(profile_dir, Path(staging_path), mods, _slug)
+        except Exception as exc:
+            log(f"Collection install: couldn't check for mods updated by hand: {exc}")
 
     if _is_append_run:
         # Append: record under installed_collections/ — do NOT clobber the
@@ -1291,6 +1337,10 @@ def run_collection_install(
                         continue
                     folder_name = cand_folder
                     break
+            if folder_name and _cu.is_users_own(Path(staging_path) / folder_name):
+                log(f"Collection install: NOT removing '{folder_name}' as the unticked "
+                    f"optional '{mod.mod_name}': it is your own mod")
+                folder_name = ""
             if folder_name:
                 skip_dir = staging_path / folder_name
                 if skip_dir.is_dir():
@@ -1336,6 +1386,10 @@ def run_collection_install(
         or (m.get("source") or {}).get("bundle") is True}
 
     # Classify: already-installed (skip) vs needs downloading
+    # (A user's own version never counts as a collection mod by its name alone.)
+    _own_folders = _users_folders(Path(staging_path), _user_versions, _stale)
+    _by_name = {low: name for low, name in staging_lower_map.items()
+                if name not in _own_folders}
     for mod in ordered_mods:
         if not mod.file_id:
             if (getattr(mod, "source_type", "") == "bundle"
@@ -1346,12 +1400,19 @@ def run_collection_install(
             _record_outcome(mod, "no_file_id")
             skipped += 1
             continue
-        existing_folder: str = _resolve_existing_folder(
-            idx, mod, already_installed_by_ids, already_installed_by_fid,
-            staging_lower_map, staging_folder_fid)
+        existing_folder: str = _user_versions.get(mod.file_id, "")
+        if existing_folder and (Path(staging_path) / existing_folder).is_dir():
+            log(f"Collection install: keeping your own version of '{mod.mod_name}' "
+                f"('{existing_folder}') instead of the collection's "
+                f"(file_id={mod.file_id})")
+        else:
+            existing_folder = _resolve_existing_folder(
+                idx, mod, already_installed_by_ids, already_installed_by_fid,
+                _by_name, staging_folder_fid)
+            if existing_folder:
+                log(f"Collection install: '{mod.mod_name}' already installed as "
+                    f"'{existing_folder}' — skipping")
         if existing_folder:
-            log(f"Collection install: '{mod.mod_name}' already installed as "
-                f"'{existing_folder}' — skipping")
             _record_outcome(mod, "existing", existing_folder)
             if not skip_existing:
                 install_order.append((_schema_sort_key(idx, mod), existing_folder))
@@ -1359,6 +1420,8 @@ def run_collection_install(
         else:
             _record_outcome(mod, "queued")
             to_download.append(mod)
+
+    _keep_off_users_mods(idx, to_download, Path(staging_path), _own_folders, log)
 
     # Mods classified as already-present/skipped BEFORE the pipeline. Status
     # and progress always count the whole collection — "Downloaded X/546" —
@@ -1742,7 +1805,7 @@ def run_collection_install(
         # Only consulted when the author recorded no replayable choices — see
         # CollectionSchemaIndex.file_id_to_hashes.
         auto_hashes = idx.file_id_to_hashes.get(mod.file_id)
-        _pmeta = _build_prebuilt_meta(idx, _slug, mod, effective_domain)
+        _pmeta = _build_prebuilt_meta(idx, _slug, mod, effective_domain, _rev_str)
         _preferred = _preferred_name(idx, mod)
 
         _extract_est = get_uncompressed_size(archive_path)
@@ -2255,7 +2318,7 @@ def run_collection_install(
             _write_preliminary_plugins_txt, _maybe_delete_archive, cb, log, _set_status,
             file_id_to_hashes=idx.file_id_to_hashes,
             fomod_raw_by_file_id=idx.fomod_raw_by_file_id,
-            fomod_outcomes=state.fomod_outcomes)
+            fomod_outcomes=state.fomod_outcomes, revision=_rev_str)
 
     installed += state.install_counters["installed"]
     skipped += state.install_counters["skipped"]
@@ -2360,7 +2423,8 @@ def run_collection_install(
                 game, api, profile_dir, staging_path, collection_schema,
                 download_link_path, collection_slug, revision_number,
                 state.install_results, log,
-                stale=_stale - _written if update_context is not None else None)
+                stale=_stale - _written if update_context is not None else None,
+                user_versions=_user_versions)
         except Exception as exc:
             log(f"Collection install: Step 3b failed: {exc}")
             _shipped = None
@@ -2590,7 +2654,7 @@ def _process_deferred(
         _external_archive_paths, _col_stop, _slug, overwrite_existing,
         _write_preliminary_plugins_txt, _maybe_delete_archive, cb, log, _set_status,
         *, file_id_to_hashes=None, fomod_raw_by_file_id=None,
-        fomod_outcomes=None):
+        fomod_outcomes=None, revision: str = ""):
     from Nexus.nexus_meta import build_meta_from_download
 
     def _mk_meta_and_name(mod, domain):
@@ -2599,6 +2663,7 @@ def _process_deferred(
             pmeta = build_meta_from_download(
                 game_domain=domain, mod_id=_mid, file_id=mod.file_id,
                 archive_name=mod.file_name or "", from_collection=_slug)
+            pmeta.from_collection_revision = revision
             pmeta.nexus_name = mod.mod_name or ""
             pmeta.author = mod.mod_author or ""
             pmeta.uploaded_by = mod.uploaded_by or ""
@@ -3423,7 +3488,7 @@ def _install_bundled_from_extracted(archive_root, modlist_path, staging_path,
 
 def _apply_collection_binary_patches(archive_root, collection_schema, staging_path,
                                      install_results, collection_slug,
-                                     revision_number, log) -> int:
+                                     revision_number, log, user_versions=()) -> int:
     """Returns how many patches failed in a way another try can fix. Not counted: a
     malformed patch, one made for another version of the file, or one the archive
     lacks -- those stay that way."""
@@ -3432,9 +3497,20 @@ def _apply_collection_binary_patches(archive_root, collection_schema, staging_pa
                      if staging_path.exists() else {})
 
     def _folder_for(schema_entry):
+        folder = _installed_folder(schema_entry)
+        if folder and _cu.is_users_own(staging_path / folder):
+            log(f"Collection patches: '{folder}' not patched: it is your own mod")
+            return None
+        return folder
+
+    def _installed_folder(schema_entry):
         src = schema_entry.get("source") or {}
         fid = src.get("fileId")
         if fid is not None:
+            if int(fid) in user_versions:
+                log(f"Collection patches: '{schema_entry.get('name')}' not patched: "
+                    "you have your own version of it")
+                return None
             folder = install_results.get(int(fid))
             if folder:
                 return folder
@@ -3531,7 +3607,7 @@ def _apply_collection_ini_tweaks(archive_root, profile_dir, game, log):
 def _run_step3b(game, api, profile_dir, staging_path, collection_schema,
                 download_link_path, collection_slug, revision_number,
                 install_results, log,
-                stale: "set[str] | None" = None) -> "list[str] | None":
+                stale: "set[str] | None" = None, user_versions=()) -> "list[str] | None":
     """Install bundled folders + apply binary patches + INI tweaks from the cached
     collection archive. Runs after modlist is written, before LOOT. Returns the
     folders of the archive's bundled mods, None when any part failed and is worth
@@ -3552,7 +3628,7 @@ def _run_step3b(game, api, profile_dir, staging_path, collection_schema,
         try:
             failed = _apply_collection_binary_patches(
                 archive_root, collection_schema, staging_path, install_results,
-                collection_slug, revision_number, log)
+                collection_slug, revision_number, log, user_versions)
             if failed:
                 shipped = None
         except Exception as exc:
