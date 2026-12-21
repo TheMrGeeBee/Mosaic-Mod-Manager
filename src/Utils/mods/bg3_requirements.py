@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from Utils.mods.modlist import ModEntry
+from Utils.mods.modlist import ModEntry, is_scratch_folder
 from Utils.mods.modsettings import scan_mod_paks
 
 BG3_NEXUS_DOMAIN = "baldursgate3"
@@ -40,7 +40,7 @@ def pak_satisfied_requirement_names(staging_root: Path,
     if mod_names is None:
         try:
             mod_names = sorted(p.name for p in Path(staging_root).iterdir()
-                               if p.is_dir())
+                               if p.is_dir() and not is_scratch_folder(p.name))
         except OSError:
             return set()
     entries = [ModEntry(name=n, enabled=True, locked=False) for n in mod_names]

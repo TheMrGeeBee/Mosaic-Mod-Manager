@@ -50,7 +50,7 @@ from Utils.filemap import (
     _compute_conflict_status,
     read_mod_index,
 )
-from Utils.mods.modlist import read_modlist
+from Utils.mods.modlist import is_scratch_folder, read_modlist
 
 _BSA_INDEX_VERSION = 1
 
@@ -248,7 +248,8 @@ def rebuild_bsa_index(
     try:
         with os.scandir(str(staging_root)) as it:
             for entry in it:
-                if entry.is_dir(follow_symlinks=False):
+                if (entry.is_dir(follow_symlinks=False)
+                        and not is_scratch_folder(entry.name)):
                     mod_dirs.append((entry.name, entry.path))
     except OSError:
         return

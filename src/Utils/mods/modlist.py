@@ -15,6 +15,7 @@ Separators do not count toward priority numbering.
 
 from __future__ import annotations
 
+import re
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -279,16 +280,43 @@ _RESERVED_STAGING_NAMES = frozenset({
     "root_folder", "applications",
 })
 
+# Scratch folders of an update (mod_install). They can be inside the staging
+# folder, and one stays if the old mod in it couldn't be put back: never a mod.
+# The old mod is at <scratch>/old/<its folder name>.
+SCRATCH_PREFIX = ".mosaic-replace-"
+_SCRATCH_NAME = re.compile(re.escape(SCRATCH_PREFIX) + r"[a-z0-9_]{8}")     # mkdtemp's
+
+
+def is_scratch_folder(name: str) -> bool:
+    return _SCRATCH_NAME.fullmatch(name) is not None
+
+
+def _set_aside(mods_dir: Path) -> "set[str]":
+    """Folder names of the mods an update has moved aside, or couldn't put back."""
+    names: "set[str]" = set()
+    for parent in (mods_dir, mods_dir.parent):
+        try:
+            scratch = [d for d in parent.iterdir() if is_scratch_folder(d.name)]
+        except OSError:
+            continue
+        for d in scratch:
+            try:
+                names.update(old.name for old in (d / "old").iterdir())
+            except OSError:         # nothing set aside in it, or just cleaned up
+                continue
+    return names
+
 
 def sync_modlist_with_mods_folder(modlist_path: Path, mods_dir: Path) -> None:
     """Sync modlist_path against mods_dir:
 
       - Prepend any mod folders not yet in modlist as disabled entries.
-      - Remove any non-separator entries whose folder no longer exists.
+      - Remove any non-separator entries whose folder no longer exists, unless
+        an update has it set aside (the entry's place and state would be lost).
 
     Skips MO2 separator dummy folders (_separator suffix) and profile-root
-    infrastructure folder names (see _RESERVED_STAGING_NAMES). Creates
-    modlist_path if it does not exist. Pure pathlib — no GUI toolkit — so both
+    infrastructure folder names (see _RESERVED_STAGING_NAMES), and an update's
+    scratch folders. Creates modlist_path if it does not exist. Pure pathlib — no GUI toolkit — so both
     the Tk and Qt Refresh paths can call it (the Tk add-game dialog re-imports
     it from here).
     """
@@ -322,7 +350,8 @@ def sync_modlist_with_mods_folder(modlist_path: Path, mods_dir: Path) -> None:
     if sanitize_mod_folder_name is not None:
         try:
             for d in list(mods_dir.iterdir()):
-                if not d.is_dir() or d.name.endswith("_separator"):
+                if (not d.is_dir() or d.name.endswith("_separator")
+                        or is_scratch_folder(d.name)):
                     continue
                 clean = sanitize_mod_folder_name(d.name)
                 # No change, or the sanitizer bailed to its placeholder fallback
@@ -348,19 +377,39 @@ def sync_modlist_with_mods_folder(modlist_path: Path, mods_dir: Path) -> None:
         except OSError:
             pass
 
-    on_disk: set[str] = {
+    with _lock_for(modlist_path):       # an install may be adding its row
+        _sync_rows(modlist_path, mods_dir, renamed)
+
+
+def _mod_folders(mods_dir: Path) -> "set[str]":
+    return {
         d.name for d in mods_dir.iterdir()
         if d.is_dir()
         and not d.name.endswith("_separator")
+        and not is_scratch_folder(d.name)
         and d.name.lower() not in _RESERVED_STAGING_NAMES
     }
+
+
+def _sync_rows(modlist_path: Path, mods_dir: Path, renamed: "dict[str, str]") -> None:
+    # An update moves the old folder aside and the new one in, maybe right now:
+    # whenever that is, the mod is seen in one of these. A row goes only if its
+    # mod is in none of them.
+    before = _mod_folders(mods_dir)
+    set_aside = {n.casefold() for n in _set_aside(mods_dir)}
+    on_disk = _mod_folders(mods_dir)
+    by_fold: "dict[str, list[str]]" = {}
+    for folder in on_disk:
+        by_fold.setdefault(folder.casefold(), []).append(folder)
 
     # Parse existing modlist lines, dropping entries whose folder is gone.
     existing_lines: list[str] = []
     existing_names: set[str] = set()
     dropped: list[str] = []
     if modlist_path.exists():
-        for line in modlist_path.read_text(encoding="utf-8").splitlines():
+        lines = modlist_path.read_text(encoding="utf-8").splitlines()
+        listed = {line.strip()[1:] for line in lines}
+        for line in lines:
             stripped = line.strip()
             if not stripped:
                 continue
@@ -373,8 +422,16 @@ def sync_modlist_with_mods_folder(modlist_path: Path, mods_dir: Path) -> None:
                 if name in renamed:
                     name = renamed[name]
                     stripped = stripped[0] + name
+                # The same for a folder that now differs in case only (an update
+                # installs under the new archive's casing).
+                same = by_fold.get(name.casefold(), [])
+                if (name not in on_disk and len(same) == 1 and same[0] not in listed
+                        and same[0] not in existing_names):
+                    name = same[0]
+                    stripped = stripped[0] + name
                 # Keep separators always; only keep mods that exist on disk.
-                if name.endswith("_separator") or name in on_disk:
+                if (name.endswith("_separator") or name in on_disk or name in before
+                        or (name.casefold() in set_aside and not same)):
                     existing_lines.append(stripped)
                     existing_names.add(name)
                 else:

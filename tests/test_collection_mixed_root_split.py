@@ -243,7 +243,7 @@ def test_a_mod_that_cant_be_put_back_is_reported_with_its_backup_path(
     monkeypatch.undo()
     msg = str(err.value)
     assert "couldn't move" in msg and f"couldn't put '{NAME}' back" in msg
-    kept = [p for p in tmp_path.glob(".mosaic-replace-*/old")]
+    kept = [p for p in tmp_path.glob(f".mosaic-replace-*/old/{NAME}")]
     assert len(kept) == 1 and str(kept[0]) in msg
     assert (kept[0] / "materials" / "fx" / "light.vmt").read_text() == "vmt"
     assert (staging / ROOT / "bin" / "loader" / "cainelight.vtm").read_text() == "2.4.1"

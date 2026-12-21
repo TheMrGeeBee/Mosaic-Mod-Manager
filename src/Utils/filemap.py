@@ -50,7 +50,7 @@ if TYPE_CHECKING:
 
 from Utils import perftrace
 from Utils.atomic_write import atomic_writer, write_atomic_text
-from Utils.mods.modlist import read_modlist
+from Utils.mods.modlist import is_scratch_folder, read_modlist
 
 # Conflict status constants (returned per-mod in build_filemap result)
 CONFLICT_NONE    = 0   # no conflicts at all
@@ -1797,6 +1797,8 @@ def rebuild_mod_index(
     try:
         with os.scandir(staging_str) as it:
             for entry in it:
+                if is_scratch_folder(entry.name):
+                    continue
                 if entry.is_dir(follow_symlinks=False):
                     scan_targets.append((entry.name, entry.path))
                 elif entry.is_dir(follow_symlinks=True):
