@@ -8670,11 +8670,6 @@ msgstr "Renomear"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "Replace failed: {0}"
-msgstr "Falha ao substituir: {0}"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
 msgid "Rename failed: {0}"
 msgstr "Falha ao renomear: {0}"
 

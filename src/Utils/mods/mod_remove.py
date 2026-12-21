@@ -77,6 +77,18 @@ def remove_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None,
     ``keep_plugins``: lowercase plugin names that stay listed, because another
     folder (the mod's new version) provides them.
     """
+    # 1. Undeploy deployed files first, while staging still has the copies to
+    #    compare them with.
+    undeploy_mods(game, profile_dir, mod_names, log_fn=log_fn)
+    delete_undeployed_mods(game, profile_dir, mod_names, log_fn=log_fn,
+                           keep_plugins=keep_plugins)
+
+
+def delete_undeployed_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None,
+                           keep_plugins: "set[str] | None" = None,
+                           folders_in: "Path | None" = None) -> None:
+    """Steps 2-4 of :func:`remove_mods`. *folders_in*: where the mods' folders
+    are, when they were set aside from the mods folder."""
     log = log_fn or (lambda _m: None)
     if game is None or not mod_names:
         return
@@ -85,10 +97,7 @@ def remove_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None,
     except Exception:
         return
     index_path = staging_root.parent / "modindex.bin"
-
-    # 1. Undeploy deployed files first, while staging still has the copies to
-    #    compare them with.
-    undeploy_mods(game, profile_dir, mod_names, log_fn=log)
+    staging_root = folders_in or staging_root
 
     # 2. Remove the mods' plugins from plugins.txt / loadorder.txt.
     try:

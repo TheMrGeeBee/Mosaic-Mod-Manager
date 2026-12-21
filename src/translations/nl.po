@@ -8670,11 +8670,6 @@ msgstr "Hernoemen"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "Replace failed: {0}"
-msgstr "Vervangen mislukt: {0}"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
 msgid "Rename failed: {0}"
 msgstr "Hernoemen mislukt: {0}"
 

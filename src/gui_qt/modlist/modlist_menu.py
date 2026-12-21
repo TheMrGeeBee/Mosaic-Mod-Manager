@@ -436,57 +436,58 @@ def _build_mod_menu(view, model, row, entry, sel_mods, multi, act, stub, divider
     # Each submenu is independently gated on that site's own id, so a mod
     # only on one site shows only that site's submenu. "Check Updates" is
     # shared (checks both sources at once) and stays a top-level item.
-    _endorsed = _is_endorsed(view, name)
-    _has_id = _has_nexus_id(view, name)
+    online = _online_mod_name(view, name)
+    _endorsed = _is_endorsed(view, online)
+    _has_id = _has_nexus_id(view, online)
     _nexus_items = []
     if _has_id:
         _nexus_items.append(
             (_mt("Abstain from Endorsement") if _endorsed else _mt("Endorse Mod"),
-             lambda: _endorse(view, [name], not _endorsed)))
+             lambda: _endorse(view, [online], not _endorsed)))
         _nexus_items.append(
-            (_mt("Change Version"), lambda: _change_version(view, name)))
+            (_mt("Change Version"), lambda: _change_version(view, online)))
         _nexus_items.append(
-            (_mt("Track Mod"), lambda: _track(view, [name])))
-    if _has_nexus_page(view, name):
+            (_mt("Track Mod"), lambda: _track(view, [online])))
+    if _has_nexus_page(view, online):
         _nexus_items.append(
-            (_mt("Open on Nexus"), lambda: _open_on_nexus(view, name)))
+            (_mt("Open on Nexus"), lambda: _open_on_nexus(view, online)))
     if _nexus_items:
         submenu(_mt("Nexus Actions"), _nexus_items)
     # mod.io items nest under their own submenu, mirroring "Nexus Actions".
     _modio_items = []
-    if _has_modio_id(view, name):
-        _liked = _is_modio_liked(view, name)
+    if _has_modio_id(view, online):
+        _liked = _is_modio_liked(view, online)
         _modio_items.append(
             (_mt("Unlike Mod (mod.io)") if _liked else _mt("Like Mod (mod.io)"),
-             lambda: _modio_like(view, [name], not _liked)))
+             lambda: _modio_like(view, [online], not _liked)))
         _modio_items.append(
-            (_mt("Change Version (mod.io)"), lambda: _change_version_modio(view, name)))
-    if _modio_url(view, name):
+            (_mt("Change Version (mod.io)"), lambda: _change_version_modio(view, online)))
+    if _modio_url(view, online):
         _modio_items.append(
-            (_mt("Open on mod.io"), lambda: _open_on_modio(view, name)))
+            (_mt("Open on mod.io"), lambda: _open_on_modio(view, online)))
     if _modio_items:
         submenu(_mt("mod.io Actions"), _modio_items)
     # Modhold items nest under their own submenu, mirroring "Nexus Actions".
     # Modhold has no public endorse/track call, so those two stay on its site
     # ("Open on Modhold"); Change Version picks among the mod's current files.
-    _has_modhold = _has_modhold_id(view, name)
+    _has_modhold = _has_modhold_id(view, online)
     _modhold_items = []
     if _has_modhold:
         _modhold_items.append(
-            (_mt("Change Version (Modhold)"), lambda: _change_version_modhold(view, name)))
-    if _modhold_url(view, name):
+            (_mt("Change Version (Modhold)"), lambda: _change_version_modhold(view, online)))
+    if _modhold_url(view, online):
         _modhold_items.append(
-            (_mt("Open on Modhold"), lambda: _open_on_modhold(view, name)))
+            (_mt("Open on Modhold"), lambda: _open_on_modhold(view, online)))
     if _modhold_items:
         submenu(_mt("Modhold Actions"), _modhold_items)
-    if _has_id or bool(_modio_url(view, name)) or _has_modhold:
-        act(_mt("Check Updates"), lambda: _check_updates(view, [name]))
-    if _has_update_flag(view, name):
-        act(_mt("Quick Update"), lambda: _quick_update(view, [name]))
-    if _has_modio_update_flag(view, name):
-        act(_mt("Quick Update (mod.io)"), lambda: _quick_update_modio(view, [name]))
-    if _has_modhold_update_flag(view, name):
-        act(_mt("Quick Update (Modhold)"), lambda: _quick_update_modhold(view, [name]))
+    if _has_id or bool(_modio_url(view, online)) or _has_modhold:
+        act(_mt("Check Updates"), lambda: _check_updates(view, [online]))
+    if _has_update_flag(view, online):
+        act(_mt("Quick Update"), lambda: _quick_update(view, [online]))
+    if _has_modio_update_flag(view, online):
+        act(_mt("Quick Update (mod.io)"), lambda: _quick_update_modio(view, [online]))
+    if _has_modhold_update_flag(view, online):
+        act(_mt("Quick Update (Modhold)"), lambda: _quick_update_modhold(view, [online]))
     divider()
     # Group 4: organise / layout
     act(_mt("Add separator above"), lambda: _add_separator(view, model, row, True))
@@ -1188,9 +1189,29 @@ def _is_endorsed(view, name) -> bool:
     return bool(getattr(m, "endorsed", False)) if m is not None else False
 
 
+def _online_mod_name(view, name: str) -> str:
+    """The mod whose page and versions *name* belongs to: for a "<mod> - Root"
+    folder without a page of its own that is "<mod>", as one download makes both
+    and only the main folder records where it came from. Otherwise *name*."""
+    from Utils.mods.mod_install import (
+        _ROOT_COMPANION_SUFFIX,
+        _find_existing_mod_folder,
+        _is_root_companion_name,
+    )
+    staging = getattr(view, "staging_dir", None)
+    if (staging is None or not _is_root_companion_name(name)
+            or not getattr(_read_mod_meta(view, name), "root_folder", False)
+            or _has_nexus_id(view, name) or _has_nexus_page(view, name)
+            or _has_modio_id(view, name) or _has_modhold_id(view, name)):
+        return name
+    main = _find_existing_mod_folder(staging, name[:-len(_ROOT_COMPANION_SUFFIX)])
+    return main.name if main is not None else name
+
+
 def _has_nexus_id(view, name) -> bool:
     m = _read_mod_meta(view, name)
-    return bool(getattr(m, "mod_id", 0)) if m is not None else False
+    # (MO2 and Wabbajack write -1 for a mod that isn't from Nexus.)
+    return int(getattr(m, "mod_id", 0) or 0) > 0 if m is not None else False
 
 
 def _endorse(view, names, endorse: bool):

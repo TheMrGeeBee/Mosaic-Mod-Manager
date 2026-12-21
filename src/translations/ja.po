@@ -8671,11 +8671,6 @@ msgstr "名前を変更"
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "Replace failed: {0}"
-msgstr "置き換えに失敗しました: {0}"
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
 msgid "Rename failed: {0}"
 msgstr "名前の変更に失敗しました: {0}"
 

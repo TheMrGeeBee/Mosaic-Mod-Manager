@@ -31,7 +31,8 @@ class ModExistsOverlay(OverlayBase):
     ESC_RESULT = "cancel"
 
     def __init__(self, host: QWidget, mod_name: str, conflict: bool, on_done,
-                variant_of: "str | None" = None):
+                variant_of: "str | None" = None, shown_name: "str | None" = None):
+        """*shown_name*: what the text calls the mod, when that isn't its name."""
         super().__init__(host, on_done=on_done)
         p = active_palette()
 
@@ -63,7 +64,7 @@ class ModExistsOverlay(OverlayBase):
         else:
             body_text = self.tr(
                 "'{0}' is already installed.\n"
-                "How would you like to handle the existing mod?").format(mod_name)
+                "How would you like to handle the existing mod?").format(shown_name or mod_name)
         body = QLabel(body_text)
         body.setStyleSheet(f"color:{_c(p,'TEXT_DIM')}; font-size:13px;")
         body.setWordWrap(True)
@@ -111,9 +112,11 @@ class ModExistsOverlay(OverlayBase):
         self._present()
 
     @classmethod
-    def show_over(cls, host, mod_name, conflict, on_done, variant_of=None):
+    def show_over(cls, host, mod_name, conflict, on_done, variant_of=None,
+                  shown_name=None):
         top = host.window() if host is not None else None
-        return cls(top or host, mod_name, conflict, on_done, variant_of=variant_of)
+        return cls(top or host, mod_name, conflict, on_done, variant_of=variant_of,
+                   shown_name=shown_name)
 
     # -- internals ----------------------------------------------------------
     def _show_rename(self):

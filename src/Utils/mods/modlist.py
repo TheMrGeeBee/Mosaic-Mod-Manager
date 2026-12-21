@@ -271,6 +271,39 @@ def insert_mod_after(modlist_path: Path, mod_name: str, anchor: str) -> None:
         write_modlist(modlist_path, entries)
 
 
+def replace_mod_entries(modlist_path: Path, old: str, new: str,
+                        old_root: "str | None" = None,
+                        new_root: "str | None" = None) -> None:
+    """*new* takes *old*'s position and enabled state, and *old*'s entry goes.
+
+    The same for their "- Root" companions, *old_root* and *new_root* (None when
+    a mod has none). A *new_root* with no *old_root* entry to take over goes
+    right after *new*, with its enabled state. Names match case-insensitively."""
+    def key(name: "str | None") -> str:
+        return (name or "").casefold()
+
+    with _lock_for(modlist_path):
+        entries = read_modlist(modlist_path)
+
+        def find(name: "str | None") -> "ModEntry | None":
+            return next((e for e in entries if name and not e.is_separator
+                         and key(e.name) == key(name)), None)
+
+        for old_name, new_name, beside in ((old, new, None), (old_root, new_root, new)):
+            old_e, new_e = find(old_name), find(new_name)
+            if new_e is not None:
+                anchor = old_e or find(beside)
+                if anchor is not None and anchor is not new_e:
+                    entries.remove(new_e)
+                    # by identity: equal entries are possible, the same one isn't
+                    at = next(i for i, e in enumerate(entries) if e is anchor)
+                    new_e.enabled = anchor.enabled
+                    entries.insert(at if old_e is not None else at + 1, new_e)
+            if old_e is not None and old_e is not new_e:
+                entries[:] = [e for e in entries if e is not old_e]
+        write_modlist(modlist_path, entries)
+
+
 # Profile-root infrastructure folder names. If one of these turns up *inside*
 # the mods/ staging folder it's almost always stray/test pollution (a mirror of
 # the profile-root layout), never a real mod — so the sync must never adopt it

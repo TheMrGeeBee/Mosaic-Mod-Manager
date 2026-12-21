@@ -8401,11 +8401,6 @@ msgstr ""
 
 #: gui_qt/app_parts/app_install.py
 msgctxt "MainWindow"
-msgid "Replace failed: {0}"
-msgstr ""
-
-#: gui_qt/app_parts/app_install.py
-msgctxt "MainWindow"
 msgid "Rename failed: {0}"
 msgstr ""
 

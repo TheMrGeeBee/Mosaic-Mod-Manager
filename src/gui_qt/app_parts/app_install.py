@@ -964,52 +964,69 @@ class MainWindow:
                 f"{'old' if old_disk_name is None else 'new'} mod folder "
                 f"not found on disk ('{old_name if old_disk_name is None else new_name}').")
             return
+        old_root = self._root_companion_name(old_disk_name)
+        new_root = self._root_companion_name(new_disk_name)
+        if old_disk_name in (new_disk_name, new_root):
+            return          # the "previous version" is what was just installed
+        if old_root == new_root:
+            old_root = None
         from gui_qt.overlays.remove_previous_overlay import RemovePreviousOverlay
 
         def _done(result):
-            if result == "remove":
-                self._remove_previous_version(old_name, new_name, old_disk_name)
+            if result != "remove":
+                return
+            # The question can be open for long: is all of the new version still there?
+            gone = [n for n in (new_disk_name, new_root)
+                    if n and not (staging / n).is_dir()]
+            if gone:
+                self._append_log(f"[install] '{old_name}' kept: '{gone[0]}' has no "
+                                 "folder any more.")
+            else:
+                self._remove_previous_version(old_name, new_name, old_disk_name,
+                                              old_root, new_root)
 
-        RemovePreviousOverlay.show_over(self, old_name, new_name, _done)
+        RemovePreviousOverlay.show_over(
+            self, self._with_root_name(old_name, old_root), new_name, _done)
+
+    def _root_companion_name(self, mod_name: str) -> str | None:
+        """The name of *mod_name*'s "- Root" folder, which holds its files for the
+        game folder; None when it has none."""
+        from Utils.mods.mod_install import _root_companion_folder
+        staging = self._gs.staging_dir()
+        folder = _root_companion_folder(staging, mod_name) if staging is not None else None
+        return folder.name if folder is not None else None
+
+    @staticmethod
+    def _with_root_name(mod_name: str, root_name: str | None) -> str:
+        """How a mod is named in a question about both of its folders."""
+        return f"{mod_name} (+ {root_name})" if root_name else mod_name
 
     def _remove_previous_version(self, old_name: str, new_name: str,
-                                 old_disk_name: str | None = None):
+                                 old_disk_name: str | None = None,
+                                 old_root: str | None = None,
+                                 new_root: str | None = None):
         """New mod inherits old's modlist slot + enabled state; old is removed.
+        Likewise their "- Root" folders *old_root* and *new_root*: leaving the old
+        one would keep the old version's plugin active beside the new one's.
 
         *old_disk_name* is the real on-disk folder name for *old_name* (may
         differ only in case — see _resolve_staging_dir_name); falls back to
         *old_name* itself when not supplied, matching prior behaviour."""
         try:
             from Utils.mods.mod_remove import remove_mods
-            from Utils.mods.modlist import read_modlist, write_modlist
+            from Utils.mods.modlist import replace_mod_entries
             pdir = self._gs.profile_dir()
             game = self._gs.game
             if pdir is None or game is None:
                 return
-            ml = pdir / "modlist.txt"
-            entries = read_modlist(ml)
-            old_e = next((e for e in entries if e.name == old_name), None)
-            new_e = next((e for e in entries if e.name == new_name), None)
-            if new_e is not None:
-                # New inherits old's enabled state + position, and the OLD entry
-                # is dropped here (remove_mods intentionally does NOT touch
-                # modlist.txt — it leaves the row for the caller to remove).
-                if old_e is not None:
-                    new_e.enabled = old_e.enabled
-                # Pull the new entry out first, THEN locate old's slot in the
-                # remaining list, drop old, and insert new there (so new lands
-                # exactly where old was).
-                rest = [e for e in entries if e.name != new_name]
-                idx = next((i for i, e in enumerate(rest)
-                            if e.name == old_name), 0)
-                rest = [e for e in rest if e.name != old_name]
-                rest.insert(min(idx, len(rest)), new_e)
-                write_modlist(ml, rest)
-            # Delete the old mod's files/plugins/index (NOT its modlist row —
-            # already dropped above). Use the real on-disk folder name so a
-            # case-only mismatch against the modlist.txt string doesn't leave
-            # the actual folder behind undeleted.
-            remove_mods(game, pdir, [old_disk_name or old_name],
+            # The old rows are dropped here: remove_mods leaves modlist.txt to
+            # the caller.
+            replace_mod_entries(pdir / "modlist.txt", old_name, new_name,
+                                old_root, new_root)
+            # Use the real on-disk folder name so a case-only mismatch against
+            # the modlist.txt string doesn't leave the actual folder behind.
+            remove_mods(game, pdir,
+                        [n for n in (old_disk_name or old_name, old_root) if n],
                         log_fn=lambda m: self._append_log(f"[remove] {m}"))
         except Exception as exc:
             self._append_log(f"[install] remove-previous failed: {exc}")
@@ -1066,8 +1083,10 @@ class MainWindow:
         staging = self._gs.staging_dir()
         if staging is None:
             return None
-        new_folder = staging / new_name
-        if new_folder.exists():
+        # The "- Root" folder is renamed along, so its new name must be free too.
+        new_root = self._root_companion_name(new_name)
+        if (staging / new_name).exists() or (
+                new_root and self._root_companion_name(old_name) not in (None, new_root)):
             # Collision → let the user Replace the existing mod, pick another
             # name, or cancel (same overlay the installer uses).
             from gui_qt.overlays.mod_exists_overlay import ModExistsOverlay
@@ -1080,71 +1099,90 @@ class MainWindow:
                 elif result.startswith("rename:"):
                     self._rename_mod_on_disk(old_name, result[len("rename:"):])
 
-            ModExistsOverlay.show_over(self, new_name, False, _resolved)
+            ModExistsOverlay.show_over(
+                self, new_name, False, _resolved,
+                shown_name=self._with_root_name(new_name, new_root))
             return None
         return self._do_rename_mod_on_disk(old_name, new_name)
 
     def _replace_then_rename(self, old_name: str, new_name: str) -> None:
-        """Fully remove the existing mod occupying *new_name*, drop its modlist
-        row, then rename *old_name* → *new_name* (used by the rename-collision
-        Replace-All path)."""
-        try:
-            from Utils.mods.mod_remove import remove_mods
-            remove_mods(self._gs.game, self._gs.profile_dir(), [new_name],
-                        log_fn=self._append_log)
-        except Exception as exc:
-            self._notify(self.tr("Replace failed: {0}").format(exc), "warning")
+        """Rename *old_name* → *new_name* in place of the existing mod of that name
+        (with its "- Root" folder), which is removed once the rename has worked
+        (used by the rename-collision Replace-All path)."""
+        staging = self._gs.staging_dir()
+        if staging is None:
             return
-        # Drop the replaced mod's modlist row so it isn't left dangling. File-
-        # level, not self._modlist_model — same stale-snapshot hazard as
-        # _do_rename_mod_on_disk below (this whole flow runs before the
-        # post-install reload for a fresh install), and remove_row's default
-        # save=True would silently re-persist that stale state.
-        try:
-            from Utils.mods.modlist import _lock_for, read_modlist, write_modlist
-            ml_path = self._gs.modlist_path()
-            if ml_path is not None:
-                with _lock_for(ml_path):
-                    entries = read_modlist(ml_path)
-                    entries = [e for e in entries
-                              if e.is_separator or e.name != new_name]
-                    write_modlist(ml_path, entries)
-        except Exception as exc:
-            print(f"[gui_qt] replace-then-rename modlist update failed: {exc}",
-                  flush=True)
-        self._do_rename_mod_on_disk(old_name, new_name)
+        own = (old_name, self._root_companion_name(old_name))
+        self._do_rename_mod_on_disk(old_name, new_name, replacing=[
+            n for n in (new_name, self._root_companion_name(new_name))
+            if n and n not in own and (staging / n).is_dir()])
 
-    def _do_rename_mod_on_disk(self, old_name: str, new_name: str) -> str | None:
+    def _do_rename_mod_on_disk(self, old_name: str, new_name: str,
+                               replacing: list[str] | None = None) -> str | None:
         """Perform the actual rename (staging folder + index + state + modlist),
-        assuming *new_name* is free. Returns the new name on success."""
+        assuming *new_name* is free, or among the mods *replacing*, which are
+        removed. The mod's "- Root" folder goes along: apart from its mod, an
+        update would leave its files behind. Returns the new name on success;
+        otherwise no mod was renamed or removed."""
         staging = self._gs.staging_dir()
         if staging is None:
             return None
-        old_folder = staging / old_name
-        new_folder = staging / new_name
+        from Utils.mods.mod_remove import delete_undeployed_mods, undeploy_mods
+        from Utils.mods.mod_rename import (
+            drop_aside,
+            migrate_mod_state,
+            rename_mod_folders,
+        )
+        replacing = replacing or []
+        game, pdir = self._gs.game, self._gs.profile_dir()
+        renames = [(old_name, new_name)] if (staging / old_name).is_dir() else []
+        if replacing and not renames:
+            # Nothing to put in their place (the dialog can be open for long).
+            self._notify(self.tr("Rename failed: {0}").format(
+                f"'{old_name}' has no folder any more"), "warning")
+            return None
+        old_root = self._root_companion_name(old_name)
+        if old_root is not None:
+            new_root = new_name + old_root[len(old_name):]
+            renames.append((old_root, new_root))
+            if new_root not in replacing and (staging / new_root).exists():
+                # Another mod's folder. This mod's own can't keep its old name:
+                # it would no longer belong to the mod.
+                self._notify(self.tr("Rename failed: {0}").format(
+                    f"'{new_root}' already exists"), "warning")
+                return None
         try:
-            if old_folder.is_dir():
-                old_folder.rename(new_folder)
+            # Before they are moved: their files are recognised by where they are.
+            undeploy_mods(game, pdir, replacing, log_fn=self._append_log)
+            aside = rename_mod_folders(staging, renames, replacing)
         except OSError as exc:
+            if replacing:
+                self._append_log(f"[rename] {', '.join(replacing)}: kept, but not in the "
+                                 "game folder until the next deploy.")
             self._notify(self.tr("Rename failed: {0}").format(exc), "warning")
             return None
-        # Keep the persistent mod index in sync (avoids a full rescan).
-        try:
-            from Utils.filemap import rename_in_mod_index
-            from Utils.ui_config import load_normalize_folder_case
-            idx_path = staging.parent / "modindex.bin"
-            rename_in_mod_index(idx_path, old_name, new_name,
-                                normalize_folder_case=load_normalize_folder_case())
-        except Exception:
-            pass
-        # Re-key the name-keyed per-mod state (strip prefixes, disabled plugins,
-        # excluded files, notes) — Tk parity: _migrate_mod_name_state.
-        try:
-            from Utils.mods.mod_rename import migrate_mod_state
-            migrate_mod_state(self._gs.profile_dir(), old_name, new_name,
-                              log_fn=self._append_log)
-        except Exception as exc:
-            print(f"[gui_qt] rename state migration failed: {exc}", flush=True)
+        if aside is not None:
+            keep = {f.name.lower() for _old, new in renames for f in (staging / new).iterdir()}
+            delete_undeployed_mods(game, pdir, replacing, log_fn=self._append_log,
+                                   keep_plugins=keep, folders_in=aside)
+            if not drop_aside(aside):
+                self._append_log(f"[rename] could not remove everything in {aside}")
+        for old, new in renames:
+            # Keep the persistent mod index in sync (avoids a full rescan).
+            try:
+                from Utils.filemap import rename_in_mod_index
+                from Utils.ui_config import load_normalize_folder_case
+                idx_path = staging.parent / "modindex.bin"
+                rename_in_mod_index(idx_path, old, new,
+                                    normalize_folder_case=load_normalize_folder_case())
+            except Exception:
+                pass
+            # Re-key the name-keyed per-mod state (strip prefixes, disabled plugins,
+            # excluded files, notes) — Tk parity: _migrate_mod_name_state.
+            try:
+                migrate_mod_state(pdir, old, new, log_fn=self._append_log)
+            except Exception as exc:
+                print(f"[gui_qt] rename state migration failed: {exc}", flush=True)
         # Update the modlist entry by name, persist, and reload everything.
         # Read-modify-write the FILE directly rather than renaming the row in
         # self._modlist_model and calling m.save() — the rename prompt (this
@@ -1161,11 +1199,14 @@ class MainWindow:
             ml_path = self._gs.modlist_path()
             if ml_path is not None:
                 with _lock_for(ml_path):
-                    entries = read_modlist(ml_path)
+                    new_names = {old_name: new_name, **dict(renames)}
+                    # (Also an entry for the new name that had no folder.)
+                    taken = {*replacing, *new_names.values()} - set(new_names)
+                    entries = [e for e in read_modlist(ml_path)
+                               if e.is_separator or e.name not in taken]
                     for e in entries:
-                        if not e.is_separator and e.name == old_name:
-                            e.name = new_name
-                            break
+                        if not e.is_separator and e.name in new_names:
+                            e.name = new_names[e.name]
                     write_modlist(ml_path, entries)
         except Exception as exc:
             print(f"[gui_qt] rename modlist update failed: {exc}", flush=True)

@@ -87,7 +87,7 @@ class NexusModMeta:
     @property
     def nexus_page_url(self) -> str:
         domain = normalise_game_domain(self.game_domain)
-        if domain and self.mod_id:
+        if domain and self.mod_id > 0:      # (-1: not from Nexus, as MO2 writes it)
             return f"https://www.nexusmods.com/{domain}/mods/{self.mod_id}"
         return self.nexus_url or ""
 
