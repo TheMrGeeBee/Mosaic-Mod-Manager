@@ -104,6 +104,31 @@ def test_garbage_cycles_are_still_collected(app, guard):
     assert ref() is None
 
 
+def test_the_suite_itself_runs_without_automatic_gc():
+    """conftest.py collects between tests, on the main thread."""
+    assert not gc.isenabled()
+
+
+@pytest.mark.parametrize("states", ["10", "01"])
+def test_pytest_main_leaves_the_collector_as_it_was(states):
+    """Several runs in one process, each with its own state before; the last
+    test turns the collector on and leaves it on."""
+    code = """
+import gc, sys, pytest
+for state in sys.argv[1]:
+    (gc.enable if state == "1" else gc.disable)()
+    rc = pytest.main(["-q", "-p", "no:cacheprovider", *sys.argv[2:]])
+    assert rc == 0, rc
+    assert gc.isenabled() is (state == "1"), state
+"""
+    targets = [f"{Path(__file__)}::{name}" for name in (
+        "test_the_suite_itself_runs_without_automatic_gc",
+        "test_uninstall_leaves_gc_off_if_it_was_off_before")]
+    r = subprocess.run([sys.executable, "-B", "-c", code, states, *targets],
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+
+
 def _race(mode: str, rounds: int) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(SCRIPT), mode, str(rounds)],
                           capture_output=True, text=True, timeout=240)

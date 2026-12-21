@@ -19,7 +19,34 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 
+import gc
+
 import pytest
+
+# PySide can segfault when Python's cyclic collector runs on a worker thread. The
+# app keeps it on the GUI thread (gui_qt/gc_guard.py); here the automatic collector
+# stays off and the main thread collects between tests, when no event is delivered.
+FULL_GC_EVERY = 100              # a full pass is slow; the others are young passes
+_tests_run = 0
+
+
+def pytest_configure(config):
+    """Off for this run; its end gives the caller of pytest.main() the collector
+    back as it was (this module is loaded once, but may serve several runs)."""
+    config.add_cleanup(gc.enable if gc.isenabled() else gc.disable)
+    gc.disable()
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_setup(item):
+    gc.disable()                 # a test may have turned it back on
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_runtest_logfinish(nodeid, location):
+    global _tests_run
+    _tests_run += 1
+    gc.collect(2 if _tests_run % FULL_GC_EVERY == 0 else 1)
 
 
 @pytest.fixture(autouse=True)

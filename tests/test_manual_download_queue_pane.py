@@ -50,7 +50,8 @@ def app():
 # owns a running QTimer. A pane a test leaves behind is collected by Python
 # whenever the collector next runs -- often inside a later test's event pump,
 # while Qt is delivering to it, which is PySide's segfault on a collected
-# QObject (the app guards this with gui_qt/gc_guard.py; the suite doesn't).
+# QObject (conftest.py now collects between tests only, but a pane must not
+# outlive its test either way).
 # So every pane is torn down at the end of its own test: wait for its
 # threads, stop it, and delete it while nothing is being delivered.
 _QUEUE_THREADS = ("wabbajack-watch-downloads", "wabbajack-verify-manual")
