@@ -19,6 +19,7 @@ from typing import Callable, Optional
 
 from Utils.deploy.deploy import (
     LinkMode,
+    RestoreRefusedError,
     deploy_root_flagged_mods,
     deploy_root_folder,
     load_per_mod_strip_prefixes,
@@ -642,6 +643,14 @@ def run_deploy_pipeline(
         # Restore against the last-deployed profile so runtime files (saves,
         # ShaderCache, etc.) land in *that* profile's overwrite/ folder.
         last_deployed = game.get_last_deployed_profile()
+        if hasattr(game, "check_safe_to_change"):
+            # Both profiles before the first step: the one to be deployed, and
+            # the one to be restored (with its own path overrides).
+            for name in dict.fromkeys((profile, last_deployed or profile)):
+                game.set_active_profile_dir(game.get_profile_root() / "profiles" / name)
+                game.load_paths()
+                game.check_safe_to_change()
+            game_root = game.get_game_path()
         if last_deployed:
             game.set_active_profile_dir(
                 game.get_profile_root() / "profiles" / last_deployed
@@ -682,6 +691,8 @@ def run_deploy_pipeline(
                     game.restore(log_fn=log_fn, progress_fn=progress_fn)
                 else:
                     game.restore(log_fn=log_fn)
+            except RestoreRefusedError:
+                raise
             except RuntimeError as restore_err:
                 # Expected on first deploy / unconfigured paths; the deploy
                 # steps have their own leftover-deploy guards, so continue —
@@ -743,6 +754,8 @@ def run_deploy_pipeline(
                     game.restore(log_fn=log_fn, progress_fn=progress_fn)
                 else:
                     game.restore(log_fn=log_fn)
+            except RestoreRefusedError:
+                raise
             except RuntimeError as restore_err:
                 log_fn(f"Restore before deploy failed: {restore_err} — continuing.")
         # Games launched by a flatpak launcher (Heroic flatpak et al.) run in
@@ -792,6 +805,8 @@ def run_deploy_pipeline(
                             game.restore(log_fn=log_fn, progress_fn=progress_fn)
                         else:
                             game.restore(log_fn=log_fn)
+                    except RestoreRefusedError:
+                        raise
                     except RuntimeError as restore_err:
                         log_fn(f"Restore before deploy failed: {restore_err} "
                                f"— continuing.")

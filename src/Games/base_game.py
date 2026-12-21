@@ -1678,6 +1678,13 @@ class BaseGame(ABC):
         excl = self.runtime_snapshot_exclude_dirs()
         return set(excl) if excl else set()
 
+    def check_safe_to_change(self) -> None:
+        """Raise RestoreRefusedError when the active profile's deployment must not be
+        touched, neither by a restore nor by a deploy.
+
+        Asked before the first step: a restore() that fails doesn't stop a deploy,
+        which goes on with the files in the game root. Default: nothing to check."""
+
     def begin_deferred_runtime_snapshot(self) -> None:
         """Suppress in-deploy snapshot writes until end_deferred_runtime_snapshot.
 

@@ -11,7 +11,9 @@ Source-engine mod folders:
 
 Layering (lowest → highest priority):
   Vampire/            vanilla, never written
-  Unofficial_Patch/   base patch layer, populated by the Unofficial Patch wizard
+  Unofficial_Patch/   base patch layer, populated by the Unofficial Patch wizard;
+                      without one, a link to Mosaic_<profile>/ while deployed, for
+                      mods that look there (Utils/modding_tools/vtmb_patch_folder.py)
   Mosaic_<profile>/   staged mods deployed on top of the patch layer
 
 Launching:
@@ -28,12 +30,16 @@ import json
 import os
 import re
 import shutil
+import tempfile
+import uuid
 from pathlib import Path
 
 from Games.base_game import BaseGame, WizardTool
 from Utils.deploy.deploy import (
+    _DEPLOY_MARKER_NAME,
     CustomRule,
     LinkMode,
+    RestoreRefusedError,
     cleanup_custom_deploy_dirs,
     deploy_core,
     deploy_custom_rules,
@@ -47,7 +53,11 @@ from Utils.deploy.deploy import (
 )
 from Utils.deploy.deploy_warning import DeployWarning
 from Utils.file_hash import file_digest
+from Utils.modding_tools import vtmb_patch_folder
+from Utils.modding_tools.vtmb_patch_folder import MOD_DIR_PREFIX as _MOD_DIR_PREFIX
+from Utils.modding_tools.vtmb_patch_folder import PATCH_DIR as _PATCH_DIR
 from Utils.mods.modlist import read_modlist
+from Utils.path_utils import find_child_ci
 
 # Files the game rewrites at runtime. They must be real per-profile copies: a link
 # into the patch layer or a mod's staged folder would let the engine write straight
@@ -96,8 +106,6 @@ _STATE_DIRS = ("save",)
 
 _STEAM_ID = "2600"
 _VANILLA_DIR = "Vampire"
-_PATCH_DIR = "Unofficial_Patch"
-_MOD_DIR_PREFIX = "Mosaic_"
 
 
 def _mod_dir_name(profile: str) -> str:
@@ -348,15 +356,38 @@ class VampireBloodlines(BaseGame):
     # -----------------------------------------------------------------------
 
     def _check_target(self, target: Path) -> None:
-        """Hard guard: never write into the vanilla Vampire/ folder."""
+        """Hard guard: never write into the vanilla Vampire/ folder, nor through a
+        link in the place of the profile's folder (or of its backup): Mosaic makes
+        those itself, and a Restore clears them."""
         if self._game_path is None:
             raise RuntimeError("Game path is not configured.")
         vanilla = (self._game_path / _VANILLA_DIR).resolve()
         resolved = target.resolve()
         if resolved == vanilla or vanilla in resolved.parents:
-            raise RuntimeError(
+            raise RestoreRefusedError(
                 f"Refusing to deploy into the vanilla {_VANILLA_DIR}/ folder: {target}"
             )
+        for folder in (target, target.with_name(target.name + "_Core")):
+            if folder.is_symlink():
+                raise RestoreRefusedError(
+                    f"{folder} is a link to {os.readlink(folder)}. Nothing was changed. "
+                    "Move the link out of the game folder and try again."
+                )
+
+    @staticmethod
+    def _check_readable(mod_dir: Path) -> None:
+        """Refuse to go on when part of the profile's folder can't be read: a save
+        that can't be seen would count as one the game deleted, or be cleared
+        without being saved to Overwrite."""
+        def stop(exc: OSError) -> None:
+            if not isinstance(exc, FileNotFoundError):
+                raise RestoreRefusedError(
+                    f"Can't read {exc.filename or mod_dir} ({exc.strerror or exc}). "
+                    "Nothing was changed, as your saves could be in there.") from exc
+        for dirpath, _dirs, _files in os.walk(mod_dir, onerror=stop):
+            # Listing a folder isn't enough to see what its files are.
+            if not os.access(dirpath, os.X_OK):
+                stop(PermissionError(13, "no permission to open it", dirpath))
 
     @staticmethod
     def _mutable_rels(*layers: "Path | None") -> list[str]:
@@ -399,22 +430,59 @@ class VampireBloodlines(BaseGame):
             pass
 
     @staticmethod
-    def _load_state_manifest(profile_dir: "Path | None") -> "list[str]":
+    def _read_state_manifest(profile_dir: "Path | None") -> "tuple[list[str], str]":
+        """The saves the last deploy placed, and that deploy's own code ("" from
+        a version that had none)."""
         try:
             data = json.loads((profile_dir / _STATE_MANIFEST).read_text("utf-8"))
         except (OSError, ValueError, AttributeError, TypeError):
-            return []
-        return [str(r) for r in data] if isinstance(data, list) else []
+            return [], ""
+        rels, code = (data.get("saves"), data.get("code")) if isinstance(data, dict) \
+            else (data, "")
+        return ([str(r) for r in rels] if isinstance(rels, list) else [],
+                code if isinstance(code, str) else "")
 
     @staticmethod
-    def _save_state_manifest(profile_dir: "Path | None", rels: "list[str]") -> None:
+    def _load_state_manifest(profile_dir: "Path | None") -> "list[str]":
+        return VampireBloodlines._read_state_manifest(profile_dir)[0]
+
+    @staticmethod
+    def _folder_mark(folder: Path, code: str) -> str:
+        """What the marker in a folder of saves says: only true for this folder (not
+        for a copy of it) and for this deploy (not when it was put back later)."""
+        st = os.stat(folder)
+        return f"{code} {st.st_dev} {st.st_ino}"
+
+    @staticmethod
+    def _is_own_folder(mod_dir: Path, folder: Path) -> bool:
+        """False when *folder*, in *mod_dir*, is reached through a link (*mod_dir*
+        itself can be one): it is somewhere else then, in a mod say, and nothing
+        there is ours to change. The game's folder may be behind a link."""
+        inside = Path(os.path.realpath(mod_dir.parent)) / folder.relative_to(mod_dir.parent)
+        return Path(os.path.realpath(folder)) == inside
+
+    @staticmethod
+    def _mark_folder(mod_dir: Path, folder: Path, code: str) -> None:
+        """Put the marker in a folder of saves; see _drop_deleted_saved_state."""
+        if not VampireBloodlines._is_own_folder(mod_dir, folder):
+            return
+        # A new file in its place, never written through: a mod can ship one of
+        # that name, which is then a link to the mod's own.
+        fd, tmp = tempfile.mkstemp(prefix=_DEPLOY_MARKER_NAME, dir=folder)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(VampireBloodlines._folder_mark(folder, code))
+        os.replace(tmp, folder / _DEPLOY_MARKER_NAME)
+
+    @staticmethod
+    def _save_state_manifest(profile_dir: "Path | None", rels: "list[str]",
+                             code: str = "") -> None:
         if profile_dir is None:
             return
         try:
             if not profile_dir.is_dir():     # see _save_manifest
                 return
             (profile_dir / _STATE_MANIFEST).write_text(
-                json.dumps(sorted(set(rels)), indent=0), "utf-8")
+                json.dumps({"code": code, "saves": sorted(set(rels))}, indent=0), "utf-8")
         except OSError:
             pass
 
@@ -544,6 +612,8 @@ class VampireBloodlines(BaseGame):
                 continue
             for dirpath, _dirs, files in os.walk(root):
                 for fn in files:
+                    if fn == _DEPLOY_MARKER_NAME:
+                        continue
                     src = Path(dirpath) / fn
                     rel = src.relative_to(overwrite_dir).as_posix()
                     dest = mod_dir / rel
@@ -578,7 +648,13 @@ class VampireBloodlines(BaseGame):
                         done += 1
                     except OSError as exc:
                         log(f"  WARN: could not restore {dest.name}: {exc}")
-        VampireBloodlines._save_state_manifest(profile_dir, placed)
+        code = uuid.uuid4().hex
+        for folder in {(mod_dir / rel).parent for rel in placed}:
+            try:                        # see _drop_deleted_saved_state
+                VampireBloodlines._mark_folder(mod_dir, folder, code)
+            except OSError as exc:
+                log(f"  WARN: could not mark {folder}: {exc}")
+        VampireBloodlines._save_state_manifest(profile_dir, placed, code)
         if done:
             log(f"  Restored {done} saved game file(s) from Overwrite.")
         return done
@@ -595,16 +671,36 @@ class VampireBloodlines(BaseGame):
         deploy and the player would carry dead state from run to run.
 
         Only paths the deploy itself placed are considered, so a save Overwrite
-        holds for any other reason is never touched.
+        holds for any other reason is never touched. And only when its folder is
+        still the one the deploy put it in, which the marker in there tells: the
+        game deletes files, not folders. Without that folder (the game reinstalled,
+        say), or with a new one made since, Overwrite has the only copies.
         """
         if overwrite_dir is None:
             return 0
         dropped = 0
-        for rel in VampireBloodlines._load_state_manifest(profile_dir):
-            if (mod_dir / rel).exists():
-                continue                      # still there (or untouched)
+        rels, code = VampireBloodlines._read_state_manifest(profile_dir)
+        markers = {(mod_dir / rel).with_name(_DEPLOY_MARKER_NAME) for rel in rels}
+        markers = {m for m in markers if m.is_file()
+                   and VampireBloodlines._is_own_folder(mod_dir, m.parent)}
+        same = set()
+        for marker in markers if code else ():
+            try:
+                if marker.read_text("utf-8") == \
+                        VampireBloodlines._folder_mark(marker.parent, code):
+                    same.add(marker)
+            except (OSError, ValueError):
+                pass
+        for rel in rels:
+            if (mod_dir / rel).with_name(_DEPLOY_MARKER_NAME) not in same:
+                continue
             saved = overwrite_dir / rel
             try:
+                try:
+                    os.stat(mod_dir / rel)
+                    continue                  # still there (or untouched)
+                except FileNotFoundError:
+                    pass                      # (any other error: not known to be gone)
                 if saved.is_file():
                     saved.unlink()
                     dropped += 1
@@ -613,6 +709,11 @@ class VampireBloodlines(BaseGame):
         if dropped:
             log(f"  Dropped {dropped} saved game file(s) the game deleted.")
         VampireBloodlines._save_state_manifest(profile_dir, [])
+        for marker in markers:          # or they would be saved to Overwrite too
+            try:
+                marker.unlink()
+            except OSError as exc:
+                log(f"  WARN: could not remove {marker}: {exc}")
         return dropped
 
     def deploy(self, log_fn=None, mode: LinkMode = LinkMode.HARDLINK,
@@ -622,7 +723,8 @@ class VampireBloodlines(BaseGame):
         Workflow:
           1. Move any existing contents of the profile folder → <folder>_Core/
           2. Transfer mod files listed in filemap.txt into the profile folder
-          3. Fill gaps with Unofficial_Patch/ files (the patch base layer)
+          3. Fill gaps with Unofficial_Patch/ files (the patch base layer);
+             without that layer, link the folder to the profile's
         Vampire/ is never written to.
         """
         _log = log_fn or (lambda _: None)
@@ -632,6 +734,7 @@ class VampireBloodlines(BaseGame):
 
         mod_dir = self._game_path / self.get_mod_dir_name(profile)
         self._check_target(mod_dir)
+        self._check_readable(mod_dir)
         filemap = self.get_effective_filemap_path()
         staging = self.get_effective_mod_staging_path()
 
@@ -644,6 +747,12 @@ class VampireBloodlines(BaseGame):
         _log(f"Step 1: Moving {mod_dir.name}/ → {mod_dir.name}_Core/ ...")
         move_to_core(mod_dir, log_fn=_log)
         mod_dir.mkdir(parents=True, exist_ok=True)
+        # (Not before: that refuses while a deployment is still in place.)
+        vtmb_patch_folder.remove_link(self._game_path)
+        try:
+            vtmb_patch_folder.clear_leftover(self._game_path, _log)
+        except OSError as exc:
+            _log(f"  WARN: could not clear {_PATCH_DIR}/: {exc}")
 
         _log(f"Step 2: Transferring mod files into {mod_dir.name}/ ({mode.name}) ...")
         profile_dir = self.get_profile_root() / "profiles" / profile
@@ -696,10 +805,45 @@ class VampireBloodlines(BaseGame):
         self._place_saved_state(mod_dir, self.get_effective_overwrite_path(),
                                 profile_dir, _log)
 
+        self._link_patch_folder(mod_dir, _log)
+
         _log(
             f"Deploy complete. {linked_mod} mod + {linked_patch} patch "
             f"= {linked_mod + linked_patch} file(s) in {mod_dir.name}/."
         )
+
+    def _link_patch_folder(self, mod_dir: Path, log) -> None:
+        """Without a patch layer, make Unofficial_Patch/ this profile's folder."""
+        # What goes to the game's own folder is only placed after deploy() returns.
+        filemap = self.get_effective_filemap_path()
+
+        def listed(path: Path) -> "set[str]":
+            try:
+                text = path.read_text(encoding="utf-8", errors="surrogateescape")
+            except OSError:
+                return set()
+            return {line.split("\t", 1)[0].lower() for line in text.splitlines()}
+
+        root_files = listed(filemap.parent / "filemap_root.txt")
+        root_folder = self.get_effective_root_folder_path()
+        if any(f.startswith(_PATCH_DIR.lower() + "/") for f in root_files) \
+                or find_child_ci(root_folder, _PATCH_DIR) is not None:
+            log(f"  {_PATCH_DIR}/ comes from a mod: not linked to {mod_dir.name}/.")
+            return
+
+        def has_cainelight(folder: "Path | None") -> bool:
+            for part in ("Bin", "loader", "cainelight.vtm"):
+                folder = find_child_ci(folder, part) if folder is not None else None
+            return folder is not None
+
+        if (self._game_path / _PATCH_DIR).is_dir():
+            return                          # a patch layer
+        # The copies first: with the link in place a running game could already
+        # write through it. (A separator can also send a mod to the game's folder.)
+        cainelight = (any(f.endswith("cainelight.vtm") for f in root_files | listed(filemap))
+                      or has_cainelight(root_folder) or has_cainelight(self._game_path))
+        if not cainelight or vtmb_patch_folder.make_editable(mod_dir, log):
+            vtmb_patch_folder.make_link(self._game_path, mod_dir, log)
 
     def _queue_exe_warnings(self) -> None:
         """Warn about a stock exe / missing Loader, judged as the game will run.
@@ -720,6 +864,12 @@ class VampireBloodlines(BaseGame):
             self._queue_exe_warnings()
         return super().pop_deploy_warnings()
 
+    def check_safe_to_change(self) -> None:
+        if self._game_path is not None:
+            mod_dir = self._game_path / self.get_mod_dir_name()
+            self._check_target(mod_dir)
+            self._check_readable(mod_dir)
+
     def restore(self, log_fn=None, progress_fn=None) -> None:
         """Clear the profile folder (runtime files are rescued to overwrite/)."""
         _log = log_fn or (lambda _: None)
@@ -727,8 +877,8 @@ class VampireBloodlines(BaseGame):
         if self._game_path is None:
             raise RuntimeError("Game path is not configured.")
 
+        self.check_safe_to_change()
         mod_dir = self._game_path / self.get_mod_dir_name()
-        self._check_target(mod_dir)
 
         _profile_dir = self._active_profile_dir
         _entries = read_modlist(_profile_dir / "modlist.txt") if _profile_dir else []
@@ -736,6 +886,10 @@ class VampireBloodlines(BaseGame):
 
         restore_custom_rules(self.get_effective_filemap_path(), self._game_path,
                              rules=self.custom_routing_rules, log_fn=_log)
+        # The link itself goes last: when this fails half-way, the next Restore
+        # still sees that there can be edits to take out.
+        if vtmb_patch_folder.is_link(self._game_path):
+            vtmb_patch_folder.take_out_edits(self._game_path, mod_dir, _log)
         self._drop_unchanged_private_copies(mod_dir, self._active_profile_dir, _log)
         # Before the sweep below rescues what survived: a save the deploy placed
         # and the game has since deleted must go from Overwrite too, or the next
@@ -756,5 +910,6 @@ class VampireBloodlines(BaseGame):
         )
         if restored > 0:
             _log(f"  Restored {restored} file(s).")
+        vtmb_patch_folder.remove_link(self._game_path)
 
         _log("Restore complete.")

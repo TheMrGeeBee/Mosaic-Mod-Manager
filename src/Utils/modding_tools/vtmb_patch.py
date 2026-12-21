@@ -37,6 +37,7 @@ import tempfile
 from pathlib import Path
 
 from Utils.file_hash import file_digest
+from Utils.modding_tools import vtmb_patch_folder
 from Utils.path_utils import find_child_ci
 
 NEXUS_DOMAIN = "vampirebloodlines"
@@ -316,7 +317,8 @@ def assess(game_root: Path) -> dict:
         "game_found": (game_root / "Vampire").is_dir(),
         "patch_version": installed[0] if installed else None,
         "patch_version_in": installed[1] if installed else None,
-        "patch_installed": patch.is_dir() and any(patch.iterdir()),
+        "patch_installed": (not vtmb_patch_folder.is_link(game_root)
+                            and patch.is_dir() and any(patch.iterdir())),
         "loader_present": loader_ok,
         "exe_found": exe is not None,
         "exe_patched": exe is not None and is_large_address_aware(exe),
@@ -544,6 +546,8 @@ def install_patch(installer: Path, game_root: Path, tool: str | None = None,
         if patched is None:
             raise PatchError("This installer doesn't contain the patched Vampire.exe.")
         swap = _GameFolderSwap(game_root, stage / "replaced")
+        # Not into the deployed profile, where it leads without an installed patch.
+        linked_to = vtmb_patch_folder.remove_link(game_root)
         try:
             _take_out_other_variant(dropped, game_root, swap, log)
             written = 0
@@ -563,6 +567,8 @@ def install_patch(installer: Path, game_root: Path, tool: str | None = None,
                     f"The install failed ({exc}) and the earlier patch couldn't be "
                     f"put back completely ({undo_exc}). The remaining files are in "
                     f"{stage / 'replaced'}.") from exc
+            if linked_to is not None:
+                vtmb_patch_folder.make_link(game_root, linked_to, log)
             log("The install failed; the game folder is back as it was.")
             raise
         log(f"Wrote {written} file(s) into the game folder.")

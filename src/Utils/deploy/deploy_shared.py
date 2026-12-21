@@ -543,6 +543,11 @@ def _restore_backup_dir(
     return restored
 
 
+class RestoreRefusedError(RuntimeError):
+    """Raised when a deployment must not be touched at all. Unlike any other
+    failed restore, what follows one (a deploy, say) must stop as well."""
+
+
 class LinkMode(Enum):
     HARDLINK = auto()
     SYMLINK  = auto()
@@ -1980,6 +1985,7 @@ def _resolve_nocase(root: Path, rel_str: str,
 
 __all__ = [
     # Public classes/enums
+    "RestoreRefusedError",
     "LinkMode",
     "CustomRule",
     "RestoreWhitelistRule",
