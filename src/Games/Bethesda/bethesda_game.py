@@ -22,6 +22,7 @@ from Games.Bethesda.bethesda_ini import (
     default_ini,
     existing_case,
     forget_restored_inis,
+    is_dir_strict,
     is_restored_original,
     note_restored_ini,
     read_installed_inis,
@@ -973,29 +974,33 @@ class BethesdaGame(BaseGame):
             return ""
         return _read_ini_key(default, "Archive", key) or ""
 
-    def _mygames_paths(self) -> list[Path]:
+    def _mygames_paths(self, *, strict: bool = False) -> list[Path]:
         """Return every My Games folder for this game inside the prefix.
 
         Steam and GOG builds use separate folders. If both exist, we manage
         both so either build sees the active profile's INIs.
+
+        ``strict``: raise when a folder couldn't be looked up, instead of taking
+        it for missing (and the other build's folder for the right one).
         """
         if self._prefix_path is None:
             return []
+        is_dir = is_dir_strict if strict else Path.is_dir
         steam_dir = self._prefix_path / self._MYGAMES_DOCS / self._MYGAMES_SUBPATH
         paths: list[Path] = []
-        if steam_dir.is_dir():
+        if is_dir(steam_dir):
             paths.append(steam_dir)
         if self._MYGAMES_SUBPATH_GOG is not None:
             gog_dir = self._prefix_path / self._MYGAMES_DOCS / self._MYGAMES_SUBPATH_GOG
-            if gog_dir.is_dir():
+            if is_dir(gog_dir):
                 paths.append(gog_dir)
         if not paths:
             paths.append(steam_dir)
         return paths
 
-    def _mygames_path(self) -> "Path | None":
+    def _mygames_path(self, *, strict: bool = False) -> "Path | None":
         """Return the primary My Games folder (back-compat shim)."""
-        paths = self._mygames_paths()
+        paths = self._mygames_paths(strict=strict)
         return paths[0] if paths else None
 
     def _drop_foreign_profile_ini_links(self, profile: str, log_fn) -> None:

@@ -6,7 +6,6 @@ class is named ``MainWindow``.
 
 from __future__ import annotations
 
-import configparser
 import dataclasses
 import json
 import re as _re
@@ -625,7 +624,7 @@ class MainWindow:
         Already-installed mods skip by file_id (Tk parity)."""
         game = info["game"]; slug = info["slug"]
         from Utils.exe_launch.game_helpers import find_profile_with_collection_slug
-        from Utils.profile.profile_state import write_collection_install_paused
+        from Utils.profile.profile_state import read_collection_revision
         try:
             pname = find_profile_with_collection_slug(game.name, slug)
         except Exception:
@@ -635,24 +634,21 @@ class MainWindow:
             self._notify(self.tr("Could not find the paused profile."), "error")
             return
         profile_dir = game.get_profile_root() / "profiles" / pname
-        try:
-            write_collection_install_paused(profile_dir, False)
-        except Exception:
-            pass
-        try:
-            from gui_qt.collections.collection_detail_view import _PAUSED_COLLECTIONS
-            _PAUSED_COLLECTIONS.discard(slug)
-        except Exception:
-            pass
-        self._refresh_open_collection_buttons()
+        have = read_collection_revision(profile_dir)
+        if None not in (have, info["revision"]) and int(have) != int(info["revision"]):
+            # A paused UPDATE: the profile keeps its old revision until one is
+            # complete. Work out what is left and update the rest.
+            self._run_collection_update(info)
+            return
+        self._clear_collection_paused(profile_dir, slug)
         info["mode_result"] = ("continue", pname, False, False)
         self._start_collection_pipeline(info)
 
     def _run_collection_update(self, info):
         """UI thread: UPDATE an installed collection to the viewed revision.
         Port of Tk _on_update_collection + _apply_collection_update: compute the
-        diff, confirm via UpdateOverlay, remove stale/bundled/patched mods, stash
-        an order-preserving update_context, then continue-install."""
+        diff, confirm via UpdateOverlay, then continue-install with an update
+        plan (see Utils.collections.collection_update)."""
         game = info["game"]; slug = info["slug"]; mods = info["mods"]
         from Utils.exe_launch.game_helpers import find_profile_with_collection_slug
         try:
@@ -735,13 +731,14 @@ class MainWindow:
             to_add=to_add_labels, orphans=list(diff.orphans), on_done=_done)
 
     def _apply_collection_update(self, info, profile_dir, pname, slug, diff):
-        """UI thread: user confirmed — scan staging for this collection's
-        bundled/patched mods in a worker (meta.ini per mod = too slow for the
-        UI thread on big collections), then finish on the UI thread."""
+        """UI thread: user confirmed — plan which folders the update replaces in
+        a worker (meta.ini per mod = too slow for the UI thread on big
+        collections), then finish on the UI thread."""
         from gui_qt.safe_emit import safe_emit
         game = info["game"]
 
         def worker():
+            from Utils.collections.collection_update import build_update_plan
             from Utils.mods.modlist import read_modlist
             try:
                 snapshot = list(read_modlist(profile_dir / "modlist.txt")) \
@@ -749,75 +746,47 @@ class MainWindow:
             except Exception:
                 snapshot = []
 
-            # Bundled/patched mods for THIS collection are force-reinstalled
-            # (their contents/patches may have changed) — port of Tk 1974-2001.
-            slug_lower = (slug or "").strip().lower()
-            bundled_or_patched: set[str] = set()
             try:
                 staging_path = Path(game.get_effective_mod_staging_path())
-            except Exception:
-                staging_path = None
-            if staging_path is not None and staging_path.is_dir() and slug_lower:
-                for mod_dir in staging_path.iterdir():
-                    if not mod_dir.is_dir():
-                        continue
-                    meta = mod_dir / "meta.ini"
-                    if not meta.is_file():
-                        continue
-                    cp = configparser.ConfigParser()
-                    try:
-                        cp.read(meta, encoding="utf-8")
-                    except Exception:
-                        continue
-                    if not cp.has_section("General"):
-                        continue
-                    if (cp["General"].get("fromCollection") or "").strip().lower() != slug_lower:
-                        continue
-                    if (cp["General"].getboolean("fromCollectionBundled", fallback=False)
-                            or cp["General"].getboolean("fromCollectionPatched", fallback=False)):
-                        bundled_or_patched.add(mod_dir.name.lower())
+                plan = build_update_plan(diff, info["mods"], snapshot, staging_path, slug)
+            except Exception as exc:
+                self._op_log.emit(f"[collection] update scan failed: {exc}")
+                plan = None
             safe_emit(self._col_update_scan_done,
                       {"info": info, "profile_dir": profile_dir, "pname": pname,
-                       "diff": diff, "snapshot": snapshot,
-                       "bundled_or_patched": bundled_or_patched})
+                       "plan": plan})
 
         threading.Thread(target=worker, daemon=True,
                          name="col-update-scan").start()
 
     def _finish_collection_update(self, payload):
-        """UI thread: remove stale + bundled/patched mods, build
-        update_context, then continue-install."""
-        from Utils.mods import mod_remove
+        """UI thread: continue-install with the update plan. The installer
+        removes the old mods itself, once their new versions are in; the profile
+        gets the new revision when the update is complete."""
         info = payload["info"]; profile_dir = payload["profile_dir"]
-        pname = payload["pname"]; diff = payload["diff"]
-        snapshot = payload["snapshot"]
-        game = info["game"]
-
-        all_remove_lower = ({n.lower() for n in diff.removals}
-                            | payload["bundled_or_patched"])
-        removed_lower: set[str] = set()
-        if all_remove_lower:
-            to_remove_names = [e.name for e in snapshot
-                               if not e.is_separator
-                               and e.name.lower() in all_remove_lower]
-            if to_remove_names:
-                try:
-                    mod_remove.remove_mods(
-                        game, profile_dir, to_remove_names,
-                        log_fn=lambda m: self._append_log(str(m)))
-                    removed_lower = {n.lower() for n in to_remove_names}
-                except Exception as exc:
-                    self._col_install_running = False
-                    self._notify(self.tr("Update failed during removal: {0}").format(exc), "error")
-                    return
-
-        filtered_snapshot = [
-            e for e in snapshot
-            if e.is_separator or e.name.lower() not in removed_lower]
-
-        info["update_context"] = {"snapshot": filtered_snapshot, "schema_order": {}}
-        info["mode_result"] = ("continue", pname, False, False)
+        plan = payload["plan"]
+        if plan is None:
+            self._col_install_running = False
+            self._notify(self.tr("The update couldn't start. No mod was changed; "
+                                 "see the log."), "error")
+            return
+        self._clear_collection_paused(profile_dir, info["slug"])
+        info["update_context"] = plan
+        info["mode_result"] = ("continue", payload["pname"], False, False)
         self._start_collection_pipeline(info)
+
+    def _clear_collection_paused(self, profile_dir, slug):
+        from Utils.profile.profile_state import write_collection_install_paused
+        try:
+            write_collection_install_paused(profile_dir, False)
+        except Exception:
+            pass
+        try:
+            from gui_qt.collections.collection_detail_view import _PAUSED_COLLECTIONS
+            _PAUSED_COLLECTIONS.discard(slug)
+        except Exception:
+            pass
+        self._refresh_open_collection_buttons()
 
     def _refresh_open_collection_buttons(self):
         """Refresh the Install/Update/Resume button on any open collection detail
@@ -842,6 +811,7 @@ class MainWindow:
         total_size = int(info.get("total_size", 0) or 0)
         self._col_install_slug = slug
         update_context = info.get("update_context")
+        self._col_update_stamp = None
         # Local-manifest import: feed the parsed manifest to the orchestrator (no
         # Nexus fetch) and remember the .mosaic so its bundled mods + profile
         # files are extracted once the Nexus mods finish installing.
@@ -902,6 +872,11 @@ class MainWindow:
                     write_collection_optional_skipped(profile_dir, skipped)
                 except Exception:
                     pass
+            elif update_context is not None:
+                # Claimed when the update is complete (_on_col_finished): until
+                # then the profile is still on its old revision.
+                self._col_update_stamp = (profile_dir, domain, slug, revision_number,
+                                          skipped)
             else:  # continue
                 self._stamp_collection_profile(
                     profile_dir, domain, slug, revision_number, skipped)
@@ -1329,6 +1304,24 @@ class MainWindow:
         # Mods that did not end up in the profile (the audit's structured list).
         self._col_failed = list(getattr(self._col_install_control, "failed_mods", None) or [])
         self._col_warnings = list(getattr(self._col_install_control, "audit_warnings", None) or [])
+        # (Only an update run sets this; None for every other install.)
+        self._col_update_complete = getattr(
+            self._col_install_control, "update_complete", None)
+        update_stamp = getattr(self, "_col_update_stamp", None)
+        self._col_update_stamp = None
+        if update_stamp is not None and kind == "done" and self._col_update_complete:
+            self._stamp_collection_profile(*update_stamp)
+        missing_bundled = getattr(self._col_install_control, "missing_bundled", None)
+        unfinished = kind == "done" and self._col_update_complete is False
+        if unfinished and missing_bundled:
+            self._col_warnings.append(self.tr(
+                "The update isn't finished: the collection's own archive is missing these "
+                "bundled mods: {0}. Installed older copies were kept. The collection's "
+                "author needs to fix this.").format(", ".join(missing_bundled)))
+        elif unfinished and not self._col_failed:
+            self._col_warnings.append(self.tr(
+                "The update isn't finished: the files bundled with the collection couldn't "
+                "all be installed. Press Update Collection again to retry."))
         self._col_install_control = None
         # A detached-wizard staging job may have been held off while this
         # collection install ran (see _run_staged_finish guard) — drain it now.
@@ -1352,6 +1345,13 @@ class MainWindow:
             if profile_name and pd and Path(pd).is_dir():
                 self._select_installed_collection_profile(profile_name)
             self._refresh_open_collection_buttons()
+            if update_stamp is not None:
+                self._notify(
+                    self.tr("The collection update stopped: {0}. Mods that weren't updated "
+                            "yet keep their old version — press Update Collection again to "
+                            "get the rest.").format(err or self.tr("unexpected error")),
+                    "error", sticky=True)
+                return
             self._notify(
                 self.tr("The collection install stopped: {0}. Nothing was deleted — "
                         "press Install again and choose Continue to resume.").format(err or self.tr("unexpected error")),

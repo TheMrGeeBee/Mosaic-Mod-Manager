@@ -23,10 +23,11 @@ user's live prefix INI from this module.
 from __future__ import annotations
 
 import re
-import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
+
+from Utils.atomic_write import write_atomic
 
 # Per-game whitelist of valid target INI filenames. Mirrors the same table
 # Vortex uses (extensions/collections/src/initweaks.ts gameSettingsFiles).
@@ -123,6 +124,21 @@ def _parse_ini_kv(text: str) -> dict[str, dict[str, str]]:
     return sections
 
 
+def tweak_files(archive_root: Path) -> list[Path]:
+    """The ``.ini`` files in the archive's ``INI Tweaks`` folder."""
+    from Games.Bethesda.bethesda_ini import is_dir_strict
+    folder = archive_root / "INI Tweaks"
+    if not is_dir_strict(folder):
+        return []
+    return sorted(p for p in folder.iterdir()
+                  if not p.is_dir() and p.suffix.lower() == ".ini")
+
+
+def has_usable_tweaks(archive_root: Path, allowed: list[str] | None = None) -> bool:
+    """Whether any tweak file names an INI of the game."""
+    return any(_target_ini_for_tweak(p, allowed) for p in tweak_files(archive_root))
+
+
 def apply_collection_ini_tweaks(
     archive_root: Path,
     profile_dir: Path,
@@ -152,22 +168,26 @@ def apply_collection_ini_tweaks(
     game_root
         The game folder. With no INI to start from (a game never started),
         the game's own ``<Stem>_default.ini`` there is the starting copy.
+
+    A file that couldn't be read or written raises, after the other tweak files
+    were applied; applying them again is safe.
     """
-    from Games.Bethesda.bethesda_ini import existing_case, seed_ini_from_default
+    from Games.Bethesda.bethesda_ini import (
+        existing_case,
+        seed_ini_from_default,
+        stat_or_none,
+    )
     log = log_fn or (lambda *_a: None)
     result = IniTweakResult()
 
-    tweaks_dir = archive_root / "INI Tweaks"
-    if not tweaks_dir.is_dir():
+    files = tweak_files(archive_root)
+    if not files:
         return result
 
-    tweak_files = sorted(p for p in tweaks_dir.iterdir() if p.is_file() and p.suffix.lower() == ".ini")
-    if not tweak_files:
-        return result
+    log(f"Collection INI tweaks: found {len(files)} tweak file(s)")
 
-    log(f"Collection INI tweaks: found {len(tweak_files)} tweak file(s)")
-
-    for tweak_path in tweak_files:
+    problem: "Exception | None" = None
+    for tweak_path in files:
         target_name = _target_ini_for_tweak(tweak_path, allowed=allowed_targets)
         if not target_name:
             if allowed_targets is not None:
@@ -179,57 +199,63 @@ def apply_collection_ini_tweaks(
             result.skipped += 1
             continue
 
-        profile_ini = existing_case(profile_dir, target_name)
+        try:
+            profile_ini = existing_case(profile_dir, target_name, strict=True)
 
-        # Seed the profile INI from the user's live prefix INI on first apply.
-        if not profile_ini.exists():
-            seeded = False
-            if prefix_ini_dir is not None:
-                src = existing_case(prefix_ini_dir, target_name)
-                if src.is_file():
-                    try:
-                        profile_dir.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(src, profile_ini)
+            # Seed the profile INI from the user's live prefix INI on first apply.
+            # (Strict lookups: an INI that couldn't be looked up isn't missing.)
+            if stat_or_none(profile_ini) is None:
+                seeded = False
+                if prefix_ini_dir is not None:
+                    src = existing_case(prefix_ini_dir, target_name, strict=True)
+                    if stat_or_none(src) is not None:
+                        write_atomic(profile_ini, src.read_bytes())
                         seeded = True
                         result.profile_inis_imported.append(target_name)
                         log(f"Collection INI tweaks: imported '{target_name}' "
                             f"from prefix into profile")
-                    except Exception as exc:
-                        log(f"Collection INI tweaks: failed to seed "
-                            f"'{target_name}' from prefix: {exc}")
-            if not seeded and seed_ini_from_default(profile_ini, game_root):
-                seeded = True
-                log(f"Collection INI tweaks: started '{target_name}' from the game's "
-                    "defaults (the game hasn't made one yet)")
-            if not seeded:
-                # Create an empty file so set_ini_key has something to write to.
-                profile_dir.mkdir(parents=True, exist_ok=True)
-                profile_ini.touch()
-                log(f"Collection INI tweaks: created empty '{target_name}' in "
-                    "profile (no prefix copy found)")
+                if not seeded and seed_ini_from_default(
+                        profile_ini, game_root, strict=True):
+                    seeded = True
+                    log(f"Collection INI tweaks: started '{target_name}' from the game's "
+                        "defaults (the game hasn't made one yet)")
+                if not seeded:
+                    # Create an empty file so set_ini_key has something to write to.
+                    profile_dir.mkdir(parents=True, exist_ok=True)
+                    profile_ini.touch()
+                    log(f"Collection INI tweaks: created empty '{target_name}' in "
+                        "profile (no prefix copy found)")
 
-        # Parse the tweak and apply each key.
-        try:
-            text = tweak_path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            text = tweak_path.read_text(encoding="utf-8", errors="replace")
-        sections = _parse_ini_kv(text)
+            # Parse the tweak and apply each key.
+            try:
+                text = tweak_path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                text = tweak_path.read_text(encoding="utf-8", errors="replace")
+            sections = _parse_ini_kv(text)
 
-        log(f"Collection INI tweaks: applying '{tweak_path.name}' → "
-            f"profile/{target_name}")
-        for section, kvs in sections.items():
-            for key, new_value in kvs.items():
-                current = read_ini_key(profile_ini, section, key)
-                if current is None:
-                    set_ini_key(profile_ini, section, key, new_value)
-                    result.keys_added += 1
-                    log(f"  added   [{section}] {key} = {new_value}")
-                elif current.strip() == new_value.strip():
-                    result.keys_unchanged += 1
-                else:
-                    set_ini_key(profile_ini, section, key, new_value)
-                    result.keys_changed += 1
-                    log(f"  changed [{section}] {key}: {current!r} → {new_value!r}")
-        result.files_processed += 1
+            log(f"Collection INI tweaks: applying '{tweak_path.name}' → "
+                f"profile/{target_name}")
+            for section, kvs in sections.items():
+                for key, new_value in kvs.items():
+                    current = read_ini_key(profile_ini, section, key)
+                    if current is None:
+                        set_ini_key(profile_ini, section, key, new_value)
+                        result.keys_added += 1
+                        log(f"  added   [{section}] {key} = {new_value}")
+                    elif current.strip() == new_value.strip():
+                        result.keys_unchanged += 1
+                    else:
+                        set_ini_key(profile_ini, section, key, new_value)
+                        result.keys_changed += 1
+                        log(f"  changed [{section}] {key}: {current!r} → {new_value!r}")
+            result.files_processed += 1
+        except (OSError, MemoryError) as exc:
+            # The other files still get theirs; the caller hears of it, so the
+            # tweaks can be applied again. Never an empty INI instead of a copy
+            # that failed: later runs would take it for the user's own.
+            log(f"Collection INI tweaks: '{tweak_path.name}' failed: {exc!r}")
+            problem = problem or exc
 
+    if problem is not None:
+        raise problem
     return result

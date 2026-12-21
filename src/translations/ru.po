@@ -7509,6 +7509,16 @@ msgstr "…и ещё {0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Press Update Collection again to retry."
+msgstr "Если была установлена более старая версия мода, она сохранена. Нажмите «Обновить коллекцию» ещё раз, чтобы повторить попытку."
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Updating again won't fix these: they fail the same way every time and need a fix in Mosaic (or installing the mod by hand)."
+msgstr "Если была установлена более старая версия мода, она сохранена. Повторное обновление не поможет: эти ошибки повторяются каждый раз и требуют исправления в Mosaic (или установки мода вручную)."
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
 msgid "Nothing was rolled back. Press Install on the collection again and choose Continue to retry them."
 msgstr "Ничего не откатывалось. Снова нажмите «Установить» в коллекции и выберите «Продолжить», чтобы повторить."
 
@@ -7532,6 +7542,21 @@ msgid ""
 "{1}"
 msgstr ""
 "Этих модов нет в профиле:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid ""
+"These mods were not updated or added:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+msgstr ""
+"Эти моды не были обновлены или добавлены:\n"
 "\n"
 "{0}\n"
 "\n"
@@ -7886,8 +7911,8 @@ msgstr "Обновление коллекции отменено."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "Update failed during removal: {0}"
-msgstr "Обновление не удалось при удалении: {0}"
+msgid "The update couldn't start. No mod was changed; see the log."
+msgstr "Не удалось начать обновление. Ни один мод не изменён; см. журнал."
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7946,18 +7971,33 @@ msgstr "Nexus Premium не обнаружен — режим ручной заг
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
+msgid "The update isn't finished: the collection's own archive is missing these bundled mods: {0}. Installed older copies were kept. The collection's author needs to fix this."
+msgstr "Обновление не завершено: в архиве коллекции отсутствуют эти входящие в неё моды: {0}. Установленные старые копии сохранены. Это должен исправить автор коллекции."
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The update isn't finished: the files bundled with the collection couldn't all be installed. Press Update Collection again to retry."
+msgstr "Обновление не завершено: не удалось установить все файлы, входящие в коллекцию. Нажмите «Обновить коллекцию» ещё раз, чтобы повторить попытку."
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
 msgid "Stopped by an error — your progress was kept."
 msgstr "Остановлено из-за ошибки — прогресс сохранён."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
-msgstr "Установка коллекции остановлена: {0}. Ничего не удалено — снова нажмите «Установить» и выберите «Продолжить»."
+msgid "The collection update stopped: {0}. Mods that weren't updated yet keep their old version — press Update Collection again to get the rest."
+msgstr "Обновление коллекции остановлено: {0}. Ещё не обновлённые моды сохраняют старую версию — нажмите «Обновить коллекцию» ещё раз, чтобы получить остальное."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "unexpected error"
 msgstr "непредвиденная ошибка"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
+msgstr "Установка коллекции остановлена: {0}. Ничего не удалено — снова нажмите «Установить» и выберите «Продолжить»."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"

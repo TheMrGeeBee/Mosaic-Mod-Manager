@@ -92,3 +92,143 @@ def test_collection_tweaks_start_from_the_default_not_an_empty_file(fo3, tmp_pat
 def test_a_game_without_a_default_ini_gets_none(tmp_path):
     assert default_ini(tmp_path, "Fallout.ini") is None
     assert default_ini(None, "Fallout.ini") is None
+
+
+@pytest.mark.parametrize("error", [MemoryError(), OSError("disk full")])
+def test_a_tweak_that_fails_is_reported_and_leaves_no_empty_ini(fo3, tmp_path, monkeypatch, error):
+    """The user's INI couldn't be copied: an empty one in its place would pass
+    for the user's own on the next try."""
+    from Utils.collections import collection_ini_tweaks as cit
+    _, root, mygames = fo3
+    (mygames / "Fallout.ini").write_text("[General]\nsLanguage=GERMAN\n")
+    (mygames / "FalloutPrefs.ini").write_text("[Display]\niSize W=1920\n")
+    archive, profile = tmp_path / "collection", tmp_path / "profile inis"
+    (archive / "INI Tweaks").mkdir(parents=True)
+    (archive / "INI Tweaks" / "A [Fallout].ini").write_text("[Display]\nfDefaultFOV=80\n")
+    (archive / "INI Tweaks" / "B [FalloutPrefs].ini").write_text("[Display]\nbFull=1\n")
+    real = cit.write_atomic
+
+    def fails_once(path, data):
+        if path.name == "Fallout.ini":
+            raise error
+        real(path, data)
+
+    def apply():
+        apply_collection_ini_tweaks(
+            archive_root=archive, profile_dir=profile, prefix_ini_dir=mygames,
+            set_ini_key=_set_ini_key, read_ini_key=_read_ini_key,
+            allowed_targets=["Fallout.ini", "FalloutPrefs.ini"], game_root=root)
+    with monkeypatch.context() as m:
+        m.setattr(cit, "write_atomic", fails_once)
+        with pytest.raises(type(error)):
+            apply()
+    assert [f.name for f in profile.iterdir()] == ["FalloutPrefs.ini"]
+    assert _read_ini_key(profile / "FalloutPrefs.ini", "Display", "bFull") == "1"
+    apply()
+    assert _read_ini_key(profile / "Fallout.ini", "General", "sLanguage") == "GERMAN"
+    assert _read_ini_key(profile / "Fallout.ini", "Display", "fDefaultFOV") == "80"
+
+
+@pytest.mark.parametrize("where", ["_mygames_path", "_profile_ini_dir"])
+def test_an_ini_folder_that_cannot_be_reached_is_reported(tmp_path, where):
+    from Utils.collections.collection_install import _apply_collection_ini_tweaks
+    tweaks = tmp_path / "INI Tweaks"
+    tweaks.mkdir()
+
+    class Game:
+        name = "Fallout 3"
+        profile_ini_files = True
+
+        def _mygames_path(self, *, strict=False):
+            return None
+
+        def _profile_ini_dir(self, _profile):
+            return tmp_path / "inis"
+
+    def boom(*_a, **_k):
+        raise MemoryError
+    game = Game()
+    setattr(game, where, boom)
+    # Nothing to apply: the folders don't matter, so no reason to try again.
+    _apply_collection_ini_tweaks(tmp_path, tmp_path / "profile", game, lambda m: None)
+    (tweaks / "readme.txt").write_text("hi")
+    (tweaks / "Tweaks [v2].ini").write_text("[A]\nb=1\n")       # not one of its INIs
+    _apply_collection_ini_tweaks(tmp_path, tmp_path / "profile", game, lambda m: None)
+    (tweaks / "A [Fallout].ini").write_text("[A]\nb=1\n")
+    with pytest.raises(MemoryError):
+        _apply_collection_ini_tweaks(tmp_path, tmp_path / "profile", game, lambda m: None)
+
+
+@pytest.mark.parametrize("unreadable", ["profile", "mygames", "game"])
+def test_an_ini_that_cannot_be_looked_up_is_not_taken_for_missing(
+        fo3, tmp_path, monkeypatch, unreadable):
+    _, root, mygames = fo3
+    archive, profile = tmp_path / "collection", tmp_path / "profile inis"
+    (archive / "INI Tweaks").mkdir(parents=True)
+    (archive / "INI Tweaks" / "A [Fallout].ini").write_text("[Display]\nfDefaultFOV=80\n")
+    profile.mkdir()
+    if unreadable != "game":
+        (mygames / "Fallout.ini").write_text("[General]\nsLanguage=GERMAN\n")
+    broken = {"profile": profile, "mygames": mygames, "game": Path(root)}[unreadable]
+    real = Path.iterdir
+
+    def iterdir(self):
+        if self == broken:
+            raise OSError(5, "Input/output error")
+        return real(self)
+
+    def apply():
+        apply_collection_ini_tweaks(
+            archive_root=archive, profile_dir=profile, prefix_ini_dir=mygames,
+            set_ini_key=_set_ini_key, read_ini_key=_read_ini_key,
+            allowed_targets=["Fallout.ini"], game_root=root)
+    with monkeypatch.context() as m:
+        m.setattr(Path, "iterdir", iterdir)
+        with pytest.raises(OSError):
+            apply()
+    assert list(profile.iterdir()) == []
+    apply()
+    assert _read_ini_key(profile / "Fallout.ini", "Display", "fDefaultFOV") == "80"
+    if unreadable == "game":
+        assert _font(profile / "Fallout.ini") == "Textures\\Fonts\\Glow_Monofonto_Large.fnt"
+    else:
+        assert _read_ini_key(profile / "Fallout.ini", "General", "sLanguage") == "GERMAN"
+
+
+@pytest.mark.parametrize("unreadable", ["Fallout3", "Fallout3 GOG"])
+@pytest.mark.parametrize("other_exists", [True, False])
+def test_a_my_games_folder_that_cannot_be_looked_up_never_gives_the_other_one(
+        tmp_path, monkeypatch, unreadable, other_exists):
+    """A GOG game's folder failing to answer made the tweaks go to the Steam
+    build's, or the other way round."""
+    import os
+
+    from Utils.collections.collection_install import _apply_collection_ini_tweaks
+    game = Fallout3_GOTY()                      # its own folder lookup, not fo3's
+    game._prefix_path = tmp_path / "pfx"
+    game._game_path = None
+    mygames = game._prefix_path / game._MYGAMES_DOCS / game._MYGAMES_SUBPATH
+    gog = game._prefix_path / game._MYGAMES_DOCS / game._MYGAMES_SUBPATH_GOG
+    assert (mygames.name, gog.name) == ("Fallout3", "Fallout3 GOG")
+    broken, other = (mygames, gog) if unreadable == "Fallout3" else (gog, mygames)
+    if other_exists:
+        other.mkdir(parents=True)
+    broken.mkdir(parents=True)
+    archive = tmp_path / "collection"
+    (archive / "INI Tweaks").mkdir(parents=True)
+    (archive / "INI Tweaks" / "A [Fallout].ini").write_text("[Display]\nfDefaultFOV=80\n")
+    real = os.stat
+
+    def stat(path, *a, **k):
+        if Path(os.fspath(path)) == broken:
+            raise OSError(5, "Input/output error")
+        return real(path, *a, **k)
+    with monkeypatch.context() as m:
+        m.setattr(os, "stat", stat)
+        with pytest.raises(OSError):
+            _apply_collection_ini_tweaks(archive, tmp_path / "profile", game, lambda m: None)
+    assert not list(mygames.parent.rglob("Fallout.ini"))
+    _apply_collection_ini_tweaks(archive, tmp_path / "profile", game, lambda m: None)
+    (ini,) = mygames.parent.rglob("Fallout.ini")
+    assert ini.parent == game._mygames_path()
+    assert _read_ini_key(ini, "Display", "fDefaultFOV") == "80"

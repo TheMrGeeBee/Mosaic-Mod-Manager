@@ -36,11 +36,40 @@ class PatchResult:
     missing_diff: int = 0
     missing_target: int = 0
     failed: int = 0
+    # Of the failed ones: those another try can fix (disk full, a file that
+    # couldn't be read or written). A malformed patch fails every time.
+    retryable: int = 0
 
 
 def _crc32_hex(data: bytes) -> str:
     """Match Vortex's format: 8-char uppercase hex of unsigned CRC32."""
     return f"{zlib.crc32(data) & 0xFFFFFFFF:08X}"
+
+
+def _total_memory() -> int:
+    """This machine's memory and swap in bytes; 1 TiB when it can't be read."""
+    try:
+        kib = [int(line.split()[1])
+               for line in Path("/proc/meminfo").read_text(encoding="ascii").splitlines()
+               if line.startswith(("MemTotal:", "SwapTotal:"))]
+        return sum(kib) * 1024 or 1 << 40
+    except (OSError, ValueError, IndexError):
+        return 1 << 40
+
+
+def _worth_a_retry(exc: Exception, decoding: "bytes | None") -> bool:
+    """Whether applying the patch again could work. *decoding* is the patch when
+    it was being decoded, None when a file was being read or written.
+
+    Corrupt patch data raises OSError (from bz2) like a disk problem does, and
+    MemoryError (a nonsense size) like a machine short of memory does. The
+    latter is worth a retry unless the result the patch declares could never fit
+    in this machine's memory and swap; if it is corrupt after all, the retry says so."""
+    if isinstance(exc, MemoryError):
+        if decoding is None:
+            return True
+        return int.from_bytes(decoding[24:32], "little") < _total_memory()
+    return decoding is None and isinstance(exc, OSError)
 
 
 def _tag_mod_as_patched(
@@ -140,6 +169,7 @@ def apply_collection_patches(
                 result.missing_target += 1
                 continue
 
+            decoding = False
             try:
                 src = target_file.read_bytes()
                 actual_crc = _crc32_hex(src)
@@ -149,7 +179,10 @@ def apply_collection_patches(
                     result.crc_mismatch += 1
                     continue
 
-                patched = bsdiff4.patch(src, diff_file.read_bytes())
+                diff = diff_file.read_bytes()
+                decoding = True
+                patched = bsdiff4.patch(src, diff)
+                decoding = False
                 write_atomic(target_file, patched)
                 result.applied += 1
                 patched_mods.add(installed_folder)
@@ -158,6 +191,8 @@ def apply_collection_patches(
                 log(f"Collection patches: failed to patch {rel_path} in "
                     f"'{installed_folder}': {exc}")
                 result.failed += 1
+                if _worth_a_retry(exc, diff if decoding else None):
+                    result.retryable += 1
 
     # Tag every mod that received at least one patch so update runs can
     # identify and refresh them from the new collection archive.

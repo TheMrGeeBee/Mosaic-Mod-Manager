@@ -14,7 +14,54 @@ import shutil
 from pathlib import Path
 
 
-def remove_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None) -> None:
+def undeploy_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None) -> None:
+    """Take *mod_names*' deployed files out of the game folder (re-linking any
+    that another enabled mod also provides). The mods themselves stay."""
+    log = log_fn or (lambda _m: None)
+    if game is None or not mod_names:
+        return
+    try:
+        staging_root = game.get_effective_mod_staging_path()
+    except Exception:
+        return
+    index_path = staging_root.parent / "modindex.bin"
+
+    # Only when a deployment is actually active: after a restore the game
+    # folder holds the REAL game files, and a mod that shadows vanilla names
+    # (e.g. a patched FalloutNV.esm) would otherwise delete them.
+    # undeploy_mod_files additionally verifies per file (via staging_root)
+    # that the deployed copy belongs to the mod before removing it.
+    try:
+        deploy_active = bool(game.get_deploy_active())
+    except Exception:
+        deploy_active = True
+    if not deploy_active:
+        log("no deployment is active — skipping undeploy of removed mod(s).")
+        return
+    removed: list = []
+    try:
+        from Utils.deploy.deploy import undeploy_mod_files
+        undeploy_mod_files(
+            mod_names,
+            game.get_mod_data_path(),
+            game.get_game_path(),
+            index_path,
+            log_fn=log,
+            staging_root=staging_root,
+            removed_out=removed,
+        )
+    except Exception as exc:
+        log(f"undeploy during remove failed: {exc}")
+    if removed:
+        try:
+            relink_from_other_mods(profile_dir, staging_root, index_path,
+                                   removed, mod_names, log)
+        except Exception as exc:
+            log(f"re-linking replacement files failed: {exc}")
+
+
+def remove_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None,
+                keep_plugins: "set[str] | None" = None) -> None:
     """Fully remove *mod_names* for *game* / *profile_dir*:
 
       1. undeploy their files from the game dir (before deleting staging, so
@@ -26,6 +73,9 @@ def remove_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None) -> N
 
     Does NOT touch modlist.txt — the caller removes the rows from the model
     (which saves the modlist). Mirrors Tk _remove_mod.
+
+    ``keep_plugins``: lowercase plugin names that stay listed, because another
+    folder (the mod's new version) provides them.
     """
     log = log_fn or (lambda _m: None)
     if game is None or not mod_names:
@@ -36,43 +86,14 @@ def remove_mods(game, profile_dir: Path, mod_names: list[str], log_fn=None) -> N
         return
     index_path = staging_root.parent / "modindex.bin"
 
-    # 1. Undeploy deployed files first — but only when a deployment is
-    #    actually active: after a restore the game folder holds the REAL
-    #    game files, and a mod that shadows vanilla names (e.g. a patched
-    #    FalloutNV.esm) would otherwise delete them.  undeploy_mod_files
-    #    additionally verifies per file (via staging_root) that the deployed
-    #    copy belongs to the mod before unlinking it.
-    try:
-        deploy_active = bool(game.get_deploy_active())
-    except Exception:
-        deploy_active = True
-    if deploy_active:
-        removed: list = []
-        try:
-            from Utils.deploy.deploy import undeploy_mod_files
-            undeploy_mod_files(
-                mod_names,
-                game.get_mod_data_path(),
-                game.get_game_path(),
-                index_path,
-                log_fn=log,
-                staging_root=staging_root,
-                removed_out=removed,
-            )
-        except Exception as exc:
-            log(f"undeploy during remove failed: {exc}")
-        if removed:
-            try:
-                relink_from_other_mods(profile_dir, staging_root, index_path,
-                                       removed, mod_names, log)
-            except Exception as exc:
-                log(f"re-linking replacement files failed: {exc}")
-    else:
-        log("no deployment is active — skipping undeploy of removed mod(s).")
+    # 1. Undeploy deployed files first, while staging still has the copies to
+    #    compare them with.
+    undeploy_mods(game, profile_dir, mod_names, log_fn=log)
 
     # 2. Remove the mods' plugins from plugins.txt / loadorder.txt.
     try:
-        _remove_plugins_for_mods(game, profile_dir, staging_root, mod_names, log)
+        _remove_plugins_for_mods(game, profile_dir, staging_root, mod_names,
+                                 keep_plugins or set())
     except Exception as exc:
         log(f"plugin cleanup during remove failed: {exc}")
 
@@ -155,7 +176,7 @@ def relink_from_other_mods(profile_dir: Path, staging_root: Path,
 
 
 def _remove_plugins_for_mods(game, profile_dir: Path, staging_root: Path,
-                             mod_names: list[str], log) -> None:
+                             mod_names: list[str], keep: "set[str]") -> None:
     """Drop the mods' plugin files from plugins.txt + loadorder.txt."""
     plugin_exts = {e.lower() for e in (getattr(game, "plugin_extensions", []) or [])}
     if not plugin_exts:
@@ -170,6 +191,7 @@ def _remove_plugins_for_mods(game, profile_dir: Path, staging_root: Path,
             for f in folder.iterdir():
                 if f.is_file() and f.suffix.lower() in plugin_exts:
                     to_remove.add(f.name.lower())
+    to_remove -= keep
     if not to_remove:
         return
     from Utils.plugins.plugins import (

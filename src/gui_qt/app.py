@@ -1357,7 +1357,16 @@ class MainWindow(
                 shown += "\n" + self.tr("…and {0} more").format(len(failed) - 10)
             retry = [f for f in failed if f.get("retryable")]
             stuck = [f for f in failed if not f.get("retryable")]
-            if retry and not stuck:
+            update_complete = getattr(self, "_col_update_complete", None)
+            if update_complete is False:
+                advice = self.tr("If an older version of a mod was installed, it was kept. "
+                                 "Press Update Collection again to retry.")
+            elif update_complete:
+                advice = self.tr("If an older version of a mod was installed, it was kept. "
+                                 "Updating again won't fix these: they fail the same way "
+                                 "every time and need a fix in Mosaic (or installing the "
+                                 "mod by hand).")
+            elif retry and not stuck:
                 advice = self.tr("Nothing was rolled back. Press Install on the collection "
                                  "again and choose Continue to retry them.")
             elif stuck and not retry:
@@ -1369,7 +1378,9 @@ class MainWindow(
                                  "retry the download failures; the others fail the same "
                                  "way every time and need a fix in Mosaic (or a manual "
                                  "install).")
-            parts.append(self.tr("These mods are not in the profile:\n\n{0}\n\n{1}")
+            parts.append((self.tr("These mods are not in the profile:\n\n{0}\n\n{1}")
+                          if update_complete is None else
+                          self.tr("These mods were not updated or added:\n\n{0}\n\n{1}"))
                          .format(shown, advice))
         if warns:
             parts.append("\n\n".join("⚠ " + w for w in warns))

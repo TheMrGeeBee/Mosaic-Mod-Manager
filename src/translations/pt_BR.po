@@ -7509,6 +7509,16 @@ msgstr "…e mais {0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Press Update Collection again to retry."
+msgstr "Se havia uma versão mais antiga de um mod instalada, ela foi mantida. Pressione \"Atualizar a coleção\" novamente para tentar de novo."
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Updating again won't fix these: they fail the same way every time and need a fix in Mosaic (or installing the mod by hand)."
+msgstr "Se havia uma versão mais antiga de um mod instalada, ela foi mantida. Atualizar de novo não resolve esses erros: eles falham sempre da mesma forma e precisam de uma correção no Mosaic (ou da instalação manual do mod)."
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
 msgid "Nothing was rolled back. Press Install on the collection again and choose Continue to retry them."
 msgstr "Nada foi revertido. Clique em Instalar na coleção de novo e escolha Continuar para tentar novamente."
 
@@ -7532,6 +7542,21 @@ msgid ""
 "{1}"
 msgstr ""
 "Estes mods não estão no perfil:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid ""
+"These mods were not updated or added:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+msgstr ""
+"Estes mods não foram atualizados nem adicionados:\n"
 "\n"
 "{0}\n"
 "\n"
@@ -7886,8 +7911,8 @@ msgstr "Atualização da coleção cancelada."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "Update failed during removal: {0}"
-msgstr "A atualização falhou durante a remoção: {0}"
+msgid "The update couldn't start. No mod was changed; see the log."
+msgstr "Não foi possível iniciar a atualização. Nenhum mod foi alterado; veja o log."
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7946,18 +7971,33 @@ msgstr "Nexus Premium não detectado — modo de download manual."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
+msgid "The update isn't finished: the collection's own archive is missing these bundled mods: {0}. Installed older copies were kept. The collection's author needs to fix this."
+msgstr "A atualização não foi concluída: faltam estes mods incluídos no arquivo da coleção: {0}. As cópias antigas instaladas foram mantidas. O autor da coleção precisa corrigir isso."
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The update isn't finished: the files bundled with the collection couldn't all be installed. Press Update Collection again to retry."
+msgstr "A atualização não foi concluída: não foi possível instalar todos os arquivos incluídos na coleção. Pressione \"Atualizar a coleção\" novamente para tentar de novo."
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
 msgid "Stopped by an error — your progress was kept."
 msgstr "Interrompido por um erro — seu progresso foi mantido."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
-msgstr "A instalação da coleção parou: {0}. Nada foi excluído — clique em Instalar de novo e escolha Continuar para retomar."
+msgid "The collection update stopped: {0}. Mods that weren't updated yet keep their old version — press Update Collection again to get the rest."
+msgstr "A atualização da coleção parou: {0}. Os mods que ainda não foram atualizados mantêm a versão antiga — pressione \"Atualizar a coleção\" novamente para obter o restante."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "unexpected error"
 msgstr "erro inesperado"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
+msgstr "A instalação da coleção parou: {0}. Nada foi excluído — clique em Instalar de novo e escolha Continuar para retomar."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"

@@ -60,6 +60,7 @@ class Harness(QMainWindow):
 
 
 Harness._on_col_finished = MainWindow._on_col_finished
+Harness._resume_collection_install = MainWindow._resume_collection_install
 
 
 @pytest.fixture(scope="module")
@@ -94,3 +95,71 @@ def test_failed_install_tolerates_a_missing_profile_dir(app, tmp_path):
     h._on_col_finished("failed", {"profile_dir": str(tmp_path / "gone"), "error": ""})
     assert h.selected == [] and h._col_install_running is False
     assert "unexpected error" in h.notes[0][0]
+
+
+class _Control:
+    unresolved_offsite = None
+    failed_mods: list = []
+    audit_warnings: list = []
+
+    def __init__(self, complete):
+        self.update_complete = complete
+
+
+@pytest.mark.parametrize("kind, complete, stamped", [
+    ("done", True, True), ("done", False, False),
+    ("paused", None, False), ("failed", None, False)])
+def test_only_a_complete_update_claims_the_new_revision(app, tmp_path, kind, complete, stamped):
+    h = Harness()
+    calls = []
+    h._stamp_collection_profile = lambda *a: calls.append(a)
+    h._show_failed_mods_report = lambda then=None: None
+    h._show_offsite_reminder = lambda: None
+    h._col_install_control = _Control(complete)
+    h._col_update_stamp = ("dir", "domain", "slug", 2, set())
+    h._on_col_finished(kind, {"done": (1, 0, 1, "P"), "paused": (1, "P"),
+                              "failed": {"profile_dir": "", "error": "x"}}[kind])
+    assert calls == ([("dir", "domain", "slug", 2, set())] if stamped else [])
+    assert h._col_update_stamp is None                  # never leaks into the next install
+    assert len(h._col_warnings) == (complete is False)  # says that it isn't finished
+    if kind == "failed":
+        assert "keep their old version" in h.notes[0][0]
+
+
+@pytest.mark.parametrize("complete, warns", [(False, True), (None, False)])
+def test_an_update_names_missing_bundled_mods(app, complete, warns):
+    h = Harness()
+    h._show_failed_mods_report = lambda then=None: None
+    h._show_offsite_reminder = lambda: None
+    h._col_install_control = _Control(complete)         # None: not an update
+    h._col_install_control.missing_bundled = ["Tweaks"]
+    h._on_col_finished("done", (1, 0, 1, "P"))
+    if not warns:
+        assert h._col_warnings == []
+        return
+    (warning,) = h._col_warnings
+    assert "Tweaks" in warning and "author" in warning
+
+
+@pytest.mark.parametrize("have, updates", [(1, True), (2, False), (None, False)])
+def test_resuming_a_paused_update_is_an_update(app, tmp_path, monkeypatch, have, updates):
+    from Utils.exe_launch import game_helpers
+    from Utils.profile.profile_state import write_collection_revision
+    profile = tmp_path / "profiles" / "P"
+    profile.mkdir(parents=True)
+    if have is not None:
+        write_collection_revision(profile, have)
+    monkeypatch.setattr(game_helpers, "find_profile_with_collection_slug", lambda *_a: "P")
+
+    class Game:
+        name = "G"
+
+        def get_profile_root(self):
+            return tmp_path
+    h = Harness()
+    went = []
+    h._run_collection_update = lambda info: went.append("update")
+    h._start_collection_pipeline = lambda info: went.append("continue")
+    h._clear_collection_paused = lambda *_a: None
+    h._resume_collection_install({"game": Game(), "slug": "s", "revision": 2})
+    assert went == ["update" if updates else "continue"]

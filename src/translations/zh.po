@@ -7510,6 +7510,16 @@ msgstr "…还有 {0} 个"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Press Update Collection again to retry."
+msgstr "如果之前安装了模组的旧版本，则已保留。再次点击“更新合集”重试。"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Updating again won't fix these: they fail the same way every time and need a fix in Mosaic (or installing the mod by hand)."
+msgstr "如果之前安装了模组的旧版本，则已保留。再次更新无法解决这些问题：它们每次都会以同样的方式失败，需要在 Mosaic 中修复（或手动安装该模组）。"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
 msgid "Nothing was rolled back. Press Install on the collection again and choose Continue to retry them."
 msgstr "没有回滚任何内容。请在合集中再次点击“安装”并选择“继续”以重试。"
 
@@ -7533,6 +7543,21 @@ msgid ""
 "{1}"
 msgstr ""
 "以下模组不在个人资料中：\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid ""
+"These mods were not updated or added:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+msgstr ""
+"以下模组未更新或未添加：\n"
 "\n"
 "{0}\n"
 "\n"
@@ -7887,8 +7912,8 @@ msgstr "合集更新已取消。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "Update failed during removal: {0}"
-msgstr "移除过程中更新失败：{0}"
+msgid "The update couldn't start. No mod was changed; see the log."
+msgstr "无法开始更新。未更改任何模组；请查看日志。"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7947,18 +7972,33 @@ msgstr "未检测到 Nexus Premium——手动下载模式。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
+msgid "The update isn't finished: the collection's own archive is missing these bundled mods: {0}. Installed older copies were kept. The collection's author needs to fix this."
+msgstr "更新尚未完成：合集自带的压缩包中缺少以下附带模组：{0}。已安装的旧副本已保留。需要由合集作者修复。"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The update isn't finished: the files bundled with the collection couldn't all be installed. Press Update Collection again to retry."
+msgstr "更新尚未完成：合集附带的文件未能全部安装。再次点击“更新合集”重试。"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
 msgid "Stopped by an error — your progress was kept."
 msgstr "因错误而停止——进度已保留。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
-msgstr "合集安装已停止：{0}。没有删除任何内容——请再次点击“安装”并选择“继续”以恢复。"
+msgid "The collection update stopped: {0}. Mods that weren't updated yet keep their old version — press Update Collection again to get the rest."
+msgstr "合集更新已停止：{0}。尚未更新的模组保留旧版本——再次点击“更新合集”以获取其余部分。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "unexpected error"
 msgstr "意外错误"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
+msgstr "合集安装已停止：{0}。没有删除任何内容——请再次点击“安装”并选择“继续”以恢复。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"

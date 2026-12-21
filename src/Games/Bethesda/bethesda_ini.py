@@ -6,10 +6,12 @@ Regex-based line editing (not configparser): Bethesda INIs contain values
 configparser cannot round-trip, and edits must preserve the file verbatim.
 """
 
+import os
 import re
+import stat
 from pathlib import Path
 
-from Utils.atomic_write import write_atomic_text
+from Utils.atomic_write import write_atomic, write_atomic_text
 
 
 def _read_ini_key(ini_path: Path, section: str, key: str) -> "str | None":
@@ -207,42 +209,69 @@ def forget_restored_inis(mygames: Path) -> None:
         pass
 
 
-def existing_case(folder: Path, name: str) -> Path:
+def stat_or_none(path: Path) -> "os.stat_result | None":
+    """*path*'s stat, None only when there is no such file. Path.exists() and
+    its kin also say no when the disk or the permissions failed; this raises."""
+    try:
+        return os.stat(path)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+
+
+def is_dir_strict(path: Path) -> bool:
+    """Path.is_dir(), but raises when *path* couldn't be looked up."""
+    st = stat_or_none(path)
+    return st is not None and stat.S_ISDIR(st.st_mode)
+
+
+def existing_case(folder: Path, name: str, *, strict: bool = False) -> Path:
     """*name* in *folder*, spelled as an existing file is (Fallout.ini or
     FALLOUT.INI): on Linux both can exist side by side, and Wine then opens
-    either one. *folder* / *name* when there is none yet."""
+    either one. *folder* / *name* when there is none yet.
+
+    ``strict``: raise when the folder can't be read, instead of taking the file
+    for missing."""
     try:
         low = name.lower()
         for entry in Path(folder).iterdir():
-            if entry.name.lower() == low and entry.is_file():
+            if entry.name.lower() != low:
+                continue
+            st = stat_or_none(entry)
+            if st is not None and stat.S_ISREG(st.st_mode):
                 return entry
-    except OSError:
+    except (FileNotFoundError, NotADirectoryError):
         pass
+    except OSError:
+        if strict:
+            raise
     return Path(folder) / name
 
 
-def default_ini(game_root: "Path | None", ini_name: str) -> "Path | None":
+def default_ini(game_root: "Path | None", ini_name: str, *,
+                strict: bool = False) -> "Path | None":
     """The game's own starting copy of *ini_name*: ``<Stem>_default.ini`` in
     the game folder (Fallout_default.ini for Fallout.ini), which the launcher
     copies to My Games on first run. None when the game has none (the Prefs
     INIs are written by the launcher from scratch)."""
     if game_root is None:
         return None
-    p = existing_case(Path(game_root), f"{Path(ini_name).stem}_default.ini")
-    return p if p.is_file() else None
+    p = existing_case(Path(game_root), f"{Path(ini_name).stem}_default.ini", strict=strict)
+    found = stat_or_none(p) is not None if strict else p.is_file()
+    return p if found else None
 
 
-def seed_ini_from_default(path: Path, game_root: "Path | None") -> bool:
+def seed_ini_from_default(path: Path, game_root: "Path | None", *,
+                          strict: bool = False) -> bool:
     """Create the missing INI *path* from the game's default copy. A game
     never started has no Fallout.ini yet, and one made from nothing -- only
     the keys Mosaic or a collection set -- lacks everything else the engine
-    reads from it: Fallout 3 drew its menus without text, having no [Fonts]."""
-    if path.exists():
+    reads from it: Fallout 3 drew its menus without text, having no [Fonts].
+
+    ``strict``: see existing_case."""
+    if (stat_or_none(path) is not None) if strict else path.exists():
         return False
-    src = default_ini(game_root, path.name)
+    src = default_ini(game_root, path.name, strict=strict)
     if src is None:
         return False
-    import shutil
-    path.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(src, path)
+    write_atomic(path, src.read_bytes())     # all of it or nothing
     return True

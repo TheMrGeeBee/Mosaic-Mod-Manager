@@ -56,9 +56,10 @@ from Nexus.nexus_download import (
     _get_downloads_dir,
     delete_archive_and_sidecar,
 )
-from Nexus.nexus_meta import build_meta_from_download
+from Nexus.nexus_meta import _read_ini, build_meta_from_download
 from Utils.app_log import noop_log as _noop
 from Utils.atomic_write import write_atomic_text
+from Utils.collections import collection_update as _cu
 from Utils.collections.collection_reset import (
     _apply_collection_groups,
     _resolve_collection_priorities,
@@ -718,6 +719,12 @@ class CollectionInstallControl:
     # Post-install warnings about the finished profile (e.g. SKSE64 built for a
     # different game runtime than the installed exe) — see collection_audit.
     audit_warnings: "list[str]" = field(default_factory=list)
+    # Update runs only: False when the run stopped early or a download can
+    # still be retried -- the profile then keeps its old revision, and running
+    # the update again picks up what is left.
+    update_complete: "bool | None" = None
+    # Bundled mods the manifest lists but the collection archive doesn't contain.
+    missing_bundled: "list[str]" = field(default_factory=list)
 
 
 def _audit_profile(game, profile_dir, modlist_path, staging_path, log_fn=_noop) -> "list[str]":
@@ -1075,7 +1082,7 @@ def run_collection_install(
         skipped_mods: "list | None" = None,
         skip_existing: bool = False,
         with_bundled: bool = True,
-        update_context: "dict | None" = None,
+        update_context: "_cu.UpdatePlan | None" = None,
         manual_mode: bool = False,
         append_card_info: "dict | None" = None,
         callbacks: "CollectionInstallCallbacks | None" = None,
@@ -1093,10 +1100,13 @@ def run_collection_install(
     or paused append still leaves the record and Remove cleans up the partial
     install.
     ``update_context``: when set (a collection UPDATE — continue semantics, so
-    ``overwrite_existing`` stays None), the Step-3 modlist write uses the
-    order-preserving ``_reconcile_update_modlist`` (snapshot + schema-neighbour
-    insertion, run BEFORE Step 3b like Tk) instead of the new-profile write,
-    and the final reconciliation is skipped.
+    ``overwrite_existing`` stays None), the mods the plan names are installed
+    again even though a copy exists, and the old copies are removed only once
+    their replacements are in (see ``Utils.collections.collection_update``).
+    The Step-3 modlist write uses the order-preserving
+    ``_reconcile_update_modlist`` (snapshot + schema-neighbour insertion, run
+    BEFORE Step 3b like Tk) instead of the new-profile write, and the final
+    reconciliation is skipped.
     ``manual_mode``: non-premium install (port of Tk ``_run_manual_install``):
     the download producer is replaced by a sequential per-mod prompt
     (``callbacks.on_manual_mod``) + download-folder poll; the user downloads
@@ -1155,6 +1165,11 @@ def run_collection_install(
                 f"{len(collection_schema.get('plugins', []))} plugins)")
         except Exception as exc:
             log(f"Collection install: could not download collection.json: {exc}")
+    if not collection_schema and update_context is not None:
+        # The saved manifest is the OLD revision's: replacing mods from it would
+        # lose their recorded FOMOD choices. Nothing has been touched yet.
+        raise RuntimeError("the new revision's manifest could not be downloaded; "
+                           "no mod was changed")
     if not collection_schema and not _is_append_run:
         # Last resort (continue/update runs): the profile's saved manifest from
         # the original install. Never on append — that file belongs to the
@@ -1179,13 +1194,10 @@ def run_collection_install(
             profile_dir, slug=_slug, revision=revision_number,
             card=append_card_info or {}, manifest=collection_schema or {},
             log_fn=log)
-    elif collection_schema:
-        try:
-            (profile_dir / "collection.json").write_text(
-                json.dumps(collection_schema, indent=2), encoding="utf-8")
-            log(f"Collection install: saved manifest to {profile_dir / 'collection.json'}")
-        except Exception as exc:
-            log(f"Collection install: could not save manifest: {exc}")
+    elif collection_schema and update_context is None:
+        # (An update saves it once complete: until then the old one still
+        # describes the profile, and the next update run compares against it.)
+        _save_profile_manifest(profile_dir, collection_schema, log)
 
     # Every read-only lookup derived from collection.json, built once and
     # then shared unsynchronised across the download/install workers.
@@ -1220,9 +1232,12 @@ def run_collection_install(
         except Exception:
             pass
 
+    # An update installs these again: their folders don't count as installed.
+    _stale: "set[str]" = set(update_context.folders) if update_context else set()
+
     if staging_path.exists():
         for mod_dir in staging_path.iterdir():
-            if not mod_dir.is_dir():
+            if not mod_dir.is_dir() or mod_dir.name in _stale:
                 continue
             if mod_dir.name.lower() in _profile_mod_names:
                 staging_lower_map[mod_dir.name.lower()] = mod_dir.name
@@ -1230,8 +1245,8 @@ def run_collection_install(
             if not meta_ini.is_file():
                 continue
             try:
-                _parser = _cp.ConfigParser()
-                _parser.read(str(meta_ini), encoding="utf-8")
+                _parser = _cp.ConfigParser(strict=False, interpolation=None)
+                _read_ini(_parser, str(meta_ini))
                 fid_str = _parser.get("General", "fileid", fallback="").strip()
                 mid_str = _parser.get("General", "modid", fallback="").strip()
                 if fid_str and fid_str != "0":
@@ -1349,6 +1364,16 @@ def run_collection_install(
     # and progress always count the whole collection — "Downloaded X/546" —
     # never just the to-download subset (Tk parity: _pre_done + count / total).
     _pre_done = installed + skipped
+
+    _plugins_before: "tuple[list, list] | None" = None
+    if update_context is not None:
+        if _stale:
+            # Before anything is replaced: a deployed file is recognised as the
+            # mod's by comparing it with the copy in staging.
+            from Utils.mods.mod_remove import undeploy_mods
+            undeploy_mods(game, profile_dir,
+                          _cu.with_companions(staging_path, sorted(_stale)), log_fn=log)
+        _plugins_before = _read_plugin_lists(game, profile_dir)
 
     # ------------------------------------------------------------------
     # Step 2 pipeline: download + install concurrently (producer/consumer).
@@ -2287,12 +2312,16 @@ def run_collection_install(
     install_order[:] = _with_root_companions(install_order, Path(staging_path))
 
     # Step 2c: bundled assets from the collection archive
-    if with_bundled:
+    _bundles_done = False
+    if with_bundled and not (update_context is not None and _col_stop.is_set()):
         try:
             _n_bundled, _n_bundle_skipped = _install_bundled_assets(
                 game, api, profile_dir, staging_path, collection_schema,
                 idx.mods, download_link_path, revision_number,
-                collection_slug, staging_lower_map, install_order, log, _set_status)
+                collection_slug, staging_lower_map, install_order, log, _set_status,
+                stale=_stale if update_context is not None else None,
+                missing=ctl.missing_bundled)
+            _bundles_done = True
             installed += _n_bundled
             skipped += _n_bundle_skipped
         except Exception as exc:
@@ -2305,14 +2334,17 @@ def run_collection_install(
     #     folder that has no schema entry (not in the snapshot or install_order).
     #   * new-profile path → fresh write.
     #   * append path → append reconcile.
-    if update_context is not None and not _col_pause.is_set():
-        try:
-            install_order.sort(key=lambda x: x[0])
-            if modlist_path.is_file():
-                _reconcile_update_modlist(modlist_path, install_order,
-                                          update_context, log)
-        except Exception as exc:
-            log(f"Collection update: reconcile modlist failed: {exc}")
+    if update_context is not None:
+        # A stopped run gets this too: what it replaced is final, the rest keeps
+        # its old copy.
+        _update_stopped = _col_stop.is_set()
+        _in_place = set(state.install_results) | {
+            fid for fid, oc in state.mod_outcomes.items() if oc["status"] == "existing"}
+        ctl.update_complete = not _update_stopped and _cu.is_complete(
+            ordered_mods, _in_place, state.mod_outcomes)
+        _finish_update_removals(
+            game, profile_dir, staging_path, update_context, install_order,
+            _in_place, _plugins_before, log, stopped=_update_stopped)
     elif overwrite_existing is None and not _col_pause.is_set():
         _write_new_profile_modlist(profile_dir, modlist_path, install_order, log)
     elif _is_append_run and not _col_pause.is_set():
@@ -2320,13 +2352,31 @@ def run_collection_install(
         _append_reconcile_modlist(modlist_path, install_order, _append_pre_existing, log)
 
     # Step 3b: bundled folders + binary patches + INI tweaks (before LOOT).
+    _shipped: "list[str] | None" = None
+    _written = {f for _, f in install_order}
     if with_bundled and not _col_pause.is_set() and overwrite_existing is None:
         try:
-            _run_step3b(game, api, profile_dir, staging_path, collection_schema,
-                        download_link_path, collection_slug, revision_number,
-                        state.install_results, log)
+            _shipped = _run_step3b(
+                game, api, profile_dir, staging_path, collection_schema,
+                download_link_path, collection_slug, revision_number,
+                state.install_results, log,
+                stale=_stale - _written if update_context is not None else None)
         except Exception as exc:
             log(f"Collection install: Step 3b failed: {exc}")
+            _shipped = None
+    if update_context is not None and ctl.update_complete:
+        if _col_stop.is_set() or (with_bundled and (
+                _shipped is None or not _bundles_done or ctl.missing_bundled)):
+            # Stopped just now, or the bundled mods or patches aren't all in: keep
+            # the update open, or nothing would offer to install them again.
+            ctl.update_complete = False
+        else:
+            _finish_complete_update(
+                game, profile_dir, staging_path, update_context,
+                _written | set(_shipped or ()), log,
+                unresolved=[n for n, _url in ctl.unresolved_offsite])
+            # Before Step 3c: some games take their load order from it.
+            _save_profile_manifest(profile_dir, collection_schema, log)
 
     # Step 3c: build filemap.txt BEFORE the LOOT sort in Step 4.
     #   LOOT resolves each plugin to the copy of its *winning* enabled mod via
@@ -2518,6 +2568,10 @@ def run_collection_install(
             pass
         cb.on_paused(installed, str(profile_dir.name))
         return
+
+    if update_context is not None and not ctl.update_complete:
+        log("Collection update: not complete — the profile stays on its old "
+            "revision; run the update again to get the rest.")
 
     cb.on_done(installed, skipped, total, str(profile_dir.name))
 
@@ -3119,10 +3173,13 @@ def _on_disk_plugin_names(game) -> "set[str]":
 def _install_bundled_assets(game, api, profile_dir, staging_path, collection_schema,
                             schema_mods, download_link_path, revision_number,
                             collection_slug, staging_lower_map, install_order, log,
-                            _set_status) -> "tuple[int, int]":
+                            _set_status, stale: "set[str] | None" = None,
+                            missing: "list[str] | None" = None) -> "tuple[int, int]":
     """Returns ``(installed, skipped)`` — skipped counts bundled assets missing
     from the archive or that failed to copy (Tk counted these in the final
-    "(N skipped)" summary)."""
+    "(N skipped)" summary). ``stale``: folders an update replaces, which don't
+    count as already installed; None outside an update. ``missing`` collects the
+    names of the mods that aren't in the archive."""
     bundle_schema_mods = [
         m for m in schema_mods
         if (m.get("source") or {}).get("type", "").lower() == "bundle"]
@@ -3157,57 +3214,68 @@ def _install_bundled_assets(game, api, profile_dir, staging_path, collection_sch
             cj_full = api.get_collection_archive_full(
                 download_link_path, bundle_extract_dir,
                 keep_archive_at=str(_cached_archive) if _slug else None)
-        if cj_full:
-            _bundled_meta_map = _installed_bundled_meta_map(staging_path, _slug)
-            for bm in bundle_schema_mods:
-                bm_name = bm.get("name") or ""
-                src = bm.get("source") or {}
-                file_expr = src.get("fileExpression") or bm_name
-                bundle_subdir = Path(bundle_extract_dir) / "bundled" / file_expr
-                if not bundle_subdir.is_dir():
-                    bundle_subdir = Path(bundle_extract_dir) / "bundled" / bm_name
-                if not bundle_subdir.is_dir():
-                    log(f"Collection install: bundled asset '{bm_name}' not found in archive")
-                    skipped += 1
-                    continue
-                mod_name_clean = re.sub(r"[^\w\s\-]", "", bm_name).strip().replace(" ", "_") or file_expr
-                if mod_name_clean.lower() in {k.lower() for k in staging_lower_map}:
-                    log(f"Collection install: bundled '{bm_name}' already installed — skipping")
-                    existing = staging_lower_map.get(mod_name_clean.lower(), mod_name_clean)
-                    install_order.append((-1, existing))
-                    installed += 1
-                    continue
-                _meta_hit = (_bundled_meta_map.get(file_expr.lower())
-                             or _bundled_meta_map.get(bm_name.lower()))
-                if _meta_hit:
-                    log(f"Collection install: bundled '{bm_name}' already installed "
-                        f"as '{_meta_hit}' — skipping")
-                    install_order.append((-1, _meta_hit))
-                    installed += 1
-                    continue
-                _set_status(f"Installing bundled asset: {bm_name}…")
-                try:
-                    import configparser as _cpi
-                    dest = staging_path / mod_name_clean
-                    if dest.exists():
-                        _shutil.rmtree(dest)
-                    _shutil.copytree(str(bundle_subdir), str(dest))
-                    cp = _cpi.ConfigParser()
-                    general = {
-                        "modname": bm_name, "installationfile": file_expr,
-                        "fromCollection": _slug, "fromCollectionBundled": "true"}
-                    if revision_number is not None:
-                        general["fromCollectionRevision"] = str(int(revision_number))
-                    cp["General"] = general
-                    with open(dest / "meta.ini", "w", encoding="utf-8") as mf:
-                        cp.write(mf)
-                    install_order.append((-1, mod_name_clean))
-                    installed += 1
-                    log(f"Collection install: installed bundled asset "
-                        f"'{bm_name}' → '{mod_name_clean}'")
-                except Exception as exc:
-                    log(f"Collection install: failed to install bundled asset '{bm_name}': {exc}")
-                    skipped += 1
+        if not cj_full:
+            raise RuntimeError("the collection archive could not be read")
+        _exprs = _bundled_exprs(bundle_schema_mods)
+        _done: "set[tuple[str, str]]" = set()       # (name, folder in archive)
+        _folders = _cu.BundleFolders(
+            staging_path, _slug, listed=set(staging_lower_map),
+            replace=stale or (), exprs=_exprs,
+            unclear_titles=_shared_titles(bundle_schema_mods),
+            revision=revision_number if stale is not None else None)
+        # By casefolded name: the author's Windows doesn't tell case apart.
+        _bundled_root = Path(bundle_extract_dir) / "bundled"
+        _in_archive = {p.name.casefold(): p for p in _bundled_root.iterdir()
+                       if p.is_dir()} if _bundled_root.is_dir() else {}
+        _expr_keys = {e.casefold() for e in _exprs}
+        _claimed: "set[Path]" = set()               # one archive folder, one mod
+        for bm in bundle_schema_mods:
+            bm_name = bm.get("name") or ""
+            src = bm.get("source") or {}
+            file_expr = src.get("fileExpression") or bm_name
+            if (bm_name, file_expr) in _done:       # the same mod listed twice
+                installed += 1
+                continue
+            bundle_subdir = _in_archive.get(file_expr.casefold())
+            # (Not another entry's own folder: that would pass its files
+            # off as this mod.)
+            if bundle_subdir is None and bm_name.casefold() not in _expr_keys:
+                bundle_subdir = _in_archive.get(bm_name.casefold())
+            if bundle_subdir is None or bundle_subdir in _claimed:
+                log(f"Collection install: bundled asset '{bm_name}' not found in archive")
+                skipped += 1
+                if missing is not None and bm_name not in missing:
+                    missing.append(bm_name)
+                continue
+            _claimed.add(bundle_subdir)
+            _done.add((bm_name, file_expr))
+            mod_name_clean = re.sub(r"[^\w\s\-]", "", bm_name).strip().replace(" ", "_") or file_expr
+            mod_name_clean, _existing = _folders.pick(
+                bm_name, bundle_subdir.name, mod_name_clean, listed_as=file_expr)
+            if _existing:
+                log(f"Collection install: bundled '{bm_name}' already installed "
+                    f"as '{mod_name_clean}' — skipping")
+                install_order.append((-1, mod_name_clean))
+                installed += 1
+                continue
+            _set_status(f"Installing bundled asset: {bm_name}…")
+            try:
+                dest = staging_path / mod_name_clean
+                # The archive folder it really came from (the title, when the
+                # manifest's name isn't there): Step 3b goes by that.
+                general = {
+                    "modname": bm_name, "installationfile": bundle_subdir.name,
+                    "fromCollection": _slug, "fromCollectionBundled": "true"}
+                if revision_number is not None:
+                    general["fromCollectionRevision"] = str(int(revision_number))
+                _place_bundled_folder(bundle_subdir, dest, general, log)
+                install_order.append((-1, mod_name_clean))
+                installed += 1
+                log(f"Collection install: installed bundled asset "
+                    f"'{bm_name}' → '{mod_name_clean}'")
+            except Exception as exc:
+                log(f"Collection install: failed to install bundled asset '{bm_name}': {exc}")
+                skipped += 1
     finally:
         try:
             _shutil.rmtree(bundle_extract_dir, ignore_errors=True)
@@ -3216,32 +3284,43 @@ def _install_bundled_assets(game, api, profile_dir, staging_path, collection_sch
     return installed, skipped
 
 
-def _installed_bundled_meta_map(staging_path: Path, slug: str) -> "dict[str, str]":
-    """Map installationfile/modname of installed bundled mods → folder name
-    (ported from _installed_bundled_meta_map)."""
-    meta_map: dict[str, str] = {}
-    if not staging_path.is_dir():
-        return meta_map
-    for mod_dir in staging_path.iterdir():
-        meta_path = mod_dir / "meta.ini"
-        if not mod_dir.is_dir() or not meta_path.is_file():
-            continue
-        cp = _cpi.ConfigParser()
-        try:
-            cp.read(meta_path, encoding="utf-8")
-            if not cp.has_section("General"):
-                continue
-            if not cp["General"].getboolean("fromCollectionBundled", fallback=False):
-                continue
-            if (cp["General"].get("fromCollection", "") or "").strip() != slug:
-                continue
-            for key in ("installationfile", "modname"):
-                val = (cp["General"].get(key, "") or "").strip()
-                if val:
-                    meta_map[val.lower()] = mod_dir.name
-        except Exception:
-            continue
-    return meta_map
+def _bundled_exprs(schema_mods) -> "set[str]":
+    """The archive folders the manifest's bundled mods are listed under."""
+    out = set()
+    for m in schema_mods:
+        src = m.get("source") or {}
+        if (src.get("type") or "").lower() == "bundle":
+            out.add(src.get("fileExpression") or m.get("name") or "")
+    return out - {""}
+
+
+def _shared_titles(schema_mods) -> "set[str]":
+    """Titles that more than one of the bundled mods has."""
+    entries = {(m.get("name") or "", (m.get("source") or {}).get("fileExpression") or "")
+               for m in schema_mods}
+    titles = [t for t, _expr in entries]
+    return {t for t in titles if titles.count(t) > 1}
+
+
+def _place_bundled_folder(src: Path, dest: Path, general: "dict[str, str]", log) -> None:
+    """Copy a bundled mod to *dest* with its meta.ini. A folder already there (the
+    old version, see ``BundleFolders``) is moved aside first and put back if the
+    copy fails."""
+    from Utils.mods.mod_install import _ParkedFolders
+    parked = _ParkedFolders(dest.parent)
+    if dest.exists():
+        parked.park(dest)
+    parked.created(dest)
+    try:
+        _shutil.copytree(str(src), str(dest))
+        cp = _cpi.ConfigParser(interpolation=None)
+        cp["General"] = general
+        with open(dest / "meta.ini", "w", encoding="utf-8") as mf:
+            cp.write(mf)
+    except BaseException:
+        parked.restore(log)
+        raise
+    parked.discard()
 
 
 # ---------------------------------------------------------------------------
@@ -3286,44 +3365,46 @@ def _ensure_collection_archive_extracted(game, api, collection_slug,
 
 
 def _install_bundled_from_extracted(archive_root, modlist_path, staging_path,
-                                    collection_slug, revision_number, log):
+                                    collection_slug, revision_number, log,
+                                    stale: "set[str] | None" = None,
+                                    schema_mods=()) -> "list[str]":
+    """Install the archive's bundled folders that aren't installed yet (or are
+    *stale*: an update replaces them; None outside one). Returns the installed folder of each."""
     slug = (collection_slug or "").strip()
     rev_str = str(int(revision_number)) if revision_number is not None else ""
     bundled_root = archive_root / "bundled"
     if not bundled_root.is_dir():
-        return
+        return []
     bundle_folders = [p for p in sorted(bundled_root.iterdir()) if p.is_dir()]
     if not bundle_folders:
-        return
+        return []
     log(f"Collection bundled-cache: installing {len(bundle_folders)} bundled folder(s)")
-    staging_lower_map = ({p.name.lower(): p.name for p in staging_path.iterdir() if p.is_dir()}
-                         if staging_path.exists() else {})
-    bundled_meta_map = _installed_bundled_meta_map(staging_path, slug)
+    try:
+        listed = {e.name.lower() for e in read_modlist(modlist_path)} \
+            if modlist_path.is_file() else set()
+    except Exception:
+        listed = set()
+    folders = _cu.BundleFolders(staging_path, slug, listed=listed, replace=stale or (),
+                                exprs={p.name for p in bundle_folders},
+                                listed_exprs=_bundled_exprs(schema_mods),
+                                # Step 2c did the listed ones: what still has such
+                                # a title is an old copy it had no replacement for.
+                                unclear_titles={m.get("name") or "" for m in schema_mods},
+                                revision=revision_number if stale is not None else None)
     new_mod_names: list[str] = []
     for src_folder in bundle_folders:
         raw_name = src_folder.name
         clean = _re.sub(r"[^\w\s\-]", "", raw_name).strip().replace(" ", "_") or raw_name
-        if clean.lower() in staging_lower_map:
-            new_mod_names.append(staging_lower_map[clean.lower()])
-            continue
-        if raw_name.lower() in bundled_meta_map:
-            new_mod_names.append(bundled_meta_map[raw_name.lower()])
+        clean, existing_folder = folders.pick(raw_name, raw_name, clean)
+        if existing_folder:
+            new_mod_names.append(clean)
             continue
         dest = staging_path / clean
-        if dest.exists():
-            _shutil.rmtree(dest, ignore_errors=True)
-        _shutil.copytree(str(src_folder), str(dest))
-        cp = _cpi.ConfigParser()
         general = {"modname": raw_name, "installationfile": raw_name,
                    "fromCollection": slug, "fromCollectionBundled": "true"}
         if rev_str:
             general["fromCollectionRevision"] = rev_str
-        cp["General"] = general
-        try:
-            with open(dest / "meta.ini", "w", encoding="utf-8") as mf:
-                cp.write(mf)
-        except Exception:
-            pass
+        _place_bundled_folder(src_folder, dest, general, log)
         new_mod_names.append(clean)
         log(f"Collection bundled-cache: installed '{raw_name}' → '{clean}'")
     if new_mod_names and modlist_path.is_file():
@@ -3337,11 +3418,15 @@ def _install_bundled_from_extracted(archive_root, modlist_path, staging_path,
                 log(f"Collection bundled-cache: prepended {len(prepend)} bundled mod(s)")
         except Exception as exc:
             log(f"Collection bundled-cache: modlist update failed: {exc}")
+    return new_mod_names
 
 
 def _apply_collection_binary_patches(archive_root, collection_schema, staging_path,
                                      install_results, collection_slug,
-                                     revision_number, log):
+                                     revision_number, log) -> int:
+    """Returns how many patches failed in a way another try can fix. Not counted: a
+    malformed patch, one made for another version of the file, or one the archive
+    lacks -- those stay that way."""
     from Utils.collections.collection_patches import apply_collection_patches
     staging_lower = ({p.name.lower(): p.name for p in staging_path.iterdir() if p.is_dir()}
                      if staging_path.exists() else {})
@@ -3369,29 +3454,41 @@ def _apply_collection_binary_patches(archive_root, collection_schema, staging_pa
         log(f"Collection patches: applied={result.applied}, "
             f"crc_mismatch={result.crc_mismatch}, missing_diff={result.missing_diff}, "
             f"missing_target={result.missing_target}, failed={result.failed}")
+    return result.retryable
 
 
 def _apply_collection_ini_tweaks(archive_root, profile_dir, game, log):
     from Utils.collections.collection_ini_tweaks import (
         GAME_INI_TARGETS,
         apply_collection_ini_tweaks,
+        has_usable_tweaks,
     )
-    if not (archive_root / "INI Tweaks").is_dir():
-        return
     try:
-        from Games.Bethesda.bethesda_ini import _read_ini_key, _set_ini_key
+        from Games.Bethesda.bethesda_ini import (
+            _read_ini_key,
+            _set_ini_key,
+        )
+    except (OSError, MemoryError):
+        raise                               # may work next time: the caller retries
     except Exception as exc:
         log(f"Collection INI tweaks: INI helpers unavailable ({exc}) — skipped")
+        return
+    game_name = getattr(game, "name", "") or ""
+    allowed_targets = GAME_INI_TARGETS.get(game_name)
+    # Before the INI folders are looked up: with nothing to apply, a problem
+    # there is no reason to keep an update open.
+    if not has_usable_tweaks(archive_root, allowed_targets):
+        log("Collection INI tweaks: none for this game")
         return
     prefix_ini_dir = None
     get_mygames = getattr(game, "_mygames_path", None)
     if callable(get_mygames):
         try:
-            prefix_ini_dir = get_mygames()
+            prefix_ini_dir = get_mygames(strict=True)
+        except (OSError, MemoryError):
+            raise
         except Exception:
             prefix_ini_dir = None
-    game_name = getattr(game, "name", "") or ""
-    allowed_targets = GAME_INI_TARGETS.get(game_name)
 
     if getattr(game, "profile_ini_files", False):
         # Already opted into per-profile INI files (Settings > Configure
@@ -3404,6 +3501,8 @@ def _apply_collection_ini_tweaks(archive_root, profile_dir, game, log):
             try:
                 ini_target_dir = get_ini_dir(profile_name)
                 ini_target_dir.mkdir(parents=True, exist_ok=True)
+            except (OSError, MemoryError):
+                raise
             except Exception as exc:
                 log(f"Collection INI tweaks: could not resolve profile 'ini files' "
                     f"folder ({exc}) — using profile root")
@@ -3431,33 +3530,44 @@ def _apply_collection_ini_tweaks(archive_root, profile_dir, game, log):
 
 def _run_step3b(game, api, profile_dir, staging_path, collection_schema,
                 download_link_path, collection_slug, revision_number,
-                install_results, log):
+                install_results, log,
+                stale: "set[str] | None" = None) -> "list[str] | None":
     """Install bundled folders + apply binary patches + INI tweaks from the cached
-    collection archive. Runs after modlist is written, before LOOT."""
+    collection archive. Runs after modlist is written, before LOOT. Returns the
+    folders of the archive's bundled mods, None when any part failed and is worth
+    another try (or the archive couldn't be read)."""
     archive_root = _ensure_collection_archive_extracted(
         game, api, collection_slug, revision_number, download_link_path or "", log)
     if archive_root is None:
-        return
+        return None
     modlist_path = profile_dir / "modlist.txt"
+    shipped: "list[str] | None" = None
     try:
         try:
-            _install_bundled_from_extracted(
+            shipped = _install_bundled_from_extracted(
                 archive_root, modlist_path, staging_path, collection_slug,
-                revision_number, log)
+                revision_number, log, stale, collection_schema.get("mods") or ())
         except Exception as exc:
             log(f"Collection install: bundled step failed: {exc}")
         try:
-            _apply_collection_binary_patches(
+            failed = _apply_collection_binary_patches(
                 archive_root, collection_schema, staging_path, install_results,
                 collection_slug, revision_number, log)
+            if failed:
+                shipped = None
         except Exception as exc:
             log(f"Collection install: patches step failed: {exc}")
+            if isinstance(exc, (OSError, MemoryError)):
+                shipped = None
         try:
             _apply_collection_ini_tweaks(archive_root, profile_dir, game, log)
         except Exception as exc:
             log(f"Collection install: INI tweaks step failed: {exc}")
+            if isinstance(exc, (OSError, MemoryError)):
+                shipped = None
     finally:
         _shutil.rmtree(archive_root, ignore_errors=True)
+    return shipped
 
 
 # ---------------------------------------------------------------------------
@@ -3485,7 +3595,112 @@ def _append_reconcile_modlist(modlist_path, install_order, pre_existing, log):
         f"preserved {len(kept)} existing entrie(s)")
 
 
-def _reconcile_update_modlist(modlist_path, install_order, update_context, log):
+def _save_profile_manifest(profile_dir: Path, collection_schema: dict, log) -> None:
+    try:
+        write_atomic_text(profile_dir / "collection.json",
+                          json.dumps(collection_schema, indent=2))
+        log(f"Collection install: saved manifest to {profile_dir / 'collection.json'}")
+    except Exception as exc:
+        log(f"Collection install: could not save manifest: {exc}")
+
+
+def _read_plugin_lists(game, profile_dir: Path) -> "tuple[list, list]":
+    """The profile's plugins.txt entries and loadorder.txt names."""
+    from Utils.plugins.plugins import read_loadorder, read_plugins
+    try:
+        return (read_plugins(profile_dir / "plugins.txt",
+                             star_prefix=getattr(game, "plugins_use_star_prefix", True)),
+                read_loadorder(profile_dir / "loadorder.txt"))
+    except Exception:
+        return [], []
+
+
+def _restore_plugin_lists(game, profile_dir: Path, before: "tuple[list, list]") -> None:
+    """Put back the plugins this run dropped from plugins.txt / loadorder.txt (a
+    deferred FOMOD gets a list of the collection's own plugins only), in their
+    old order; what the run added follows."""
+    now_plugins, now_order = _read_plugin_lists(game, profile_dir)
+    old_plugins, old_order = before
+    if old_plugins:
+        had = {e.name.lower() for e in old_plugins}
+        write_plugins(profile_dir / "plugins.txt",
+                      old_plugins + [e for e in now_plugins if e.name.lower() not in had],
+                      star_prefix=getattr(game, "plugins_use_star_prefix", True))
+    if old_order:
+        had = {n.lower() for n in old_order}
+        write_loadorder(profile_dir / "loadorder.txt",
+                        [PluginEntry(name=n, enabled=True) for n in
+                         old_order + [n for n in now_order if n.lower() not in had]])
+
+
+def _plugin_names_in(game, staging_path: Path, folders) -> "set[str]":
+    exts = {e.lower() for e in (getattr(game, "plugin_extensions", None) or ())}
+    out: "set[str]" = set()
+    for name in folders if exts else ():
+        folder = staging_path / name
+        if folder.is_dir():
+            out |= {f.name.lower() for f in folder.iterdir() if f.suffix.lower() in exts}
+    return out
+
+
+def _finish_update_removals(game, profile_dir, staging_path, plan, install_order,
+                            installed_fids, plugins_before, log, *,
+                            stopped: bool) -> None:
+    """Remove the old mods whose replacements are in and write the modlist; every
+    other old mod keeps its folder and its place."""
+    from Utils.mods.mod_remove import remove_mods
+    written = {f for _, f in install_order}
+    if plugins_before is not None:
+        try:
+            _restore_plugin_lists(game, profile_dir, plugins_before)
+        except Exception as exc:
+            log(f"Collection update: restoring plugins.txt failed: {exc}")
+    going = _cu.replaced_folders(plan, staging_path, written, installed_fids)
+    if going:
+        log(f"Collection update: removing {len(going)} old mod folder(s): "
+            f"{', '.join(going)}")
+        remove_mods(game, profile_dir, going, log_fn=log,
+                    keep_plugins=_plugin_names_in(game, staging_path, written))
+    kept = [n for n in plan.replace if n not in written and n not in going]
+    if kept:
+        log(f"Collection update: kept the installed version of {len(kept)} mod(s) whose "
+            f"new version isn't in: {', '.join(kept)}")
+    moved = {n.lower() for n in (*going, *(n for n in plan.folders if n in written))}
+    snapshot = [e for e in plan.snapshot if e.is_separator or e.name.lower() not in moved]
+    try:
+        install_order.sort(key=lambda x: x[0])
+        modlist_path = profile_dir / "modlist.txt"
+        if modlist_path.is_file():
+            _reconcile_update_modlist(modlist_path, install_order, snapshot, log)
+            if stopped:
+                _sync_root_companions(modlist_path, install_order, log)
+    except Exception as exc:
+        log(f"Collection update: reconcile modlist failed: {exc}")
+
+
+def _finish_complete_update(game, profile_dir, staging_path, plan, present, log, *,
+                            unresolved=()) -> None:
+    """What waits until everything the new revision needs is in: remove the mods
+    it doesn't have, and enable the rest (a finished update never leaves a mod
+    disabled)."""
+    from Utils.mods.mod_remove import remove_mods
+    going = _cu.dropped_folders(plan, staging_path, present, unresolved)
+    if going:
+        log(f"Collection update: removing {len(going)} mod folder(s) the new revision "
+            f"doesn't have: {', '.join(going)}")
+        remove_mods(game, profile_dir, going, log_fn=log,
+                    keep_plugins=_plugin_names_in(game, staging_path, present))
+    modlist_path = profile_dir / "modlist.txt"
+    if modlist_path.is_file():
+        entries = [e for e in read_modlist(modlist_path)
+                   if e.is_separator or e.name not in going]
+        for e in entries:
+            if not e.is_separator:
+                e.enabled = True
+        write_modlist(modlist_path, entries)
+
+
+def _reconcile_update_modlist(modlist_path, install_order, snapshot, log):
     """Rebuild modlist.txt after a collection UPDATE install.
 
     Preserves separators and the user's existing load order for mods that are
@@ -3494,10 +3709,9 @@ def _reconcile_update_modlist(modlist_path, install_order, update_context, log):
     neighbours; mods with no schema position go at the top of the list.
 
     ``install_order`` is the sorted list of ``(schema_pos, folder_name)`` pairs
-    the installer produced. ``update_context["snapshot"]`` is the pre-removal
-    modlist (order minus the mods removed during the update). Verbatim port of
+    the installer produced. ``snapshot`` is the modlist from before the update
+    minus the mods it removed or replaced. Port of
     ``CollectionsDialog._reconcile_update_modlist``."""
-    snapshot: "list[ModEntry]" = list(update_context.get("snapshot") or [])
 
     # Existing snapshot folder names (non-separator) — the mods staying put.
     snapshot_folder_lower: set[str] = {
@@ -3559,12 +3773,6 @@ def _reconcile_update_modlist(modlist_path, install_order, update_context, log):
     # Unplaced (no schema position) go at the very top.
     for folder in reversed(unplaced):
         result.insert(0, ModEntry(name=folder, enabled=True, locked=False))
-
-    # Force-enable every mod entry we're writing — update never leaves a mod
-    # disabled. Separators keep their locked/enabled state.
-    for e in result:
-        if not e.is_separator:
-            e.enabled = True
 
     write_modlist(modlist_path, result)
     log(f"Collection update: reconciled modlist.txt "

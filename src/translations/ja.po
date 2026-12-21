@@ -7510,6 +7510,16 @@ msgstr "…ほか {0} 件"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Press Update Collection again to retry."
+msgstr "MODの古いバージョンがインストールされていた場合、そのまま残されています。再試行するには、もう一度「コレクションを更新」を押してください。"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Updating again won't fix these: they fail the same way every time and need a fix in Mosaic (or installing the mod by hand)."
+msgstr "MODの古いバージョンがインストールされていた場合、そのまま残されています。再度更新しても解決しません。毎回同じように失敗するため、Mosaic側の修正（またはMODの手動インストール）が必要です。"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
 msgid "Nothing was rolled back. Press Install on the collection again and choose Continue to retry them."
 msgstr "何も元に戻していません。コレクションの「インストール」をもう一度押し、「続行」を選ぶと再試行できます。"
 
@@ -7533,6 +7543,21 @@ msgid ""
 "{1}"
 msgstr ""
 "次の MOD はプロフィールに含まれていません:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid ""
+"These mods were not updated or added:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+msgstr ""
+"次のMODは更新または追加されませんでした:\n"
 "\n"
 "{0}\n"
 "\n"
@@ -7887,8 +7912,8 @@ msgstr "コレクションの更新を取り消しました。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "Update failed during removal: {0}"
-msgstr "削除中に更新に失敗しました: {0}"
+msgid "The update couldn't start. No mod was changed; see the log."
+msgstr "更新を開始できませんでした。MODは変更されていません。ログを確認してください。"
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7947,18 +7972,33 @@ msgstr "Nexus Premium が検出されません。手動ダウンロードモー�
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
+msgid "The update isn't finished: the collection's own archive is missing these bundled mods: {0}. Installed older copies were kept. The collection's author needs to fix this."
+msgstr "更新は完了していません。コレクションのアーカイブに次の同梱MODが含まれていません: {0}。インストール済みの古いコピーは残されています。コレクションの作者による修正が必要です。"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The update isn't finished: the files bundled with the collection couldn't all be installed. Press Update Collection again to retry."
+msgstr "更新は完了していません。コレクションに同梱されたファイルの一部をインストールできませんでした。再試行するには、もう一度「コレクションを更新」を押してください。"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
 msgid "Stopped by an error — your progress was kept."
 msgstr "エラーで停止しました。進行状況は保持されています。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
-msgstr "コレクションのインストールが停止しました: {0}。何も削除されていません。もう一度「インストール」を押し、「続行」を選ぶと再開できます。"
+msgid "The collection update stopped: {0}. Mods that weren't updated yet keep their old version — press Update Collection again to get the rest."
+msgstr "コレクションの更新が停止しました: {0}。まだ更新されていないMODは古いバージョンのままです。残りを取得するには、もう一度「コレクションを更新」を押してください。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "unexpected error"
 msgstr "予期しないエラー"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
+msgstr "コレクションのインストールが停止しました: {0}。何も削除されていません。もう一度「インストール」を押し、「続行」を選ぶと再開できます。"
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"

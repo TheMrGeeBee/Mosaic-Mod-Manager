@@ -27,6 +27,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
 
+from Nexus.nexus_meta import _read_ini
+
 
 @dataclass
 class CollectionDiff:
@@ -113,9 +115,9 @@ def _read_installed_mods(
         from_collection = ""
         meta_ini = mod_dir / "meta.ini"
         if meta_ini.is_file():
-            cp = configparser.ConfigParser()
+            cp = configparser.ConfigParser(strict=False, interpolation=None)
             try:
-                cp.read(str(meta_ini), encoding="utf-8")
+                _read_ini(cp, str(meta_ini))
                 if cp.has_section("General"):
                     try:
                         mod_id = int(cp.get("General", "modid", fallback="0") or "0")

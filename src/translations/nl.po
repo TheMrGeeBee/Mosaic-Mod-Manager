@@ -7509,6 +7509,16 @@ msgstr "…en nog {0}"
 
 #: gui_qt/app.py
 msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Press Update Collection again to retry."
+msgstr "Als er een oudere versie van een mod was geïnstalleerd, is die behouden. Druk opnieuw op 'Collectie bijwerken' om het nogmaals te proberen."
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid "If an older version of a mod was installed, it was kept. Updating again won't fix these: they fail the same way every time and need a fix in Mosaic (or installing the mod by hand)."
+msgstr "Als er een oudere versie van een mod was geïnstalleerd, is die behouden. Opnieuw bijwerken lost dit niet op: deze mods mislukken elke keer op dezelfde manier en vereisen een oplossing in Mosaic (of handmatige installatie van de mod)."
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
 msgid "Nothing was rolled back. Press Install on the collection again and choose Continue to retry them."
 msgstr "Er is niets teruggedraaid. Druk opnieuw op Installeren bij de collectie en kies Doorgaan om ze opnieuw te proberen."
 
@@ -7532,6 +7542,21 @@ msgid ""
 "{1}"
 msgstr ""
 "Deze mods staan niet in het profiel:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+
+#: gui_qt/app.py
+msgctxt "MainWindow"
+msgid ""
+"These mods were not updated or added:\n"
+"\n"
+"{0}\n"
+"\n"
+"{1}"
+msgstr ""
+"Deze mods zijn niet bijgewerkt of toegevoegd:\n"
 "\n"
 "{0}\n"
 "\n"
@@ -7886,8 +7911,8 @@ msgstr "Update van collectie geannuleerd."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "Update failed during removal: {0}"
-msgstr "Bijwerken mislukt tijdens het verwijderen: {0}"
+msgid "The update couldn't start. No mod was changed; see the log."
+msgstr "De update kon niet worden gestart. Er is geen mod gewijzigd; zie het logboek."
 
 #: gui_qt/app_parts/app_collections.py gui_qt/app_parts/app_modhold.py gui_qt/app_parts/app_profiles.py
 msgctxt "MainWindow"
@@ -7946,18 +7971,33 @@ msgstr "Geen Nexus Premium gevonden — handmatige downloadmodus."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
+msgid "The update isn't finished: the collection's own archive is missing these bundled mods: {0}. Installed older copies were kept. The collection's author needs to fix this."
+msgstr "De update is niet voltooid: in het archief van de collectie ontbreken deze meegeleverde mods: {0}. Geïnstalleerde oudere kopieën zijn behouden. De maker van de collectie moet dit oplossen."
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The update isn't finished: the files bundled with the collection couldn't all be installed. Press Update Collection again to retry."
+msgstr "De update is niet voltooid: niet alle bestanden die bij de collectie horen, konden worden geïnstalleerd. Druk opnieuw op 'Collectie bijwerken' om het nogmaals te proberen."
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
 msgid "Stopped by an error — your progress was kept."
 msgstr "Gestopt door een fout — je voortgang is bewaard."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
-msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
-msgstr "De collectie-installatie is gestopt: {0}. Er is niets verwijderd — druk opnieuw op Installeren en kies Doorgaan om verder te gaan."
+msgid "The collection update stopped: {0}. Mods that weren't updated yet keep their old version — press Update Collection again to get the rest."
+msgstr "De update van de collectie is gestopt: {0}. Mods die nog niet zijn bijgewerkt, houden hun oude versie — druk opnieuw op 'Collectie bijwerken' om de rest op te halen."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
 msgid "unexpected error"
 msgstr "onverwachte fout"
+
+#: gui_qt/app_parts/app_collections.py
+msgctxt "MainWindow"
+msgid "The collection install stopped: {0}. Nothing was deleted — press Install again and choose Continue to resume."
+msgstr "De collectie-installatie is gestopt: {0}. Er is niets verwijderd — druk opnieuw op Installeren en kies Doorgaan om verder te gaan."
 
 #: gui_qt/app_parts/app_collections.py
 msgctxt "MainWindow"
