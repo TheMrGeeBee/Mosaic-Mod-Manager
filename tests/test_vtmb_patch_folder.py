@@ -558,3 +558,39 @@ def test_the_patch_wizard_doesnt_install_into_the_deployed_profile(
     assert _files(root / "Mosaic_default") == {"a.txt"}
     assert (root / "Unofficial_Patch").is_symlink() is fails
     assert (root / "Unofficial_Patch").is_dir()
+
+
+@pytest.mark.parametrize("edited", [True, False])
+def test_copies_of_a_mod_removed_while_deployed_are_not_kept(game, tmp_path, edited):
+    # A copy CaineLight may edit, of a mod taken out of the profile before the
+    # Restore, matched no mod any more and went to Overwrite, where it shadowed
+    # that file in every later deploy (Jack's head from a texture pack the
+    # profile no longer had).
+    root, staging = game._game_path, game.get_mod_staging_path()
+    _with_cainelight(game)
+    game.deploy(mode=LinkMode.SYMLINK)
+    assert not (root / "Mosaic_default" / WALL).is_symlink()       # a private copy
+    if edited:
+        _run_cainelight(root)
+    (staging / "HD").rename(tmp_path / "HD elsewhere")
+    game.get_effective_filemap_path().write_text("")
+    game.restore()
+    assert not _files(game.get_effective_overwrite_path())
+
+
+@pytest.mark.parametrize("how", ["folder link", "hard link"])
+def test_restore_drops_no_copy_that_is_a_mods_file(game, tmp_path, how):
+    # A recorded copy whose place has become a mod's file since: left alone.
+    root, staging = game._game_path, game.get_mod_staging_path()
+    _with_cainelight(game)
+    game.deploy(mode=LinkMode.SYMLINK)
+    folder = root / "Mosaic_default/materials/brick"
+    own = _write(staging / "Other/brick/wall.vmt", "mod")
+    folder.rename(tmp_path / "brick before")
+    if how == "folder link":
+        folder.symlink_to(own.parent, target_is_directory=True)
+    else:
+        folder.mkdir()
+        os.link(own, folder / "wall.vmt")
+    game.restore()
+    assert own.read_text() == "mod"

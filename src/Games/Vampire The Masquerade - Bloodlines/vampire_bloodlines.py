@@ -528,7 +528,11 @@ class VampireBloodlines(BaseGame):
         for rel, original in manifest.items():
             dest = mod_dir / rel
             try:
+                # Only a real file of this folder's own: one reached through a
+                # folder that is a link, or a hard link, belongs to a mod.
                 if (dest.is_file() and not dest.is_symlink()
+                        and dest.stat().st_nlink == 1
+                        and VampireBloodlines._is_own_folder(mod_dir, dest.parent)
                         and VampireBloodlines._sha1(dest) == original):
                     dest.unlink()
                     dropped += 1
@@ -837,14 +841,14 @@ class VampireBloodlines(BaseGame):
         self._place_saved_state(mod_dir, self.get_effective_overwrite_path(),
                                 profile_dir, _log)
 
-        self._link_patch_folder(mod_dir, _log)
+        self._link_patch_folder(mod_dir, profile_dir, _log)
 
         _log(
             f"Deploy complete. {linked_mod} mod + {linked_patch} patch "
             f"= {linked_mod + linked_patch} file(s) in {mod_dir.name}/."
         )
 
-    def _link_patch_folder(self, mod_dir: Path, log) -> None:
+    def _link_patch_folder(self, mod_dir: Path, profile_dir: Path, log) -> None:
         """Without a patch layer, make Unofficial_Patch/ this profile's folder."""
         # What goes to the game's own folder is only placed after deploy() returns.
         filemap = self.get_effective_filemap_path()
@@ -874,8 +878,31 @@ class VampireBloodlines(BaseGame):
         # write through it. (A separator can also send a mod to the game's folder.)
         cainelight = (any(f.endswith("cainelight.vtm") for f in root_files | listed(filemap))
                       or has_cainelight(root_folder) or has_cainelight(self._game_path))
-        if not cainelight or vtmb_patch_folder.make_editable(mod_dir, log):
+        if not cainelight:
             vtmb_patch_folder.make_link(self._game_path, mod_dir, log)
+            return
+        made: "list[Path]" = []
+        try:
+            ok = vtmb_patch_folder.make_editable(mod_dir, log, made)
+        finally:
+            # Restore drops them again while unchanged (CaineLight's edits are
+            # taken out first), as it does the runtime-written ones.
+            self._remember_private_copies(mod_dir, profile_dir, made)
+        if ok:
+            vtmb_patch_folder.make_link(self._game_path, mod_dir, log)
+
+    @staticmethod
+    def _remember_private_copies(mod_dir: Path, profile_dir: Path,
+                                 made: "list[Path]") -> None:
+        if not made:
+            return
+        manifest = VampireBloodlines._load_manifest(profile_dir)
+        for path in made:
+            try:
+                manifest[path.relative_to(mod_dir).as_posix()] = VampireBloodlines._sha1(path)
+            except OSError:
+                pass        # gone already: nothing for Restore to drop
+        VampireBloodlines._save_manifest(profile_dir, manifest)
 
     def _queue_exe_warnings(self) -> None:
         """Warn about a stock exe / missing Loader, judged as the game will run.

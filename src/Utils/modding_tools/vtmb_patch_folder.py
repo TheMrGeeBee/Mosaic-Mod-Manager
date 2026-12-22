@@ -180,9 +180,13 @@ def _editable(mod_dir: Path, unreadable=_raise,
     return files, linked
 
 
-def make_editable(mod_dir: Path, log) -> bool:
+def make_editable(mod_dir: Path, log, made: "list[Path] | None" = None) -> bool:
     """Replace the links among the files CaineLight may edit by copies. False when
-    that isn't possible for all of them: it could then write into a mod's file."""
+    that isn't possible for all of them: it could then write into a mod's file.
+
+    Each copy made goes into *made*, also when a later one fails: Restore has to
+    tell them from files the game wrote. A copy of a mod that is gone by then
+    matches no mod, and would be saved to Overwrite, to shadow that file for good."""
     done = 0
     try:
         files, linked = _editable(mod_dir)
@@ -203,6 +207,8 @@ def make_editable(mod_dir: Path, log) -> bool:
                 Path(tmp).unlink(missing_ok=True)
                 raise
             done += 1
+            if made is not None:
+                made.append(path)
     except OSError as exc:
         log(f"  WARN: {PATCH_DIR} is not linked to {mod_dir.name}/, as CaineLight "
             f"could edit your mods' own files there: {exc}")
