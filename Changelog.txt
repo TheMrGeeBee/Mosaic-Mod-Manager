@@ -4,6 +4,38 @@ reset to v1.0.0; they keep Amethyst Mod Manager's original numbering, which
 overlaps the numbers above, and the prefix is what keeps the two apart (and
 keeps release tooling from matching the wrong section).
 
+- v1.17.1
+  ### Additions
+  - Update a Wabbajack profile to a newer version of its list. Opening a newer version of an installed list offers "Update '<profile>' from <version>", and Wabbajack ▸ "Update this profile's modlist…" finds the newest version in the gallery or on Nexus and opens it there. The update keeps the profile and its saves: every installed file is checked against the new version and rebuilt when it changed, mods and files the new version dropped are moved aside, your own mods go back where they were, your enable/disable choices are kept where the list didn't change that mod, and a list mod you updated past the new list's version is kept. Nothing is deleted: what is replaced or dropped goes to wabbajack_update_backup/<list> <old version>, and each profile gets a "Before update to …" backup first. Files already installed are reused instead of downloaded again (Fashionista 2.5.0 to 3.0.1: 5 browser downloads instead of 64).
+  - Wabbajack lists with converted textures (TransformedTexture) install: Mosaic decodes the source texture, also from inside a BSA or BA2, resizes it and encodes it as BC3 or BC7. Keizaal 9.0.0 needed this.
+  - When a Wabbajack list's archive can't be downloaded any more, Mosaic builds its files from a related archive that has them byte for byte: the same download page, the same Nexus mod, or another version of the same archive. Fashionista - Steam 3.0.2 needs 313 files from BLOODLINES_EXTREME 2.2.11, which ModDB no longer serves; 312 are identical in v2.2.12.
+  - The download cache keeps a journal, logs/download-cache-journal.log, of every archive Mosaic removes, moves or replaces there, and why. A check at startup, every 15 minutes and on close also logs any archive that vanished or changed without Mosaic doing it.
+  - The Text Files editor saves with Ctrl+S.
+  - Bloodlines: the Unofficial Patch installs as a mod from Nexus, with a Plus or Basic choice (the wizard asks too). Its installer used to fail with "could not extract the archive".
+  - Bloodlines: a mod that ships only replacement files, with no folders (a single music track, a set of sound schemes), is installed where those files are in the game, found in the game's own packs. Before, it stopped at the install-path dialog. A new file, or one that fits two places, still asks.
+
+  ### Changes
+  - A mod and its "- Root" folder are treated as one: renaming, removing an old version after Change Version, and updating change both or neither, and a "- Root" row's menu has its mod's online actions, such as Change Version.
+  - Updating a mod keeps its meta.ini: the Wabbajack stamp, the collection link, notes and other tools' sections survive. Before, an update dropped the Wabbajack stamp, so a later list update put the list's older version back over yours.
+  - Collection updates keep the old mods until their replacements are installed, so a rate limit, a failed download or a cancel no longer leaves a profile without them. A mod you updated by hand stays unless the new revision asks for a newer file, and is never patched or removed by the collection; the update window lists these mods.
+  - A mod installed by hand while a collection is installing waits until the collection is done, and always goes into the profile it was started for.
+  - Wabbajack: a hand-picked download is checked before it is used, and a wrong one is named: another archive of the list, another version, or a damaged file. The manual-download queue shows which file it is checking. "Check this profile's files" keeps your enable/disable choices, your own mods and separators, and is greyed out, like "Update this profile's modlist", on profiles not installed from Wabbajack.
+  - Bloodlines: archives with loose Loader plugins (Cheat Menu 0.8), loose exes and DLLs next to data folders (a patched Vampire.exe, the HD Overhaul's d3d9.dll), LICENSE or NOTICE files next to Bin/ (Memory Limit Expansion), or a version folder around bin/loader (CainePad 1.9.1) install their game-root files into the "- Root" folder. Before, they went into the data folder, where the game never reads them, or the install asked for a path.
+  - Bloodlines: while a profile is deployed, Unofficial_Patch is a link to the profile's folder, so Loader plugins with that folder name built in (CaineLight, CaineWorld, the VTMB Phone) find their files. CaineLight edits private copies, never the mods' own files, and its edits are taken out on Restore. An installed patch layer is left alone.
+  - Bloodlines: readmes and licences at a mod's top level (LICENSE, README.md, NOTICE.txt…) are no longer deployed, so they no longer show as conflicts.
+
+  ### Bug Fixes
+  - An update that can't be put in place never loses the old mod folder; every install is staged first and moved in whole, or not at all, including a mod together with its "- Root" folder.
+  - A failed, cancelled or missing (404) Wabbajack download no longer deletes the cached archive of the same name, and a download never replaces another file in the cache.
+  - A collection reinstall no longer deletes the folders it replaces before the install succeeds, and cancelling a collection with "Clear archive after install" on removes only that run's archives.
+  - A Wabbajack list mod whose meta.ini is Latin-1 or has a BOM is recognised as the list's, so an update no longer replaces your newer version of it.
+  - Bloodlines: the Unofficial Patch counts as deployed when Bloodlines Extreme replaces its version file.
+  - Bloodlines: stored saves are no longer dropped when the save folder was missing, replaced or unreadable at Restore, and Restore no longer brings back a deleted profile as an empty one. A profile folder that is a link or can't be read stops Deploy and Restore before they change anything.
+  - Bloodlines: CaineLight's copies of a mod removed while the profile was deployed are no longer saved to Overwrite, where they replaced that mod's files in every later deploy (a translucent head on Smiling Jack).
+  - The conflict flags no longer stop refreshing after an install when Mosaic was started from the desktop with nowhere to write its console output.
+
+---
+
 - v1.17.0
   ### Additions
   - Mosaic is now translated into 12 languages: Czech, German, Spanish, French, Italian, Japanese, Dutch, Polish, Portuguese, Brazilian Portuguese, Russian and Chinese. Every screen is covered, including the wizards, the Wizard menu's tools, notifications and deploy warnings. The translations are Mosaic's own: the machine translations inherited from Amethyst were checked line by line and rewritten where they were wrong (a Russian "Handler updated" that read "the boss was updated", a "Load" button that became "cargo"), and messages are written as whole sentences in each language instead of being pieced together from words. Mosaic no longer downloads Amethyst's language files at startup, and the "Sync language files" buttons are gone.
