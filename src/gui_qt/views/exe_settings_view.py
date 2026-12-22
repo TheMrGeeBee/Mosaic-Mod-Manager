@@ -217,9 +217,10 @@ class ExeSettingsView(QWidget):
         self._proton_combo = QComboBox()
         # Item data holds the stored value; only the "Game default" sentinel
         # is shown translated (Proton build names stay as they are).
-        for v in self._proton_versions:
+        for version in self._proton_versions:
             self._proton_combo.addItem(
-                self.tr("Game default") if v == "Game default" else v, v)
+                self.tr("Game default") if version == "Game default" else version,
+                version)
         no_wheel(self._proton_combo)
         proton_row.addWidget(self._proton_combo)
         proton_row.addStretch(1)
