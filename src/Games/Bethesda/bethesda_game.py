@@ -11,6 +11,7 @@ Every Bethesda-family game (Fallout 3 included) subclasses BethesdaGame.
 
 import filecmp
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -45,6 +46,10 @@ from Utils.deploy.deploy import (
 )
 from Utils.deploy.deploy_warning import DeployWarning
 from Utils.mods.modlist import read_modlist
+from Utils.wine_proton.framework_detect import resolve_file_ci
+
+# How a script extender's loader names itself in its own messages and log path.
+_LOADER_NAME_RE = re.compile(rb"(?:skse|f4se|sfse)[a-z0-9]*_loader", re.IGNORECASE)
 
 
 class BethesdaGame(BaseGame):
@@ -54,6 +59,12 @@ class BethesdaGame(BaseGame):
     # plain move_to_core → deploy_filemap → deploy_core sequence with a
     # single Data/ target, which is exactly what the diff supports.
     supports_incremental_deploy = True
+
+    # False: exe_name is the game itself, so there is no launcher the script
+    # extender's loader can stand in for. The exe then keeps its name, the
+    # settings don't offer the swap, and Play starts the loader instead
+    # (script_extender_launch_exe).
+    has_launcher_to_swap = True
 
     plugins_use_star_prefix = False
     plugins_include_vanilla = True
@@ -1750,10 +1761,88 @@ class BethesdaGame(BaseGame):
         by games a patcher can make do that (Fallout 3)."""
         return None
 
+    def script_extender_launch_exe(self) -> "Path | None":
+        """The deployed script extender loader when Play has to start the game
+        through it (Utils/exe_launch), i.e. there is no launcher to swap it
+        for. None otherwise."""
+        if self.has_launcher_to_swap or self._game_path is None:
+            return None
+        return resolve_file_ci(self._game_path, Path(self._script_extender_exe))
+
+    @property
+    def restore_whitelist(self) -> list:
+        """Keep a .bak that _put_exe_back leaves alone in the game folder: it is
+        newer than the deploy snapshot, so it read as a runtime file and would
+        be moved to Root_Folder/."""
+        if self.has_launcher_to_swap:
+            return []
+        from Utils.deploy.deploy import RestoreWhitelistRule
+        return [RestoreWhitelistRule(path="", filenames=[self._exe_backup_name])]
+
+    def pre_launch_repair(self, log_fn=None) -> bool:
+        """Before every launch: undo a swap of the game's own exe that an older
+        Mosaic deployed, so it doesn't take a new deploy to get rid of. Never
+        raises."""
+        if self.has_launcher_to_swap:
+            return False
+        log = log_fn or (lambda _m: None)
+        try:
+            return self._undo_exe_swap(log)
+        except OSError as exc:
+            log(f"Pre-launch repair skipped: {exc}")
+            return False
+
+    @property
+    def _exe_backup_name(self) -> str:
+        return Path(self.exe_name).stem + ".bak"
+
+    @staticmethod
+    def _is_script_extender_loader(path: Path) -> bool:
+        """True for any version of a script extender's loader, whatever it is
+        called. Told by its contents: the deployed loader may be another version
+        than the one an old swap copied, or be gone. The loaders are
+        well under 1 MB and name themselves; the game exes are far bigger."""
+        return (path.stat().st_size < 10 * 1024 * 1024
+                and _LOADER_NAME_RE.search(path.read_bytes()) is not None)
+
+    def _put_exe_back(self, log_fn) -> bool:
+        """Move the game's .bak back to its exe if the loader (or nothing) is in
+        its place. Any other exe is a game update, newer than the .bak."""
+        if self._game_path is None:
+            return False
+        exe = self._game_path / self.exe_name
+        backup = self._game_path / self._exe_backup_name
+        if not backup.is_file():
+            return False
+        if self._is_script_extender_loader(backup):
+            log_fn(f"  WARNING: {backup.name} is a script extender loader, not the game; "
+                   "left alone. Verify the game files in Steam if the game doesn't start.")
+            return False
+        if exe.is_file() and not self._is_script_extender_loader(exe):
+            log_fn(f"  {exe.name} is a game exe already (updated since the launcher "
+                   f"swap?); kept it, and left {backup.name} alone.")
+            return False
+        backup.replace(exe)
+        log_fn(f"  Restored {exe.name} from {backup.name}.")
+        return True
+
+    def _undo_exe_swap(self, log_fn) -> bool:
+        """Undo an older Mosaic's swap of the game's own exe. True if the exe
+        was moved back."""
+        return self._put_exe_back(log_fn)
+
     def swap_launcher(self, log_fn) -> None:
-        """Replace the game launcher with the script extender if present."""
+        """Replace the game launcher with the script extender if present.
+
+        Not when exe_name is the game itself: renamed to .bak, the game lost
+        what is keyed to its exe name (vkd3d-proton's Starfield settings: a
+        white screen; SFSE plugins look it up by name), and SKSE/F4SE's loader
+        looks for the exe it is standing in for."""
         _log = log_fn
         if self._game_path is None:
+            return
+        if not self.has_launcher_to_swap:
+            self._undo_exe_swap(_log)
             return
         if not self._script_extender_swap:
             _log("  Script extender / launcher swap disabled — skipping.")
@@ -1814,6 +1903,9 @@ class BethesdaGame(BaseGame):
         """Reverse the script extender launcher swap if a backup exists."""
         _log = log_fn
         if self._game_path is None:
+            return
+        if not self.has_launcher_to_swap:
+            self._put_exe_back(_log)
             return
         exe_name = self._launcher_name()
         backup   = self._game_path / (Path(exe_name).stem + ".bak")

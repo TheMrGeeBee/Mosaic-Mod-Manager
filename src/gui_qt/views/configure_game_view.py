@@ -456,7 +456,8 @@ class ConfigureGameView(QWidget):
 
         add_check("script_extender_swap",
                   self.tr("Swap launcher with script extender on deploy"),
-                  hasattr(self._game, "script_extender_swap"))
+                  hasattr(self._game, "script_extender_swap")
+                  and getattr(self._game, "has_launcher_to_swap", True))
         add_check("auto_deploy",
                   self.tr("Auto deploy (deploy automatically on enable/disable/reorder)"),
                   True)

@@ -9351,6 +9351,32 @@ msgstr "未找到可执行文件：{0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
+msgid "Did {0} open?"
+msgstr "{0} 打开了吗？"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid ""
+"Starting {0} with its script extender ended with an error, but part of it may still be running (see the log).\n"
+"\n"
+"If it didn't open, Mosaic can start it the usual way, without the script extender."
+msgstr ""
+"使用 Script Extender 启动 {0} 时以错误结束，但其中一部分可能仍在运行（请查看日志）。\n"
+"\n"
+"如果游戏没有打开，Mosaic 可以按常规方式启动它，但不使用 Script Extender。"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It didn't open: start it"
+msgstr "没有打开：启动"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It's running"
+msgstr "正在运行"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
 msgid "Configure: {0}"
 msgstr "配置：{0}"
 

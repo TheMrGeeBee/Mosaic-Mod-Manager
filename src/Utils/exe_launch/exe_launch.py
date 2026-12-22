@@ -32,6 +32,7 @@ import subprocess
 import tempfile
 import threading
 import time as _time
+import uuid
 from pathlib import Path
 
 from Utils.app_log import noop_log as _noop_log
@@ -865,8 +866,14 @@ def game_is_lutris_install(game) -> bool:
 # Steam / Heroic / Lutris launch
 # ---------------------------------------------------------------------------
 
+# Play's direct start of a loader: an error exit this soon means that a launch
+# wrapper or Proton failed, not that the game was played and crashed.
+_EARLY_EXIT_SECS = 5.0
+
+
 def spawn_process_watched(cmd: list, *, env: "dict | None" = None,
-                          cwd=None, label: str, log_fn=_noop_log) -> None:
+                          cwd=None, label: str, log_fn=_noop_log,
+                          early_exit_secs: float = 0) -> bool:
     """Popen *cmd* detached and watch its exit so failures aren't silent.
 
     The old ``Popen(..., stdout=DEVNULL, stderr=DEVNULL)`` pattern made a
@@ -879,6 +886,9 @@ def spawn_process_watched(cmd: list, *, env: "dict | None" = None,
     daemon thread waits for the exit and logs the code plus a stderr tail.
     The exit line also fires on a normal quit hours later — that's fine, it
     confirms the lifecycle in the session log.
+
+    Returns whether the process was started. With *early_exit_secs* it waits that
+    long, and one that exits with an error in that time counts as not started.
     """
 
     errfile = None
@@ -898,11 +908,13 @@ def spawn_process_watched(cmd: list, *, env: "dict | None" = None,
         if errfile is not None:
             errfile.close()
         log_fn(f"{label} error: {e}")
-        return
+        return False
     log_fn(f"{label}: started (pid {proc.pid})")
 
-    def _watch() -> None:
-        rc = proc.wait()
+    failed = threading.Event()
+    exited = threading.Event()
+
+    def _report(rc: int) -> None:
         tail = ""
         if errfile is not None:
             try:
@@ -925,7 +937,84 @@ def spawn_process_watched(cmd: list, *, env: "dict | None" = None,
             if line.strip():
                 log_fn(f"{label}:   {line}")
 
+    def _watch() -> None:
+        rc = proc.wait()
+        if rc != 0:
+            failed.set()
+        try:
+            _report(rc)
+        finally:
+            exited.set()        # after the log, which then has the reason
+
     threading.Thread(target=_watch, daemon=True).start()
+    if early_exit_secs:
+        exited.wait(early_exit_secs)
+    return not failed.is_set()
+
+
+# In the environment of everything a direct start runs, with an id of its own.
+_LAUNCH_ID_VAR = "MOSAIC_LAUNCH_ID"
+
+
+# Prints the processes with $1 in their environment, then "hidden <process>" for
+# each of the user's own whose environment can't be read (a program with file
+# capabilities, as gamescope often has), and "checked" if every step worked.
+_LAUNCH_SCAN = r'''
+me=$(id -u) || exit 1
+grep -lsF -- "$1" /proc/[0-9]*/environ
+[ $? -le 2 ] || exit 1
+own=$(grep -lsE "^Uid:[[:space:]]+$me[[:space:]]" /proc/[0-9]*/status)
+[ -n "$own" ] || exit 1
+for p in $own; do
+    p=${p%/status}
+    { true < "$p/environ"; } 2>/dev/null || { [ -e "$p" ] && echo "hidden $p"; }
+done
+echo checked
+'''
+
+
+def _scan_launch(launch_id: str, log_fn=_noop_log) -> "tuple[set[str], set[str]] | None":
+    """(processes of the launch, the user's processes that can't be told), or
+    None when that couldn't be checked."""
+    from Utils.xdg import host_env
+    host = (["flatpak-spawn", "--host"]
+            if Path("/.flatpak-info").exists() and shutil.which("flatpak-spawn") else [])
+    try:
+        done = subprocess.run(
+            [*host, "sh", "-c", _LAUNCH_SCAN, "sh", f"{_LAUNCH_ID_VAR}={launch_id}"],
+            env=host_env(), capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError) as exc:
+        log_fn(f"Run EXE: couldn't check for a running game: {exc}")
+        return None
+    lines = done.stdout.splitlines()
+    if done.returncode != 0 or not lines or lines[-1] != "checked":
+        log_fn("Run EXE: couldn't check for a running game.")
+        return None
+    hidden = {ln for ln in lines if ln.startswith("hidden ")}
+    return set(lines[:-1]) - hidden, hidden
+
+
+def _launch_left_running(launch_id: str, before: "tuple[set[str], set[str]] | None",
+                         log_fn=_noop_log) -> bool:
+    """After a direct start failed early: True when part of it still runs, say a
+    game that a launch wrapper put in the background, so it must not be started
+    a second time. Whatever is on its way out gets a few seconds to finish.
+
+    Found by the id in its environment, which survives the wrapper's exit, a new
+    session and Steam's container. A process that can't be told counts when it
+    wasn't there *before* the start. True as well when nothing can be checked."""
+    if before is None:
+        return True
+    deadline = _time.monotonic() + _EARLY_EXIT_SECS
+    while True:
+        now = _scan_launch(launch_id, log_fn)
+        if now is None:
+            return True
+        if not now[0] and not now[1] - before[1]:
+            return False
+        if _time.monotonic() >= deadline:
+            return True
+        _time.sleep(0.25)
 
 
 def launch_via_steam(steam_id: str, log_fn=_noop_log) -> None:
@@ -2072,9 +2161,57 @@ def launch_wine_tool_in_prefix(proton_script: Path, prefix_dir: Path, env: dict,
 # Launch entry points
 # ---------------------------------------------------------------------------
 
-def launch_game(game, log_fn=_noop_log) -> None:
+def _script_extender_launch_exe(game) -> "Path | None":
+    """The script extender loader Play has to start the game through, for a game
+    that has no launcher to swap for it (Starfield, the VR games). None for
+    every other."""
+    return getattr(game, "script_extender_launch_exe", lambda: None)()
+
+
+def _steam_starts_loader(steam_id: str, loader: Path) -> bool:
+    """True when starting the game through Steam also starts *loader*.
+
+    GE-Proton and Proton-CachyOS carry per-game fixes (protonfixes) that run the
+    script extender in place of the game when it is in the game folder, unless
+    the launch options turn them off. Valve's own Proton has none."""
+    from Utils.steam.launch_options import steam_launch_options
+    from Utils.wine_proton.steam_finder import find_proton_for_game
+    proton = find_proton_for_game(steam_id)
+    if proton is None:
+        return False
+    fix = proton.parent / "protonfixes" / "gamefixes-steam" / f"{steam_id}.py"
+    try:
+        if loader.name.lower() not in fix.read_text(encoding="utf-8", errors="replace").lower():
+            return False
+    except OSError:
+        return False
+    try:
+        env, _ = parse_launch_options(steam_launch_options(steam_id) or "", [])
+    except Exception:                                   # unreadable: assume the default
+        env = {}
+    return env.get("PROTONFIXES_DISABLE", "0") == "0"
+
+
+def _start_loader(game, loader: Path, log_fn, steam_app: "str | None",
+                  didnt_open=None) -> bool:
+    """Play: start the game through its script extender loader, without a
+    launcher. False when nothing was started; the log then has the reason."""
+    try:
+        return launch_exe_via_proton(loader, game, log_fn, steam_options_app=steam_app,
+                                     play_settings_key=game_exe_key(game),
+                                     didnt_open=didnt_open)
+    except Exception as exc:
+        log_fn(f"Run EXE: couldn't start {loader.name}: {exc!r}")
+        return False
+
+
+def launch_game(game, log_fn=_noop_log, didnt_open=None) -> None:
     """Launch the game itself: native command / Steam / Heroic / Proton,
-    honouring the saved launch mode. Call from a worker thread."""
+    honouring the saved launch mode. Call from a worker thread.
+
+    *didnt_open*: asks the user whether the game failed to open, when a start
+    failed but may have left it running. Without it such a game isn't started
+    again."""
     from Utils.xdg import host_env
     native_cmd = getattr(game, "get_launch_command", lambda: None)()
     if native_cmd is not None:
@@ -2118,6 +2255,22 @@ def launch_game(game, log_fn=_noop_log) -> None:
                    f"copy ({game.get_game_path()}); {mode} would start its own install "
                    "instead, so the exe is launched directly.")
         mode = "none"
+
+    # A launcher starts the game without its loader, except where Steam's Proton
+    # swaps it in itself. So a deployed loader is started directly, and the
+    # launcher is only used when that didn't start anything.
+    loader = _script_extender_launch_exe(game)
+    if loader is not None:
+        via_steam = bool(steam_id) and (mode == "steam" or (mode == "auto" and is_steam))
+        if via_steam and _steam_starts_loader(steam_id, loader):
+            log_fn(f"Play: Steam's Proton starts {loader.name} by itself.")
+        else:
+            log_fn(f"Play: launching {loader.name} directly, so the game starts with it.")
+            if _start_loader(game, loader, log_fn, steam_id if via_steam else steam_opts_app,
+                             didnt_open):
+                return
+            log_fn(f"Play: WARNING: {loader.name} could not be started (see above). "
+                   "The game starts WITHOUT it.")
 
     if mode == "steam":
         if steam_id:
@@ -2175,7 +2328,7 @@ def launch_game(game, log_fn=_noop_log) -> None:
 
 
 def _steam_options_for_copy(app_id: str, mosaic_opts: str, log_fn) -> str:
-    """The launch options for a game copy started in place of Steam: the ones
+    """The launch options for a game started in place of Steam: the ones
     set in Steam for the game, as Steam would have used them. Mosaic's own
     value for the exe only applies when Steam's config can't be read -- in
     Steam launch mode it isn't even shown, so it mustn't win silently."""
@@ -2206,9 +2359,24 @@ def _runs_from_game_copy(game, exe_path: Path) -> bool:
         return False
 
 
+def _starts_the_game(game, exe_path: Path) -> bool:
+    """True when *exe_path* is the loader Play uses for the game, from Play or
+    picked in the dropdown."""
+    loader = _script_extender_launch_exe(game)
+    return loader is not None and Path(exe_path) == loader
+
+
 def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
-                          steam_options_app: "str | None" = None) -> None:
+                          steam_options_app: "str | None" = None,
+                          play_settings_key: "str | None" = None,
+                          didnt_open=None) -> bool:
     """Standard Proton launch path for .exe files. Call from a worker thread.
+    Returns whether a process was started; if not, the log says why.
+
+    *play_settings_key*: Play starts *exe_path*, a script extender loader, for
+    the game saved under this key. Settings the loader has none of its own for
+    come from there, and the loader's own launch options win over Steam's.
+    *didnt_open*: see launch_game.
 
     Uses the game's prefix by default; a saved per-exe Proton override runs in
     an isolated prefix_<Proton>/ next to the exe (with Bethesda registry /
@@ -2231,7 +2399,12 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
     )
 
     settings_key = exe_settings_key(game, exe_path)
-    proton_override_name = load_proton_override(game, settings_key)
+
+    def _saved(load) -> str:
+        return (load(game, settings_key)
+                or (load(game, play_settings_key) if play_settings_key else "") or "")
+
+    proton_override_name = _saved(load_proton_override)
     lutris_env_extra = None  # set for classic lutris-wine prefixes only
     umu_bin = None  # set for Lutris umu/Proton prefixes when umu-run exists
     if proton_override_name:
@@ -2245,7 +2418,7 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
                     break
         if proton_script is None:
             log_fn(f"Run EXE: Proton override '{proton_override_name}' not found.")
-            return
+            return False
         # Dedicated prefix, isolated from the game prefix
         compat_data = isolated_prefix_dir(exe_path, proton_script.parent.name)
         compat_data.mkdir(parents=True, exist_ok=True)
@@ -2257,7 +2430,7 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
         )
         if prefix_path is None or not prefix_path.is_dir():
             log_fn("Run EXE: Proton prefix not configured for this game.")
-            return
+            return False
 
         compat_data = resolve_compat_data(prefix_path)
 
@@ -2320,7 +2493,7 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
                     )
                 else:
                     log_fn("Run EXE: no Steam ID and no installed Proton tool was found.")
-                return
+                return False
             log_fn(
                 f"Run EXE: using fallback Proton tool {proton_script.parent.name} "
                 "(no per-game Steam mapping found)."
@@ -2365,7 +2538,7 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
         steam_root = find_steam_root_for_proton_script(proton_script)
         if steam_root is None:
             log_fn("Run EXE: could not determine Steam root for the selected Proton tool.")
-            return
+            return False
         env["STEAM_COMPAT_DATA_PATH"] = str(compat_data)
         env["STEAM_COMPAT_CLIENT_INSTALL_PATH"] = str(steam_root)
         # Proton expects these to locate the game install and per-game shader/
@@ -2397,10 +2570,10 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
         link_mygames(game, pfx, lambda m: log_fn(f"Run EXE: {m}"))
 
     try:
-        extra_args = shlex.split(load_exe_args(game, settings_key))
+        extra_args = shlex.split(_saved(load_exe_args))
     except ValueError as e:
         log_fn(f"Run EXE: invalid arguments — {e}")
-        return
+        return False
 
     runner_name = (proton_script.parent.parent.name
                    if lutris_env_extra is not None else proton_script.parent.name)
@@ -2411,12 +2584,17 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
     # Apply launch-option env vars before building the command: when the
     # command gets wrapped in flatpak-spawn --host, proton_run_command
     # forwards the env diff via --env= flags, so env must be final here.
-    launch_opts = load_launch_options(game, settings_key)
-    if steam_options_app:
+    launch_opts = _saved(load_launch_options)
+    if steam_options_app and not (
+            play_settings_key and load_launch_options(game, settings_key)):
         launch_opts = _steam_options_for_copy(steam_options_app, launch_opts, log_fn)
     env_updates, _ = parse_launch_options(launch_opts, [])
     if env_updates:
         env.update(env_updates)
+
+    launch_id = uuid.uuid4().hex if play_settings_key else ""
+    if launch_id:
+        env[_LAUNCH_ID_VAR] = launch_id
 
     if umu_bin is not None:
         from Utils.wine_proton.lutris_finder import umu_run_command
@@ -2438,13 +2616,15 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
         # itself, launched the way Steam would: "runinprefix" also skips
         # Proton's session setup, including the DXVK/VKD3D DLL overrides, so
         # the game would render through WineD3D (slow, often broken).
+        # The same goes for a loader that is how the game is started.
         game_copy = (not proton_override_name and _runs_from_game_copy(game, exe_path))
-        verb = ("run" if game_copy
+        full_setup = game_copy or _starts_the_game(game, exe_path)
+        verb = ("run" if full_setup
                 or not (compat_data / "pfx" / "user.reg").is_file()
                 else "runinprefix")
-        if game_copy:
-            log_fn("Run EXE: game copy, so it's started with Proton's full setup "
-                   "(DXVK), as Steam would.")
+        if full_setup:
+            log_fn(f"Run EXE: {'game copy' if game_copy else 'this starts the game'}, "
+                   "so it's started with Proton's full setup (DXVK/VKD3D), as Steam would.")
         base_cmd = proton_run_command(proton_script, verb, str(exe_path),
                                       env=env) + extra_args
     if not launch_opts:
@@ -2464,8 +2644,18 @@ def launch_exe_via_proton(exe_path: Path, game, log_fn=_noop_log, *,
     if _env_summary:
         log_fn(f"Run EXE:   env: {_env_summary}")
 
-    spawn_process_watched(final_cmd, env=env, cwd=exe_path.parent,
-                          label=f"Run EXE {exe_path.name}", log_fn=log_fn)
+    before = _scan_launch(launch_id, log_fn) if launch_id else None
+    started = spawn_process_watched(final_cmd, env=env, cwd=exe_path.parent,
+                                    label=f"Run EXE {exe_path.name}", log_fn=log_fn,
+                                    early_exit_secs=_EARLY_EXIT_SECS if launch_id else 0)
+    if not started and launch_id and _launch_left_running(launch_id, before, log_fn):
+        # Nobody but the user can tell now. A wrong guess means two games, or none.
+        log_fn("Run EXE: part of this launch may still be running.")
+        if didnt_open is None or not didnt_open():
+            log_fn("Run EXE: the game isn't started a second time.")
+            return True
+        log_fn("Run EXE: the game didn't open, says the user.")
+    return started
 
 
 def launch_custom_exe(exe_path: Path, game, log_fn=_noop_log) -> None:

@@ -337,6 +337,7 @@ class MainWindow(
     _export_code_ready = Signal(object, int)   # (code str|None, mod_count) share-code build → UI thread
     _install_files_picked = Signal(object)     # portal picker result (list[Path]) → UI thread
     _custom_exe_picked = Signal(object)        # portal picker result (Path|None) → UI thread
+    _didnt_open_ask = Signal(object)           # Play worker → "did the game open?" (payload)
     _shared_exe_picked = Signal(object)        # portal picker result (Path|None) → UI thread
     # Worker blocks on these to show the deferred FOMOD / BAIN pickers (holder+Event).
     _col_fomod = Signal(object)
@@ -647,6 +648,7 @@ class MainWindow(
         self._export_code_ready.connect(self._on_export_code_ready)
         self._install_files_picked.connect(self._on_install_files_picked)
         self._custom_exe_picked.connect(self._on_custom_exe_picked)
+        self._didnt_open_ask.connect(self._on_didnt_open_ask)
         self._shared_exe_picked.connect(self._on_shared_exe_picked)
         self._col_fomod.connect(self._on_col_fomod_ui)
         self._col_bain.connect(self._on_col_bain_ui)

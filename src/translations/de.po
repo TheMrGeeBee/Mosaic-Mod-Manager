@@ -9350,6 +9350,32 @@ msgstr "Ausführbare Datei nicht gefunden: {0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
+msgid "Did {0} open?"
+msgstr "Hat sich {0} geöffnet?"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid ""
+"Starting {0} with its script extender ended with an error, but part of it may still be running (see the log).\n"
+"\n"
+"If it didn't open, Mosaic can start it the usual way, without the script extender."
+msgstr ""
+"Der Start von {0} mit dem Script Extender endete mit einem Fehler, ein Teil davon läuft aber möglicherweise noch (siehe Protokoll).\n"
+"\n"
+"Falls sich das Spiel nicht geöffnet hat, kann Mosaic es auf dem üblichen Weg starten, ohne den Script Extender."
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It didn't open: start it"
+msgstr "Nicht geöffnet: starten"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It's running"
+msgstr "Es läuft"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
 msgid "Configure: {0}"
 msgstr "Konfigurieren: {0}"
 

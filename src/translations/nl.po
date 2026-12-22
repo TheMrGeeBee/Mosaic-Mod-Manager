@@ -9350,6 +9350,32 @@ msgstr "Uitvoerbaar bestand niet gevonden: {0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
+msgid "Did {0} open?"
+msgstr "Is {0} geopend?"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid ""
+"Starting {0} with its script extender ended with an error, but part of it may still be running (see the log).\n"
+"\n"
+"If it didn't open, Mosaic can start it the usual way, without the script extender."
+msgstr ""
+"Het starten van {0} met de script extender eindigde met een fout, maar een deel ervan draait mogelijk nog (zie het logboek).\n"
+"\n"
+"Als het niet is geopend, kan Mosaic het op de gebruikelijke manier starten, zonder de script extender."
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It didn't open: start it"
+msgstr "Niet geopend: starten"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It's running"
+msgstr "Het draait"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
 msgid "Configure: {0}"
 msgstr "Configureren: {0}"
 

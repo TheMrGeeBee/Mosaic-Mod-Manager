@@ -381,7 +381,9 @@ class MainWindow:
                     if hasattr(game, "verify_and_repair_plugins_txt"):
                         game.verify_and_repair_plugins_txt(
                             self._gs.profile, log_fn=self._append_log)
-                    exe_launch.launch_game(game, log_fn=self._append_log)
+                    exe_launch.launch_game(
+                        game, log_fn=self._append_log,
+                        didnt_open=lambda: self._ask_didnt_open(game.name))
                 except Exception as exc:
                     self._append_log(f"Play error: {exc!r}")
             # Enabled plugins with no file in Data/ (a deploy that is out of date)
@@ -396,6 +398,32 @@ class MainWindow:
             self._on_deploy()
         else:
             _launch()
+
+    def _ask_didnt_open(self, game_name: str) -> bool:
+        """WORKER thread: ask whether the game failed to open, and wait for the
+        answer. For a start that failed but may have left the game running."""
+        payload = {"game": game_name, "result": False, "event": threading.Event()}
+        self._didnt_open_ask.emit(payload)
+        payload["event"].wait()
+        return payload["result"]
+
+    def _on_didnt_open_ask(self, payload):
+        """UI thread: show the question; unblock the worker."""
+        from gui_qt.overlays.confirm_overlay import ConfirmOverlay
+
+        def _done(ok):
+            payload["result"] = bool(ok)
+            payload["event"].set()
+
+        ConfirmOverlay.show_over(
+            self, self.tr("Did {0} open?").format(payload["game"]),
+            self.tr("Starting {0} with its script extender ended with an error, but "
+                    "part of it may still be running (see the log).\n\n"
+                    "If it didn't open, Mosaic can start it the usual way, without "
+                    "the script extender.").format(payload["game"]),
+            _done, confirm_label=self.tr("It didn't open: start it"),
+            cancel_label=self.tr("It's running"), danger=False,
+            default_cancel=True)        # a stray Enter mustn't start a second copy
 
     def _on_play_action(self, which):
         game = self._gs.game

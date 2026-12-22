@@ -9350,6 +9350,32 @@ msgstr "Spustitelný soubor nenalezen: {0}"
 
 #: gui_qt/app_parts/app_play.py
 msgctxt "MainWindow"
+msgid "Did {0} open?"
+msgstr "Otevřela se hra {0}?"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid ""
+"Starting {0} with its script extender ended with an error, but part of it may still be running (see the log).\n"
+"\n"
+"If it didn't open, Mosaic can start it the usual way, without the script extender."
+msgstr ""
+"Spuštění hry {0} se script extenderem skončilo chybou, ale její část může stále běžet (viz protokol).\n"
+"\n"
+"Pokud se neotevřela, může ji Mosaic spustit obvyklým způsobem, bez script extenderu."
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It didn't open: start it"
+msgstr "Neotevřela se: spustit"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
+msgid "It's running"
+msgstr "Běží"
+
+#: gui_qt/app_parts/app_play.py
+msgctxt "MainWindow"
 msgid "Configure: {0}"
 msgstr "Nastavení: {0}"
 

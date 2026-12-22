@@ -14,6 +14,8 @@ class SkyrimVR(BethesdaGame):
     path_index_plugin_dir = "SKSE/Plugins"
 
     _archive_list_needs_mod_bsas = False
+    # SkyrimVR.exe is the game itself.
+    has_launcher_to_swap = False
     plugins_use_star_prefix = True
     plugins_include_vanilla = False
     supports_esl_flag = True

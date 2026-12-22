@@ -114,3 +114,18 @@ def test_non_danger_prompt_starts_on_confirm(host):
     assert QApplication.focusWidget().text() == "Yes"
     _press(ov, Qt.Key_Return)
     assert results == [True]
+
+
+@pytest.mark.parametrize("kw, expected", [
+    ({}, False),
+    ({"danger": False, "default_cancel": True}, False),
+    ({"danger": False}, True),
+    ({"danger": False, "cancel_label": None}, True),
+])
+@pytest.mark.parametrize("key", [Qt.Key_Return, Qt.Key_Enter])
+def test_enter_without_a_focused_button_presses_the_default(host, kw, expected, key):
+    ov, results = _open(host, **kw)
+    ov.setFocus()
+    assert QApplication.focusWidget() is ov
+    _press(ov, key)
+    assert results == [expected]

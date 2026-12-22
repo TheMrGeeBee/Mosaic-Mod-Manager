@@ -31,7 +31,8 @@ class ConfirmOverlay(OverlayBase):
                  cancel_label=_NO_CANCEL,
                  danger: bool = True,
                  card_h: int | None = None,
-                 alt_label: str | None = None):
+                 alt_label: str | None = None,
+                 default_cancel: bool | None = None):
         super().__init__(host, on_done=on_done, card_h=card_h)
         p = active_palette()
 
@@ -88,8 +89,13 @@ class ConfirmOverlay(OverlayBase):
 
         # Keyboard: a destructive prompt starts on Cancel so a stray Enter
         # can't delete anything; Tab / arrows move between the buttons and
-        # Enter presses the focused one.
-        (cancel if danger and cancel is not None else confirm).setFocus()
+        # Enter presses the focused one. *default_cancel* asks for the same
+        # start without the danger look.
+        if default_cancel is None:
+            default_cancel = danger
+        self._default_button = (
+            cancel if default_cancel and cancel is not None else confirm)
+        self._default_button.setFocus()
         self._present()
 
     # -- keyboard -------------------------------------------------------------
@@ -118,8 +124,8 @@ class ConfirmOverlay(OverlayBase):
             focused = self.focusWidget()
             if focused in self._buttons:
                 focused.click()
-            elif self._buttons:
-                self._buttons[-1].click()
+            else:       # the overlay itself has the focus
+                self._default_button.click()
         else:
             super().keyPressEvent(event)
 

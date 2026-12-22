@@ -14,6 +14,8 @@ from Games.Bethesda.bethesda_ini import _read_ini_key, _set_ini_key
 class Starfield(BethesdaGame):
     # SFSE loads MosaicPathIndex (Utils/path_index) from here.
     path_index_plugin_dir = "SFSE/Plugins"
+    # Starfield.exe is the game itself.
+    has_launcher_to_swap = False
 
     plugins_use_star_prefix = True
     plugins_include_vanilla = False
@@ -144,7 +146,8 @@ class Starfield(BethesdaGame):
         place instead.
         """
         from Utils.deploy.deploy import RestoreWhitelistRule
-        rules = [RestoreWhitelistRule(path="", folders=["Creations"])]
+        rules = [*super().restore_whitelist,
+                 RestoreWhitelistRule(path="", folders=["Creations"])]
         catalog_files = self.content_catalog_files()
         if catalog_files:
             rules.append(RestoreWhitelistRule(path="Data", filenames=catalog_files))
@@ -356,47 +359,28 @@ class Starfield(BethesdaGame):
             return
         remove_plugins_copy(target.parent, target.name, _log)
 
-    def swap_launcher(self, log_fn) -> None:
-        """Replace Starfield.exe with sfse_loader.exe and write Data/SFSE/sfse.ini.
-
-        SFSE reads its RuntimeName setting from Data/SFSE/sfse.ini when the
-        loader has been renamed away from sfse_loader.exe.
-        """
-        super().swap_launcher(log_fn)
-        _log = log_fn
+    def _undo_exe_swap(self, log_fn) -> bool:
+        """Also point SFSE back at Starfield.exe. An old swap set RuntimeName to
+        the .bak, and SFSE then stops with "Couldn't retrieve EXE version
+        information". Writing through the path also fixes the profile's
+        overwrite/ copy when this is a deployed symlink, so the old value can't
+        come back on a deploy."""
+        undone = super()._undo_exe_swap(log_fn)
         if self._game_path is None:
-            return
-        backup_name = Path(self.exe_name).stem + ".bak"
-        backup = self._game_path / backup_name
+            return undone
         sfse_ini = self._game_path / "Data" / "SFSE" / "sfse.ini"
-
-        if not self._script_extender_swap:
-            # The swap is off now, but an earlier swap-enabled deploy left
-            # RuntimeName pointing at the .bak — which no longer exists, so the
-            # loader would try to launch a missing file and stop with
-            # "Couldn't retrieve EXE version information". Point it back at the
-            # real executable. Writing through the path also updates the
-            # profile's overwrite/ copy when this is a deployed symlink, so the
-            # stale value cannot come back on the next deploy.
-            try:
-                if sfse_ini.is_file() and backup_name in sfse_ini.read_text(
-                        encoding="utf-8", errors="replace"):
-                    sfse_ini.write_text(
-                        f"[Loader]\nRuntimeName={self.exe_name}\n", encoding="utf-8")
-                    _log(f"  Swap is off — reset Data/SFSE/sfse.ini "
-                         f"(RuntimeName={self.exe_name}).")
-            except OSError as exc:
-                _log(f"  Could not reset Data/SFSE/sfse.ini: {exc}")
-            return
-
-        if not backup.is_file():
-            return
-        sfse_ini.parent.mkdir(parents=True, exist_ok=True)
-        sfse_ini.write_text(f"[Loader]\nRuntimeName={backup_name}\n", encoding="utf-8")
-        _log(f"  Wrote Data/SFSE/sfse.ini (RuntimeName={backup_name}).")
+        try:
+            if sfse_ini.is_file() and self._exe_backup_name in sfse_ini.read_text(
+                    encoding="utf-8", errors="replace"):
+                sfse_ini.write_text(
+                    f"[Loader]\nRuntimeName={self.exe_name}\n", encoding="utf-8")
+                log_fn(f"  Reset Data/SFSE/sfse.ini (RuntimeName={self.exe_name}).")
+        except OSError as exc:
+            log_fn(f"  Could not reset Data/SFSE/sfse.ini: {exc}")
+        return undone
 
     def _restore_launcher(self, log_fn) -> None:
-        """Reverse the launcher swap and remove Data/SFSE/sfse.ini."""
+        """Reverse an old launcher swap and remove Data/SFSE/sfse.ini."""
         super()._restore_launcher(log_fn)
         _log = log_fn
         if self._game_path is None:
