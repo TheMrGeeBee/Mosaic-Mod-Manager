@@ -20576,8 +20576,18 @@ msgstr "Sestavování souborů: {0} z {1}"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
-msgid "Archive {0} of {1}: {2}"
-msgstr "Archiv {0} z {1}: {2}"
+msgid "+{0} more"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives: {0} of {1} built"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives: {0} of {1} built. Building: {2}"
+msgstr ""
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"

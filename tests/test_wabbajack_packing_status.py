@@ -1,4 +1,4 @@
-"""The install box names the last phase: packing the mod archives one at a time.
+"""The install box names the last phase: packing the mod archives, several at once.
 
 Before this, the box kept saying "Building files…" and "8 archive(s) at once"
 while the last few hundred steps packed .bsa files one by one, so it looked
@@ -37,7 +37,13 @@ def test_overlay_shows_which_archive_is_being_packed(qapp):
     overlay.set_workers(8, "trying one more")
     assert "at once" in overlay._workers_label.text()
     overlay.set_packing(11, 383, "Sons of Skyrim - Textures.bsa")
-    assert overlay._workers_label.text() == "Archive 12 of 383: Sons of Skyrim - Textures.bsa"
+    assert overlay._workers_label.text() == (
+        "Archives: 11 of 383 built. Building: Sons of Skyrim - Textures.bsa")
+    overlay.set_packing(12, 383, "a, b.ba2\nc.ba2\nd.ba2\ne.ba2\nf.ba2")
+    assert overlay._workers_label.text() == (
+        "Archives: 12 of 383 built. Building: a, b.ba2, c.ba2, d.ba2 +2 more")
+    overlay.set_packing(383, 383, "")
+    assert overlay._workers_label.text() == "Archives: 383 of 383 built"
     overlay.set_status("Building BSA archives…")
     assert overlay._status.text() == "Building BSA archives…"
     host.deleteLater()

@@ -90,8 +90,18 @@ def support_problem(directive: CreateBSADirective) -> "str | None":
 
 
 def _file_states(directive: CreateBSADirective) -> "list[dict]":
-    states = [s for s in (directive.raw.get("FileStates") or []) if isinstance(s, dict)]
-    return sorted(states, key=lambda s: int(s.get("Index") or 0))
+    """The archive's file entries in order. Anything that isn't a list of
+    entries fails the archive: skipping an entry would build it a file short
+    and still report it built."""
+    raw = directive.raw.get("FileStates")
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise ArchiveBuildError("the archive's file list isn't a list")
+    bad = sum(1 for s in raw if not isinstance(s, dict))
+    if bad:
+        raise ArchiveBuildError(f"{bad} of the archive's file entries aren't entries")
+    return sorted(raw, key=lambda s: int(s.get("Index") or 0))
 
 
 def _source(temp_root: Path, directive: CreateBSADirective, fs: dict) -> "tuple[str, Path]":
@@ -109,9 +119,55 @@ def _opt_int(fs: dict, key: str) -> "int | None":
     return None if value is None else int(value)
 
 
+def input_sizes(directive: CreateBSADirective,
+                temp_root: Path) -> "tuple[int, int, int]":
+    """``(biggest file, file count, texture chunk count)`` of what goes into
+    the archive (a file not there yet counts as 0 bytes). The writers hold one
+    file at a time and a small table entry per file and per chunk, so memory
+    use follows these, not the archive's size.
+
+    Only an estimate for scheduling, so it never raises: whatever it can't
+    read counts as nothing, and :func:`build_archive` reports the problem."""
+    try:
+        return _input_sizes(directive, temp_root)
+    except Exception:
+        return 0, 0, 0
+
+
+def _input_sizes(directive: CreateBSADirective,
+                 temp_root: Path) -> "tuple[int, int, int]":
+    raw = directive.raw.get("FileStates") if isinstance(directive.raw, dict) else None
+    states = [fs for fs in raw if isinstance(fs, dict)] if isinstance(raw, list) else []
+    chunks = sum(len(fs["Chunks"]) for fs in states if isinstance(fs.get("Chunks"), list))
+    temp_id = directive.temp_id
+    base = Path(temp_root) / temp_id if isinstance(temp_id, str) and temp_id else None
+    largest = 0
+    if base is None:
+        return 0, len(states), chunks
+    for fs in states:
+        rel = str(fs.get("Path") or "").replace("\\", "/").strip("/")
+        if not rel:
+            continue
+        try:
+            largest = max(largest, (base / rel).stat().st_size)
+        except (OSError, ValueError):
+            pass
+    return largest, len(states), chunks
+
+
 def build_archive(directive: CreateBSADirective, temp_root: Path, dest: Path) -> None:
     """Pack ``temp_root/<TempID>/`` into ``dest`` as the directive's
-    ``State``/``FileStates`` describe. Raises :class:`ArchiveBuildError`."""
+    ``State``/``FileStates`` describe. Raises :class:`ArchiveBuildError`,
+    also for a malformed description (a non-number Index or size, Chunks
+    that aren't a list, ...): that fails this archive, not the install."""
+    try:
+        _build_archive(directive, temp_root, dest)
+    except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
+        raise ArchiveBuildError(
+            f"the modlist's description of this archive is malformed ({exc})") from exc
+
+
+def _build_archive(directive: CreateBSADirective, temp_root: Path, dest: Path) -> None:
     problem = support_problem(directive)
     if problem is not None:
         raise ArchiveBuildError(f"can't build a {problem}")

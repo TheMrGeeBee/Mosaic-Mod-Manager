@@ -87,6 +87,42 @@ class WorkerController:
         self._hold = 0
         self._guarded = False
 
+    def restart(self) -> None:
+        """Start measuring afresh at the starting count -- for a new phase whose
+        work differs from what the current count was found on."""
+        with self._lock:
+            self._bytes = 0
+        self._window_start = self._clock()
+        self._best_tp, self._hold, self._guarded = 0.0, 0, False
+        if self.kind == "fixed":
+            self.limit, self.reason = self.max_limit, "set"
+        else:
+            self.limit, self.reason = min(2, self.max_limit), "starting"
+        self._best_limit = self.limit
+
+    def guard_now(self) -> None:
+        """Apply the memory and disk limits at once, not at the end of the
+        window -- called before more work is started."""
+        avail, total = self._memory()
+        if avail < max(MIN_FREE_RAM_BYTES, MIN_FREE_RAM_FRACTION * total):
+            if not self._guarded or self.reason != "memory":
+                self.limit = max(1, self.limit - 1)
+            self.reason, self._guarded = "memory", True
+        elif any(self._disk_free(p) < MIN_FREE_DISK_BYTES for p in self._disk_paths):
+            self.limit, self.reason, self._guarded = 1, "disk space", True
+
+    def memory_room(self) -> int:
+        """Available memory above the floor :meth:`tick` keeps free."""
+        avail, total = self._memory()
+        return int(avail - max(MIN_FREE_RAM_BYTES, MIN_FREE_RAM_FRACTION * total))
+
+    def disk_room(self) -> "int | None":
+        """Free bytes above the disk floor on the fullest watched drive
+        (``None`` when no drive is watched)."""
+        if not self._disk_paths:
+            return None
+        return min(self._disk_free(p) for p in self._disk_paths) - MIN_FREE_DISK_BYTES
+
     def record(self, nbytes: int) -> None:
         """A file of *nbytes* was built and hash-checked."""
         with self._lock:

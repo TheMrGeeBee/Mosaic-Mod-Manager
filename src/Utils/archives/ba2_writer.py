@@ -50,7 +50,7 @@ class Ba2WriteError(Exception):
 # the packing rules stay in lockstep.
 # ---------------------------------------------------------------------------
 
-from Utils.archives.bsa_writer import _INCOMPRESSIBLE_EXT, is_packable  # noqa: E402
+from Utils.archives.bsa_writer import _INCOMPRESSIBLE_EXT, is_packable, zlib_chunks  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Hash — FO4 BA2 CRC-32 variant.  zlib.crc32 won't do because zlib's
@@ -907,11 +907,13 @@ def _split_archive_path(path: str) -> tuple[str, str, str, str]:
     return full_back, dir_back, leaf, ext
 
 
-def _dds_pixel_data(raw: bytes, source: Path) -> bytes:
+def _dds_pixel_data(raw: bytes, source: Path) -> memoryview:
+    """The pixel data after the DDS header -- a view, not a copy, so a texture
+    build holds the file and one compressed chunk at a time."""
     if raw[:4] != b"DDS ":
         raise Ba2WriteError(f"not a DDS file: {source}")
     header = 128 + (20 if raw[84:88] == b"DX10" else 0)
-    return raw[header:]
+    return memoryview(raw)[header:]
 
 
 def write_ba2_entries(
@@ -942,11 +944,17 @@ def write_ba2_entries(
         raise Ba2WriteError(f"unsupported compression {compression} for BA2 version {version}")
     header_len = _HEADER_LEN + {2: 8, 3: 12}.get(version, 0)
 
-    def pack(data: bytes) -> bytes:
+    def pack(data) -> "list[bytes]":
+        """Compressed *data* as pieces to write in order (see zlib_chunks)."""
         if compression == _LZ4:
-            return lz4.block.compress(data, mode="high_compression", compression=9,
-                                      store_size=False)
-        return zlib.compress(data, 9)
+            return [lz4.block.compress(data, mode="high_compression", compression=9,
+                                       store_size=False)]
+        return zlib_chunks(data)
+
+    def write_all(pieces) -> int:
+        for piece in pieces:
+            fh.write(piece)
+        return sum(len(piece) for piece in pieces)
     if archive_type not in ("GNRL", "DX10"):
         raise Ba2WriteError(f"unsupported BA2 type {archive_type!r}")
     if not entries:
@@ -982,11 +990,10 @@ def write_ba2_entries(
                 if not is_dx10:
                     offset = fh.tell()
                     if entry.compress:
-                        payload = pack(raw)
-                        packed = len(payload)
+                        packed = write_all(pack(raw))
                     else:
-                        payload, packed = raw, 0
-                    fh.write(payload)
+                        fh.write(raw)
+                        packed = 0
                     ext_field = entry.ext if entry.ext is not None else ext
                     records.append(struct.pack(
                         "<I4sIIQIII", name_hash, _ext_bytes(ext_field.lower()), dir_hash,
@@ -1006,11 +1013,10 @@ def write_ba2_entries(
                         pos += chunk.unpacked_size
                         offset = fh.tell()
                         if chunk.compress:
-                            payload = pack(data)
-                            packed = len(payload)
+                            packed = write_all(pack(data))
                         else:
-                            payload, packed = data, 0
-                        fh.write(payload)
+                            fh.write(data)
+                            packed = 0
                         rec.append(struct.pack(
                             "<QIIHHI", offset, packed, len(data),
                             chunk.start_mip, chunk.end_mip, _END_MARKER))

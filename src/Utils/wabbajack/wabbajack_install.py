@@ -160,8 +160,10 @@ class WabbajackInstallCallbacks:
     on_build_progress: Callable[[int, int], None] = _noop          # done, total
     # How many archives are being built at once, and why (wabbajack_workers).
     on_workers: Callable[[int, str], None] = _noop                 # count, reason
-    # The last phase packs the mod archives (.bsa/.ba2) one at a time.
-    on_packing: Callable[[int, int, str], None] = _noop            # done, total, name
+    # The last phase packs the mod archives (.bsa/.ba2), several at once:
+    # how many are done, of how many, and the names of those being built
+    # (one per line).
+    on_packing: Callable[[int, int, str], None] = _noop            # done, total, names
     # Once known: how many archives (and bytes) this run actually needs --
     # fewer than the modlist's when resuming an install.
     on_archives_needed: Callable[[int, int], None] = _noop         # count, bytes
@@ -1418,9 +1420,13 @@ def _install_workers_setting() -> str:
         return "auto"
 
 
-def _run_batches(batches, work, controller, index, cancel, cb, log) -> None:
+def _run_batches(batches, work, controller, index, cancel, cb, log, *,
+                 may_start=None) -> None:
     """Run ``work(root, batch)`` for every batch, at most ``controller.limit``
-    at a time, re-reading the limit as the build goes. A worker that raises
+    at a time, re-reading the limit as the build goes. Memory and disk are
+    checked before each start; ``may_start(root, batch, force)`` can hold
+    the next batch back while others run (``force`` when none is running: it
+    then starts whatever the answer). A worker that raises
     stops new batches and re-raises once the running ones have finished."""
     from collections import deque
     from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -1437,10 +1443,16 @@ def _run_batches(batches, work, controller, index, cancel, cb, log) -> None:
                     log(f"Wabbajack: building {controller.limit} archive(s) at once "
                         f"({controller.reason})")
                     cb.on_workers(controller.limit, controller.reason)
-                index.concurrency = max(1, controller.limit)
-                while pending and len(running) < controller.limit and not cancel.is_set():
-                    root, batch = pending.popleft()
+                while pending and not cancel.is_set():
+                    controller.guard_now()
+                    if len(running) >= controller.limit:
+                        break
+                    root, batch = pending[0]
+                    if may_start is not None and not may_start(root, batch, not running):
+                        break
+                    pending.popleft()
                     running.add(pool.submit(work, root, batch))
+                index.concurrency = max(1, controller.limit)
                 if not running:
                     break
                 finished, _ = wait(running, timeout=1.0, return_when=FIRST_COMPLETED)
@@ -1451,6 +1463,103 @@ def _run_batches(batches, work, controller, index, cancel, cb, log) -> None:
         except BaseException:
             pending.clear()
             raise
+
+
+# Memory one archive build holds per byte of its biggest input file. Measured
+# on an incompressible file (2026-12-22): 3.2x for zlib (the file, plus the
+# compressor's output blocks and their joined copy), 3.0x for LZ4 (a
+# worst-case buffer, then the shrunk result); Starfield's raw LZ4 blocks can't
+# be streamed to get under that. test_pack_memory_factor_covers_every_writer
+# keeps the writers inside this. On top of that, whatever the file sizes: the
+# compressor's state (0.5 MB measured) and the archive's tables, which grow
+# with its file count (2.1 KB a file measured for a BSA's folder and name
+# tables, 0.5 KB for a BA2) and, in a texture BA2, with its mip chunks (265
+# bytes a chunk measured) -- test_pack_memory_covers_many_small_files and
+# test_pack_memory_covers_texture_chunks.
+_PACK_MEMORY_FACTOR = 4
+_PACK_MEMORY_FIXED = 1 << 20
+_PACK_MEMORY_PER_FILE = 4 << 10
+_PACK_MEMORY_PER_CHUNK = 512
+
+
+def _pack_memory(largest: int, files: int, chunks: int = 0) -> int:
+    """Memory to reserve for building one archive."""
+    return (_PACK_MEMORY_FACTOR * largest + _PACK_MEMORY_FIXED
+            + _PACK_MEMORY_PER_FILE * files + _PACK_MEMORY_PER_CHUNK * chunks)
+
+
+def _pack_archives(packing, build_one, controller, index, cancel, cb, log,
+                   bsa_root=None) -> None:
+    """Pack the mod archives through :func:`_run_batches`, biggest first, and
+    report how many are done and which are being built. An archive starts
+    only when the drive has room for it and memory for its biggest file next
+    to those already being built (one always runs)."""
+    from .wabbajack_bsa import input_sizes
+    lock = threading.Lock()
+    building: "dict[int, str]" = {}     # start order -> name
+    done = [0]
+    started = [0]
+    total = len(packing)
+
+    def report() -> None:
+        names = "\n".join(building[k] for k in sorted(building))
+        cb.on_packing(done[0], total, names)
+
+    def pack(_root: str, batch: list) -> None:
+        for directive, dest_root in batch:
+            if cancel.is_set():
+                return
+            with lock:
+                key = started[0] = started[0] + 1
+                building[key] = Path(directive.to).name
+                report()
+            try:
+                build_one(directive, dest_root)
+            finally:
+                with lock:
+                    building.pop(key, None)
+                    done[0] += 1
+                    report()
+
+    def size(directive) -> int:
+        # Scheduling only: never let an odd value stop the packing.
+        try:
+            return max(0, int(getattr(directive, "size", 0) or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    in_flight: "dict[int, tuple[int, int]]" = {}   # id(directive) -> (disk, memory)
+
+    def may_start(_root: str, batch: list, force: bool) -> bool:
+        # Counted here, as it is let through, so the next check already sees
+        # it -- before its build has written or allocated anything.
+        directive = batch[0][0]
+        disk = size(directive)
+        memory = (_pack_memory(*input_sizes(directive, bsa_root))
+                  if bsa_root is not None else 0)
+        disk_room, memory_room = controller.disk_room(), controller.memory_room()
+        with lock:
+            if not force:
+                if disk_room is not None and disk_room < sum(d for d, _ in in_flight.values()) + disk:
+                    return False
+                if memory_room < sum(m for _, m in in_flight.values()) + memory:
+                    return False
+            in_flight[id(directive)] = (disk, memory)
+        return True
+
+    def tracked(root: str, batch: list) -> None:
+        try:
+            pack(root, batch)
+        finally:
+            with lock:
+                in_flight.pop(id(batch[0][0]), None)
+
+    # The files phase found its count on other work; the biggest archives
+    # come first here, so start low again and let Auto climb.
+    controller.restart()
+    jobs = sorted(packing, key=lambda job: -size(job[0]))
+    _run_batches([("", [job]) for job in jobs], tracked, controller, index, cancel, cb, log,
+                 may_start=may_start)
 
 
 def _packing_kinds(packing) -> str:
@@ -2024,7 +2133,9 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
     # the install uses, and its scratch files are deleted once its last file is
     # in place. How many run at once is up to the Install workers setting
     # (wabbajack_workers). Directives that read no archive go in batches, first;
-    # archives are packed last, once every file that goes into them exists.
+    # archives are packed last, once every file that goes into them exists --
+    # also several at once, biggest first: each reads its own TEMP_BSA_FILES
+    # folder and writes its own .part file.
     index.plan(getattr(d, "archive_hash_path", None) for d, _ in files)
     by_root: "dict[str, list]" = {}
     loose: list = []
@@ -2097,11 +2208,8 @@ def run_wabbajack_install(*, wabbajack_path: "str | Path", modlist: ModList, gam
         _run_batches(batches, build_batch, controller, index, cancel, cb, log)
         if packing and not cancel.is_set():
             cb.on_status(f"Building {_packing_kinds(packing)} archives…")
-        for i, (directive, dest_root) in enumerate(packing):
-            if cancel.is_set():
-                break
-            cb.on_packing(i, len(packing), Path(directive.to).name)
-            build_one(directive, dest_root)
+            _pack_archives(packing, build_one, controller, index, cancel, cb, log,
+                           bsa_root=bsa_root)
         if cancel.is_set():
             report.cancelled = True
             return report

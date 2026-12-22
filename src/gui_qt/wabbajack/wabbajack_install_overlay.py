@@ -28,6 +28,7 @@ from gui_qt.theme.theme_qt import _c, active_palette
 from Utils.collections.collection_manifest import fmt_size
 
 _MAX_ACTIVE_SHOWN = 4
+_MAX_PACKING_SHOWN = 3   # archive names on the packing line
 
 
 # set_workers lines, keyed by the reason WorkerController reports.
@@ -182,11 +183,19 @@ class WabbajackInstallOverlay(OverlayBase):
         line = _WORKER_LINES.get(reason, _WORKER_LINE_PLAIN)
         self._workers_label.setText(self.tr(line).format(count))
 
-    def set_packing(self, done: int, total: int, name: str) -> None:
-        """The last phase: mod archives are packed one at a time, so the
-        "archives at once" line no longer applies -- show which one instead."""
+    def set_packing(self, done: int, total: int, names: str) -> None:
+        """The last phase packs several mod archives at once: how many are
+        done, and which are being built (*names*, one per line)."""
+        building = [n for n in names.split("\n") if n]
+        shown = ", ".join(building[:_MAX_PACKING_SHOWN])
+        if len(building) > _MAX_PACKING_SHOWN:
+            shown += " " + self.tr("+{0} more").format(len(building) - _MAX_PACKING_SHOWN)
+        if not shown:
+            self._workers_label.setText(
+                self.tr("Archives: {0} of {1} built").format(done, total))
+            return
         self._workers_label.setText(
-            self.tr("Archive {0} of {1}: {2}").format(done + 1, total, name))
+            self.tr("Archives: {0} of {1} built. Building: {2}").format(done, total, shown))
 
     def finish(self, summary: str, ok: bool) -> None:
         self._running = False

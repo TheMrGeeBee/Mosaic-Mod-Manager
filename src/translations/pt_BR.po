@@ -20577,8 +20577,18 @@ msgstr "Gerando arquivos: {0} de {1}"
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"
-msgid "Archive {0} of {1}: {2}"
-msgstr "Arquivo {0} de {1}: {2}"
+msgid "+{0} more"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives: {0} of {1} built"
+msgstr ""
+
+#: gui_qt/wabbajack/wabbajack_install_overlay.py
+msgctxt "WabbajackInstallOverlay"
+msgid "Archives: {0} of {1} built. Building: {2}"
+msgstr ""
 
 #: gui_qt/wabbajack/wabbajack_install_overlay.py
 msgctxt "WabbajackInstallOverlay"

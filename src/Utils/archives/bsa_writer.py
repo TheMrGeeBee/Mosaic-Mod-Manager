@@ -597,6 +597,21 @@ class BsaEntry:
     compress: bool
 
 
+def zlib_chunks(data, level: int = 9) -> "list[bytes]":
+    """*data* deflated (the same stream ``zlib.compress`` makes), as the
+    compressor's output pieces: written one by one, they never need the
+    joined copy ``zlib.compress`` makes, which with the input held too came to
+    3.2x the file. Here it is the file plus its compressed size."""
+    view = memoryview(data)
+    comp = zlib.compressobj(level)
+    out = [comp.compress(view[i:i + _ZLIB_FEED]) for i in range(0, len(view), _ZLIB_FEED)]
+    out.append(comp.flush())
+    return [piece for piece in out if piece]
+
+
+_ZLIB_FEED = 1 << 20
+
+
 def write_bsa_entries(
     bsa_path: Path,
     entries: "list[BsaEntry]",
@@ -746,25 +761,29 @@ def write_bsa_entries(
                         f"failed to read {abs_path}: {exc}"
                     ) from exc
 
-                if do_compress:
-                    if version == 105:
-                        # Skyrim SE/VR — LZ4 frame format. Engine rejects
-                        # zlib payloads in v105 archives.
-                        compressed = lz4.frame.compress(raw, compression_level=9)
-                    else:
-                        # v103/v104 — zlib deflate.
-                        compressed = zlib.compress(raw, 9)
-                    payload = struct.pack("<I", len(raw)) + compressed
-                else:
-                    payload = raw
+                # Written piece by piece, never joined: a build holds the
+                # file and its compressed copy, nothing more (the Wabbajack
+                # install packs several archives at once and budgets for it).
+                pieces: list = []
                 if embed_names:
                     # A bstring (length byte, no terminator) ahead of the
                     # data; counted in the record's size field.
                     name = full_path.encode("cp1252", errors="replace")
                     if len(name) > 0xFF:
                         raise BsaWriteError(f"embedded file name too long: {full_path}")
-                    payload = bytes([len(name)]) + name + payload
-                on_disk_size = len(payload)
+                    pieces.append(bytes([len(name)]) + name)
+                if do_compress:
+                    pieces.append(struct.pack("<I", len(raw)))
+                    if version == 105:
+                        # Skyrim SE/VR — LZ4 frame format. Engine rejects
+                        # zlib payloads in v105 archives.
+                        pieces.append(lz4.frame.compress(raw, compression_level=9))
+                    else:
+                        # v103/v104 — zlib deflate.
+                        pieces.extend(zlib_chunks(raw))
+                else:
+                    pieces.append(raw)
+                on_disk_size = sum(len(piece) for piece in pieces)
 
                 # Per-file size field is 30 bits — files larger than
                 # ~1 GiB don't fit and must stay loose.  Check before
@@ -774,7 +793,9 @@ def write_bsa_entries(
                         f"file too large for BSA size field "
                         f"({on_disk_size} bytes > {_FILE_SIZE_MASK}): {fn}"
                     )
-                fh.write(payload)
+                for piece in pieces:
+                    fh.write(piece)
+                del pieces, raw
 
                 # Bit 30 of the size field is set when this file's
                 # compression state is *inverted* relative to
