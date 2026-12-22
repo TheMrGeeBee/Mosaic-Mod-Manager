@@ -149,6 +149,42 @@ def _echo(stream, line: str) -> None:
         pass
 
 
+class _QuietStream:
+    """A stdout that never raises: writes to a pipe nobody reads any more are lost.
+
+    An AppImage or Flatpak launched from the desktop can get a stdout pipe whose
+    reader has gone. Each print(..., flush=True) then raises BrokenPipeError, which
+    on a worker thread ends that thread (the conflict build after an install, in
+    one case). Modules can import Utils.app_log.safe_print for this; this covers
+    the ones that don't."""
+
+    def __init__(self, real):
+        self._real = real
+
+    def write(self, data):
+        try:
+            return self._real.write(data)
+        except (OSError, ValueError):
+            return len(data)
+
+    def flush(self):
+        try:
+            self._real.flush()
+        except (OSError, ValueError):
+            pass
+
+    def __getattr__(self, name):
+        return getattr(self._real, name)
+
+
+def install_quiet_stdout() -> bool:
+    """Make sys.stdout one that never raises (see _QuietStream)."""
+    if sys.stdout is None or isinstance(sys.stdout, _QuietStream):
+        return False
+    sys.stdout = _QuietStream(sys.stdout)
+    return True
+
+
 class _Tee:
     """A stderr proxy that forwards to the real stream and to a line sink."""
 
