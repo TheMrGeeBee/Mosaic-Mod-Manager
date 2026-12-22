@@ -2999,6 +2999,11 @@ msgstr ""
 
 #: gui_qt/views/configure_game_view.py
 msgctxt "ConfigureGameView"
+msgid "Files in the game folder that aren't part of the Steam install (what mods and their plugins left behind) are moved to game_folder_leftovers/ in the staging folder."
+msgstr ""
+
+#: gui_qt/views/configure_game_view.py
+msgctxt "ConfigureGameView"
 msgid "Clean Game Folder — {0}"
 msgstr "Limpiar la carpeta del juego — {0}"
 

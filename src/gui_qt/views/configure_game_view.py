@@ -1695,16 +1695,28 @@ class ConfigureGameView(QWidget):
             dp = g.get_mod_data_path()
             if dp and dp != game_path:
                 target = dp
+        sweeps_root = hasattr(g, "clean_game_root_leftovers")
+        sweep_links = True
+        if sweeps_root and not Path(target).is_dir():
+            # VtMB: the active profile's own folder exists only once deployed;
+            # the game root still has leftovers to check. Not the link sweep
+            # there: a game copy's vanilla files can be hard links.
+            target, sweep_links = game_path, False
         if not target or not Path(target).is_dir():
             return
         msg = self.tr(
             "Scan {0} and remove leftover deployed mod files (hardlinks/"
             "symlinks/copies) that weren't restored?\n\nVanilla game files are "
             "kept. This cannot be undone.").format(target)
+        if sweeps_root:
+            msg += "\n\n" + self.tr(
+                "Files in the game folder that aren't part of the Steam install "
+                "(what mods and their plugins left behind) are moved to "
+                "game_folder_leftovers/ in the staging folder.")
         self._confirm(self.tr("Clean Game Folder — {0}").format(g.name), msg,
-                      lambda: self._do_clean(target))
+                      lambda: self._do_clean(target, sweep_links))
 
-    def _do_clean(self, target):
+    def _do_clean(self, target, sweep_links: bool = True):
         """Scan the game folder for leftover deployed files on a daemon worker
         (the scan walks the whole install — a long freeze on the GUI thread)."""
         if self._destructive_busy:
@@ -1724,14 +1736,19 @@ class ConfigureGameView(QWidget):
                 )
                 tgt = Path(target)
                 removed = 0
-                if hasattr(g, "get_effective_filemap_path"):
+                # First: it refuses while mods are deployed to the game root.
+                if hasattr(g, "clean_game_root_leftovers"):
+                    from Utils.app_log import app_log
+                    removed += g.clean_game_root_leftovers(log_fn=app_log)
+                if sweep_links and hasattr(g, "get_effective_filemap_path"):
                     try:
                         fm = g.get_effective_filemap_path()
                         removed += restore_filemap_from_root(
                             fm, tgt, move_runtime_files=False)
                     except Exception:
                         pass
-                removed += remove_deployed_files(tgt)
+                if sweep_links:
+                    removed += remove_deployed_files(tgt)
                 if hasattr(g, "post_clean_game_folder"):
                     try:
                         g.post_clean_game_folder()

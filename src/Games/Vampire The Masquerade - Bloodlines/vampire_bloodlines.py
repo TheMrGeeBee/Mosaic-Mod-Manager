@@ -31,6 +31,7 @@ import os
 import re
 import shutil
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
@@ -99,6 +100,9 @@ _MUTABLE_PATCH_FILES = (
 )
 _PRIVATE_MANIFEST = "private_copies.json"     # in the profile dir; rel -> sha1 at copy time
 _STATE_MANIFEST = "saved_state.json"          # in the profile dir; rels the deploy placed
+_ROOT_RUNTIME_DIR = "root_runtime"            # in the profile dir; what Loader plugins wrote
+_ROOT_RUNTIME_LOG = "root_runtime_placed.txt"  # in the profile dir; "<game rel>\t<rel>"
+_ROOT_RUNTIME_TAKEN = "root_runtime_taken.txt"  # in the profile dir; lines of the above moved back
 # Folders of per-profile game state (saves, per-map HL1-3 state). Restore moves
 # them to Overwrite; because the filemap is not rebuilt between that Restore and
 # the next Deploy, they are copied back from Overwrite on every deploy.
@@ -304,6 +308,258 @@ class VampireBloodlines(BaseGame):
         if self._game_path is None:
             return None
         return self._game_path / self.get_mod_dir_name()
+
+    # -----------------------------------------------------------------------
+    # Files the game root mods write
+    # -----------------------------------------------------------------------
+
+    def runtime_snapshot_exclude_dirs(self) -> set[str] | None:
+        """Everything but what the root mods write into (Bin/, new folders and
+        the root itself). Loader plugins write their .ini, logs and caches into
+        Bin/loader; without the snapshot these stayed in the game folder after
+        Restore and every profile read the last one's settings. The -game
+        folders (Restore rescues their files itself), Vampire/ (never written
+        to) and Docs/ stay out."""
+        if self._game_path is None:
+            return None
+        out = {_VANILLA_DIR.lower(), "docs", _PATCH_DIR.lower()}
+        try:
+            with os.scandir(self._game_path) as it:
+                for e in it:
+                    low = e.name.lower()
+                    if (e.is_dir(follow_symlinks=False)
+                            and (low.startswith(_MOD_DIR_PREFIX.lower())
+                                 or low.endswith("_core"))):
+                        out.add(low)
+        except OSError:
+            pass
+        return out
+
+    def root_restore_protect_dirs(self) -> set[str]:
+        # The default follows runtime_snapshot_exclude_dirs; no root mod file
+        # here has a vanilla copy kept by another restore.
+        return set()
+
+    def _root_mod_rels(self) -> "set[str]":
+        """Lowercased game-root paths the root mods ship (they win over a file
+        a plugin once wrote there)."""
+        out: set[str] = set()
+        fm_root = self.get_effective_filemap_path().parent / "filemap_root.txt"
+        try:
+            with fm_root.open(encoding="utf-8") as f:
+                out |= {line.split("\t", 1)[0].replace("\\", "/").lower()
+                        for line in f if "\t" in line}
+        except OSError:
+            pass
+        rf = self.get_effective_root_folder_path()
+        if rf.is_dir():
+            out |= {p.relative_to(rf).as_posix().lower()
+                    for p in rf.rglob("*") if p.is_file()}
+        return out
+
+    def _place_root_runtime(self, profile_dir: Path, log) -> int:
+        """Copy back what the Loader plugins wrote during this profile's last
+        run (root_runtime/ in the profile), before the root mods land. In the
+        profile, not in Root_Folder/: profiles without their own mods share
+        that one, and would share these settings with it. Copies, so Restore
+        takes back whatever the plugin made of them."""
+        src_root = profile_dir / _ROOT_RUNTIME_DIR
+        if self._game_path is None or not src_root.is_dir():
+            return 0
+        from Utils.deploy.deploy_shared import _resolve_root_path
+        taken = self._root_mod_rels()
+        rels = sorted(p.relative_to(src_root).as_posix() for p in src_root.rglob("*")
+                      if p.is_file() and not p.is_symlink())
+        log_path = profile_dir / _ROOT_RUNTIME_LOG
+        if not log_path.exists():
+            # Left by a Restore that finished all but its last step; this
+            # deploy starts a new record. (With a record still there, a Restore
+            # didn't finish: both are kept, and this one is added to.)
+            (profile_dir / _ROOT_RUNTIME_TAKEN).unlink(missing_ok=True)
+        placed: list[str] = []
+        cache: dict = {}
+        # Each line after its copy landed (a line for a copy that never landed
+        # would read, at Restore, as a file the plugin deleted), as it goes: a
+        # deploy cut short still has them taken back.
+        with log_path.open("a", encoding="utf-8") as record:
+            for rel in rels:
+                if rel.lower() in taken:
+                    continue
+                dst = _resolve_root_path(self._game_path, Path(rel), cache)
+                if os.path.lexists(dst):
+                    continue
+                # Under another name first: a copy that fails half-way must not
+                # leave a partial file the snapshot would take for the game's.
+                # (A new name of its own, made here, so no file is overwritten;
+                # short, so a name near the length limit still has room.)
+                part = None
+                try:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    fd, tmp = tempfile.mkstemp(prefix=".mosaic-part-", dir=dst.parent)
+                    os.close(fd)
+                    part = Path(tmp)
+                    shutil.copy2(src_root / rel, part)
+                    os.replace(part, dst)
+                except OSError as exc:
+                    if part is not None:
+                        part.unlink(missing_ok=True)
+                    log(f"  WARN: could not put back {rel}: {exc}")
+                    continue
+                line = dst.relative_to(self._game_path).as_posix() + "\t" + rel
+                placed.append(line)
+                record.write(line + "\n")
+                record.flush()
+        if placed:
+            log(f"  Put back {len(placed)} file(s) the game root mods wrote last time.")
+        return len(placed)
+
+    def _take_back_root_runtime(self, profile_dir: Path, log) -> int:
+        """Move what the Loader plugins have in the game root into the
+        profile's root_runtime/: the files the deploy put back (as the plugin
+        left them; one it deleted is forgotten) and those new since deploy."""
+        from Utils.deploy.deploy import _FILEMAP_SNAPSHOT_NAME, _move_runtime_files
+        if self._game_path is None:
+            return 0
+        dest = profile_dir / _ROOT_RUNTIME_DIR
+        log_path = profile_dir / _ROOT_RUNTIME_LOG
+        # Each file is noted here before it is moved, so a Restore that stopped
+        # half-way and is run again tells a file it already took back (noted,
+        # gone from the game root) from one the plugin deleted (not noted).
+        taken_path = profile_dir / _ROOT_RUNTIME_TAKEN
+        moved = 0
+        if log_path.is_file():
+            try:
+                taken = set(taken_path.read_text(encoding="utf-8").splitlines())
+            except FileNotFoundError:
+                taken = set()
+            # Any other read error propagates: guessing "nothing taken" would
+            # forget the saved copies of files already moved back.
+            with taken_path.open("a", encoding="utf-8") as noted:
+                for line in log_path.read_text(encoding="utf-8").splitlines():
+                    game_rel, _tab, rel = line.partition("\t")
+                    if not rel:
+                        continue
+                    src, kept = self._game_path / game_rel, dest / rel
+                    if src.is_symlink() or (src.is_file() and src.stat().st_nlink > 1):
+                        continue                # a mod's own file took the path
+                    if not src.is_file():
+                        if line not in taken:
+                            kept.unlink(missing_ok=True)    # the plugin deleted it
+                        continue
+                    if line not in taken:
+                        noted.write(line + "\n")
+                        noted.flush()
+                        os.fsync(noted.fileno())
+                    kept.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(str(src), str(kept))
+                    moved += 1
+            log_path.unlink()
+        taken_path.unlink(missing_ok=True)
+        snap = self.get_effective_filemap_path().parent / _FILEMAP_SNAPSHOT_NAME
+        if snap.is_file():
+            moved += _move_runtime_files(self._game_path, snap, dest, log_fn=log,
+                                         exclude_dirs=self.runtime_snapshot_exclude_dirs())
+            snap.unlink()
+        if moved:
+            log(f"  Kept {moved} file(s) the game root mods wrote → {_ROOT_RUNTIME_DIR}/.")
+        return moved
+
+    def _root_deploy_logs(self) -> "list[Path]":
+        """Root-folder deploy logs still in place: a Restore hasn't run."""
+        root = self.get_profile_root()
+        logs = [root / "root_folder_deployed.txt"]
+        try:
+            logs += [p / "root_folder_deployed.txt"
+                     for p in (root / "profiles").iterdir() if p.is_dir()]
+        except OSError:
+            pass
+        return [p for p in logs if p.is_file()]
+
+    def clean_game_root_leftovers(self, log_fn=None) -> int:
+        """Move what isn't part of the Steam install out of the game root.
+
+        The game ships no Bin/loader: everything in it, and every other file
+        the Steam depot manifests don't list, came from mods or was written by
+        them. Moved (not deleted) to ``game_folder_leftovers/<time>/`` in the
+        staging folder, since a tuned .ini may be among them. Vampire/, the
+        -game folders and a classic Unofficial_Patch/ install are left alone;
+        with a classic install its Loader in Bin/loader is too.
+
+        Returns the number of files moved; 0 when the manifests can't be read
+        (not a Steam install). Raises RuntimeError while root files are
+        deployed.
+        """
+        _log = log_fn or (lambda _: None)
+        if self._game_path is None:
+            return 0
+        # Before anything is touched, the caller's link sweep of the profile
+        # folder included: a deployment without root mods leaves no root log.
+        if (self.get_deploy_active() or self._root_deploy_logs()
+                or vtmb_patch_folder.is_link(self._game_path)):
+            raise RuntimeError(
+                "Mods are deployed to the game folder. Restore first, then "
+                "clean the game folder.")
+        from Utils.steam.depot_manifest import installed_files
+        vanilla = installed_files(self._game_path, self.steam_id)
+        if vanilla is not None and self.exe_name.lower() not in vanilla:
+            vanilla = None      # not this game's list, or not all of it
+        if vanilla is None:
+            _log("Clean: no Steam depot manifest found for this install — "
+                 "game folder leftovers not checked.")
+            return 0
+        vanilla_dirs = {"/".join(p.split("/")[:i])
+                        for p in vanilla for i in range(1, p.count("/") + 1)}
+        patch = self._game_path / _PATCH_DIR
+        classic_patch = patch.is_dir() and not patch.is_symlink()
+        prefix = _MOD_DIR_PREFIX.lower()
+
+        def left_alone(rel_dir: str) -> bool:
+            low = rel_dir.lower()
+            top = low.split("/", 1)[0]
+            if (top == _VANILLA_DIR.lower() or top.startswith(prefix)
+                    or top.endswith("_core")):
+                return True
+            return classic_patch and (
+                top == _PATCH_DIR.lower()
+                or low == "bin/loader" or low.startswith("bin/loader/"))
+
+        dest_root = (self.get_profile_root() / "game_folder_leftovers"
+                     / time.strftime("%Y-%m-%d_%H-%M-%S"))
+        moved = 0
+        root_str = str(self._game_path)
+        for dirpath, dirnames, filenames in os.walk(root_str, topdown=True):
+            rel_dir = os.path.relpath(dirpath, root_str).replace("\\", "/")
+            rel_dir = "" if rel_dir == "." else rel_dir
+            dirnames[:] = [
+                d for d in dirnames
+                if not left_alone(f"{rel_dir}/{d}".lstrip("/"))
+                and not os.path.islink(os.path.join(dirpath, d))]
+            for f in filenames:
+                rel = f"{rel_dir}/{f}".lstrip("/")
+                if rel.lower() in vanilla:
+                    continue
+                dst = dest_root / rel
+                try:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(os.path.join(dirpath, f), str(dst))
+                except OSError as exc:
+                    _log(f"  Could not move {rel}: {exc}")
+                    continue
+                moved += 1
+        # Folders the moves emptied, deepest first; never one the game ships.
+        for dirpath, _dirnames, _files in os.walk(root_str, topdown=False):
+            rel_dir = os.path.relpath(dirpath, root_str).replace("\\", "/")
+            if (rel_dir == "." or rel_dir.lower() in vanilla_dirs
+                    or left_alone(rel_dir) or os.path.islink(dirpath)):
+                continue
+            try:
+                os.rmdir(dirpath)
+            except OSError:
+                pass
+        if moved:
+            _log(f"Clean: moved {moved} file(s) that aren't part of the game "
+                 f"to {dest_root}")
+        return moved
 
     # -----------------------------------------------------------------------
     # Launch
@@ -842,6 +1098,10 @@ class VampireBloodlines(BaseGame):
                                 profile_dir, _log)
 
         self._link_patch_folder(mod_dir, profile_dir, _log)
+        self._place_root_runtime(profile_dir, _log)
+        # So Restore can tell what the Loader plugins wrote into the game root
+        # (the deploy pipeline writes it once the root mods have landed).
+        self.snapshot_root_for_runtime_capture(log_fn=_log)
 
         _log(
             f"Deploy complete. {linked_mod} mod + {linked_patch} patch "
@@ -938,6 +1198,13 @@ class VampireBloodlines(BaseGame):
 
         self.check_safe_to_change()
         mod_dir = self._game_path / self.get_mod_dir_name()
+
+        # First, while the root mods are still in place: what the Loader
+        # plugins wrote (their .ini, logs, caches) goes to this profile's own
+        # root_runtime/ and comes back with its next deploy, instead of staying
+        # in the game folder for every profile.
+        if self._active_profile_dir is not None:
+            self._take_back_root_runtime(self._active_profile_dir, _log)
 
         _profile_dir = self._active_profile_dir
         _entries = read_modlist(_profile_dir / "modlist.txt") if _profile_dir else []
