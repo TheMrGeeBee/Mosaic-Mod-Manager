@@ -115,7 +115,7 @@ def _tes4_ref(name: bytes, ext: bytes) -> int:
     if ext_b == b".kf":
         h1 |= 0x80
     elif ext_b == b".nif":
-        h1 |= 0xA000
+        h1 |= 0x8000
     elif ext_b == b".dds":
         h1 |= 0x8080
     elif ext_b == b".wav":

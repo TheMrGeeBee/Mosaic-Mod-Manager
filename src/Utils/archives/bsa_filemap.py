@@ -12,6 +12,7 @@ while BSAs keep the top-level-only scan.
 
 Cache format — msgpack binary, v1:
     {
+        "names": 1,
         "v": 1,
         "mods": [
             [mod_name, [
@@ -23,10 +24,14 @@ Cache format — msgpack binary, v1:
     }
 
 File paths stored in the cache are lowercase, forward-slash separated.
+"names" says how BA2 names were read; an index without it has UTF-8 ones as
+Latin-1 text ("Ã©" for "é"), see :func:`bsa_index_outdated`. It isn't a new
+"v" because Mosaic versions that don't know it can go on using the file.
 """
 
 from __future__ import annotations
 
+import itertools
 import os
 import threading
 from collections import defaultdict
@@ -53,6 +58,9 @@ from Utils.filemap import (
 from Utils.mods.modlist import is_scratch_folder, read_modlist
 
 _BSA_INDEX_VERSION = 1
+_BSA_INDEX_NAMES = 1
+# How an index with current names starts: a map of 3, its first key "names".
+_BSA_INDEX_HEAD = b"\x83\xa5names" + bytes([_BSA_INDEX_NAMES])
 
 # Thread pool for parallel BSA scanning. BSA parsing is largely CPU-bound
 # (struct unpacking under the GIL), so more than ~4 workers adds context-
@@ -63,6 +71,37 @@ _POOL = ThreadPoolExecutor(max_workers=4)
 _BsaIndex = dict[str, list[tuple[str, float, list[str]]]]
 _bsa_cache: tuple[str, float, _BsaIndex] | None = None
 _bsa_cache_lock = threading.Lock()
+
+# Held from loading the index to writing it: a rebuild and an install run on
+# different threads, and the one that wrote last would undo the other (and put
+# old BA2 names back into an index marked current). Never held while archives
+# are scanned -- mods are removed on the UI thread, which would wait for it.
+_index_change_lock = threading.Lock()
+# Every install and removal takes a number when it begins, and one that is older
+# than what the index has for that mod is dropped: an install's scan can end
+# after the mod was removed or installed again. (index, mod) -> last number.
+_change_order = itertools.count(1)
+_last_change: "dict[tuple[str, str], int]" = {}
+# The same among rebuilds: index -> number of the last one written.
+_last_rebuild: "dict[str, int]" = {}
+# Per rebuild that is scanning: its index, and what installs and removals did to
+# it meanwhile (mod -> its archives, none if removed). That always goes before
+# what the rebuild found: they know their mod, while a rebuild may have looked
+# too early, or taken an entry over by its mtime.
+_scanning: "list[tuple[str, dict[str, list]]]" = []
+
+
+def _enter_change(index_path: Path, mod_name: str, order: int, archives: list) -> bool:
+    """Note a change to one mod, also for the rebuilds that are scanning (lock
+    held). False if the index already has something newer for that mod."""
+    path = str(index_path)
+    if order < _last_change.get((path, mod_name), 0):
+        return False
+    _last_change[path, mod_name] = order
+    for scanning_path, changed in _scanning:
+        if scanning_path == path:
+            changed[mod_name] = archives
+    return True
 
 # Sentinel: index file existed but could not be parsed (distinct from "never
 # existed"). Callers that mutate the index treat this as "do not overwrite".
@@ -122,14 +161,28 @@ def read_bsa_index(
     return result
 
 
-def _write_bsa_index(index_path: Path, index: _BsaIndex) -> None:
-    """Write bsa_index.bin atomically and update the in-memory cache."""
+def bsa_index_outdated(index_path: Path) -> bool:
+    """True if the index exists but was written before BA2 names were read as
+    they are now (or is damaged): :func:`rebuild_bsa_index` brings it up to
+    date, re-reading only what it has to. Cheap, reads a few bytes."""
+    try:
+        with index_path.open("rb") as f:
+            return f.read(len(_BSA_INDEX_HEAD)) != _BSA_INDEX_HEAD
+    except OSError:
+        return False
+
+
+def _write_bsa_index(index_path: Path, index: _BsaIndex, *, outdated: bool = False) -> None:
+    """Write bsa_index.bin atomically and update the in-memory cache.
+    *outdated*: entries of an outdated index are in it, so it stays one."""
     global _bsa_cache
     mods = []
     for mod_name, archives in index.items():
         entries = [[bsa_name, mt, paths] for bsa_name, mt, paths in archives]
         mods.append([mod_name, entries])
     payload = {"v": _BSA_INDEX_VERSION, "mods": mods}
+    if not outdated:
+        payload = {"names": _BSA_INDEX_NAMES, **payload}
     with atomic_writer(index_path, "wb", encoding=None) as f:
         msgpack.pack(payload, f, use_bin_type=True)
     with _bsa_cache_lock:
@@ -237,13 +290,52 @@ def rebuild_bsa_index(
     if not staging_root.is_dir():
         return
 
-    # Read existing index for mtime-based cache reuse in the scanner.
-    old_index = read_bsa_index(index_path) or {}
-    old_archive_map: dict[str, dict[str, tuple[str, float, list[str]]]] = {}
-    for mod_name, archives in old_index.items():
-        old_archive_map[mod_name] = {a[0]: a for a in archives}
+    changed: "dict[str, list]" = {}
+    scanning = (str(index_path), changed)
+    with _index_change_lock:
+        order = next(_change_order)
+        old_index = read_bsa_index(index_path) or {}
+        outdated = bsa_index_outdated(index_path)
+        _scanning.append(scanning)
+    if outdated:
+        # Forget the archives whose names it can be wrong about.
+        old_index = {mod_name: [a for a in archives
+                                if not a[0].lower().endswith(".ba2")
+                                or all(p.isascii() for p in a[2])]
+                     for mod_name, archives in old_index.items()}
+    scanned = None
+    try:
+        scanned = _scan_staging(staging_root, archive_extensions, old_index)
+    finally:
+        with _index_change_lock:
+            _scanning[:] = [s for s in _scanning if s is not scanning]
+            if order < _last_rebuild.get(str(index_path), 0):
+                scanned = None      # one that began later is in the index already
+            if scanned is not None:
+                index, total_parsed = scanned
+                index.update(changed)
+                index = {mod_name: a for mod_name, a in index.items() if a}
+                _write_bsa_index(index_path, index)
+                _last_rebuild[str(index_path)] = order
+    if scanned is None:
+        return
+    if log_fn:
+        archives = [a for mod_archives in index.values() for a in mod_archives]
+        log_fn(
+            f"BSA index: {len(archives)} archive(s), {sum(len(a[2]) for a in archives)} file(s) "
+            f"across {len(index)} mod(s) — parsed {total_parsed}, "
+            f"reused {max(0, len(archives) - total_parsed)} from cache."
+        )
 
-    # Collect mod directories to scan
+
+def _scan_staging(
+    staging_root: Path,
+    archive_extensions: frozenset[str],
+    known: _BsaIndex,
+) -> "tuple[_BsaIndex, int] | None":
+    """The index of every mod in *staging_root* and how many archives were
+    parsed for it; those *known* with the same mtime aren't. None if the
+    folder can't be read."""
     mod_dirs: list[tuple[str, str]] = []
     try:
         with os.scandir(str(staging_root)) as it:
@@ -252,36 +344,21 @@ def rebuild_bsa_index(
                         and not is_scratch_folder(entry.name)):
                     mod_dirs.append((entry.name, entry.path))
     except OSError:
-        return
+        return None
 
-    # Submit parallel scans, each with its mod's cached archives for mtime reuse.
-    futures = []
-    for mod_name, mod_path in mod_dirs:
-        cached = old_archive_map.get(mod_name)
-        futures.append(_POOL.submit(
-            _scan_mod_bsas, mod_name, mod_path, archive_extensions, cached,
-        ))
-
+    futures = [
+        _POOL.submit(_scan_mod_bsas, mod_name, mod_path, archive_extensions,
+                     {a[0]: a for a in known.get(mod_name, ())})
+        for mod_name, mod_path in mod_dirs
+    ]
     index: _BsaIndex = {}
-    total_bsa = 0
-    total_files = 0
     total_parsed = 0
     for future in futures:
         mod_name, archives, parsed = future.result()
         total_parsed += parsed
         if archives:
             index[mod_name] = archives
-            total_bsa += len(archives)
-            for _bsa, _mt, paths in archives:
-                total_files += len(paths)
-
-    _write_bsa_index(index_path, index)
-    if log_fn:
-        log_fn(
-            f"BSA index: {total_bsa} archive(s), {total_files} file(s) "
-            f"across {len(index)} mod(s) — parsed {total_parsed}, "
-            f"reused {total_bsa - total_parsed} from cache."
-        )
+    return index, total_parsed
 
 
 def update_bsa_index(
@@ -296,16 +373,18 @@ def update_bsa_index(
     to parse, this is a no-op (better to leave a stale full-rebuild for
     the modlist panel than to wipe every other mod's cached entries).
     """
-    loaded = _load_bsa_index(index_path)
-    if loaded is _BSA_INDEX_CORRUPT:
-        return
-    index = loaded if isinstance(loaded, dict) else {}
+    order = next(_change_order)
     _, archives, _ = _scan_mod_bsas(mod_name, str(mod_dir), archive_extensions)
-    if archives:
-        index[mod_name] = archives
-    else:
-        index.pop(mod_name, None)
-    _write_bsa_index(index_path, index)
+    with _index_change_lock:
+        if not _enter_change(index_path, mod_name, order, archives):
+            return
+        loaded = _load_bsa_index(index_path)
+        if loaded is _BSA_INDEX_CORRUPT:
+            return
+        index = {**(loaded or {}), mod_name: archives}
+        if not archives:
+            del index[mod_name]
+        _write_bsa_index(index_path, index, outdated=bsa_index_outdated(index_path))
 
 
 def remove_from_bsa_index(
@@ -319,19 +398,16 @@ def remove_from_bsa_index(
     """
     if isinstance(mod_names, str):
         mod_names = [mod_names]
-    loaded = _load_bsa_index(index_path)
-    if loaded is None or loaded is _BSA_INDEX_CORRUPT:
-        return
-    index = loaded
-    if not index:
-        return
-    changed = False
-    for name in mod_names:
-        if name in index:
-            del index[name]
-            changed = True
-    if changed:
-        _write_bsa_index(index_path, index)
+    with _index_change_lock:
+        order = next(_change_order)
+        for name in mod_names:
+            _enter_change(index_path, name, order, [])
+        loaded = _load_bsa_index(index_path)
+        if loaded is None or loaded is _BSA_INDEX_CORRUPT:
+            return
+        index = {name: a for name, a in loaded.items() if name not in mod_names}
+        if len(index) != len(loaded):
+            _write_bsa_index(index_path, index, outdated=bsa_index_outdated(index_path))
 
 
 # ---------------------------------------------------------------------------

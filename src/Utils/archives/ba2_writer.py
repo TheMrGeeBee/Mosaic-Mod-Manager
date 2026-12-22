@@ -73,7 +73,7 @@ def _build_crc_table() -> list[int]:
 _CRC_TABLE = _build_crc_table()
 
 
-def ba2_hash(s: str) -> int:
+def ba2_hash(s: str, encoding: str = "latin-1") -> int:
     """FO4 BA2 hash of *s* (treated as lowercase latin-1 bytes).
 
     Used for both ``name_hash`` (filename root, no extension, no path)
@@ -81,7 +81,7 @@ def ba2_hash(s: str) -> int:
     slash).  Empty string hashes to 0.
     """
     crc = 0
-    for b in s.lower().encode("latin-1", errors="replace"):
+    for b in s.lower().encode(encoding, errors="replace"):
         crc = _CRC_TABLE[(crc ^ b) & 0xFF] ^ (crc >> 8)
     return crc & 0xFFFFFFFF
 
@@ -933,7 +933,8 @@ def write_ba2_entries(
 
     *archive_type* is ``"GNRL"`` (entries are :class:`Ba2GeneralEntry`) or
     ``"DX10"`` (entries are :class:`Ba2TextureEntry`). Compression is zlib,
-    per file (GNRL) or per chunk (DX10). Returns ``(file_count,
+    per file (GNRL) or per chunk (DX10). Names are stored as UTF-8, which is
+    how the modlist read them from the original. Returns ``(file_count,
     bytes_written)``; raises :class:`Ba2WriteError` on I/O or format errors
     (including a texture whose pixel data doesn't match its chunk sizes),
     an unsupported version/type, or cancel.
@@ -980,8 +981,8 @@ def write_ba2_entries(
                     raise Ba2WriteError("cancelled")
                 full_back, dir_back, leaf, ext = _split_archive_path(entry.path)
                 names.append(full_back)
-                name_hash = entry.name_hash if entry.name_hash is not None else ba2_hash(leaf)
-                dir_hash = entry.dir_hash if entry.dir_hash is not None else ba2_hash(dir_back)
+                name_hash = entry.name_hash if entry.name_hash is not None else ba2_hash(leaf, "utf-8")
+                dir_hash = entry.dir_hash if entry.dir_hash is not None else ba2_hash(dir_back, "utf-8")
                 try:
                     raw = Path(entry.source).read_bytes()
                 except OSError as exc:
@@ -1028,7 +1029,7 @@ def write_ba2_entries(
             if name_table:
                 name_table_offset = fh.tell()
                 for full_back in names:
-                    name_bytes = full_back.encode("latin-1", errors="replace")
+                    name_bytes = full_back.encode("utf-8", errors="replace")
                     fh.write(struct.pack("<H", len(name_bytes)))
                     fh.write(name_bytes)
             end = fh.tell()

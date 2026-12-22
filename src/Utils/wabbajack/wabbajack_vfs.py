@@ -458,7 +458,8 @@ class ArchiveIndex:
         with self._lock:
             got = self._bsas.get(key)
             if got is None:
-                got = self._bsas[key] = BsaFile(container).__enter__()
+                got = self._bsas[key] = BsaFile(
+                    container, modlist_names=True).__enter__()
             return got
 
     def _threads(self) -> int:

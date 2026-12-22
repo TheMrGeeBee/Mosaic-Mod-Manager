@@ -182,7 +182,8 @@ class GameState:
             )
         with span("_build_bsa_conflicts"):
             (data.bsa_codes, data.bsa_overrides,
-             data.bsa_overridden_by) = self._build_bsa_conflicts(g, log)
+             data.bsa_overridden_by) = self._build_bsa_conflicts(
+                 g, log, rescan_index=rescan_index)
         with span("_build_plugin_owner"):
             data.plugin_owner = self._build_plugin_owner(g)
         with span("_build_index_flag_mods"):
@@ -334,7 +335,7 @@ class GameState:
                 continue
         return owner
 
-    def _build_bsa_conflicts(self, g, log):
+    def _build_bsa_conflicts(self, g, log, rescan_index: bool = False):
         """Compute BSA/BA2 archive conflicts. Returns (codes, overrides,
         overridden_by) — codes as 1 win / -1 lose / 2 mixed; the two maps key
         mod → set(mods). Empty triple for non-archive games or on failure.
@@ -343,11 +344,27 @@ class GameState:
         parity) so the expensive parse is skipped and no codes are produced.
         It only applies to Bethesda BSA/BA2 games — UE pak conflicts are
         always shown (two paks touching the same asset is exactly the signal
-        pak-game users need; there's no vanilla-BSA noise to hide there)."""
+        pak-game users need; there's no vanilla-BSA noise to hide there).
+
+        rescan_index=True (Refresh) looks for archives added, changed or removed
+        by hand; only those with a new mtime are read."""
         empty = ({}, {}, {})
         exts = frozenset(getattr(g, "archive_extensions", frozenset()) or frozenset())
         if not exts:
             return empty
+        staging = self.staging_dir()
+        if staging is not None:
+            # Also with BSA conflicts hidden: the previews use the index too.
+            try:
+                from Utils.archives.bsa_filemap import (
+                    bsa_index_outdated,
+                    rebuild_bsa_index,
+                )
+                index_file = staging.parent / "bsa_index.bin"
+                if rescan_index or bsa_index_outdated(index_file):
+                    rebuild_bsa_index(index_file, staging, exts, log_fn=log)
+            except Exception as exc:
+                log(f"BSA index update failed: {exc}")
         from Utils.archives.ue_pak_reader import UE_ARCHIVE_EXTENSIONS
         if not (exts & UE_ARCHIVE_EXTENSIONS):
             try:
@@ -356,7 +373,6 @@ class GameState:
                     return empty
             except Exception:
                 pass
-        staging = self.staging_dir()
         ml = self.modlist_path()
         if staging is None or ml is None or not ml.is_file():
             return empty

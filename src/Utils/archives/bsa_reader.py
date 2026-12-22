@@ -203,6 +203,27 @@ def _read_bsa_v104_v105(f) -> list[str]:
     return result
 
 
+def decode_ba2_names(raw_names: "list[bytes]") -> list[str]:
+    """The names of a BA2's name table, lowercase with ``/`` separators.
+
+    The format doesn't say how they are encoded: mod tools write UTF-8 (and so
+    does a Wabbajack rebuild), while Bethesda's archives have single-byte names
+    (Fallout 4's "Mar\xeda_F.fuz"), which are practically never valid UTF-8.
+    One encoding is taken for the whole archive, and UTF-8 only if it keeps
+    apart every name Latin-1 does: two files must not end up as one."""
+    def decoded(encoding: str) -> list[str]:
+        return [raw.decode(encoding).replace("\\", "/").lower() for raw in raw_names]
+
+    latin1 = decoded("latin-1")
+    if all(raw.isascii() for raw in raw_names):
+        return latin1
+    try:
+        utf8 = decoded("utf-8")
+    except UnicodeDecodeError:
+        return latin1
+    return utf8 if len(set(utf8)) == len(set(latin1)) else latin1
+
+
 def _read_ba2(f) -> list[str]:
     """Parse a BA2 (BTDX) name table and return file path list.
 
@@ -228,22 +249,19 @@ def _read_ba2(f) -> list[str]:
     except OSError:
         return []
 
-    result: list[str] = []
+    raw_names: list[bytes] = []
     for _ in range(file_count):
         ln_raw = f.read(2)
         if len(ln_raw) < 2:
             break
         (ln,) = struct.unpack("<H", ln_raw)
         if ln == 0:
-            result.append("")
+            raw_names.append(b"")
             continue
         name_bytes = f.read(ln)
         if len(name_bytes) < ln:
             break
-        # Names are stored as backslash-separated raw bytes with no
-        # terminator. ASCII in practice; latin-1 is a non-allocating safe
-        # superset that also avoids decode errors on the rare non-ASCII byte.
-        name = name_bytes.decode("latin-1").replace("\\", "/").lower()
-        result.append(name)
+        # Names are stored as backslash-separated raw bytes with no terminator.
+        raw_names.append(name_bytes)
 
-    return result
+    return decode_ba2_names(raw_names)

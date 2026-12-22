@@ -341,12 +341,14 @@ def write_stub_plugin(
 # ---------------------------------------------------------------------------
 
 
-# Per-extension "magic OR" applied to hash1 — verified against vanilla
-# BSAs.  Same table is consumed by the self-test as a known-good
+# Per-extension "magic OR" applied to hash1 — checked against all 181,611
+# names in Skyrim SE's own BSAs (2026-12-22).  .nif was 0xA000 before, which
+# only shows where the name's second-to-last character lacks bit 0x20: "_",
+# so every "_0.nif"/"_1.nif" armour and body mesh got a wrong hash.  Same table is consumed by the self-test as a known-good
 # reference; if you change a value, update both places.
 TES4_EXT_MAGIC: dict[bytes, int] = {
     b".kf":  0x80,
-    b".nif": 0xA000,
+    b".nif": 0x8000,
     b".dds": 0x8080,
     b".wav": 0x80000000,
 }
@@ -393,16 +395,28 @@ def _tes4_hash(name: bytes) -> int:
     return (h_high << 32) | h1
 
 
+def bsa_name_bytes(name: str) -> bytes:
+    """*name* as a BSA stores it: Windows-1252, one byte a character. The
+    control characters U+0080-U+009F are how the bytes Windows-1252 leaves
+    undefined are read (0x8F in a UTF-8 name), so they go back to that byte."""
+    try:
+        return name.encode("cp1252")
+    except UnicodeEncodeError:
+        return b"".join(bytes([ord(c)]) if 0x80 <= ord(c) <= 0x9F
+                        else c.encode("cp1252", errors="replace") for c in name)
+
+
+_ASCII_LOWER = {c: c + 32 for c in range(ord("A"), ord("Z") + 1)}
+
+
 def tes4_hash_file(filename: str) -> int:
     """Hash a leaf file name (no parent path), lowercased, cp1252-encoded."""
-    return _tes4_hash(filename.lower().encode("cp1252", errors="replace"))
+    return _tes4_hash(bsa_name_bytes(filename.lower()))
 
 
 def tes4_hash_folder(folder_path: str) -> int:
     """Hash a folder path. Backslash-separated, lowercased, cp1252-encoded."""
-    return _tes4_hash(
-        folder_path.replace("/", "\\").lower().encode("cp1252", errors="replace")
-    )
+    return _tes4_hash(bsa_name_bytes(folder_path.replace("/", "\\").lower()))
 
 
 # ---------------------------------------------------------------------------
@@ -632,6 +646,10 @@ def write_bsa_entries(
     is the default compression; bit 8 (v104+) embeds each file's full path
     before its data, as Bethesda's tools do for some archives.
 
+    Names are lowercased in ASCII only and otherwise stored as given: in a
+    UTF-8 name read as Windows-1252, "Ð" is half of a letter, not a capital
+    (LoreRim's 'Nature of the Wild Lands.bsa' has Cyrillic ones).
+
     Returns ``(file_count, bytes_written)``. Raises :class:`BsaWriteError`
     on any I/O or format error, a root-level or duplicate path, or cancel.
     """
@@ -645,7 +663,7 @@ def write_bsa_entries(
     folders: dict[str, list[tuple[str, Path, bool]]] = {}
     seen: set[str] = set()
     for entry in entries:
-        norm = entry.path.replace("/", "\\").strip("\\").lower()
+        norm = entry.path.replace("/", "\\").strip("\\").translate(_ASCII_LOWER)
         folder_name, sep, fn = norm.rpartition("\\")
         if not sep or not folder_name or not fn:
             raise BsaWriteError(f"BSA files must be inside a folder: {entry.path!r}")
@@ -656,8 +674,8 @@ def write_bsa_entries(
 
     sorted_folders: list[tuple[str, int, list[tuple[str, int, Path, bool]]]] = []
     for folder_name, files in folders.items():
-        folder_hash = tes4_hash_folder(folder_name)
-        scored = [(fn, tes4_hash_file(fn), p, c) for fn, p, c in files]
+        folder_hash = _tes4_hash(bsa_name_bytes(folder_name))
+        scored = [(fn, _tes4_hash(bsa_name_bytes(fn)), p, c) for fn, p, c in files]
         scored.sort(key=lambda t: t[1])
         sorted_folders.append((folder_name, folder_hash, scored))
     sorted_folders.sort(key=lambda t: t[1])
@@ -725,7 +743,7 @@ def write_bsa_entries(
             for folder_name, folder_hash, files in sorted_folders:
                 folder_block_offsets.append(fh.tell())
 
-                fname_bytes = folder_name.encode("cp1252", errors="replace") + b"\x00"
+                fname_bytes = bsa_name_bytes(folder_name) + b"\x00"
                 # name_length includes the trailing null.
                 fh.write(bytes([len(fname_bytes)]))
                 fh.write(fname_bytes)
@@ -739,7 +757,7 @@ def write_bsa_entries(
             # --- File name block ----------------------------------------
             for _, _, files in sorted_folders:
                 for fn, _, _, _ in files:
-                    fh.write(fn.encode("cp1252", errors="replace") + b"\x00")
+                    fh.write(bsa_name_bytes(fn) + b"\x00")
 
             # --- File data ----------------------------------------------
             # Track each file's data offset and on-disk record size.
@@ -768,7 +786,7 @@ def write_bsa_entries(
                 if embed_names:
                     # A bstring (length byte, no terminator) ahead of the
                     # data; counted in the record's size field.
-                    name = full_path.encode("cp1252", errors="replace")
+                    name = bsa_name_bytes(full_path)
                     if len(name) > 0xFF:
                         raise BsaWriteError(f"embedded file name too long: {full_path}")
                     pieces.append(bytes([len(name)]) + name)

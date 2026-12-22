@@ -21,7 +21,12 @@ from Utils.archives.ba2_writer import (
 from Utils.archives.bsa_extract import extract_bsa
 from Utils.archives.bsa_file_reader import BsaFile
 from Utils.archives.bsa_reader import read_bsa_file_list
-from Utils.archives.bsa_writer import BsaEntry, BsaWriteError, write_bsa_entries
+from Utils.archives.bsa_writer import (
+    BsaEntry,
+    BsaWriteError,
+    tes4_hash_file,
+    write_bsa_entries,
+)
 
 COMPRESSED_DEFAULT = 0x4
 EMBED_NAMES = 0x100
@@ -282,3 +287,127 @@ def test_ba2_lz4_short_block_is_an_error_not_a_short_file(tmp_path):
         extract_ba2(ba2, tmp_path / "out")
     with BsaFile(ba2) as bsa, pytest.raises(BsaReadError, match="incomplete"):
         bsa.read("a/b.txt")
+
+
+# ---------------------------------------------------------------------------
+# Names that aren't ASCII: rebuilt from the modlist's spelling, they must come
+# out as the bytes the original archive had.
+# ---------------------------------------------------------------------------
+
+_CYRILLIC = "meshes\\trees\\pine_summer \u2014 \u043a\u043e\u043f\u0438\u044f.nif".encode()
+
+
+@pytest.mark.parametrize("version, flags", [(104, BASE_FLAGS | EMBED_NAMES), (105, BASE_FLAGS)])
+@pytest.mark.parametrize("raw", [
+    _CYRILLIC,                                # LoreRim, 'Nature of the Wild Lands.bsa'
+    b"meshes\\all\\" + bytes(range(0x80, 0x100)) + b".nif",
+    b"meshes\\\xc9\xd0\x8f folder\\a.nif",
+])
+def test_bsa_names_keep_every_byte(tmp_path, raw, version, flags):
+    # A BSA's name as a modlist spells it: Windows-1252, undefined bytes as they are.
+    listed = "".join(bytes([b]).decode("cp1252") if b not in (0x81, 0x8d, 0x8f, 0x90, 0x9d)
+                     else chr(b) for b in raw)
+    src = tmp_path / "in.nif"
+    src.write_bytes(b"tree")
+    bsa = tmp_path / "out.bsa"
+    write_bsa_entries(bsa, [BsaEntry(listed, src, False)], version=version,
+                      archive_flags=flags, file_flags=0)
+
+    data = bsa.read_bytes()
+    folder, _, name = raw.rpartition(b"\\")
+    assert bytes([len(folder) + 1]) + folder + b"\0" in data
+    assert name + b"\0" in data
+    assert (bytes([len(raw)]) + raw + b"tree" in data) == bool(flags & EMBED_NAMES)
+    with BsaFile(bsa, modlist_names=True) as archive:
+        assert archive.read(listed) == b"tree"
+
+
+def test_bsa_names_are_lowercased_in_ascii_only(tmp_path):
+    src = tmp_path / "in.nif"
+    src.write_bytes(b"x")
+    bsa = tmp_path / "out.bsa"
+    write_bsa_entries(bsa, [BsaEntry("Meshes\\ABC \xd0.NIF", src, False)], version=105,
+                      archive_flags=BASE_FLAGS, file_flags=0)
+    data = bsa.read_bytes()
+    assert b"meshes\0" in data and b"abc \xd0.nif\0" in data
+
+
+@pytest.mark.parametrize("raw", [_CYRILLIC, b"Meshes\\Caf\xc3\x89.nif"])
+def test_ba2_names_are_stored_as_the_utf8_they_were_read_as(tmp_path, raw):
+    src = tmp_path / "in.nif"
+    src.write_bytes(b"tree")
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, [Ba2GeneralEntry(raw.decode(), src, False)], archive_type="GNRL")
+    assert ba2.read_bytes().endswith(struct.pack("<H", len(raw)) + raw)
+    with BsaFile(ba2, modlist_names=True) as archive:
+        assert archive.read(raw.decode()) == b"tree"
+
+
+@pytest.mark.parametrize("name, stored", [
+    # As stored in Skyrim SE's own archives.
+    ("extravagantrobe02m_0.nif", 0xff4884526514df30),
+    ("vivecmaskm_1.nif", 0x2a637433760cdf31),
+    ("highordinatorhelmetm_1.nif", 0x3fe3abcb6816df31),
+    ("dlc2mq05__0003c745_1\xa0.fuz", 0x948228c0641531a0),
+])
+def test_bsa_file_hashes_match_the_games_own(name, stored):
+    """The game finds a file by this hash. Mosaic's differed for a .nif whose
+    second-to-last character is "_": every _0/_1 armour and body mesh."""
+    assert tes4_hash_file(name) == stored
+
+
+def test_a_rebuilt_ba2_reads_back_under_its_own_names_everywhere(tmp_path):
+    """The unpacker, the single-file reader and the file list (conflicts) all
+    took BA2 names as Latin-1: "é" in a UTF-8 name came out as "Ã©"."""
+    names = ["meshes/caf\u00e9.nif", "meshes/\u2014 \u043a\u043e\u043f\u0438\u044f.nif",
+             "meshes/plain.nif"]
+    srcs = _files(tmp_path, {n: n.encode() for n in names})
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, [Ba2GeneralEntry(n, srcs[n], True) for n in names],
+                      archive_type="GNRL")
+
+    extract_ba2(ba2, tmp_path / "out")
+    assert read_bsa_file_list(ba2) == names
+    with BsaFile(ba2) as archive:
+        assert archive.paths() == names
+        for n in names:
+            assert (tmp_path / "out" / n).read_bytes() == archive.read(n) == n.encode()
+
+
+def test_a_single_byte_ba2_name_is_still_latin_1(tmp_path):
+    # Fallout 4's own: 'Sound\\Voice\\Fallout4.esm\\RobotMrHandy\\Mar\xeda_F.fuz'.
+    srcs = _files(tmp_path, {"sound/marQa_f.fuz": b"voice"})
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, [Ba2GeneralEntry("sound/marQa_f.fuz", srcs["sound/marQa_f.fuz"],
+                                            False)], archive_type="GNRL")
+    ba2.write_bytes(ba2.read_bytes().replace(b"marQa", b"mar\xeda"))
+    extract_ba2(ba2, tmp_path / "out")
+    assert read_bsa_file_list(ba2) == ["sound/mar\xeda_f.fuz"]
+    with BsaFile(ba2) as archive:
+        assert archive.read("sound/mar\xeda_f.fuz") == b"voice"
+    assert (tmp_path / "out" / "sound/mar\xeda_f.fuz").read_bytes() == b"voice"
+
+
+@pytest.mark.parametrize("first, second", [
+    (b"mar\xed", "mar\u00ed".encode()),         # one is UTF-8, the other can't be
+    ("\u00c9".encode(), "\u00e9".encode()),     # differ only in case, and only as UTF-8
+])
+def test_two_files_in_a_ba2_never_become_one(tmp_path, first, second):
+    stand_ins = {b"Q" * len(first): first, b"W" * len(second): second}
+    names = [f"sound/{s.decode()}.fuz" for s in stand_ins]
+    srcs = _files(tmp_path, {n: n.encode() for n in names})
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, [Ba2GeneralEntry(n, srcs[n], True) for n in names],
+                      archive_type="GNRL")
+    data = ba2.read_bytes()
+    for stand_in, raw in stand_ins.items():
+        data = data.replace(b"sound\\" + stand_in, b"sound\\" + raw)
+    ba2.write_bytes(data)
+
+    listed = read_bsa_file_list(ba2)
+    assert len(set(listed)) == 2
+    extract_ba2(ba2, tmp_path / "out")
+    with BsaFile(ba2) as archive:
+        assert archive.paths() == listed
+        for name, content in zip(listed, names):
+            assert (tmp_path / "out" / name).read_bytes() == archive.read(name) == content.encode()

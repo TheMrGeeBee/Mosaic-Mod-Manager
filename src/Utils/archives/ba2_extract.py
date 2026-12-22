@@ -34,6 +34,8 @@ from typing import Callable
 
 import lz4.block
 
+from Utils.archives.bsa_reader import decode_ba2_names
+
 
 class Ba2ExtractError(Exception):
     """Raised when extraction fails.  Already-written files stay on disk;
@@ -318,7 +320,7 @@ def _extract(
 
     # --- Read the name table ---
     f.seek(name_table_offset)
-    names: list[str] = []
+    raw_names: list[bytes] = []
     for _ in range(file_count):
         ln_raw = f.read(2)
         if len(ln_raw) < 2:
@@ -327,9 +329,10 @@ def _extract(
         nb = f.read(ln)
         if len(nb) < ln:
             raise Ba2ExtractError("truncated name entry")
-        # Names are case-insensitive on the engine side; we always emit
-        # lowercase to match what the loader actually consumes.
-        names.append(nb.decode("latin-1").replace("\\", "/").lower())
+        raw_names.append(nb)
+    # Names are case-insensitive on the engine side; we always emit
+    # lowercase to match what the loader actually consumes.
+    names = decode_ba2_names(raw_names)
 
     # --- Extract each file ---
     written: list[str] = []
