@@ -36,7 +36,11 @@ def _inputs(tmp_path, files: dict, temp_id="t1"):
     ({"$type": "BA2State, Compression.BSA", "Version": 1, "Type": 0}, None),
     ({"$type": "BA2State, Compression.BSA", "Version": 8, "Type": "DX10"}, None),
     ({"$type": "BA2State, Compression.BSA", "Version": 1, "Type": 2}, "GNMF BA2 (console format)"),
-    ({"$type": "BA2State, Compression.BSA", "Version": 2, "Type": 0}, "BA2 version 2 (Starfield)"),
+    ({"$type": "BA2State, Compression.BSA", "Version": 2, "Type": 0}, None),
+    ({"$type": "BA2State, Compression.BSA", "Version": 3, "Type": 1, "Compression": 3}, None),
+    ({"$type": "BA2State, Compression.BSA", "Version": 3, "Type": 1, "Compression": 2},
+     "BA2 compression 2"),
+    ({"$type": "BA2State, Compression.BSA", "Version": 4, "Type": 0}, "BA2 version 4"),
     ({"$type": "TES3State, Compression.BSA"}, "Morrowind-format BSA"),
     ({}, "unknown archive format (no type)"),
 ])
@@ -95,6 +99,41 @@ def test_build_ba2_textures(tmp_path):
     build_archive(d, root, dest)
     extract_ba2(dest, tmp_path / "out")
     assert (tmp_path / "out" / "textures" / "t.dds").read_bytes()[148:] == mip0 + mip1
+
+
+@pytest.mark.parametrize("version, compression", [(2, 0), (3, 3)])
+def test_build_starfield_ba2_textures(tmp_path, version, compression):
+    """The State/FileStates shape of Star Wars Genesis (Starfield), v8.8.5."""
+    mip0, mip1 = b"\x22" * 4096, os.urandom(1024)
+    header = bytearray(148)
+    header[:4], header[84:88] = b"DDS ", b"DX10"
+    root = _inputs(tmp_path, {"textures/clothes/ao.dds": bytes(header) + mip0 + mip1})
+    d = _directive(
+        {"$type": "BA2State, Compression.BSA", "Compression": compression,
+         "HasNameTable": True, "HeaderMagic": "BTDX", "Type": 1, "Unknown1": 1,
+         "Unknown2": 0, "Version": version},
+        [{"$type": "BA2DX10Entry", "ChunkHdrLen": 24, "DirHash": 1909292113,
+          "Extension": "dds\x00", "Height": 64, "Index": 0, "IsCubeMap": 0,
+          "NameHash": 2716542511, "NumMips": 2, "Path": "textures\\clothes\\ao.dds",
+          "PixelFormat": 80, "TileMode": 8, "Unk8": 0, "Width": 64,
+          "Chunks": [{"Compressed": True, "Align": 3131961357, "EndMip": 0, "StartMip": 0,
+                      "FullSz": len(mip0)},
+                     {"Compressed": True, "Align": 3131961357, "EndMip": 1, "StartMip": 1,
+                      "FullSz": len(mip1)}]}])
+    dest = tmp_path / "A - Textures.ba2"
+    build_archive(d, root, dest)
+
+    data = dest.read_bytes()
+    start = 32 if version == 2 else 36
+    assert struct.unpack("<I", data[4:8])[0] == version
+    assert struct.unpack("<II", data[24:32]) == (1, 0)
+    if version == 3:
+        assert struct.unpack("<I", data[32:36])[0] == compression
+    rec = struct.unpack("<I4sIBBHHHBBH", data[start:start + 24])
+    assert (rec[0], rec[2]) == (2716542511, 1909292113)
+    assert data[start + 22:start + 24] == b"\x00\x08"
+    extract_ba2(dest, tmp_path / "out")
+    assert (tmp_path / "out" / "textures/clothes/ao.dds").read_bytes()[148:] == mip0 + mip1
 
 
 def test_build_reports_missing_input(tmp_path):

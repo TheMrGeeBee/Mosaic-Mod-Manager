@@ -11,7 +11,7 @@ BSA v103 (Oblivion, and older Fallout 3/NV mods packed with Oblivion-era
 tools -- Niv's Spice of Life, JIP Companions Command and Control) and v104
 (Skyrim LE, Fallout 3/NV) store files zlib-compressed and share one layout;
 only v104 can embed file names in the data (flag 0x100 means something else in
-v103). v105 (Skyrim SE) uses LZ4 frames. BA2 (Fallout 4+) has two record shapes —
+v103). v105 (Skyrim SE) uses LZ4 frames. BA2 (Fallout 4, and Starfield's versions 2/3 with LZ4) has two record shapes —
 GNRL (general files, zlib) and DX10 (textures, one zlib chunk per mip,
 reassembled into a standalone .dds by _read_dx10). Paths are lowercase with
 forward slashes in both formats.
@@ -26,7 +26,13 @@ from pathlib import Path
 
 import lz4.frame
 
-from Utils.archives.ba2_extract import Ba2ExtractError, _make_dds_header
+from Utils.archives.ba2_extract import (
+    BA2_ZLIB,
+    Ba2ExtractError,
+    _make_dds_header,
+    inflate_ba2,
+    read_ba2_extra_header,
+)
 
 _AF_HAS_DIR_NAMES = 0x1
 _AF_HAS_FILE_NAMES = 0x2
@@ -58,6 +64,7 @@ class BsaFile:
         self._flags = 0
         self._kind = ""                     # "bsa" or "ba2", set by _load_toc
         self._ba2_type = ""                 # "GNRL" or "DX10", BA2 only
+        self._ba2_method = 0                # BA2 compression: 0 zlib, 3 LZ4 (v3)
         try:
             self._f = self.path.open("rb")
             self._load_toc()
@@ -134,6 +141,10 @@ class BsaFile:
         if type_tag not in (b"GNRL", b"DX10"):
             raise BsaReadError(f"{self.path.name}: unsupported BA2 type {type_tag!r}")
         self._ba2_type = type_tag.decode("ascii")
+        try:
+            self._ba2_method = read_ba2_extra_header(f, self.version)
+        except Ba2ExtractError as exc:
+            raise BsaReadError(f"{self.path.name}: {exc}") from exc
 
         records: list[dict] = []
         if self._ba2_type == "GNRL":
@@ -270,6 +281,9 @@ class BsaFile:
             n = rec["unpacked_size"] if limit is None else min(limit, rec["unpacked_size"])
             return f.read(n)
         body = f.read(rec["packed_size"])
+        if self._ba2_method != BA2_ZLIB:
+            data = inflate_ba2(body, rec["unpacked_size"], self._ba2_method)
+            return data if limit is None else data[:limit]
         if limit is None:
             return zlib.decompress(body)
         return zlib.decompressobj().decompress(body, limit)
@@ -286,7 +300,8 @@ class BsaFile:
             if chunk["packed_size"] == 0:
                 data = f.read(chunk["unpacked_size"])
             else:
-                data = zlib.decompress(f.read(chunk["packed_size"]))
+                data = inflate_ba2(f.read(chunk["packed_size"]), chunk["unpacked_size"],
+                                   self._ba2_method)
             if i == 0:
                 first_chunk_unpacked = len(data)
             payload_parts.append(data)

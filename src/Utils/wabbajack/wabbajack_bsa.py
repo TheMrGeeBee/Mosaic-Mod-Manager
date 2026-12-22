@@ -19,9 +19,9 @@ textures, whose encoded bytes can also differ from the original's.
 Field names follow Wabbajack's serialised ``BSAState``/``BSAFileState`` and
 ``BA2State``/``BA2FileEntryState``/``BA2DX10EntryState`` models; like the
 rest of this package they haven't been checked against a real modlist from
-this sandbox. Morrowind (TES3) BSAs, PS4 (GNMF) BA2s and Starfield's BA2
-versions aren't supported -- :func:`support_problem` names them so preflight
-can refuse the modlist up front.
+this sandbox. Starfield's BA2 versions 2 and 3 (zlib or LZ4) are; Morrowind
+(TES3) BSAs and PS4 (GNMF) BA2s aren't -- :func:`support_problem` names them
+so preflight can refuse the modlist up front.
 """
 from __future__ import annotations
 
@@ -39,7 +39,8 @@ from Utils.archives.bsa_writer import BsaEntry, BsaWriteError, write_bsa_entries
 from .wabbajack_manifest import CreateBSADirective
 
 _BSA_VERSIONS = (103, 104, 105)
-_BA2_VERSIONS = (1, 7, 8)
+_BA2_VERSIONS = (1, 7, 8, 2, 3)
+_BA2_COMPRESSION = {0: 0, 3: 3, "zlib": 0, "lz4": 3}
 _BA2_TYPES = {0: "GNRL", 1: "DX10", 2: "GNMF", "GNRL": "GNRL", "DX10": "DX10", "GNMF": "GNMF"}
 
 
@@ -62,6 +63,11 @@ def _ba2_type(state: dict) -> str:
     return _BA2_TYPES.get(raw if isinstance(raw, int) else str(raw).upper(), str(raw))
 
 
+def _ba2_compression(state: dict) -> "int | None":
+    raw = state.get("Compression", 0)
+    return _BA2_COMPRESSION.get(raw if isinstance(raw, int) else str(raw).lower())
+
+
 def support_problem(directive: CreateBSADirective) -> "str | None":
     """Why this archive can't be built, or ``None`` if it can."""
     state = _state(directive)
@@ -73,7 +79,11 @@ def support_problem(directive: CreateBSADirective) -> "str | None":
         version, ba2_type = int(state.get("Version") or 0), _ba2_type(state)
         if ba2_type not in ("GNRL", "DX10"):
             return f"{ba2_type} BA2 (console format)"
-        return None if version in _BA2_VERSIONS else f"BA2 version {version} (Starfield)"
+        if version not in _BA2_VERSIONS:
+            return f"BA2 version {version}"
+        if version == 3 and _ba2_compression(state) is None:
+            return f"BA2 compression {state.get('Compression')!r}"
+        return None
     if kind == "tes3state":
         return "Morrowind-format BSA"
     return f"unknown archive format ({state.get('$type') or 'no type'})"
@@ -145,10 +155,17 @@ def build_archive(directive: CreateBSADirective, temp_root: Path, dest: Path) ->
                     dxgi_format=int(fs.get("PixelFormat") or 0), chunks=chunks,
                     unk8=int(fs.get("Unk8") or 0),
                     chunk_header_len=int(fs.get("ChunkHdrLen") or 24),
+                    # Newer modlists split the record's last two bytes into
+                    # IsCubeMap and TileMode (8); older ones had one u16 (2048).
                     tile_mode=int(fs.get("TileMode", 2048) or 0),
+                    is_cubemap=_opt_int(fs, "IsCubeMap"),
                     name_hash=_opt_int(fs, "NameHash"), dir_hash=_opt_int(fs, "DirHash")))
+        version = int(state.get("Version") or 1)
         write_ba2_entries(dest, entries, archive_type=ba2_type,
-                          version=int(state.get("Version") or 1),
-                          name_table=bool(state.get("HasNameTable", True)))
+                          version=version,
+                          name_table=bool(state.get("HasNameTable", True)),
+                          unknown1=int(state.get("Unknown1", 1) or 0),
+                          unknown2=int(state.get("Unknown2", 0) or 0),
+                          compression=(_ba2_compression(state) or 0) if version == 3 else 0)
     except (BsaWriteError, Ba2WriteError) as exc:
         raise ArchiveBuildError(str(exc)) from exc

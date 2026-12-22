@@ -33,6 +33,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+import lz4.block
+
 from Utils.atomic_write import atomic_writer
 
 
@@ -834,9 +836,12 @@ def write_ba2_textures(
 # memory.
 # ---------------------------------------------------------------------------
 
-# BA2 versions sharing the original 24-byte header: 1 (FO4), 7 and 8 (FO4
-# "next-gen" update). Starfield's 2/3 add header fields and aren't handled.
-_ENTRY_WRITER_VERSIONS = (1, 7, 8)
+# BA2 versions: 1 (FO4), 7 and 8 (FO4 "next-gen" update) share the original
+# 24-byte header. Starfield's 2 adds two u32 (``unknown1``/``unknown2``: 1 and
+# 0 in every vanilla archive), and 3 a third, the compression method (0 zlib,
+# 3 raw LZ4 blocks). See ba2_extract for the reading side.
+_ENTRY_WRITER_VERSIONS = (1, 7, 8, 2, 3)
+_ZLIB, _LZ4 = 0, 3
 
 
 @dataclass(frozen=True)
@@ -875,9 +880,19 @@ class Ba2TextureEntry:
     chunks: "tuple[Ba2Chunk, ...]"
     unk8: int = 0
     chunk_header_len: int = _DX10_CHUNK_LEN
+    # The record's last two bytes. Without ``is_cubemap``, ``tile_mode`` is
+    # both as one little-endian u16 (2048 = bytes 00 08). With it they are
+    # one byte each, in that order: cube map flag, then tile mode (8). As in
+    # vanilla FO4 and Starfield archives, and Wabbajack's IsCubeMap/TileMode.
     tile_mode: int = 2048
     name_hash: "int | None" = None
     dir_hash: "int | None" = None
+    is_cubemap: "int | None" = None
+
+    def tail_u16(self) -> int:
+        if self.is_cubemap is None or self.tile_mode > 0xFF:
+            return self.tile_mode
+        return (self.is_cubemap & 0xFF) | ((self.tile_mode & 0xFF) << 8)
 
 
 def _split_archive_path(path: str) -> tuple[str, str, str, str]:
@@ -906,6 +921,9 @@ def write_ba2_entries(
     archive_type: str,
     version: int = 1,
     name_table: bool = True,
+    unknown1: int = 1,
+    unknown2: int = 0,
+    compression: int = _ZLIB,
     progress: ProgressCb | None = None,
     cancel: CancelCb | None = None,
 ) -> tuple[int, int]:
@@ -920,6 +938,15 @@ def write_ba2_entries(
     """
     if version not in _ENTRY_WRITER_VERSIONS:
         raise Ba2WriteError(f"unsupported BA2 version {version}")
+    if compression not in (_ZLIB, _LZ4) or (compression == _LZ4 and version != 3):
+        raise Ba2WriteError(f"unsupported compression {compression} for BA2 version {version}")
+    header_len = _HEADER_LEN + {2: 8, 3: 12}.get(version, 0)
+
+    def pack(data: bytes) -> bytes:
+        if compression == _LZ4:
+            return lz4.block.compress(data, mode="high_compression", compression=9,
+                                      store_size=False)
+        return zlib.compress(data, 9)
     if archive_type not in ("GNRL", "DX10"):
         raise Ba2WriteError(f"unsupported BA2 type {archive_type!r}")
     if not entries:
@@ -937,7 +964,7 @@ def write_ba2_entries(
 
     try:
         with atomic_writer(ba2_path, "wb", encoding=None) as fh:
-            fh.write(b"\x00" * (_HEADER_LEN + record_table))  # patched below
+            fh.write(b"\x00" * (header_len + record_table))  # patched below
             records: list[bytes] = []
             names: list[str] = []
             for done, entry in enumerate(entries, start=1):
@@ -955,7 +982,7 @@ def write_ba2_entries(
                 if not is_dx10:
                     offset = fh.tell()
                     if entry.compress:
-                        payload = zlib.compress(raw, 9)
+                        payload = pack(raw)
                         packed = len(payload)
                     else:
                         payload, packed = raw, 0
@@ -972,14 +999,14 @@ def write_ba2_entries(
                     rec = [struct.pack(
                         "<I4sIBBHHHBBH", name_hash, b"dds\x00", dir_hash, entry.unk8,
                         len(entry.chunks), entry.chunk_header_len, entry.height,
-                        entry.width, entry.num_mips, entry.dxgi_format, entry.tile_mode)]
+                        entry.width, entry.num_mips, entry.dxgi_format, entry.tail_u16())]
                     pos = 0
                     for chunk in entry.chunks:
                         data = pixels[pos:pos + chunk.unpacked_size]
                         pos += chunk.unpacked_size
                         offset = fh.tell()
                         if chunk.compress:
-                            payload = zlib.compress(data, 9)
+                            payload = pack(data)
                             packed = len(payload)
                         else:
                             payload, packed = data, 0
@@ -1004,11 +1031,15 @@ def write_ba2_entries(
             fh.write(struct.pack(
                 "<4sI4sIQ", _BTDX_MAGIC, version,
                 _TYPE_DX10 if is_dx10 else _TYPE_GNRL, total, name_table_offset))
+            if version in (2, 3):
+                fh.write(struct.pack("<II", unknown1, unknown2))
+            if version == 3:
+                fh.write(struct.pack("<I", compression))
             fh.write(b"".join(records))
             fh.seek(end)
     except Ba2WriteError:
         raise
-    except (OSError, struct.error, zlib.error) as exc:
+    except (OSError, struct.error, zlib.error, lz4.block.LZ4BlockError) as exc:
         raise Ba2WriteError(str(exc)) from exc
 
     return total, Path(ba2_path).stat().st_size

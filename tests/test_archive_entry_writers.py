@@ -19,6 +19,7 @@ from Utils.archives.ba2_writer import (
     write_ba2_entries,
 )
 from Utils.archives.bsa_extract import extract_bsa
+from Utils.archives.bsa_file_reader import BsaFile
 from Utils.archives.bsa_reader import read_bsa_file_list
 from Utils.archives.bsa_writer import BsaEntry, BsaWriteError, write_bsa_entries
 
@@ -144,9 +145,41 @@ def test_ba2_general_uses_given_hashes_and_can_omit_name_table(tmp_path):
     assert data[rec[4]:rec[4] + 5] == b"hello"
 
 
-def test_ba2_rejects_starfield_versions(tmp_path):
+def test_ba2_rejects_unknown_versions(tmp_path):
     with pytest.raises(Ba2WriteError, match="unsupported BA2 version"):
-        write_ba2_entries(tmp_path / "x.ba2", [], archive_type="GNRL", version=2)
+        write_ba2_entries(tmp_path / "x.ba2", [], archive_type="GNRL", version=4)
+
+
+def test_ba2_lz4_needs_version_3(tmp_path):
+    srcs = _files(tmp_path, {"a/b.txt": b"x"})
+    with pytest.raises(Ba2WriteError, match="unsupported compression"):
+        write_ba2_entries(tmp_path / "x.ba2", [Ba2GeneralEntry("a/b.txt", srcs["a/b.txt"], True)],
+                          archive_type="GNRL", version=2, compression=3)
+
+
+@pytest.mark.parametrize("version, compression, header_len", [(2, 0, 32), (3, 0, 36), (3, 3, 36)])
+def test_ba2_starfield_general_round_trip(tmp_path, version, compression, header_len):
+    contents = {"strings/a_en.strings": b"S" * 4000, "meshes/b.nif": os.urandom(700)}
+    srcs = _files(tmp_path, contents)
+    entries = [Ba2GeneralEntry(rel, srcs[rel], compress=True) for rel in contents]
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, entries, archive_type="GNRL", version=version,
+                      compression=compression)
+
+    data = ba2.read_bytes()
+    assert struct.unpack("<I", data[4:8])[0] == version
+    assert struct.unpack("<II", data[24:32]) == (1, 0)
+    if version == 3:
+        assert struct.unpack("<I", data[32:36])[0] == compression
+    rec = struct.unpack("<I4sIIQIII", data[header_len:header_len + 36])
+    assert rec[4] >= header_len + 36 * len(entries) and 0 < rec[5] < rec[6]
+
+    out = tmp_path / "out"
+    extract_ba2(ba2, out)
+    for rel, raw in contents.items():
+        assert (out / rel).read_bytes() == raw
+    with BsaFile(ba2) as bsa:
+        assert bsa.read("meshes/b.nif") == contents["meshes/b.nif"]
 
 
 # ---------------------------------------------------------------------------
@@ -182,6 +215,39 @@ def test_ba2_dx10_chunks_round_trip(tmp_path, fourcc):
     assert rebuilt[148:] == mip0 + mip1  # extractor synthesises a 148-byte DX10 header
 
 
+@pytest.mark.parametrize("version, compression", [(2, 0), (3, 3)])
+def test_ba2_starfield_dx10_round_trip(tmp_path, version, compression):
+    mip0, mip1 = b"\x11" * 2048 + os.urandom(64), os.urandom(512)
+    src = tmp_path / "src" / "tex.dds"
+    _dds(src, mip0 + mip1, b"DX10")
+    entry = Ba2TextureEntry(
+        "Textures/Tex.dds", src, height=32, width=32, num_mips=2, dxgi_format=80,
+        chunks=(Ba2Chunk(len(mip0), 0, 0, True), Ba2Chunk(len(mip1), 1, 1, False)),
+        tile_mode=8, is_cubemap=0)
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, [entry], archive_type="DX10", version=version,
+                      compression=compression)
+
+    start = 32 if version == 2 else 36
+    rec = ba2.read_bytes()[start:start + 24]
+    assert rec[22:24] == b"\x00\x08"  # cube map flag, then tile mode -- as in vanilla Starfield
+    out = tmp_path / "out"
+    extract_ba2(ba2, out)
+    assert (out / "textures/tex.dds").read_bytes()[148:] == mip0 + mip1
+    with BsaFile(ba2) as bsa:
+        assert bsa.read("textures/tex.dds")[148:] == mip0 + mip1
+
+
+def test_ba2_dx10_cubemap_byte_goes_first(tmp_path):
+    src = tmp_path / "src" / "tex.dds"
+    _dds(src, os.urandom(96), b"DX10")
+    entry = Ba2TextureEntry("t/sky.dds", src, height=4, width=4, num_mips=1, dxgi_format=71,
+                            chunks=(Ba2Chunk(96, 0, 0, False),), tile_mode=8, is_cubemap=1)
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, [entry], archive_type="DX10", version=8)
+    assert ba2.read_bytes()[24 + 22:24 + 24] == b"\x01\x08"
+
+
 def test_ba2_dx10_rejects_chunk_layout_mismatch(tmp_path):
     src = tmp_path / "src" / "tex.dds"
     _dds(src, os.urandom(100), b"DX10")
@@ -196,3 +262,23 @@ def test_ba2_rejects_mixed_entry_kinds(tmp_path):
     with pytest.raises(Ba2WriteError, match="must all be"):
         write_ba2_entries(tmp_path / "out.ba2", [Ba2GeneralEntry("a/b.txt", srcs["a/b.txt"], False)],
                           archive_type="DX10")
+
+
+def test_ba2_lz4_short_block_is_an_error_not_a_short_file(tmp_path):
+    from Utils.archives.ba2_extract import Ba2ExtractError
+    from Utils.archives.bsa_file_reader import BsaReadError
+
+    srcs = _files(tmp_path, {"a/b.txt": b"x" * 5000})
+    ba2 = tmp_path / "out.ba2"
+    write_ba2_entries(ba2, [Ba2GeneralEntry("a/b.txt", srcs["a/b.txt"], True)],
+                      archive_type="GNRL", version=3, compression=3)
+    data = bytearray(ba2.read_bytes())
+    rec = 36
+    unpacked = struct.unpack_from("<I", data, rec + 28)[0]
+    struct.pack_into("<I", data, rec + 28, unpacked + 100)  # claim more than the block holds
+    ba2.write_bytes(bytes(data))
+
+    with pytest.raises(Ba2ExtractError, match="incomplete"):
+        extract_ba2(ba2, tmp_path / "out")
+    with BsaFile(ba2) as bsa, pytest.raises(BsaReadError, match="incomplete"):
+        bsa.read("a/b.txt")

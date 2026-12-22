@@ -1,6 +1,6 @@
 """
 ba2_extract.py
-Pure-Python BA2 (Bethesda Archive 2) extractor for Fallout 4.
+Pure-Python BA2 (Bethesda Archive 2) extractor for Fallout 4 and Starfield.
 
 Handles both GNRL (general files) and DX10 (DDS textures), using zlib
 decompression where applicable.  DX10 reassembly synthesises a standard
@@ -32,10 +32,56 @@ import zlib
 from pathlib import Path
 from typing import Callable
 
+import lz4.block
+
 
 class Ba2ExtractError(Exception):
     """Raised when extraction fails.  Already-written files stay on disk;
     the caller may clean up *dest_dir* on failure if desired."""
+
+
+# ---------------------------------------------------------------------------
+# Starfield's versions. FO4's header is 24 bytes (versions 1, 7, 8). Starfield
+# adds two u32 after it in version 2 (1 and 0 in every archive seen) and a
+# third in version 3: the compression method, 0 for zlib or 3 for raw LZ4
+# blocks. Records and chunks are laid out as FO4's. Checked against vanilla
+# Starfield archives (Constellation - Textures.ba2 v2, Starfield -
+# LODTextures01.ba2 v3) on 2026-12-22.
+# ---------------------------------------------------------------------------
+
+BA2_ZLIB = 0
+BA2_LZ4 = 3
+
+
+def read_ba2_extra_header(f, version: int) -> int:
+    """Read what follows the 24-byte header in versions 2 and 3; return the
+    compression method (zlib for every other version)."""
+    extra = {2: 8, 3: 12}.get(version, 0)
+    if not extra:
+        return BA2_ZLIB
+    buf = f.read(extra)
+    if len(buf) < extra:
+        raise Ba2ExtractError("truncated BA2 header")
+    method = struct.unpack_from("<I", buf, 8)[0] if version == 3 else BA2_ZLIB
+    if method not in (BA2_ZLIB, BA2_LZ4):
+        raise Ba2ExtractError(f"unsupported BA2 compression method {method}")
+    return method
+
+
+def inflate_ba2(body: bytes, unpacked_size: int, method: int) -> bytes:
+    """One compressed file (GNRL) or chunk (DX10)."""
+    if method == BA2_LZ4:
+        try:
+            data = lz4.block.decompress(body, uncompressed_size=unpacked_size)
+        except lz4.block.LZ4BlockError as exc:
+            raise Ba2ExtractError(f"LZ4 data is corrupt: {exc}") from exc
+        # uncompressed_size is only an upper bound: a short block decodes
+        # without an error, so check that the whole file came out.
+        if len(data) != unpacked_size:
+            raise Ba2ExtractError(
+                f"LZ4 data is incomplete: got {len(data)} bytes, expected {unpacked_size}")
+        return data
+    return zlib.decompress(body)
 
 
 # ---------------------------------------------------------------------------
@@ -219,6 +265,7 @@ def _extract(
     )
     if type_tag not in (b"GNRL", b"DX10"):
         raise Ba2ExtractError(f"unsupported BA2 type {type_tag!r}")
+    method = read_ba2_extra_header(f, version)
 
     # --- Read the file records ---
     records: list[dict] = []
@@ -301,9 +348,9 @@ def _extract(
         out_path.parent.mkdir(parents=True, exist_ok=True)
 
         if rec["type"] == "GNRL":
-            data = _read_gnrl(f, rec)
+            data = _read_gnrl(f, rec, method)
         else:
-            data = _read_dx10(f, rec)
+            data = _read_dx10(f, rec, method)
 
         with out_path.open("wb") as out:
             out.write(data)
@@ -315,17 +362,17 @@ def _extract(
     return len(written), written
 
 
-def _read_gnrl(f, rec: dict) -> bytes:
+def _read_gnrl(f, rec: dict, method: int = BA2_ZLIB) -> bytes:
     """Read one GNRL file's bytes, decompressing if needed."""
     f.seek(rec["data_offset"])
     if rec["packed_size"] == 0:
         # Uncompressed — read unpacked_size bytes verbatim.
         return f.read(rec["unpacked_size"])
     body = f.read(rec["packed_size"])
-    return zlib.decompress(body)
+    return inflate_ba2(body, rec["unpacked_size"], method)
 
 
-def _read_dx10(f, rec: dict) -> bytes:
+def _read_dx10(f, rec: dict, method: int = BA2_ZLIB) -> bytes:
     """Reassemble a DDS file from its per-mip chunks plus a synthesised
     DDS_HEADER + DDS_HEADER_DXT10 prefix."""
     payload_parts: list[bytes] = []
@@ -335,7 +382,7 @@ def _read_dx10(f, rec: dict) -> bytes:
         if chunk["packed_size"] == 0:
             data = f.read(chunk["unpacked_size"])
         else:
-            data = zlib.decompress(f.read(chunk["packed_size"]))
+            data = inflate_ba2(f.read(chunk["packed_size"]), chunk["unpacked_size"], method)
         if len(data) != chunk["unpacked_size"]:
             raise Ba2ExtractError(
                 f"DX10 chunk size mismatch: got {len(data)}, "
