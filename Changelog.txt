@@ -4,6 +4,26 @@ reset to v1.0.0; they keep Amethyst Mod Manager's original numbering, which
 overlaps the numbers above, and the prefix is what keeps the two apart (and
 keeps release tooling from matching the wrong section).
 
+- v1.17.2
+  ### Additions
+  - Wabbajack lists with Starfield archives (BA2 versions 2 and 3) install, Star Wars Genesis among them. Before, Mosaic refused these lists.
+  - Four new themes: "Skyrim — Nordic Frost", "Fallout — Wasteland Terminal", "Cyberpunk 2077 — Night City" and "The Witcher 3 — Wolf School".
+
+  ### Changes
+  - Starfield, Skyrim VR and Fallout 4 VR: Play starts the script extender without renaming the game's exe. These games have no launcher, so the launcher swap used to rename the game itself, and SKSE's loader refuses to run under the game's name. The swap setting is gone for these three games, and an exe that is still renamed gets its name back on the next deploy, restore or launch. If Mosaic can't tell whether the game opened, it asks before starting it another way.
+  - The last step of a Wabbajack install packs several BSA and BA2 archives at once instead of one at a time (it took 50 of LoreRim Ultra's 68 minutes). It uses the same Install workers setting as the rest of the install, waits when memory or disk space runs short, and the install box shows how many archives are built and which are being built.
+  - Bloodlines: the settings, logs and caches that Loader plugins write into the game folder stay with the profile. Restore moves them to the profile's root_runtime folder and the next deploy of that profile puts them back. Before, they stayed in the game folder and every profile used them.
+
+  ### Bug Fixes
+  - The Settings tab for an exe opens again. Since v1.17.0, clicking it did nothing, for every exe of every game.
+  - BSA archives packed by Mosaic, also during a Wabbajack install, stored a wrong hash for some meshes, so the game could not find them: every .nif whose name ends in "_" and one more character, such as the _0 and _1 versions of armour and bodies. An archive packed by an earlier version has to be packed again.
+  - Wabbajack: files inside a BSA or BA2 whose names have accents or other non-English characters are no longer left out of the install, and such names in a BA2 are shown correctly in the archive viewers and the conflict list.
+  - Refresh also re-reads BSA and BA2 archives, so archives you add, change or delete by hand show up in the conflict list.
+  - Bloodlines: Clean Game Folder finds what mods and their plugins left behind. It compares the game folder with Steam's own file list and moves everything else to game_folder_leftovers in the staging folder, so nothing is lost. Restore first: it refuses while mods are deployed.
+  - Pressing Enter in a confirmation dialog where no button is selected presses the default button. Before, it always confirmed, even in dialogs that start on Cancel, such as removing a mod.
+
+---
+
 - v1.17.1
   ### Additions
   - Update a Wabbajack profile to a newer version of its list. Opening a newer version of an installed list offers "Update '<profile>' from <version>", and Wabbajack ▸ "Update this profile's modlist…" finds the newest version in the gallery or on Nexus and opens it there. The update keeps the profile and its saves: every installed file is checked against the new version and rebuilt when it changed, mods and files the new version dropped are moved aside, your own mods go back where they were, your enable/disable choices are kept where the list didn't change that mod, and a list mod you updated past the new list's version is kept. Nothing is deleted: what is replaced or dropped goes to wabbajack_update_backup/<list> <old version>, and each profile gets a "Before update to …" backup first. Files already installed are reused instead of downloaded again (Fashionista 2.5.0 to 3.0.1: 5 browser downloads instead of 64).
