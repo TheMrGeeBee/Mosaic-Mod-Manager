@@ -32,7 +32,7 @@ import threading
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
+from typing import BinaryIO, Callable
 
 import requests
 
@@ -121,6 +121,69 @@ def _write_sidecar_file_id(archive: Path, file_id: int) -> None:
         pass
 
 
+# Held while a download takes a file name and while a partial is deleted, so
+# neither can happen halfway through the other.
+_names_lock = threading.Lock()
+# The files being downloaded right now. They are nobody's cached archive and
+# nobody's leftover partial, whatever their size: see _find_cached_archive.
+# Path -> the download's open file, which tells downloads that used the same
+# name one after the other apart.
+_in_flight: "dict[str, BinaryIO | None]" = {}
+
+
+def _in_flight_key(path: Path) -> str:
+    return os.path.join(os.path.realpath(path.parent), path.name)
+
+
+def _create_archive(dest: Path, file_id: int) -> "tuple[Path, BinaryIO]":
+    """Create and open *dest* for a new download, as "name (1).zip" and so on
+    when the name is taken. Returns the path used and the open file. The file
+    counts as in flight until _finish_archive."""
+    folder, stem, suffix = dest.parent, dest.stem, dest.suffix
+    counter = 1
+    with _names_lock:
+        while os.path.lexists(dest):
+            dest = folder / f"{stem} ({counter}){suffix}"
+            counter += 1
+        # Before the file exists, so no lookup ever sees it as a cached one.
+        key = _in_flight_key(dest)
+        _in_flight[key] = None
+        try:
+            fh = open(dest, "xb")
+        except BaseException:
+            del _in_flight[key]
+            raise
+        _in_flight[key] = fh
+        if file_id > 0:
+            _write_sidecar_file_id(dest, file_id)
+        return dest, fh
+
+
+def _finish_archive(dest: Path, fh: "BinaryIO") -> None:
+    """The download that wrote *fh* into *dest* has ended, well or badly. The
+    name stays in flight when a newer download has taken it since."""
+    key = _in_flight_key(dest)
+    with _names_lock:
+        if _in_flight.get(key) is fh:
+            del _in_flight[key]
+
+
+def _delete_partial(dest: Path, fh: "BinaryIO", reason: str) -> None:
+    """Remove the partial file a download created, unless the name now belongs
+    to another file (this one was deleted meanwhile, for example by hand, and
+    the name used again). *fh* must still be open, as a closed and deleted
+    file's inode number can be given to the new one."""
+    with _names_lock:
+        try:
+            if not os.path.samestat(os.stat(dest), os.fstat(fh.fileno())):
+                return
+        except FileNotFoundError:
+            pass        # gone already; its sidecar may not be
+        except OSError:
+            return
+        delete_archive_and_sidecar(dest, reason)
+
+
 def _zip_is_intact(path: Path) -> bool:
     """Return True if *path* is a valid, complete ZIP archive.
 
@@ -207,9 +270,13 @@ def _find_cached_archive(
     mod_id_str = str(mod_id) if mod_id > 0 else ""
 
     try:
+        folder = os.path.realpath(dl_dir)
         candidates = [
             f for f in dl_dir.iterdir()
-            if f.is_file() and any(f.name.lower().endswith(e) for e in _ARCHIVE_EXTS)
+            if any(f.name.lower().endswith(e) for e in _ARCHIVE_EXTS) and f.is_file()
+            # A file Mosaic is downloading right now is neither a finished
+            # archive nor a leftover partial that may be deleted.
+            and os.path.join(folder, f.name) not in _in_flight
         ]
     except Exception:
         return None, False
@@ -398,31 +465,33 @@ class NexusDownloader:
         cached, is_complete = _find_cached_archive(
             dest, file_name, expected_size_bytes, mod_id, file_id
         )
+        if cached is not None and not is_complete:
+            # Look again with the names locked: since that lookup another
+            # download can have replaced the partial, or be writing to it.
+            with _names_lock:
+                cached, is_complete = _find_cached_archive(
+                    dest, file_name, expected_size_bytes, mod_id, file_id
+                )
+                if cached is not None and not is_complete:
+                    app_log(f"Removing partial download before retry: {cached.name}")
+                    delete_archive_and_sidecar(
+                        cached, "Nexus download: incomplete copy, downloading again")
+                    return None
         if cached is None:
             return None
-        if is_complete:
-            if self._claim and not archive_claims.claim(cached):
-                return None             # a collection install just deleted it
-            app_log(f"Skipping download — cached archive found: {cached.name}")
-            return DownloadResult(
-                success=True,
-                file_path=cached,
-                file_name=cached.name,
-                bytes_downloaded=cached.stat().st_size,
-                game_domain=game_domain,
-                mod_id=mod_id,
-                file_id=file_id,
-                from_cache=True,
-            )
-        app_log(f"Removing partial download before retry: {cached.name}")
-        try:
-            from Utils.cache_journal import changing
-            with changing(cached, "removed", "Nexus download: incomplete copy, downloading again"):
-                cached.unlink(missing_ok=True)
-            _fileid_sidecar(cached).unlink(missing_ok=True)
-        except Exception:
-            pass
-        return None
+        if self._claim and not archive_claims.claim(cached):
+            return None             # a collection install just deleted it
+        app_log(f"Skipping download — cached archive found: {cached.name}")
+        return DownloadResult(
+            success=True,
+            file_path=cached,
+            file_name=cached.name,
+            bytes_downloaded=cached.stat().st_size,
+            game_domain=game_domain,
+            mod_id=mod_id,
+            file_id=file_id,
+            from_cache=True,
+        )
 
     # -- Public API ---------------------------------------------------------
 
@@ -702,6 +771,45 @@ class NexusDownloader:
             mod_id=mod_id, file_id=file_id,
         )
 
+    @staticmethod
+    def _write_body(resp, dest: Path, fh: "BinaryIO", file_name: str, total: int,
+                    progress_cb: ProgressCallback | None,
+                    cancel: threading.Event | None) -> int:
+        """Write the response into *fh* (the new file *dest*) and close it.
+        Returns the bytes written. A failure or cancel deletes the file."""
+        downloaded = 0
+        progress_failed = False
+        with fh:
+            try:
+                for chunk in resp.iter_content(_CHUNK_SIZE):
+                    if cancel and cancel.is_set():
+                        raise DownloadCancelled()
+
+                    fh.write(chunk)
+                    downloaded += len(chunk)
+                    bandwidth_limit.throttle(len(chunk), cancel)
+
+                    if progress_cb:
+                        # Only a display: an error in it must not cost the
+                        # download.
+                        try:
+                            progress_cb(downloaded, total)
+                        except Exception as exc:
+                            if not progress_failed:
+                                progress_failed = True
+                                app_log(f"Download progress for {file_name} "
+                                        f"could not be shown: {exc!r}")
+                fh.flush()      # a full disk may only show here
+            except BaseException as exc:
+                # Leave no partial behind: the next mirror (or a retry) would
+                # see the name as taken and save as "name (1).zip".
+                _delete_partial(
+                    dest, fh, "Nexus download cancelled: partial file"
+                    if isinstance(exc, DownloadCancelled)
+                    else f"Nexus download failed ({type(exc).__name__}): partial file")
+                raise
+        return downloaded
+
     def _stream_download(
         self,
         url: str,
@@ -743,46 +851,15 @@ class NexusDownloader:
                 file_name = f"{game_domain}_{mod_id}_{file_id}.zip"
 
             total = int(resp.headers.get("Content-Length", 0))
-            dest = dest_dir / file_name
-
-            # Don't clobber existing files — add a suffix
-            counter = 1
-            stem = dest.stem
-            suffix = dest.suffix
-            while dest.exists():
-                dest = dest_dir / f"{stem} ({counter}){suffix}"
-                counter += 1
-
-            # Stamp the sidecar now, before the download starts, so that
-            # concurrent _find_cached_archive calls from other threads (e.g.
-            # a sibling file from the same mod) can identify this in-flight
-            # partial by file_id and skip it, rather than misclassifying it
-            # as a partial of their own file and unlinking it.
-            if file_id > 0:
-                _write_sidecar_file_id(dest, file_id)
-
-            downloaded = 0
-            with open(dest, "wb") as fh:
-                for chunk in resp.iter_content(_CHUNK_SIZE):
-                    if cancel and cancel.is_set():
-                        fh.close()
-                        from Utils.cache_journal import changing
-                        with changing(dest, "removed", "Nexus download cancelled: partial file"):
-                            dest.unlink(missing_ok=True)
-                        raise DownloadCancelled()
-
-                    fh.write(chunk)
-                    downloaded += len(chunk)
-                    bandwidth_limit.throttle(len(chunk), cancel)
-
-                    if progress_cb:
-                        progress_cb(downloaded, total)
-
-        app_log(f"Downloaded {file_name} ({downloaded} bytes) → {dest}")
-        if file_id > 0:
-            _write_sidecar_file_id(dest, file_id)
-        if self._claim:
-            archive_claims.claim(dest)
+            dest, fh = _create_archive(dest_dir / file_name, file_id)
+            try:
+                downloaded = self._write_body(
+                    resp, dest, fh, file_name, total, progress_cb, cancel)
+                app_log(f"Downloaded {file_name} ({downloaded} bytes) → {dest}")
+                if self._claim:
+                    archive_claims.claim(dest)
+            finally:
+                _finish_archive(dest, fh)
 
         return DownloadResult(
             success=True,

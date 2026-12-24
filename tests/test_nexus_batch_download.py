@@ -153,32 +153,31 @@ def test_selection_survives_a_card_rebuild_and_clears_on_game_switch(view):
 
 def test_premium_batch_installs_a_mods_files_together_in_chooser_order(view, monkeypatch):
     keys = iter(["k1", "k2", "k3"])
-    monkeypatch.setattr(view, "_start_download",
-                        lambda e, file, sem=None: next(keys))
+    monkeypatch.setattr(view._downloads, "start", lambda *a, **k: next(keys))
     monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
     e1, e2 = entry(1), entry(2)
     view._start_batch_downloads([(e1, [f(10, "MAIN"), f(11, "OPTIONAL")]),
                                  (e2, [f(20, "MAIN")])])
     # mod 2's single file installs as soon as it lands
-    view._on_download_done("/dl/c.7z", None, "k3")
+    view._downloads.on_done("/dl/c.7z", None, "k3")
     assert view._installs == [(["/dl/c.7z"], None)]
     # mod 1's optional lands before its main: nothing installs yet...
-    view._on_download_done("/dl/b.7z", "meta-b", "k2")
+    view._downloads.on_done("/dl/b.7z", "meta-b", "k2")
     assert len(view._installs) == 1
     # ...then both go together, main first
-    view._on_download_done("/dl/a.7z", "meta-a", "k1")
+    view._downloads.on_done("/dl/a.7z", "meta-a", "k1")
     assert view._installs[1] == (["/dl/a.7z", "/dl/b.7z"],
                                  {"/dl/a.7z": "meta-a", "/dl/b.7z": "meta-b"})
-    assert view._batch_groups == {}
+    assert view._downloads._groups == {}
 
 
 def test_premium_batch_group_with_a_failed_file_installs_the_rest(view, monkeypatch):
     keys = iter(["k1", "k2"])
-    monkeypatch.setattr(view, "_start_download", lambda e, file, sem=None: next(keys))
+    monkeypatch.setattr(view._downloads, "start", lambda *a, **k: next(keys))
     monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
     view._start_batch_downloads([(entry(1), [f(10, "MAIN"), f(11, "OPTIONAL")])])
-    view._on_download_done(None, None, "k1")                  # main failed
-    view._on_download_done("/dl/b.7z", None, "k2")
+    view._downloads.on_done(None, None, "k1")                  # main failed
+    view._downloads.on_done("/dl/b.7z", None, "k2")
     assert view._installs == [(["/dl/b.7z"], None)]
 
 
@@ -256,21 +255,21 @@ def test_separate_mod_names_are_the_file_names_made_unique():
 
 def test_a_mods_files_install_as_separate_named_mods(view, monkeypatch):
     keys = iter(["k1", "k2"])
-    monkeypatch.setattr(view, "_start_download", lambda e, file, sem=None: next(keys))
+    monkeypatch.setattr(view._downloads, "start", lambda *a, **k: next(keys))
     monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
     view._start_batch_downloads([(entry(497), [f(10, "MAIN", name="Unlimited Storm"),
                                                f(11, "MAIN", name="Improved Mako")])])
-    view._on_download_done("/dl/a.7z", None, "k1")
-    view._on_download_done("/dl/b.7z", None, "k2")
+    view._downloads.on_done("/dl/a.7z", None, "k1")
+    view._downloads.on_done("/dl/b.7z", None, "k2")
     assert view._names == [{"/dl/a.7z": "Unlimited Storm", "/dl/b.7z": "Improved Mako"}]
-    assert view._separate_names == {}
+    assert view._downloads._names == {}
 
 
 def test_a_single_file_keeps_its_normal_naming(view, monkeypatch):
-    monkeypatch.setattr(view, "_start_download", lambda e, file, sem=None: "k1")
+    monkeypatch.setattr(view._downloads, "start", lambda *a, **k: "k1")
     monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
     view._start_batch_downloads([(entry(1), [f(10, "MAIN")])])
-    view._on_download_done("/dl/a.7z", None, "k1")
+    view._downloads.on_done("/dl/a.7z", None, "k1")
     assert view._names == [None]
 
 
@@ -279,7 +278,7 @@ def test_manual_batch_files_of_one_mod_get_their_own_names(view, monkeypatch):
     monkeypatch.setattr(view, "_open_manual_file", _fake_open(view, opened))
     monkeypatch.setattr(view, "_progress_fn", lambda *a: None)
     view._start_manual_batch([(entry(497), [f(10, "MAIN", name="Storm"), f(11, "MAIN", name="Mako")])])
-    view._on_download_done("/dl/a.7z", None, "man-0")
+    view._downloads.on_done("/dl/a.7z", None, "man-0")
     assert view._names == [{"/dl/a.7z": "Storm"}]
 
 

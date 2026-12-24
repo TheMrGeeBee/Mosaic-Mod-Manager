@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from gui_qt.nexus.nexus_downloads import NexusDownloads, separate_mod_names
 from gui_qt.nexus.nexus_mod_card import CARD_W, NexusModCard, ThumbnailLoader
 from gui_qt.safe_emit import safe_emit
 from gui_qt.selector_button import SelectorButton
@@ -84,24 +85,11 @@ PAGE_SIZE_BROWSE = 30
 PAGE_SIZE_CHOICES = [20, 30, 40, 50]
 
 
-def separate_mod_names(entry, files) -> list[str]:
-    """Mod folder names for several files of one Nexus mod installed as their
-    own mods: each file's display name (made unique within the set)."""
-    base = [(f.name or f.file_name or f"{entry.name or 'Mod'} {f.file_id}").strip()
-            for f in files]
-    out: list[str] = []
-    for f, n in zip(files, base):
-        if base.count(n) > 1:
-            n = f"{n} {f.version}".strip() if f.version and \
-                sum(1 for g, m in zip(files, base) if m == n and g.version == f.version) == 1 \
-                else f"{n} ({f.file_id})"
-        out.append(n)
-    return out
-
-
 class NexusBrowserView(QWidget):
     """Required: *api* (authed NexusAPI), *domain* (game.nexus_game_domain),
-    *game*. Optional: *install_fn(list[str])* (defaults to a no-op), *log_fn*."""
+    *game*. Optional: *install_fn(list[str])* (defaults to a no-op), *log_fn*,
+    *downloads* (the app's NexusDownloads, which finishes and installs what was
+    started here after this tab is closed; without one the tab makes its own)."""
 
     _results_ready = Signal(object, str, object)   # (entries, status, token)
     _cats_ready = Signal(object)                    # (list[NexusCategory])
@@ -110,23 +98,22 @@ class NexusBrowserView(QWidget):
     _manual_files_ready = Signal(object, object)    # (entry, list[NexusModFile]|None)
     _manual_watch_ended = Signal(int, str)          # (mod_id, dl_key) — found or timed out
     _batch_ready = Signal(object, object, int)      # ([(entry, files|None)]|None, is_premium, token)
-    _download_done = Signal(object, object, object)      # (archive_path|None, meta|None, dl_key)
-    _download_progress = Signal(object, object, "qlonglong", "qlonglong")  # (dl_key, name, downloaded, total bytes; 64-bit: >2GB)
 
     def __init__(self, api, domain, game, install_fn=None, log_fn=None,
-                 progress_fn=None, parent=None):
+                 progress_fn=None, downloads=None, parent=None):
         super().__init__(parent)
         self._api = api
         self._domain = domain or ""
         self._game = game
-        self._install_fn = install_fn or (lambda paths, metas=None, **_kw: None)
         self._log = log_fn or (lambda m: None)
         # progress_fn(key, name, downloaded, total) reports one download's
         # bytes to the host (which combines concurrent downloads into a single
         # progress card); total<0 means "this download finished". Defaults to
         # a no-op.
         self._progress_fn = progress_fn or (lambda key, name, d, t: None)
-        self._dl_seq = 0                # unique progress-card key per download
+        self._downloads = downloads or NexusDownloads(
+            install_fn=install_fn, log_fn=self._log,
+            progress_fn=self._progress_fn, parent=self)
 
         # state
         self._section = "Browse"
@@ -162,8 +149,6 @@ class NexusBrowserView(QWidget):
         # dropped by Qt when the receiver is destroyed, so a watcher thread
         # finishing mid-teardown can't fire into a dead wrapper.
         self._manual_watch_ended.connect(self._on_manual_watch_ended)
-        self._download_done.connect(self._on_download_done)
-        self._download_progress.connect(self._on_download_progress)
         self._installing = False        # serialise the prep phase (premium
         #                                 check → file chooser) of one install;
         #                                 released once the download starts
@@ -180,23 +165,17 @@ class NexusBrowserView(QWidget):
         self._batch_busy = False        # file lists being fetched / chooser open
         self._batch_token = 0           # invalidates a batch prep on game switch
         self._batch_ready.connect(self._on_batch_ready)
-        # Premium batch: dl_key → shared group dict for mods with more than one
-        # file, so a mod's files install together in chooser order (main
-        # before its optionals) rather than in download-completion order.
-        self._batch_groups: dict = {}
-        # dl_key -> mod folder name, for files that must install as their own
-        # mod: several files picked from one Nexus page (e.g. a page bundling
-        # unrelated tweaks as separate MAIN files). Without a name the second
-        # one looks like an update of the first and asks Replace/Keep separate.
-        self._separate_names: dict[str, str] = {}
         # Non-premium batch: files still to open, one browser page at a time.
         self._manual_batch: list = []   # pending (entry, file)
         self._manual_batch_total = 0
         self._manual_batch_key = ""     # dl_key of the file being watched now
 
-        def _stop_watchers(*_, w=self._manual_watchers, pf=self._progress_fn):
+        def _stop_watchers(*_, w=self._manual_watchers, pf=self._progress_fn,
+                           shared=downloads):
             for watcher, key in list(w.values()):
                 watcher.stop()
+                if shared is not None:
+                    shared.forget(key)
                 try:
                     pf(key, "", 0, -1)
                 except Exception:
@@ -1285,29 +1264,11 @@ class NexusBrowserView(QWidget):
         NexusBatchChooser.show_over(self, mods, _done)
 
     def _start_batch_downloads(self, plan):
-        """Premium: download every picked file, a few at a time (the
-        collections' concurrency setting). A mod's files install together once
-        all of them are in; single-file mods install as soon as they land."""
-        try:
-            from Utils.ui_config import load_collection_settings
-            limit = max(1, int(load_collection_settings().get("max_concurrent", 8)))
-        except Exception:
-            limit = 4
-        sem = threading.BoundedSemaphore(limit)
-        n_files = sum(len(files) for _e, files in plan)
-        self._log(f"Nexus: downloading {n_files} file(s) from {len(plan)} "
-                  f"mod(s), up to {limit} at a time…")
-        for entry, files in plan:
-            keys = [self._start_download(entry, f, sem=sem) for f in files]
-            if len(keys) > 1:
-                self._separate_names.update(zip(keys, separate_mod_names(entry, files)))
-                # Safe to register after starting: completions reach
-                # _on_download_done through a queued signal, which can't run
-                # until this UI-thread method returns.
-                group = {"keys": keys, "results": {},
-                         "name": entry.name or f"Mod {entry.mod_id}"}
-                for k in keys:
-                    self._batch_groups[k] = group
+        """Premium: download every picked file, a few at a time."""
+        self._downloads.start_batch(self._api, self._domain, self._game_name(), plan)
+
+    def _game_name(self) -> str:
+        return getattr(self._game, "name", "") or ""
 
     def _start_manual_batch(self, plan):
         """Non-premium: Nexus needs a click on its site for every file, so open
@@ -1337,7 +1298,7 @@ class NexusBrowserView(QWidget):
         key = self._open_manual_file(entry, file)
         name = getattr(self, "_manual_batch_names", {}).get((entry.mod_id, file.file_id))
         if key and name:
-            self._separate_names[key] = name
+            self._downloads.set_name(key, name)
         self._manual_batch_key = key or ""
         self._update_selection_bar()
 
@@ -1470,12 +1431,12 @@ class NexusBrowserView(QWidget):
         mod_id = entry.mod_id
         name = entry.name or f"Mod {mod_id}"
         self.cancel_manual_watch(mod_id)    # re-click → fresh watch
-        self._dl_seq += 1
-        dl_key = f"nxb-man-{self._dl_seq}"
+        dl_key = self._downloads.new_key("nxb-man")
         # Indeterminate card while waiting; switches to real bytes once the
         # watcher can see the in-flight browser download.
         self._progress_fn(dl_key, name, 0, 0)
         watchers = self._manual_watchers
+        downloads = self._downloads
 
         # All three callbacks run on the WATCHER thread — marshal via Signals.
         def _claim() -> bool:
@@ -1493,11 +1454,11 @@ class NexusBrowserView(QWidget):
         def on_archive(path, meta, _file):
             if not _claim():
                 return
-            safe_emit(self._download_done, str(path), meta, dl_key)
+            safe_emit(downloads.done, str(path), meta, dl_key)
             safe_emit(self._manual_watch_ended, mod_id, dl_key)
 
         def on_progress(done, total):
-            safe_emit(self._download_progress, dl_key, name, int(done), int(total))
+            safe_emit(downloads.progress, dl_key, name, int(done), int(total))
 
         def on_timeout():
             if not _claim():
@@ -1505,7 +1466,7 @@ class NexusBrowserView(QWidget):
             self._log(f"Nexus: stopped waiting for a browser download of "
                       f"{name} (nothing arrived — install it from the "
                       f"Downloads tab once downloaded).")
-            safe_emit(self._download_done, None, None, dl_key)
+            safe_emit(downloads.done, None, None, dl_key)
             safe_emit(self._manual_watch_ended, mod_id, dl_key)
 
         watcher, _already = start_manual_install(
@@ -1515,8 +1476,7 @@ class NexusBrowserView(QWidget):
             mod_info=entry,          # card entry IS the NexusModInfo — no fetch
             on_archive=on_archive, on_progress=on_progress,
             on_timeout=on_timeout,
-            cache_dir=get_download_cache_dir_for_game(
-                getattr(self._game, "name", "") or ""))
+            cache_dir=get_download_cache_dir_for_game(self._game_name()))
         watchers[mod_id] = (watcher, dl_key)
         self._set_card_watching(mod_id, True)
         return dl_key
@@ -1529,6 +1489,7 @@ class NexusBrowserView(QWidget):
         if t is not None:
             watcher, dl_key = t
             watcher.stop()
+            self._downloads.forget(dl_key)
             self._progress_fn(dl_key, "", 0, -1)
             self._set_card_watching(int(mod_id or 0), False)
             # The batch's current file was cancelled (card Cancel, or its
@@ -1576,105 +1537,11 @@ class NexusBrowserView(QWidget):
             self._begin_single_download(entry, picks[0])
 
     def _begin_single_download(self, entry, file):
-        self._start_download(entry, file)
+        self._downloads.start(
+            self._api, getattr(entry, "domain_name", "") or self._domain,
+            self._game_name(), entry, file)
         # The download is underway on its own thread with its own progress
         # card — release the guard so the user can queue up the next mod
         # while this one downloads/installs (installs serialise in the app's
         # pending-install queue).
         self._installing = False
-
-    def _start_download(self, entry, file, sem=None) -> str:
-        """Download *file* on a worker thread; returns its progress key. With
-        *sem* (a batch's semaphore) the worker waits for a free slot first."""
-        domain = getattr(entry, "domain_name", "") or self._domain
-        name = entry.name or f"Mod {entry.mod_id}"
-        dl_label = file.file_name or name
-        self._dl_seq += 1
-        dl_key = f"nxb-{self._dl_seq}"
-        self._log(f"Nexus: downloading {dl_label}…")
-        # Show the popup immediately (indeterminate) so there's feedback even
-        # before the first progress callback arrives.
-        self._progress_fn(dl_key, dl_label, 0, 0)
-
-        def worker():
-            archive = None
-            meta = None
-            if sem is not None:
-                sem.acquire()
-            try:
-                from Nexus.nexus_download import NexusDownloader
-                from Utils.config_paths import get_download_cache_dir_for_game
-                # Download into the per-game CACHE folder (the Downloads tab
-                # scans this), matching the Tk Nexus browser — NOT ~/Downloads.
-                dest = get_download_cache_dir_for_game(
-                    getattr(self._game, "name", "") or "")
-                size = (file.size_in_bytes or 0) or (file.size_kb * 1024)
-                result = NexusDownloader(self._api, download_dir=dest).download_file(
-                    game_domain=domain, mod_id=entry.mod_id, file_id=file.file_id,
-                    dest_dir=dest, known_file_name=file.file_name,
-                    expected_size_bytes=size,
-                    progress_cb=lambda d, t: safe_emit(
-                        self._download_progress, dl_key, dl_label, int(d), int(t)))
-                if result.success and result.file_path is not None:
-                    archive = str(result.file_path)
-                    # Build the meta from the KNOWN mod_id/file_id (the archive
-                    # name can mis-parse), like the Tk browser — so the installed
-                    # meta.ini records the right id and Reinstall detection works.
-                    try:
-                        from Nexus.nexus_meta import build_meta_from_download
-                        meta = build_meta_from_download(
-                            game_domain=domain, mod_id=entry.mod_id,
-                            file_id=file.file_id, archive_name=result.file_name,
-                            mod_info=entry, file_info=file)
-                    except Exception:
-                        meta = None
-                else:
-                    self._log(f"Nexus: download failed: "
-                              f"{result.error or 'unknown error'}")
-            except Exception as exc:
-                self._log(f"Nexus: download error: {exc}")
-            finally:
-                if sem is not None:
-                    sem.release()
-            safe_emit(self._download_done, archive, meta, dl_key)
-
-        threading.Thread(target=worker, daemon=True).start()
-        return dl_key
-
-    def _on_download_progress(self, key, name, downloaded, total):
-        """UI thread: forward download bytes to this download's progress card."""
-        self._progress_fn(key, name, downloaded, total)
-
-    def _on_download_done(self, archive, meta, dl_key):
-        """UI thread: hand the downloaded archive (+ its prebuilt meta) to the
-        app's install queue."""
-        # Hide this download's card (the install queue shows its own progress).
-        self._progress_fn(dl_key, "", 0, -1)
-        group = self._batch_groups.pop(dl_key, None)
-        if group is not None:
-            # One file of a multi-file batch mod: wait for its siblings, then
-            # install them together in chooser order (main before optionals).
-            group["results"][dl_key] = (archive, meta)
-            if len(group["results"]) < len(group["keys"]):
-                return
-            paths, metas, names = [], {}, {}
-            for k in group["keys"]:
-                a, m = group["results"][k]
-                name = self._separate_names.pop(k, None)
-                if a:
-                    paths.append(a)
-                    if m is not None:
-                        metas[a] = m
-                    if name:
-                        names[a] = name
-            if paths:
-                self._log(f"Nexus: downloaded {len(paths)} file(s) for "
-                          f"{group['name']}; installing…")
-                self._install_fn(paths, metas or None, preferred_names=names or None)
-            return
-        name = self._separate_names.pop(dl_key, None)
-        if not archive:
-            return
-        self._log(f"Nexus: downloaded → {archive}; installing…")
-        self._install_fn([archive], {archive: meta} if meta is not None else None,
-                         preferred_names={archive: name} if name else None)

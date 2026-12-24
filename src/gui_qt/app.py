@@ -1329,10 +1329,18 @@ class MainWindow(
             self._append_log("[nexus] no OAuth tokens — login required")
             return
         from gui_qt.nexus.nexus_browser_view import NexusBrowserView
+        from gui_qt.nexus.nexus_downloads import NexusDownloads
+        # Kept for the whole session: a download outlives the tab it was
+        # started from, and still installs.
+        if getattr(self, "_nexus_downloads", None) is None:
+            self._nexus_downloads = NexusDownloads(
+                install_fn=self._install_paths, log_fn=self._append_log,
+                progress_fn=self._nexus_download_progress,
+                target_fn=self._install_target, parent=self)
         view = NexusBrowserView(api, domain, game,
-                                install_fn=self._install_paths,
                                 log_fn=self._append_log,
-                                progress_fn=self._nexus_download_progress)
+                                progress_fn=self._nexus_download_progress,
+                                downloads=self._nexus_downloads)
         self._nexus_view = view
         # Drop the reference when the tab/window is gone so we stop refreshing it.
         view.destroyed.connect(lambda *_: setattr(self, "_nexus_view", None))

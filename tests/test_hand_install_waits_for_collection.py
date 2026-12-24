@@ -72,7 +72,7 @@ class Window(QMainWindow):
         pass
 
 
-for _name in ("_install_paths", "_drain_pending_installs", "_drain_pending_after_staged",
+for _name in ("_install_paths", "_install_target", "_report_other_profile", "_drain_pending_installs", "_drain_pending_after_staged",
               "_run_staged_finish", "_end_col_install", "_release_after_col_install",
               "_on_col_finished", "_finish_import_bundle", "_on_import_bundle_done",
               "_install_collection", "_start_modhold_loadout"):

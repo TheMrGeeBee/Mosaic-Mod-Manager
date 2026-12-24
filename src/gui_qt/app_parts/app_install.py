@@ -20,10 +20,16 @@ _WIZARD_HANDOFF = object()
 
 class MainWindow:
 
+    def _install_target(self) -> "tuple[str | None, str]":
+        """The (game, profile) an install started now goes into."""
+        game = self._gs.game
+        return (game.name if game is not None else None, self._gs.profile)
+
     def _install_paths(self, paths: list[str], metas: dict | None = None,
                        previous_mod_name: str | None = None,
                        preferred_names: dict | None = None,
-                       on_all_done=None, clear_archives: bool = True):
+                       on_all_done=None, clear_archives: bool = True,
+                       target: "tuple | None" = None):
         """Queue + install a list of archive paths (shared by the Install Mod
         button and the Downloads tab). FOMODs pause for the wizard mid-queue.
         *metas* optionally maps an archive path → a prebuilt NexusModMeta (the
@@ -39,8 +45,13 @@ class MainWindow:
         re-checks flags + reports its own summary).
         *clear_archives* — False for archives the USER supplied (Install Mod
         button, Downloads tab, reinstall-from-archive): 'Clear archive after
-        install' only applies to archives the app downloaded itself."""
+        install' only applies to archives the app downloaded itself.
+        *target* — the _install_target() these archives were downloaded for;
+        they are not installed when another profile is open by now."""
         if not paths:
+            return
+        if target is not None and target != self._install_target():
+            self._report_other_profile(paths, target, on_all_done)
             return
         game = self._gs.game
         if game is None or not game.is_configured():
@@ -67,7 +78,7 @@ class MainWindow:
                 archive_claims.claim(path)
             self._pending_install_batches.append({
                 "paths": list(paths), "metas": metas,
-                "target": (game.name, self._gs.profile),
+                "target": self._install_target(),
                 "previous_mod_name": previous_mod_name,
                 "preferred_names": preferred_names,
                 "on_all_done": on_all_done,
@@ -1273,6 +1284,21 @@ class MainWindow:
         else:
             self._notify(self.tr("Install failed — see log."), "error")
 
+    def _report_other_profile(self, paths, target, on_all_done=None):
+        """These archives were meant for *target*, and another profile is open
+        now. Their files are still in the download cache."""
+        files = ", ".join(Path(p).name for p in paths)
+        self._append_log(f"[install] not installed: {files} — queued for profile "
+                         f"'{target[1]}' ({target[0]}), which isn't open")
+        shown = ", ".join(Path(p).name for p in paths[:3])
+        if len(paths) > 3:
+            shown += " " + self.tr("…and {0} more").format(len(paths) - 3)
+        self._notify(self.tr("Not installed: {0}. It was queued for the profile '{1}' — "
+                             "switch to it and install the archive again.").format(
+                                 shown, target[1]), "warning", sticky=True)
+        if on_all_done is not None:
+            on_all_done(0, len(paths), [])
+
     def _drain_pending_installs(self):
         """Start the next install batch queued while an earlier install OR
         deploy OR a detached-wizard staging job OR a collection install ran. If a
@@ -1287,18 +1313,10 @@ class MainWindow:
                 or self._staged_finish_queue:
             return
         b = self._pending_install_batches.pop(0)
-        game = self._gs.game
-        if b["target"] != (game.name if game is not None else None, self._gs.profile):
+        if b["target"] != self._install_target():
             # Another profile is open now (a new collection opens its own): the
             # mod wasn't meant for that one. Its archive is still there.
-            files = ", ".join(Path(p).name for p in b["paths"])
-            self._append_log(f"[install] not installed: {files} — queued for profile "
-                             f"'{b['target'][1]}' ({b['target'][0]}), which isn't open")
-            self._notify(self.tr("Not installed: {0}. It was queued for the profile '{1}' — "
-                                 "switch to it and install the archive again.").format(
-                                     files, b["target"][1]), "warning", sticky=True)
-            if b["on_all_done"] is not None:
-                b["on_all_done"](0, len(b["paths"]), [])
+            self._report_other_profile(b["paths"], b["target"], b["on_all_done"])
             QTimer.singleShot(0, self._drain_pending_installs)
             self._drain_pending_after_staged()
             return
