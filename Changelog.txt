@@ -4,6 +4,15 @@ reset to v1.0.0; they keep Amethyst Mod Manager's original numbering, which
 overlaps the numbers above, and the prefix is what keeps the two apart (and
 keeps release tooling from matching the wrong section).
 
+- v1.17.3
+  ### Bug Fixes
+  - Nexus: closing the Nexus tab no longer breaks the downloads it started. They finish and install as usual. Before, running downloads failed with "only accepts 0 argument(s), 4 given!" and started again from the next mirror, and nothing was installed once the tab was closed.
+  - Nexus: a download started in the Nexus tab installs only into the game and profile it was started for. If another one is open when it finishes, Mosaic doesn't install it and names the file; it stays in the download cache.
+  - Nexus: a failed or cancelled download removes its own partial file. Before, the partial stayed in the download cache and the next try was saved next to it as "name (1).zip".
+  - Nexus: an error while showing a download's progress no longer stops the download.
+
+---
+
 - v1.17.2
   ### Additions
   - Wabbajack lists with Starfield archives (BA2 versions 2 and 3) install, Star Wars Genesis among them. Before, Mosaic refused these lists.
